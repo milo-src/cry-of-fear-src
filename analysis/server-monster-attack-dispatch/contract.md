@@ -57,3 +57,7 @@ ECX=M, без stack arguments, обычный RET, без стабильного
 `capture.py` воспроизводит полный bounded ASM для primary и выбранных supports, сравнивает bytes с PE, сохраняет native save descriptors, concrete CGenericMonster table/COL/hierarchy, raw FP/string operands, export records и ограниченные exact LE32 references. `verify.py` использует независимый PE mapper, перепроверяет hashes/bytes/table fields и ключевые branch/ABI anchors. Старые generic/follower REVIEW не изменены и не засчитаны повторно.
 
 Открыты concrete overrides остальных subclasses, runtime model headers/weight data, engine trace/drop/walk effects, полнота всех callers, возможность внешних lifetime mutations и FP exception configuration. Не утверждается конкретный игровой баланс или runtime достижимость всех четырёх атак. Follower-specific bindings остаются прежней отдельной границей; отсутствие прямых preferred-base VA pointers не доказывает отсутствия вычисляемых или внешних связей.
+
+## Продолжение разбора: pass29
+
+[Координация отряда](../server-squad-coordination/contract.md) теперь отдельно закрывает полный caller10101910: базовый starter100c2450 вызывается до squad gates, затем при допуске выполняется recruitment10101590. Там же разобраны membership/slot/enemy/LKP helpers. Упоминание caller в исходной карточке100c2450 сохраняет границу прежнего прохода; полный новый контракт находится по ссылке. Остальные concrete overrides, engine effects и runtime lifetime остаются отдельными вопросами.

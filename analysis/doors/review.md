@@ -1,5 +1,7 @@
 # Independent static review: interaction doors
 
+> **Historical review — superseded for the eight door callbacks.** Use the [full native InterDoor use-chain contract](../server-interdoor-use-chain/contract.md) for Use, Unlock, Disable, ExitChange, StartSequence, EndSequence, nearby-monster restoration and EndGame. The original body below is preserved as historical evidence. Its provisional claim that EndSequence zeros velocity/basevelocity is superseded: native code copies the mutable shared vector `10222f34..3c` into basevelocity and then into velocity; literal zero is not established by these bodies. The old unknown player-field names/types are now bound to native PLAYER descriptors in the new contract, including ending flags, door sound, previous origin, transition/stairs flags, weapon volume, HUD and music fields. The new contract also resolves the local ending/demo, nearby-monster filter, screen/message and queued-music behavior; it does not claim engine execution or complete reconstruction of external consumers. `10048e40` is Unlock; EndSequence is `10048070`.
+
 Reviewed the bounded disassembly in `analysis/local/doors-range.asm` and read PE data directly without loading or executing the original DLL. Source SHA256: `751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641`. Addresses below are preferred-image virtual addresses (image base `0x10000000`).
 
 ## Corrections that matter for a port

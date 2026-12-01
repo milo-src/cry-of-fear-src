@@ -128,3 +128,7 @@ Support10104670 с arg0 ищет ближайшего подходящего п�
 ## Продолжение разбора: pass15
 
 [Monster groups](../server-monster-groups/contract.md) закрывает10103f70/10104040/10104670/10105180: шесть classname selectors, notify/target count/nearest trace paths. Точечное исправление101050b0: object+18c — m_hTargetEnt по native MONSTER descriptor, не enemy. Предыдущее утверждение и основание сохранены в correction.json нового пакета; это исправление не увеличивает reviewed count. Derived callbacks и неизвестные concrete owners остаются отдельными вопросами.
+
+## Продолжение разбора: pass29
+
+[Координация отряда](../server-squad-coordination/contract.md) дополняет прежние death/detach/slot-release контракты: резервирование слотов10101090, добавление101011e0, подсчёт10101270, сравнение enemies101012e0, обмен LKP10101230/10101550, распространение enemy10101380, горизонтальный radius test10101490, recruitment10101590 и startup10101910. Разобраны все десять полных тел; их карточки находятся в новом пакете. Это не закрывает остальные squad overrides/persistence, engine enumeration и runtime lifetime. Прежние восемь REVIEW и их формулировки сохранены.

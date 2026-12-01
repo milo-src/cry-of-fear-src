@@ -1,0 +1,560 @@
+{
+  "scope": "Static reverse only; no target execution, game implementation, resource changes or commits",
+  "date": "2026-12-01",
+  "result": "PASS",
+  "new_reviewed": 32,
+  "updated_existing": [
+    "server:0x10048040",
+    "server:0x10048070",
+    "server:0x100489f0",
+    "server:0x10048cb0",
+    "server:0x10048e40",
+    "server:0x10048ef0",
+    "server:0x10048f70",
+    "server:0x10049280"
+  ],
+  "prior_review_bodies_exactly_preserved": 2064,
+  "packages": [
+    {
+      "package": "analysis/server-button-variants",
+      "new_reviewed": 12,
+      "updated_existing": [],
+      "author": "root",
+      "reviewers": [
+        "door_finish29"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "door_finish29",
+        "package": "analysis/server-button-variants",
+        "scope": "Semantic peer of all 12 full primary C/native bodies and relevant parser/handle/axis/predicate/target supports; independent raw PE mapping. Static only; no target execution.",
+        "new_reviewed": 12,
+        "updated_existing": 0,
+        "primary": [
+          "10012640",
+          "10012880",
+          "10013e80",
+          "10013f80",
+          "100140a0",
+          "10015010",
+          "100153b0",
+          "10015620",
+          "10015700",
+          "10015f60",
+          "10016740",
+          "100167a0"
+        ],
+        "semantic_findings": [
+          {
+            "address": "0x10012640",
+            "result": "PASS",
+            "checked": "Full C/native: private reuse, dc-byte allocator, RTTI CButtonTarget, EAX return and unsafe failure path. Native base Save/Restore slots confirmed."
+          },
+          {
+            "address": "0x10012880",
+            "result": "PASS",
+            "checked": "Full C/native: private reuse, 1e4-byte allocator, CRotButton RTTI/vtable including empty +48, no Spawn call and unsafe NULL paths."
+          },
+          {
+            "address": "0x10013e80",
+            "result": "PASS",
+            "checked": "Exact case-sensitive axes key, output movedir, handled write, delegation with original this; supporting vector parser verified as narrow byte scanner with spaces, not wchar_t."
+          },
+          {
+            "address": "0x10013f80",
+            "result": "PASS",
+            "checked": "Parent virtual call result discarded; reread pev then (low spawnflags & 1)<<3, no parent caps OR."
+          },
+          {
+            "address": "0x100140a0",
+            "result": "PASS",
+            "checked": "Full float32 endpoint formula, parent subtraction only, dy2+dx2+dz2 order, sqrt widening/narrowing and ordered <1 collapse or flag1, no distance write."
+          },
+          {
+            "address": "0x10015010",
+            "result": "PASS",
+            "checked": "Set movetype7/solid4, callback SetModel, reread pev, unconditional takedamage1 and conditional frame1; no absent-flag clear."
+          },
+          {
+            "address": "0x100153b0",
+            "result": "PASS",
+            "checked": "Sound -> direction selection -> optional sign -> model -> defaults -> angle endpoints -> stayPushed; ordered NaN behavior, touch100 and Use XOR100/200; no virtual Precache call in entire body."
+          },
+          {
+            "address": "0x10015620",
+            "result": "PASS",
+            "checked": "Four stack args RET10h; Response0 early; touch cleared before handle creation; only attacker used; exact Response2 sound then fresh flag20, target call if cleared, Return; EAX0 throughout."
+          },
+          {
+            "address": "0x10015700",
+            "result": "PASS",
+            "checked": "Attacker-to-private fallback and native four-argument Use dispatch(private,this,3,0); always EAX1; no scalar damage/health operation."
+          },
+          {
+            "address": "0x10015f60",
+            "result": "PASS",
+            "checked": "CVTTSS2SI frame and ShouldToggle rules; reread frame and 1-frame float arithmetic; ordered zero selects off else on; immediate target helper verified."
+          },
+          {
+            "address": "0x10016740",
+            "result": "PASS",
+            "checked": "Full five-byte JMP factory; PE export binding, no duplicated expanded C body."
+          },
+          {
+            "address": "0x100167a0",
+            "result": "PASS",
+            "checked": "Full five-byte JMP factory; PE export binding, no extra lifecycle logic."
+          }
+        ],
+        "issues": [],
+        "independent_byte_rows": 1716,
+        "independent_raw_records": 452,
+        "verifier_stdout": "PASS 34 C 36 ASM 1716 byte rows 452 raw 170 descriptors 12 cards",
+        "package_hashes": {
+          "analysis/server-button-variants/10012640-0.asm": "2f7246e2fd771351ecef51565e86e6e1728b4821ae963a860da851005283aa96",
+          "analysis/server-button-variants/10012880-0.asm": "da203ba2b1343a254a440e2b2ec21a34636258bc87acbabec17aade59b568b94",
+          "analysis/server-button-variants/10012a80-0.asm": "e1f0ada47b0900ba19841334917ecf4e0baf36e2dfff6324e71bf4f69b67d5fd",
+          "analysis/server-button-variants/10012d00-0.asm": "64e1b0d47839897a7f2e6f2e966d09fca834ed50022187bd039d6a458bab1eab",
+          "analysis/server-button-variants/10012d50-0.asm": "f0baebcec19134905490553eb34ada8ebf2069c17685c0c7ace03cda1b844462",
+          "analysis/server-button-variants/10012df0-0.asm": "ddef52a147fee0d3f55585b09b4a08c46889b39218664f25bb5126c45261c39e",
+          "analysis/server-button-variants/10012f70-0.asm": "75b47f0f72a77d528f5cc4d57deaa91b1c0466793503e17c6c8962b1dea59c88",
+          "analysis/server-button-variants/10013090-0.asm": "51129b1fb772d12fbf17e7dd168035c7558caf112e5b06ad7708fc1c61e7f2cd",
+          "analysis/server-button-variants/10013220-0.asm": "153ff892256eba34d89b32ffd42922f2accff56fba61b10db24a078f61ff7ccb",
+          "analysis/server-button-variants/100135e0-0.asm": "1f321621bb43ca04d3ad8a3ba88de128a1f9ba638159616e808438dbe31b1bb2",
+          "analysis/server-button-variants/10013e80-0.asm": "27cde5c16ec8d215688b40e3aa338d7e6cbcb8fb202d180d19601f1c1ad97f96",
+          "analysis/server-button-variants/10013f80-0.asm": "b56a98a21e30e715fe3f94ceeb82aa8cd042e1b5b77ce03230f183e4824a2ae0",
+          "analysis/server-button-variants/100140a0-0.asm": "eb89e004c62a115df46add4d00641edcc5ff4755a981a539cc276c1770fbc9ae",
+          "analysis/server-button-variants/10014250-0.asm": "1dfbbb4ccd0d209435c673787e33a569ea7b36a0003fa5b06f3d2b8fce422f04",
+          "analysis/server-button-variants/10015010-0.asm": "ed02a815cf768d2a8a6018f1410a5342b82b3eb95b89c2f4f66857e07575cbcf",
+          "analysis/server-button-variants/100153b0-0.asm": "d07ccca269aecf5cbe47b0997058148a998a506a105258cfb8844faf82d1fc72",
+          "analysis/server-button-variants/10015620-0.asm": "b9868bd3b578704f1ecf3cfb241668daf90d9eb8950c7138802b3b391ac4071f",
+          "analysis/server-button-variants/10015700-0.asm": "f21b29cceaecc1f53434eafc92afcdc5181813c158e1ac9f003d24df73aab987",
+          "analysis/server-button-variants/10015f60-0.asm": "60d1a545c86ea962c1e8c19d66f36ad811012afa6e8949730006e49b60dba4a8",
+          "analysis/server-button-variants/10016740-0.asm": "a16c600423101028721a106b66d608dcc24b5da61fd7027a1a2ad1307416c30a",
+          "analysis/server-button-variants/100167a0-0.asm": "9e55a324d7b88158c2043b80d5fe7e5b7fdfbc3bff38e58fd616adcc5293f533",
+          "analysis/server-button-variants/10017740-0.asm": "e6ee7776918105965c76b785d2d5eea0c90316ec755d06b6e03802579c77b424",
+          "analysis/server-button-variants/10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+          "analysis/server-button-variants/10017790-0.asm": "a683b07be261b23f676e67571b9e75bca40359222b2c764386453f151a656433",
+          "analysis/server-button-variants/10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+          "analysis/server-button-variants/100183a0-0.asm": "a4d6d940d51116b54ea55b5802cf0934aecc59abfe488a9123a30b8b90872ea8",
+          "analysis/server-button-variants/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "analysis/server-button-variants/100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+          "analysis/server-button-variants/10101e00-0.asm": "af829edf0087ceee8be269a157b62d8eb89bd85eab18808239a5d968238d37ce",
+          "analysis/server-button-variants/10102930-0.asm": "d1981cecede496aafcf6da2720756f8ce95ff082e9a0ada2a11aafdac7bfb8fa",
+          "analysis/server-button-variants/10102a80-0.asm": "a0f923eb004a77f0c2883a5479f0d46380e88a1b9af85c7a570298abc53b3938",
+          "analysis/server-button-variants/10116a30-0.asm": "0bd7089e7a3faad93ba23afa61a4a121d544b21afac98d3c5a28abab4ffd4273",
+          "analysis/server-button-variants/1011a6c0-0.asm": "bf0b4f420886edf4369a371f1aa4d76943aea5b08e59b6d712f478a1830b1d92",
+          "analysis/server-button-variants/1013e080-0.asm": "70413598d8a92160ca2ef63fa0894d0f9e4cc6b51da70d9e46ce629dac84d220",
+          "analysis/server-button-variants/1013e09e-conversion-fallback.asm": "ba2223f829099cf75c25fdaf2325aa468ce1d3dd92ae7720ed83336085aa0a5a",
+          "analysis/server-button-variants/1016f5ec-narrow-float-wrapper.asm": "9c12ccdab4e20fce95e49266b75736c4c3669ce20b88bfab009a22bd35d67ac1",
+          "analysis/server-button-variants/capture.py": "8ec238233ffabc794fe2c979cf7f762458fe0fe3df659f8e72445650a3b05a37",
+          "analysis/server-button-variants/contract.md": "1b88623c37cbad9fa08e7648a121a227424c94760196591682cd43c451346d9f",
+          "analysis/server-button-variants/evidence.json": "d795717b8e059430628ec0408da14bd18a6821563646f0065870db6d9be1e3b8",
+          "analysis/server-button-variants/notes.json": "d81a02f0d932927fbe1f480db7f515f4bba0fbbb2c6ede10d8c37b47cea9a0e1",
+          "analysis/server-button-variants/verify.py": "643f5ee49766681b926e06413181b6846adec336177252bf05dba2a52c25c995",
+          "analysis/server-button-variants/write_notes.py": "75fa03b29e46acdb3ae7bc389496fc783b8644be2e858b58d054c8c388fea312"
+        },
+        "limitations": [
+          "Static local behavior, not runtime observed",
+          "Shared vector initialization, engine callbacks/lifetime and deep CRT failures remain external"
+        ],
+        "target_executed": false
+      },
+      "final_hashes": {
+        "capture.py": "8ec238233ffabc794fe2c979cf7f762458fe0fe3df659f8e72445650a3b05a37",
+        "verify.py": "643f5ee49766681b926e06413181b6846adec336177252bf05dba2a52c25c995",
+        "contract.md": "1b88623c37cbad9fa08e7648a121a227424c94760196591682cd43c451346d9f",
+        "notes.json": "d81a02f0d932927fbe1f480db7f515f4bba0fbbb2c6ede10d8c37b47cea9a0e1",
+        "evidence.json": "d795717b8e059430628ec0408da14bd18a6821563646f0065870db6d9be1e3b8",
+        "write_notes.py": "75fa03b29e46acdb3ae7bc389496fc783b8644be2e858b58d054c8c388fea312"
+      }
+    },
+    {
+      "package": "analysis/server-interdoor-use-chain",
+      "new_reviewed": 0,
+      "updated_existing": [
+        "server:0x10048f70",
+        "server:0x10048e40",
+        "server:0x10049280",
+        "server:0x10048ef0",
+        "server:0x10048cb0",
+        "server:0x10048070",
+        "server:0x100489f0",
+        "server:0x10048040"
+      ],
+      "author": "server_catalog; completed by door_finish29",
+      "reviewers": [
+        "root"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "root",
+        "package": "analysis/server-interdoor-use-chain",
+        "scope": "All eight full saved C/native bodies, full final contract/notes and critical supports read; independent raw PE mapper; static only",
+        "target_executed": false,
+        "new_reviewed": 0,
+        "updated_existing": 8,
+        "full_primary_c_and_native_read": true,
+        "semantic_checks": [
+          {
+            "address": "0x10048f70",
+            "checked": "Full Use four-argument ABI; player/master/disabled/time gates, OR unlock masks, matched useunlock consumption including null factory, owner busy path, newlevelsnd before lock check, fresh time cooldown and feedback callback boundaries.",
+            "result": "PASS"
+          },
+          {
+            "address": "0x10048e40",
+            "checked": "Unlock one-argument ABI: null activator no-op, sound/message before clearing lockedby and lockedmsg, fresh cooldown; not EndSequence, no transition or owner clearing.",
+            "result": "PASS"
+          },
+          {
+            "address": "0x10049280",
+            "checked": "Disable target/class/player gates, exact ordered frags==0 assignment, NaN handling and byte-only helper, UseType ignored.",
+            "result": "PASS"
+          },
+          {
+            "address": "0x10048ef0",
+            "checked": "ExitChange player factory gate, message-based resolver and fresh source target write, no classname constraint or FireTargets.",
+            "result": "PASS"
+          },
+          {
+            "address": "0x10048cb0",
+            "checked": "Start owner/private/factory failure distinctions; going-through flag, sound, fade/control/HUD; current music/silentroom/fade branches and QueueMusicStop writes; monster reset then scheduler before think store.",
+            "result": "PASS"
+          },
+          {
+            "address": "0x10048070",
+            "checked": "EndSequence complete demo and ending branches, failed destination retains transition/owner, origin/mins offset, repeated virtual checks, shared mutable vector, control cleanup, outputs before fresh music, native fadeIn argument zero, volume1000 and owner last.",
+            "result": "PASS"
+          },
+          {
+            "address": "0x100489f0",
+            "checked": "Monster reset complete iteration: substring versus prefix, spitter/generic exclusions, virtual bc/78 and returned object versus iterator candidate, original-origin native descriptor and mutable-vector ordered comparisons; sphere gate corrected to EntOffsetOfPEntity.",
+            "result": "PASS"
+          },
+          {
+            "address": "0x10048040",
+            "checked": "Full EndGame body: first classname player, engine slot41 ClientCommand map c_game_menu1, not owner/ChangeLevel and no state cleanup.",
+            "result": "PASS"
+          }
+        ],
+        "resolved_findings": [
+          {
+            "address": "0x100489f0",
+            "finding": "Initial author prose misnamed engine gate10223060 as IndexOfEdict.",
+            "resolution": "Corrected writer/contract/notes to EntOffsetOfPEntity slot70; independently checked native101186e7 and positional binding. Verifier asserts slot70 and distinguishes IndexOfEdict slot71."
+          }
+        ],
+        "open_findings": [],
+        "independent_pe_verification": {
+          "source_files": 41,
+          "assembly_ranges": 42,
+          "verified_assembly_byte_rows": 2929,
+          "raw_records": 959,
+          "decoded_save_fields": 412,
+          "pinned_paths": 100,
+          "standalone": "PASS 41 C 42 ASM 2929 byte rows 959 raw 412 descriptors 6 vtables 8 cards (existing refinements)"
+        },
+        "package_hashes": {
+          "capture.py": "d603b53ee4a132ba5b0c5784a65a50b7c2065fa0b97e26938836ab3859d76c96",
+          "verify.py": "79edaf29e1f371dec400ce9ac4ae3096de9bd230c5251135d8f1498f724fdfb4",
+          "write_notes.py": "490a7c00c0b96e06619993723d714705c2635622d06092ddc3ba344719ce75aa",
+          "contract.md": "fe61ede2c57eea6e93906ec8275e276f3f29446ddd2d7c650e88dad0f2d53dd2",
+          "notes.json": "65273f3ddcc0213ab891b93f832fd993cf1dc4912a99c42a000d24b9ab0bf916",
+          "evidence.json": "c8e1db457ed1e36d7d3a92b0ac957bb7cc3dc8f914bed6275b2a8887f53cc713"
+        },
+        "limits": [
+          "Runtime timing, engine API behavior, complete dynamic overrides and player/edict lifetimes remain outside these local contracts.",
+          "No claim of game implementation, visual verification or complete campaign recovery."
+        ]
+      },
+      "final_hashes": {
+        "capture.py": "d603b53ee4a132ba5b0c5784a65a50b7c2065fa0b97e26938836ab3859d76c96",
+        "verify.py": "79edaf29e1f371dec400ce9ac4ae3096de9bd230c5251135d8f1498f724fdfb4",
+        "contract.md": "fe61ede2c57eea6e93906ec8275e276f3f29446ddd2d7c650e88dad0f2d53dd2",
+        "notes.json": "65273f3ddcc0213ab891b93f832fd993cf1dc4912a99c42a000d24b9ab0bf916",
+        "evidence.json": "c8e1db457ed1e36d7d3a92b0ac957bb7cc3dc8f914bed6275b2a8887f53cc713",
+        "write_notes.py": "490a7c00c0b96e06619993723d714705c2635622d06092ddc3ba344719ce75aa"
+      }
+    },
+    {
+      "package": "analysis/server-squad-coordination",
+      "new_reviewed": 10,
+      "updated_existing": [],
+      "author": "client_catalog",
+      "reviewers": [
+        "shader_inventory",
+        "squad_verify29 (integrity recovery)"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "squad_verify29",
+        "kind": "integrity recovery of completed semantic peer review",
+        "historical_peer": "analysis/local/fullpass29-squad-shader-peer.json",
+        "historical_peer_sha256": "51a8c35502bcb81fe2de8031508ead28a60b6306acfb4af764256b72bb352015",
+        "historical_peer_hashes_matched_before_footer_cleanup": true,
+        "footer_cleanup": [
+          {
+            "path": "analysis/server-derived-death/contract.md",
+            "before_sha256": "372cccdbb2ad07076e9c825ec860dd5e899ff2a9ae059fda35d64db95f4ff0e2",
+            "after_sha256": "626d7f2b066ea6717c8593bdc3f01eb0528417d9fb4509b1b3948c674db48e24",
+            "notes_path": "analysis/server-derived-death/notes.json",
+            "notes_sha256_unchanged": "d75e97278a6c03094d78a7e2b550cc3d87bf1bac6e1b3a0d570e2c444bf9799a",
+            "primary_contract_text_unchanged": true
+          },
+          {
+            "path": "analysis/server-monster-attack-dispatch/contract.md",
+            "before_sha256": "aa0a06202d917370af3053d6e2c5f77abc4c636dc81e55f072c9118a12af5051",
+            "after_sha256": "8219fe89bd447e8fb38c65e0b25a942973c70c613fca32b6cdcdf5feeba35b86",
+            "notes_path": "analysis/server-monster-attack-dispatch/notes.json",
+            "notes_sha256_unchanged": "4ef61c6f9ca79fc3ce2e7b901e83e6a23ccb41f84eb51918dde849d4f5b9930f",
+            "primary_contract_text_unchanged": true
+          }
+        ],
+        "package": "analysis/server-squad-coordination",
+        "primary": [
+          "10101090",
+          "101011e0",
+          "10101230",
+          "10101270",
+          "101012e0",
+          "10101380",
+          "10101490",
+          "10101550",
+          "10101590",
+          "10101910"
+        ],
+        "semantic_review_basis": "Historical shader_inventory PASS fully matched all content hashes before cleanup. No new semantic findings. Current contract and notes remain byte-identical to that completed ten-primary C/native review; current evidence differs solely in two footer-only support-document hashes, reconstructed historical hash verified.",
+        "evidence_only_two_support_hash_changes": true,
+        "independent_pe_revalidation": {
+          "source_files": 31,
+          "assembly_ranges": 31,
+          "verified_assembly_byte_rows": 1214,
+          "raw_records": 543,
+          "decoded_save_fields": 183,
+          "pinned_paths": 75,
+          "standalone": "PASS 31 C 31 ASM 1214 byte rows 535 raw 183 descriptors 10 cards"
+        },
+        "replay": {
+          "files": 37,
+          "stable": true
+        },
+        "package_hashes": {
+          "contract.md": "a1a5ce2a3dd2f1079f590d4a23efcf9e9680d152e046f93ee902a063fa0b4ada",
+          "notes.json": "662a5d8bff4c666713c5f960de96d8b45106414a6779b41e38043dfe196c0c14",
+          "evidence.json": "cb0d2e387eb8dae7611edd9b71219454229acae932bfe93584d988e2a4300a34"
+        },
+        "open_findings": [],
+        "limitations": [
+          "Static artifact verification only; target not executed.",
+          "Semantic review was performed by historical shader_inventory peer; this recovery independently validates PE bytes/pins/scans and preservation, not a second claimed full semantic review."
+        ]
+      },
+      "final_hashes": {
+        "capture.py": "764665166aae0f447fbf90bf02478653bd41257d413643240a2c3adff9017faa",
+        "verify.py": "3c583f715a0fad7f07c6354a9d93ceb24247b9cda636c833bc9dbe2e6ba56581",
+        "contract.md": "a1a5ce2a3dd2f1079f590d4a23efcf9e9680d152e046f93ee902a063fa0b4ada",
+        "notes.json": "662a5d8bff4c666713c5f960de96d8b45106414a6779b41e38043dfe196c0c14",
+        "evidence.json": "cb0d2e387eb8dae7611edd9b71219454229acae932bfe93584d988e2a4300a34",
+        "write_notes.py": "eb4d08bf1b1be3909750df4ebb1acfd7aa42a177a4b08e5375349b72b940be44"
+      },
+      "historical_semantic_peer_review": {
+        "status": "PASS",
+        "reviewer": "shader_inventory",
+        "package": "analysis/server-squad-coordination",
+        "primary": [
+          "10101090",
+          "101011e0",
+          "10101230",
+          "10101270",
+          "101012e0",
+          "10101380",
+          "10101490",
+          "10101550",
+          "10101590",
+          "10101910"
+        ],
+        "semantic_review": "Read all ten primary C and full native ASM, full contract/notes and critical EHANDLE/search/trace/history/predicate supports. All branches match; corrected API naming10223060=EntOffsetOfPEntity verified in final text/cards.",
+        "counts": {
+          "source_c": 31,
+          "asm": 31,
+          "byte_rows": 1214,
+          "raw_records": 535,
+          "descriptors": 183,
+          "vtables": 2,
+          "file_pins": 75,
+          "direct_edges": 8
+        },
+        "reproduced_scans": [
+          "Whole static .text instruction-aligned E8/E9",
+          "Every raw .rdata/.data byte offset for exact LE32 targets"
+        ],
+        "open_findings": [],
+        "limitations": [
+          "No game/runtime execution; indirect callback lifetime and engine enumeration remain external.",
+          "Read only peer; no author package edits."
+        ],
+        "package_hashes": {
+          "contract.md": "a1a5ce2a3dd2f1079f590d4a23efcf9e9680d152e046f93ee902a063fa0b4ada",
+          "notes.json": "662a5d8bff4c666713c5f960de96d8b45106414a6779b41e38043dfe196c0c14",
+          "evidence.json": "ba84820413977a8820e55f3d57a26856d415ff64f23a9e7dcf21eaa173f2e1f8"
+        },
+        "resolved_findings": [
+          "Both Recruit search helper paragraphs corrected from IndexOfEdict to EntOffsetOfPEntity; generator/cards synchronized and explicit API assertions added."
+        ]
+      }
+    },
+    {
+      "package": "analysis/server-glock-persistence-sync",
+      "new_reviewed": 10,
+      "updated_existing": [],
+      "author": "shader_inventory",
+      "reviewers": [
+        "weapon_peer29"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "packet": "analysis/server-glock-persistence-sync",
+        "reviewer": "weapon_peer29",
+        "result": "PASS",
+        "target_executed": false,
+        "binary_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+        "primary_addresses": [
+          "0x10045580",
+          "0x1011dd70",
+          "0x1011f260",
+          "0x1011eaa0",
+          "0x1011fc80",
+          "0x1011d520",
+          "0x1011e510",
+          "0x1011c020",
+          "0x1011e4a0",
+          "0x1011e590"
+        ],
+        "new_addresses": [
+          "0x10045580",
+          "0x1011dd70",
+          "0x1011f260",
+          "0x1011eaa0",
+          "0x1011fc80",
+          "0x1011d520",
+          "0x1011e510",
+          "0x1011c020",
+          "0x1011e4a0",
+          "0x1011e590"
+        ],
+        "refined_addresses": [],
+        "full_primary_c_and_native_read": true,
+        "full_contract_and_notes_compared": true,
+        "findings": [],
+        "independent_provenance": {
+          "source_files": 24,
+          "assembly_ranges": 24,
+          "verified_assembly_byte_rows": 1335,
+          "raw_records": 471,
+          "decoded_save_fields": 386,
+          "pinned_paths": 58,
+          "standalone": "PASS 24 C 24 ASM 1335 byte rows 471 raw 386 descriptors 10 cards"
+        },
+        "semantic_checks": [
+          "Factory: cdecl full EAX existing private pointer, allocation 0x204 and RTTI CGlock binding; allocator failure writes address 4 rather than a guaranteed NULL return.",
+          "KeyValue: all six exact case-sensitive byte keys, AllocString DWORD destinations, skill/style base10 CRT wrapper, handled-after-call ordering and no base fallback.",
+          "Save/Restore: complete direct base chain and RET4 EAX propagation; two native type12 descriptors cover DWORD windows at 0x200 and 0x1f8; nontransactional serializer behavior and lack of HUD resync.",
+          "UpdateClientData: explicit player argument, state 0/1/0x40, force cache and previous-active conditions, raw DWORD FOV compare, CurWeapon byte wire order with live id/clip rereads and cache update after MessageEnd.",
+          "UpdateClientData: fresh linked next virtual0x170 call with same player, child result ignored, both no-child paths retain EDX1, no cycle guard.",
+          "IsUseable: signed positive clip/reserve, owner reread after primary ammo virtual, unchecked index access before max-ammo -1 sentinel; max ammo helper multiplayer syringe and clip-times-three branch.",
+          "CanDeploy: NULL owner permits predicate, otherwise exact integer movetype5 helper blocks; primary ammo getter returns unrestricted DWORD.",
+          "Empty sound: both latch states call emitter using owner edict, channel0, float0.8 volume/attenuation and pitch100; DWORD latch cleared and EAX0 after call; reset writes DWORD1 without defining EAX."
+        ],
+        "critical_support_native_read": [
+          "1011ede0",
+          "1011e7a0",
+          "1011ed80",
+          "1011e760",
+          "10117010",
+          "1011adc0",
+          "100e4ed0",
+          "101202f0",
+          "1016b55e",
+          "1013dbb3",
+          "100fc9f0",
+          "100b4aa0"
+        ],
+        "additional_independent_checks": {
+          "rtti_hierarchy": true,
+          "baseline_new_addresses": true,
+          "contract_notes_parity": true
+        },
+        "author_verify": "PASS 24 C 24 ASM 1335 byte rows 471 raw 386 descriptors 10 cards",
+        "limits": [
+          "Static evidence only; no target execution, gameplay, audio or visual parity claim.",
+          "Deep CRT parser policy, arbitrary virtual overrides, external player-cache update order and allocator initialization remain outside this local scope."
+        ],
+        "reviewed_packet_pins": {
+          "contract.md": "9a41bff1ecc1a59df90aeeb41e4988cf027715820625145c8e08c9a8cc163fe1",
+          "notes.json": "cd5898553d34c302d0c60318329874df39959722b91cb5de10ef442a75161c3c",
+          "evidence.json": "fa2a6e85028f062aaf1dd3a4b94f9c1011cd01ba46cd04296dd6a93a2a303aa1",
+          "verify.py": "8ecb788526b8ec1a60cf7b8de913786ac4932f7f6adec8df6a8d74be27aaa116",
+          "capture.py": "7c1e1675d090b916533666db33232f4231525efd7e3d881c2fd016c1f772ebb1"
+        }
+      },
+      "final_hashes": {
+        "capture.py": "7c1e1675d090b916533666db33232f4231525efd7e3d881c2fd016c1f772ebb1",
+        "verify.py": "8ecb788526b8ec1a60cf7b8de913786ac4932f7f6adec8df6a8d74be27aaa116",
+        "contract.md": "9a41bff1ecc1a59df90aeeb41e4988cf027715820625145c8e08c9a8cc163fe1",
+        "notes.json": "cd5898553d34c302d0c60318329874df39959722b91cb5de10ef442a75161c3c",
+        "evidence.json": "fa2a6e85028f062aaf1dd3a4b94f9c1011cd01ba46cd04296dd6a93a2a303aa1",
+        "write_notes.py": "34ffd01ec296d18196160673d747b85dc65c9215b447b2f3c9abdd3a2435f273"
+      }
+    }
+  ],
+  "verification_report_sha256": "a2ce29a508f262b98d434aa3f12c0ef316aa405249a8210febd396cd8bfc69e1",
+  "navigation_cleanup": "32 new local contracts removed from pending; eight existing InterDoor cards fully refined with old evidence retained and duplicate notes synchronized. Routes/workboard/line numbers regenerated. Unlock10048e40 distinguished from EndSequence10048070. Closed button variants/damage and squad coordination linked from earlier packages. Remaining lifecycle, dynamic overrides and engine boundaries explicitly retained; saved corpus completeness is separate from whole-game completeness.",
+  "note_sync": {
+    "updated_ids": [
+      "server:0x10012640",
+      "server:0x10012880",
+      "server:0x10013e80",
+      "server:0x10013f80",
+      "server:0x100140a0",
+      "server:0x10015010",
+      "server:0x100153b0",
+      "server:0x10015620",
+      "server:0x10015700",
+      "server:0x10015f60",
+      "server:0x10016740",
+      "server:0x100167a0",
+      "server:0x10045580",
+      "server:0x10048040",
+      "server:0x10048070",
+      "server:0x100489f0",
+      "server:0x10048cb0",
+      "server:0x10048e40",
+      "server:0x10048ef0",
+      "server:0x10048f70",
+      "server:0x10049280",
+      "server:0x10101090",
+      "server:0x101011e0",
+      "server:0x10101230",
+      "server:0x10101270",
+      "server:0x101012e0",
+      "server:0x10101380",
+      "server:0x10101490",
+      "server:0x10101550",
+      "server:0x10101590",
+      "server:0x10101910",
+      "server:0x1011c020",
+      "server:0x1011d520",
+      "server:0x1011dd70",
+      "server:0x1011e4a0",
+      "server:0x1011e510",
+      "server:0x1011e590",
+      "server:0x1011eaa0",
+      "server:0x1011f260",
+      "server:0x1011fc80"
+    ],
+    "changed_files": []
+  }
+}

@@ -51,7 +51,9 @@ Type1 — pooled string, type15 — time, type0 — float, type12 — count*4 ra
 
 ## Границы и следующая работа
 
-Полностью закрыты фабрики/экспортные thunks и локальные KeyValue/ObjectCaps/Precache/Save/Restore/Spawn CInterDoor. Сохранённые поддержки Use10048f70, door-end10048e40, disable10049280 и exit-change10048ef0 обеспечивают навигацию/привязки, но не повышают полноту старых карточек автоматически. Полное поведение player transfer, пользовательских сообщений, sound/music consumer и callbacks после использования потребует отдельного native прохода. Аллокатор/engine-dispatch/внешняя сериализация, CRT locale/ошибки конверсии и фактические значения карты остаются за границами; exact LE32 и лексические C-ссылки в evidence не являются полным графом вызовов.
+Полностью закрыты фабрики/экспортные thunks и локальные KeyValue/ObjectCaps/Precache/Save/Restore/Spawn CInterDoor. Отдельный [полный проход use-chain](../server-interdoor-use-chain/contract.md) теперь уточняет все восемь тел: Use10048f70, Unlock10048e40, Disable10049280, ExitChange10048ef0, StartSequence10048cb0, EndSequence10048070, RestoreNearbyMonsterPositions100489f0 и EndGame10048040. Адрес10048e40 — Unlock, не door-end; эти восемь функций больше не являются ожидающими разбора локальными телами. Контракт use-chain раскрывает перенос игрока, ending/demo ветви, параметры сообщений и очередей музыки, порядок callbacks и ранние выходы без cleanup.
+
+Аллокатор/engine-dispatch/внешняя сериализация, CRT locale/ошибки конверсии, фактические значения карты, полный набор динамических monster overrides и клиентские consumers остаются за границами этого lifecycle-пакета; exact LE32 и лексические C-ссылки в evidence не являются полным графом вызовов.
 '''
 (O/'notes.json').write_text(json.dumps(dict(functions=D,subsystems=[]),ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 (O/'contract.md').write_text(intro+'\n'.join('\n## '+n['address']+' '+n['proposed_name']+'\n\n'+'\n\n'.join(n['details_ru'])+'\n'for n in D)+table+tail,encoding='utf8')
