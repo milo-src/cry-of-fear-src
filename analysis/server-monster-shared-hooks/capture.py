@@ -68,7 +68,7 @@ for r in e['ranges']:
 
 header=ROOT/'external/hlsdk-portable/engine/eiface.h';names=re.findall(r'\(\*(pfn\w+)\s*\)',header.read_text().split('typedef struct enginefuncs_s',1)[1]);base=0x10222f48
 e['api_binding']=dict(initializer='0x100b4aa0',base=hex(base),copied_dwords=144,header=ref(header),slots=[dict(slot=i,name=names[i],address=hex(base+i*4))for i in range(144)])
-e['support_documents']=[ref(ROOT/p)for p in ['analysis/server-monster-decision/contract.md','analysis/server-monster-attack-policy/contract.md','analysis/server-monster-melee-geometry/contract.md','analysis/server-generic-monster-lifecycle/contract.md','analysis/server-flier-combat/contract.md','analysis/server-follower-schedule-io/contract.md','external/hlsdk-portable/dlls/activity.h','external/hlsdk-portable/dlls/monsters.h','external/hlsdk-portable/engine/studio.h','external/hlsdk-portable/engine/progdefs.h','analysis/exports/hl.csv'] if (ROOT/p).exists()]
+e['support_documents']=[ref(ROOT/p)for p in ['analysis/server-monster-decisions/contract.md','analysis/server-monster-attack-policy/contract.md','analysis/server-monster-melee-geometry/contract.md','analysis/server-generic-monster-lifecycle/contract.md','analysis/server-flier-combat/contract.md','analysis/server-follower-schedule-io/contract.md','external/hlsdk-portable/dlls/activity.h','external/hlsdk-portable/dlls/monsters.h','external/hlsdk-portable/engine/studio.h','external/hlsdk-portable/engine/progdefs.h','analysis/exports/hl.csv'] if (ROOT/p).exists()]
 e['index']=ref(ROOT/'decompiled/server/partial-pass/index.json')
 
 
@@ -138,6 +138,7 @@ for i,a in enumerate(struct.unpack('<40I',keep(0x10213130,160,'base schedule poi
  assert n<256
  payload=keep(tasks,n*8,'native task rows') if n else b''
  e['generic_schedule_table']['records'].append(dict(index=i,address=hex(a),task_array=hex(tasks),task_count=n,condition_mask=hex(mask),sound_mask=hex(sounds),name=st(name),tasks=[dict(id=struct.unpack_from('<I',payload,j*8)[0],data_bits=hex(struct.unpack_from('<I',payload,j*8+4)[0]))for j in range(n)]))
+e['support_dispatch_tables']=[dict(address=hex(a),count=n,targets=[hex(x)for x in struct.unpack('<'+'I'*n,keep(a,n*4,'support GetScheduleOfType switch table'))])for a,n in [(0x1008cc9c,42),(0x1008cd44,7)]]
 e['concrete_primary_bindings']={a:[dict(class_name=t['name'],vtable=t['address'],slot=x['offset'])for t in e['vtables']for x in t['slots']if x['target']=='0x'+a]for a in PRIMARY}
 for nm,p in [('const_header' ,'external/hlsdk-portable/common/const.h'),('usermessage_registry','analysis/network/usermessage-registry.json')]:e[nm]=ref(ROOT/p)
 e['saved_c_lexical_references']={a:[p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'decompiled/server/partial-pass/functions').glob('*.c')) if p.name!='0x'+a+'.c' and ('FUN_'+a+'(') in p.read_text(encoding='utf8')] for a in PRIMARY}

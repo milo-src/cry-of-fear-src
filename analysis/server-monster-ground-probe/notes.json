@@ -1,0 +1,43 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x100bc3f0",
+      "proposed_name": "CBaseMonster_CheckDeathGroundProbe",
+      "subsystem": "monsters",
+      "summary_ru": "Проверяет последовательность четырёх дистанций вниз и возвращает 1, если ни одна следующая дистанция не оказалась ordered-greater предыдущей; это оригинальный монотонный предикат, а не универсальная проверка ровной земли.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100bc3f0.c",
+        "decompiled/server/partial-pass/functions/0x1000b2f0.c",
+        "decompiled/server/partial-pass/functions/0x1011a800.c",
+        "decompiled/server/partial-pass/functions/0x1011a030.c",
+        "decompiled/server/partial-pass/functions/0x100b4aa0.c",
+        "analysis/server-monster-ground-probe/100bc3f0-0.asm",
+        "analysis/server-monster-ground-probe/1000b2f0-0.asm",
+        "analysis/server-monster-ground-probe/1011a800-0.asm",
+        "analysis/server-monster-ground-probe/1011a030-0.asm",
+        "analysis/server-monster-ground-probe/100b4aa0-0.asm",
+        "analysis/server-monster-scheduler/contract.md",
+        "analysis/server-monster-nearest-route/contract.md",
+        "analysis/network/usermessage-registry.json",
+        "external/hlsdk-portable/engine/eiface.h",
+        "external/hlsdk-portable/engine/progdefs.h",
+        "external/hlsdk-portable/common/const.h",
+        "analysis/server-monster-ground-probe/contract.md",
+        "analysis/server-monster-ground-probe/evidence.json"
+      ],
+      "details_ru": [
+        "Проверяет последовательность четырёх дистанций вниз и возвращает 1, если ни одна следующая дистанция не оказалась ordered-greater предыдущей; это оригинальный монотонный предикат, а не универсальная проверка ровной земли. ECX=M, V=[M+4], stack arguments отсутствуют, оба выхода plain RET, полный EAX равен 0 или 1. Полное тело [100bc3f0,100bc78d), 925 байт. NULL M/V/edict не защищены. Прямых записей в M/V нет; внешние engine callbacks могут иметь свои эффекты. Исключения памяти/FP и поведение engine вне этого тела не нормализованы.",
+        "Начало один раз вычисляет hx=float32(V.size.x*0.5f), hy=float32(V.size.y*0.5f) из V+f4/+f8 и записывает z=V.origin.z из +10 в локальный start.z. origin.x/y находятся по +8/+c. size имеет descriptor type7 VECTOR, origin type8 POSITION_VECTOR; смещения подтверждены оригинальной ENTVARS save table. Это half-size, без abs/клампа, не mins/maxs и не rotated bounds. Z и half-size не перечитываются из объекта после первого trace; перед каждым следующим trace заново читаются [M+4], origin.x/y и edict по +20c. Повторно используется тот же stack start/end/TraceResult; engine получает указатели на них. При обычном соблюдении const start/end локальный Z неизменен; никаких защит от callback, записавшего через эти указатели, native не делает.",
+        "Четыре start XY по порядку: (fresh origin.x+hx, fresh origin.y+hy), (fresh origin.x−hx, fresh origin.y−hy), (fresh origin.x−hx, fresh origin.y+hy), (fresh origin.x+hx, fresh origin.y−hy). Для каждой end.x=start.x−(+0.0f), end.y=start.y−(+0.0f), end.z=local start.z−100.0f, именно scalar SUBSS, не векторная операция с более высокой точностью. Константы native: 101a1dd8=0.5f, 101a1f1c=100.0f. First/second trace выполняются безусловно; third/fourth только после успешных предыдущих сравнений. Две первые группы stack arguments снимаются вместе ADD ESP,0x28 после второго вызова, последующие по 0x14.",
+        "Каждый вызов — cdecl 1011a800(&start,&end,1,fresh V.edict,&trace). Native wrapper заменяет свой третий DWORD на (arg3==1 ? 1 : 0), затем tail JMP [10222fc4]. Через GiveFnptrsToDll100b4aa0 и header slot31 это pfnTraceLine(start,end,fNoMonsters,pentToSkip,TraceResult*), здесь fNoMonsters=1. Инициализатор копирует ровно144DWORD engine table в10222f48, RET8; slot143 GetPlayerAuthId закрепляет правильную индексацию header. Возврат engine не используется. Из TraceResult читается только vecEndPos по +14/+18/+1c; flFraction+10, fAllSolid, fStartSolid, plane, hit entity и hitgroup не проверяются. Нет trace hull, теста normal.z или порога уклона.",
+        "После trace1 сохраняются три scalar float32-разности delta1=start1−trace1.vecEndPos до второго engine вызова. Перед trace2 уже загружается fresh V, но сохранённые delta1 берутся из прежнего start/trace; повторного чтения TraceResult1 позже нет. После trace2 сначала вычисляется d2, затем d1. Для d2/d3/d4 квадрат длины складывается в float32 строго (dy*dy + dx*dx) + dz*dz; для d1 строго (dx*dx + dy*dy) + dz*dz. Каждое MULSS/ADDSS округляется по текущему MXCSR; перестановка операндов, FMA или общий double length не эквивалентны. Сумма переводится в double CVTPS2PD (используется low lane), UCOMISD(+0,sum) / JA направляет только ordered-negative sum в math helper1016be90, иначе SQRTSD; результат сужается CVTSD2SS. Детальный CRT fallback и FP exception policy не восстановлены этим пакетом. При NaN branch к fallback не берётся; если FP trap не прерывает выполнение, SQRTSD/CVT продолжают распространять значение.",
+        "Сравнения native: 100bc5d7 COMISS(d2,d1), 100bc5da JA→false; после trace3 100bc6a2 COMISS(d3,d2), store d3, 100bc6ad JA→false; после trace4 100bc775 COMISS(d4,d3), 100bc77a JA→false. Только ordered-greater даёт 0. Equality и unordered не отвергаются: при маскированных FP исключениях пара с NaN проходит, в отличие от Ghidra вложенных dNext<=dPrev. Последние d2/d3 сохраняются на stack через callbacks и перечитываются для следующего сравнения. Все normal-return пути выполняют от двух до четырёх трасс; 1 только после четвёртой, early0 возможен после второй/третьей/четвёртой. Нет epsilon, сравнения всех точек с первой или требования одинаковых дистанций. Например конечные 100,90,80,70 дают 1, а 100,90,95 дают 0 после третьей трассы; все четыре miss с одинаковой длиной100 также сами по себе не отвергаются.",
+        "Связь с потребителем доказана одним aligned E8 в .text: 1000b97a→100bc3f0, внутри RunTask1000b2f0. Полный поиск точного LE32 primary в file-backed .rdata/.data и named PE exports совпадений не дал; это не доказывает отсутствия динамических callers. RTTI CGenericMonster vtable101ce36c и CBasePlayer101a4da8 имеют slot188→1000b2f0; это привязка caller, не virtual slot самого ground probe и не исключительное владение primary одним concrete классом. У RunTask ECX=M, Task* stackarg, RET4; unsigned task id1..5c через remap1000bb88 и16targets1000bb48 приводит id4e к1000b928.",
+        "Death-task caller сначала требует M.m_fSequenceFinished+f8!=0 и ordered pev.frame+134>=255.0f: COMISS(frame,255)/JB возвращает также при unordered. Затем ставит pev.deadflag+174=2, M.think+78=10017aa0, вызывает свежий virtual8(20.0f), перечитывает [M+4] и ставит framerate+13c=+0, после чего вызывает probe. Эти side effects происходят до результата probe и не откатываются. После probe fresh V=[M+4] используется для SetSize. При EAX==0 mins=(−4,−4,+0), maxs=(4,4,1). При EAX!=0 mins копируются из V.mins+dc/e0/e4, maxs.x/y из V.maxs+e8/ec, maxs.z=float32(V.mins.z+1.0f), не прежний maxs.z. Этим caller уменьшает высоту collision bounds после смерти, а probe лишь выбирает ветку размеров.",
+        "1011a030(V,mins*,maxs*) — cdecl, ordinary RET: читает V.edict+20c и вызывает engine table slot5 [10222f5c]=pfnSetSize(edict,mins,maxs), убирает собственные12 bytes args; caller затем снимает свои12. Далее RunTask вызывает свежий virtual12c; nonzero ведёт в1008ac50 SUB_StartFadeOut(M), zero передаёт10100820(8,fresh origin*,0x180,30.0f), затем RET4. Полные fade/remove/sound/helper semantics, engine collision implementation, другие ветки общего RunTask и достижимость смерти конкретного класса — отдельные связанные контракты, не новые primary этого пакета. В самом probe нет ни изменения bounds, ни установки deadflag, ни planarity repair, ни случайного выбора точек."
+      ]
+    }
+  ]
+}

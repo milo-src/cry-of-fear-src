@@ -1,0 +1,3576 @@
+{
+  "scope": "Static reverse only; no target execution, game implementation, resource changes or commits",
+  "date": "2026-12-01",
+  "result": "PASS",
+  "new_reviewed": 27,
+  "updated_existing": [],
+  "prior_review_bodies_exactly_preserved": 2341,
+  "packages": [
+    {
+      "package": "analysis/server-statue-lifecycle",
+      "new_reviewed": 18,
+      "updated_existing": [],
+      "author": "door_finish29",
+      "reviewers": [
+        "weapon_peer29"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "weapon_peer29",
+        "package": "analysis/server-statue-lifecycle",
+        "scope": "Full semantic static peer; no target execution",
+        "findings": [],
+        "observations": [
+          "All18 primary full saved C/native individually read, including all4 Spawn/KeyValue/Save/Restore clones and2completion bodies.",
+          "All39 support C/native read: unchanged overlapping supports reuse full reads from pass41 with exact source/native hash equality; new precache/caps/SetOrigin/key/persistence/serializer supports read in full in pass42.",
+          "Spawn callback order preserved: virtualPrecache,SetModel,SetOrigin,movetype/solid,SetSize,origin.z ADDSS1,DropToFloor,then readstate.0 centre also plays sound; invalid unsignedstate skips onlysequence/sound; state not written.",
+          "KeyValue compares exact case-sensitive startpos inline, stores full atoiEAX thenhandled1; unknown delegates directly and can clearhandled. No local clamp or animation sync.",
+          "Save inherited-first; ownerLabel uses targetname1d0 elseclassname,stringbasefresh. Four distinct type10 M100 tables/block labels, writer normal1 returned, zero-field omission, no transaction.",
+          "Restore inherited-first thenReadFields; flags0 matching block clearsM100 before records, mismatch rewind4 and0; inherited mutations not rolled back; no local Spawn/sequence/sound/check replay.",
+          "CompletionSpawn writes solid0,effects exactly80,movetype0; Use RET16readsactivatoronly, virtuald0gate, MSG_ONE Statue BYTE0+STRING thenFireTargets(target,M,M,3,+0). No latch.",
+          "Independent native mapping verifies all58 ranges and133 descriptors, RTTI,4spawn switches, exact literals/API,18datarefs andzeroaligneddirectcalls/exports; no runtime equivalence claimed."
+        ],
+        "primary_bindings": [
+          {
+            "animal": "Eagle",
+            "vtable": "0x101ba3d8",
+            "spawn": "10075530",
+            "keyvalue": "10074130",
+            "save": "100751b0",
+            "restore": "100750b0",
+            "descriptor": "0x10212d90",
+            "block_label": "CStatueEagle",
+            "model": "models/props/utomhusd/eagle.mdl",
+            "spawn_sequence_labels": [
+              "centre",
+              "centre_to_left",
+              "centre_to_up",
+              "centre_to_right",
+              "centre_to_back"
+            ]
+          },
+          {
+            "animal": "Horse",
+            "vtable": "0x101ba620",
+            "spawn": "10075660",
+            "keyvalue": "100741a0",
+            "save": "10075210",
+            "restore": "100750f0",
+            "descriptor": "0x10212db0",
+            "block_label": "CStatueHorse",
+            "model": "models/props/utomhusd/horse.mdl",
+            "spawn_sequence_labels": [
+              "centre",
+              "centre_to_left",
+              "centre_to_up",
+              "centre_to_right",
+              "centre_to_back"
+            ]
+          },
+          {
+            "animal": "Lion",
+            "vtable": "0x101ba4fc",
+            "spawn": "10075790",
+            "keyvalue": "10074210",
+            "save": "10075270",
+            "restore": "10075130",
+            "descriptor": "0x10212da0",
+            "block_label": "CStatueLion",
+            "model": "models/props/utomhusd/lion.mdl",
+            "spawn_sequence_labels": [
+              "centre",
+              "centre_to_left",
+              "centre_to_up",
+              "centre_to_right",
+              "centre_to_back"
+            ]
+          },
+          {
+            "animal": "Owl",
+            "vtable": "0x101ba2b4",
+            "spawn": "100758c0",
+            "keyvalue": "10074280",
+            "save": "100752d0",
+            "restore": "10075170",
+            "descriptor": "0x10212d80",
+            "block_label": "CStatueOwl",
+            "model": "models/props/utomhusd/owl.mdl",
+            "spawn_sequence_labels": [
+              "centre",
+              "centre_to_left",
+              "centre_to_up",
+              "centre_to_right",
+              "centre_to_back"
+            ]
+          }
+        ],
+        "reused_support_full_read_sha256_equal": [
+          "0x10073e50",
+          "0x10073eb0",
+          "0x10073f10",
+          "0x10073f70",
+          "0x10073fd0",
+          "0x10075330",
+          "0x100753b0",
+          "0x10075430",
+          "0x100754b0",
+          "0x1000e9b0",
+          "0x1000e9e0",
+          "0x1000f530",
+          "0x1000f290",
+          "0x1000e8b0",
+          "0x1000f250",
+          "0x100fc9f0",
+          "0x10101ff0",
+          "0x100b4aa0",
+          "0x100135b0"
+        ],
+        "verified": {
+          "source_c": 57,
+          "assembly_ranges": 58,
+          "assembly_byte_rows": 2175,
+          "nested_raw_records": 685,
+          "descriptors": 133,
+          "pinned_evidence_paths": 130,
+          "aligned_direct_edges": 0,
+          "replay_files": 64,
+          "standalone": "PASS 57 C 58 ASM 2175 byte rows 685 raw 133 descriptors 18 cards"
+        },
+        "independent_captures": [
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10075530-0.asm",
+            "sha256": "af9a6ecd180dbc6bf1f158af646c8f533e67bbcbbaafaa899bee4d0957893ec0",
+            "start": "0x10075530",
+            "end_exclusive": "0x10075647"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10075660-0.asm",
+            "sha256": "56c1919426a04301e7ec0a00a042e755fbe37981b9023321dc5728fb859b764a",
+            "start": "0x10075660",
+            "end_exclusive": "0x10075777"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10075790-0.asm",
+            "sha256": "5496fde178e7f264fdcfe5e62cb1f94d0874d335abde188b0effa1a789e0fb50",
+            "start": "0x10075790",
+            "end_exclusive": "0x100758a7"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/100758c0-0.asm",
+            "sha256": "8a5aad673c99e362c132dcd4628e80757426fa6619167dd8f1590a741600c2dd",
+            "start": "0x100758c0",
+            "end_exclusive": "0x100759d7"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10074130-0.asm",
+            "sha256": "54cc817ad97afafc08a5b0a1210559182b358a951aca377a1202aa60fe36d114",
+            "start": "0x10074130",
+            "end_exclusive": "0x10074197"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/100741a0-0.asm",
+            "sha256": "84025c586b9499bf5deb93cbb8c302cba1f2de4deb708ecb71587dfa3944d888",
+            "start": "0x100741a0",
+            "end_exclusive": "0x10074207"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10074210-0.asm",
+            "sha256": "71e9793b90779d5d77af5f86d4bdfe236bad99a97bc140518952785a3fca6a45",
+            "start": "0x10074210",
+            "end_exclusive": "0x10074277"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10074280-0.asm",
+            "sha256": "46a1eebf2ba8c3f1affd268c562c8b3430601fa99f30fb978928e63211c14386",
+            "start": "0x10074280",
+            "end_exclusive": "0x100742e7"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/100751b0-0.asm",
+            "sha256": "1b0a60efa809ffff1500eed623a2ea10ac36faf2b2cd6367a186ffa3cd56413f",
+            "start": "0x100751b0",
+            "end_exclusive": "0x1007520f"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10075210-0.asm",
+            "sha256": "60f04ccad2bd8b22b9ba69d4b7f04aa626bf9c0da849d6ef5b5142522dcb5e28",
+            "start": "0x10075210",
+            "end_exclusive": "0x1007526f"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10075270-0.asm",
+            "sha256": "f54cda2b98d28fd4f58523016e406d9eacd57b550743ddde861839220b17bd25",
+            "start": "0x10075270",
+            "end_exclusive": "0x100752cf"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/100752d0-0.asm",
+            "sha256": "c69ff16eb04359518e314cb2d7385490734264a409a3f4511de7f4601cd50509",
+            "start": "0x100752d0",
+            "end_exclusive": "0x1007532f"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/100750b0-0.asm",
+            "sha256": "84c818a7faba60179d3dd4fb4497b14efbe019895f7e34d533a5634dc6211ca8",
+            "start": "0x100750b0",
+            "end_exclusive": "0x100750e1"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/100750f0-0.asm",
+            "sha256": "e88c4794ba93ae5dd8b8031c7f9872948d278182ca1f9524d539eb5b0a523f08",
+            "start": "0x100750f0",
+            "end_exclusive": "0x10075121"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10075130-0.asm",
+            "sha256": "27f9489a15ecd22d980c4f2500603c00bffe34e067862ca59e24f603266e1614",
+            "start": "0x10075130",
+            "end_exclusive": "0x10075161"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10075170-0.asm",
+            "sha256": "04146b97146033fe42755f5fe116d934667ccb5b97ff18972cf46fbf7c9e0d02",
+            "start": "0x10075170",
+            "end_exclusive": "0x100751a1"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/100759f0-0.asm",
+            "sha256": "ec5d1f0158664d6e3415490dcab1ded38d807a26c679d285070509d61b9773ed",
+            "start": "0x100759f0",
+            "end_exclusive": "0x10075a18"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10075a20-0.asm",
+            "sha256": "313d35dd620729695c1967eb1ee8f7263942514298fb41170d8f90a99807319f",
+            "start": "0x10075a20",
+            "end_exclusive": "0x10075a9b"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10073e50-0.asm",
+            "sha256": "4ab4815894e45014c8a2c71d7a64100de6ebcd1cce8b6540a6b50da976b70d0a",
+            "start": "0x10073e50",
+            "end_exclusive": "0x10073eac"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10073eb0-0.asm",
+            "sha256": "f93937d18beb4617c747de6844c8d05d81886702f488a698a8ea026e0355097e",
+            "start": "0x10073eb0",
+            "end_exclusive": "0x10073f0c"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10073f10-0.asm",
+            "sha256": "52db396f60f72fa999ecc202c3056022909881744178f82987b82d8dfa151006",
+            "start": "0x10073f10",
+            "end_exclusive": "0x10073f6c"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10073f70-0.asm",
+            "sha256": "550d3141b4ac49840ddb6b2418e4a4cd63a3363672110d033104d7a519a329ef",
+            "start": "0x10073f70",
+            "end_exclusive": "0x10073fcc"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10073fd0-0.asm",
+            "sha256": "c07db6e8da53838d6b9d9ab57e51c33c8490a694176f3a84e6ee14ad7a475fac",
+            "start": "0x10073fd0",
+            "end_exclusive": "0x1007402c"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10075030-0.asm",
+            "sha256": "ee9d74093da3eca1d99350a3580564a601f0cd0e00d35f2957b313063040ee9b",
+            "start": "0x10075030",
+            "end_exclusive": "0x10075048"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10075050-0.asm",
+            "sha256": "aff0ae6a980cc846a807175755012aab257c0bea0183b71abb0fccff2dbc87ee",
+            "start": "0x10075050",
+            "end_exclusive": "0x10075068"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10075070-0.asm",
+            "sha256": "783f5573ead960f27e7f82e4cd9880518b3ab2cc3aca9a0853545a08de8dbc78",
+            "start": "0x10075070",
+            "end_exclusive": "0x10075088"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10075090-0.asm",
+            "sha256": "b2263c6110b96c29aa58c8de9c379605b792ce35566254e79587af0cfe6318a4",
+            "start": "0x10075090",
+            "end_exclusive": "0x100750a8"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10074ff0-0.asm",
+            "sha256": "d0cb529259c09afa9482cf967f5a03cbef8a057c4ee19be306b5b2cc6879ac35",
+            "start": "0x10074ff0",
+            "end_exclusive": "0x10074fff"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10075000-0.asm",
+            "sha256": "da7861db4cddfc4a3406c77cc3ba357f7c46e2802f84cab0574f1452defc115b",
+            "start": "0x10075000",
+            "end_exclusive": "0x1007500f"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10075010-0.asm",
+            "sha256": "9be11d99d15779314ead5f4bd2dba5d7ad37d78facfe8e49b7d1067b7951ee98",
+            "start": "0x10075010",
+            "end_exclusive": "0x1007501f"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10075020-0.asm",
+            "sha256": "d8e178d479c1aa411572b9ec3d193f8bfb6094a8181b3329542a8a9e43d319a3",
+            "start": "0x10075020",
+            "end_exclusive": "0x1007502f"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10075330-0.asm",
+            "sha256": "2c3f63aada50d4314b8a28766a24b9e6d8be092b3e9417e96afea8ac48fd221b",
+            "start": "0x10075330",
+            "end_exclusive": "0x100753a9"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/100753b0-0.asm",
+            "sha256": "45d1bcbcd5a33c4f67d5391e9084b924c7193bc53d22263c0da6425e85ebe61a",
+            "start": "0x100753b0",
+            "end_exclusive": "0x10075429"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10075430-0.asm",
+            "sha256": "aba42a29a755a0cbc3c73c185f03e40570ab332e73eeeba3f42c845d3e1451f6",
+            "start": "0x10075430",
+            "end_exclusive": "0x100754a9"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/100754b0-0.asm",
+            "sha256": "e554607b7f15ac07a2b0b7458cf13127d381cec707db3ea50aafaadbd309985c",
+            "start": "0x100754b0",
+            "end_exclusive": "0x10075529"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10119fe0-0.asm",
+            "sha256": "8da124953cceab3ed058a1d4a0f91352822a5c4c11fa1c1b4cdc5e8d50808535",
+            "start": "0x10119fe0",
+            "end_exclusive": "0x1011a023"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/1011a030-0.asm",
+            "sha256": "0f341622f0f610b22ae82cd82077769177cf687b7edd21f9d2fe783c24b900b4",
+            "start": "0x1011a030",
+            "end_exclusive": "0x1011a04d"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/1000dba0-0.asm",
+            "sha256": "62fd39ac0d909adab57ca94a8ef7ad6a4c999f74f959a1edd56f3085507b3945",
+            "start": "0x1000dba0",
+            "end_exclusive": "0x1000dca3"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/1000eaa0-0.asm",
+            "sha256": "6c38737c7c647773ece2e63a534c6a6321d945dc8369d7dc4d2ad3ee72031a8b",
+            "start": "0x1000eaa0",
+            "end_exclusive": "0x1000eaff"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/1000ea60-0.asm",
+            "sha256": "eb5b3fa17412e2252390eea7a7a3b5b975c13450e85f9e994c590ada49cc5e08",
+            "start": "0x1000ea60",
+            "end_exclusive": "0x1000ea91"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/1011adc0-0.asm",
+            "sha256": "b801bf7d0a1b73489cd055d717132578c6872cd18e0de9a7e8d35cddcfc53c5d",
+            "start": "0x1011adc0",
+            "end_exclusive": "0x1011b0ab"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10117010-0.asm",
+            "sha256": "e06bed93f70a0011c5ffbc13c353cf309bc21249baf80d458eea6d01609b0419",
+            "start": "0x10117010",
+            "end_exclusive": "0x101170fb"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10116990-0.asm",
+            "sha256": "996f211c78b030f9b8ba8e3c2b95747011b3ccb0192375996291819329e77536",
+            "start": "0x10116990",
+            "end_exclusive": "0x101169de"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10116a30-0.asm",
+            "sha256": "4943f8db864ff341bf2238d328b4b9f4e565162ad9da542f917c93f750ad161f",
+            "start": "0x10116a30",
+            "end_exclusive": "0x10116a3a"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/1000e9b0-0.asm",
+            "sha256": "ae4e6f4ff97ad8a40f66480774dee416495f3b3e025edc4a03d389ff505ce9aa",
+            "start": "0x1000e9b0",
+            "end_exclusive": "0x1000e9d2"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/1000e9e0-0.asm",
+            "sha256": "20a6396e73744bc00d7d6ed30756307b697a71845ab1039ec39c2722a9e63692",
+            "start": "0x1000e9e0",
+            "end_exclusive": "0x1000ea52"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/1000f530-0.asm",
+            "sha256": "580b4d81c48088232d3c7e1e3e794a5bab45dc782f6709b0a7290fcc185ce6c2",
+            "start": "0x1000f530",
+            "end_exclusive": "0x1000f582"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/1000f290-0.asm",
+            "sha256": "db803ae3f3556f09a1cd0a745b3cf5ad46f237c0346cc088041b302f71267e39",
+            "start": "0x1000f290",
+            "end_exclusive": "0x1000f381"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/1000e8b0-0.asm",
+            "sha256": "3d0900ee6eacb8223fc20b5826017755e3a3618c5a0171f7a1cb3bf725b7b121",
+            "start": "0x1000e8b0",
+            "end_exclusive": "0x1000e8d0"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/1000f250-0.asm",
+            "sha256": "4a35d2dcf83f494d548f0b03b536be5183dd63596412b7fa20a772e36603ac09",
+            "start": "0x1000f250",
+            "end_exclusive": "0x1000f281"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/100fc9f0-0.asm",
+            "sha256": "4baebc3d6f7f69c9a13d61da1c8294cfae223b9740acf7e6ee5d655ff7374ae3",
+            "start": "0x100fc9f0",
+            "end_exclusive": "0x100fcaec"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10101ff0-0.asm",
+            "sha256": "7daaece48e7cb79fe4a7e04163c886ae673d6d398a187f46e67c390f8ce93cdf",
+            "start": "0x10101ff0",
+            "end_exclusive": "0x101021c5"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/100b4aa0-0.asm",
+            "sha256": "cc81e6e19dd8c601ebc775630e14dfdae3ac1bddc453ac1f0356ec855e86379d",
+            "start": "0x100b4aa0",
+            "end_exclusive": "0x100b4ac2"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/100135b0-0.asm",
+            "sha256": "01b47c49c878e4ac0418bca60b97f3cc63f1c04d6619ac31dbc497ff3195939a",
+            "start": "0x100135b0",
+            "end_exclusive": "0x100135b6"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/1000db80-0.asm",
+            "sha256": "64200dd8f31c088655a32f7e1b2fb0ecfe49d7d1c403b96c55fb1e023639d32d",
+            "start": "0x1000db80",
+            "end_exclusive": "0x1000db83"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/10116420-0.asm",
+            "sha256": "12423d744e88ac88990d192e9c4eada95953ba2f18b476b8641a7b236a171a26",
+            "start": "0x10116420",
+            "end_exclusive": "0x1011644a"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/1011b190-0.asm",
+            "sha256": "9e8380f0765ddcfde963cf9cb85aeaefe07658bfc35d8be0f58690ed89e962d5",
+            "start": "0x1011b190",
+            "end_exclusive": "0x1011b1a9"
+          },
+          {
+            "path": "analysis/local/pass42-statue-lifecycle-weapon-peer/bounded-100e6598.asm",
+            "sha256": "943cd420fa3acac61a720fae4ae86c1d48496a0ddc73af5672c79f0397988796",
+            "start": "0x100e6598",
+            "end_exclusive": "0x100e65b6"
+          }
+        ],
+        "source_evidence_pins": {
+          "decompiled/server/partial-pass/functions/0x10075530.c": "6a5809cc8ea17b41a2e4cd66a1ad0c9f45a7f8e8183696b5afa32faea0fb09fa",
+          "decompiled/server/partial-pass/functions/0x10075660.c": "f8ce31f2147915714d6af90dade82a33d4fe3890e73f384ba90125173bf6cbac",
+          "decompiled/server/partial-pass/functions/0x10075790.c": "e7e02e32448d21b06aaf920ac14177014a09de93b70e44f5e09072995852aeee",
+          "decompiled/server/partial-pass/functions/0x100758c0.c": "67b71f0ed9848fa22ff1e675a54318c09f546f7ebdd47aa73676b74b42478f92",
+          "decompiled/server/partial-pass/functions/0x10074130.c": "e5687e4fb6f9ab4b61e3cd2f4e0a19c4a1dd92473037f5d2da23b3897d6d4a0d",
+          "decompiled/server/partial-pass/functions/0x100741a0.c": "e5a11de3a1d1eb3ab6e722d223a19f43bd6a7684b9a5d7b8527b6a400fac3705",
+          "decompiled/server/partial-pass/functions/0x10074210.c": "7e767b1d922b909ea4726ed5119d664c4f5861487bdf59cf04409dc0e0302c94",
+          "decompiled/server/partial-pass/functions/0x10074280.c": "feaa5586ac8195d0bd21f672b2223e74d684bb8c248295c3dce7f9893f9eb330",
+          "decompiled/server/partial-pass/functions/0x100751b0.c": "f484ad9aa28464e32d5565104ac25f68fbc17b0c80bff4007bc6fe1eaa39e631",
+          "decompiled/server/partial-pass/functions/0x10075210.c": "3d6b87e147646ec64dd8da7df0f7cb90e07223c13a4dc21e990a7a73b755f9c4",
+          "decompiled/server/partial-pass/functions/0x10075270.c": "b7d035b39b568375dd753e313372389f7e564eb9064130614160aac45c99cbfd",
+          "decompiled/server/partial-pass/functions/0x100752d0.c": "1e0928ba68a9102d4c2d88ac8b7cd4ae76d6ad1e3fdcebfce2194701f9f235d3",
+          "decompiled/server/partial-pass/functions/0x100750b0.c": "7fcb3f59a8fb0ba3cd60e2899307c134f0dbdb4b04c6c06c6b3f1e89a690ff0c",
+          "decompiled/server/partial-pass/functions/0x100750f0.c": "efda9c8ccf8a77895e6964a85db48dd63bc75435219f312ba82620b3717743b9",
+          "decompiled/server/partial-pass/functions/0x10075130.c": "d589fe2a0af73a3faf91019039609e76acf83b53e0c779ea14f52de5c44f49b2",
+          "decompiled/server/partial-pass/functions/0x10075170.c": "1137e7a4f1f82eb6d19c53098ecf649d9a63f4273a2dd5749115b682e20826c7",
+          "decompiled/server/partial-pass/functions/0x100759f0.c": "1022beb0b313794bd76f4e4a15583598bdf78e7ba5a47255aeea4b9e31de83d2",
+          "decompiled/server/partial-pass/functions/0x10075a20.c": "5b27b1246a528176e461b7823b4a0521b83d41dd180901dc9f2c803f23b7d4fe",
+          "decompiled/server/partial-pass/functions/0x10073e50.c": "51b9841744b24a5b5da6a0431858d3c06062268b9b1dce25c20625c42d36f9ce",
+          "decompiled/server/partial-pass/functions/0x10073eb0.c": "2be77a97be40202bcc373e4d8e0091ced37c7257a3a4694a0dc5644617f965e4",
+          "decompiled/server/partial-pass/functions/0x10073f10.c": "c1f70ff03d22eed6b9e8935e25fea3dd80e229c647058545fd358dd05be0491c",
+          "decompiled/server/partial-pass/functions/0x10073f70.c": "fc49b03f053cf4da12360b5ba15a47d530b8f611d4daea8d5b0fd912a4e10ef0",
+          "decompiled/server/partial-pass/functions/0x10073fd0.c": "10ba977e3ab1705684ab80792bb8544e9d1db18b04b793b200be52a886e361e1",
+          "decompiled/server/partial-pass/functions/0x10075030.c": "34eebfc5bcf3c8f1b3494dfa460633816bdab0d3847c8f60cf85d50359ff434a",
+          "decompiled/server/partial-pass/functions/0x10075050.c": "64b00097ec6a0c9999dbf9db63ebc2e98a7c975b96ad494e49793be9928369ec",
+          "decompiled/server/partial-pass/functions/0x10075070.c": "46a7912f70c90331a0c918dd8a55f7299ca9c338ba4356b4e1c6c204e1ab2e2d",
+          "decompiled/server/partial-pass/functions/0x10075090.c": "929e19a5feeb057626b6cdb418ee9e5b3805f94a0eec24d2ba988faec97c2cc2",
+          "decompiled/server/partial-pass/functions/0x10074ff0.c": "9b22fffdd93a1f2c3c803f0d2c050c7b8be2165d7d1a081555530b19e1920058",
+          "decompiled/server/partial-pass/functions/0x10075000.c": "17dd9d46b570f8703874022ebc28c6147c32f7518895c6d7f7fc4908f2bae57d",
+          "decompiled/server/partial-pass/functions/0x10075010.c": "ced399c53070d6e938770babdd350e9f8375d6566fbbea5f3b843128fa7558ce",
+          "decompiled/server/partial-pass/functions/0x10075020.c": "cf6b652705c0816f0787efd7ff7d9dcb2252cd16a78c31ed15dcc59e1fb90b63",
+          "decompiled/server/partial-pass/functions/0x10075330.c": "df8265d861ba76f407c1efd28e88ca56ea54a8c94949405c12b6d892720f046b",
+          "decompiled/server/partial-pass/functions/0x100753b0.c": "ac0ae8994bd9a6bbdd77e4a89efed4cf63c02b7140394158deb474b0698af6f0",
+          "decompiled/server/partial-pass/functions/0x10075430.c": "4f2c4a337696958d4e2f918ab4cf0da96c9758be29c39e5c22bd24687ae0a0d4",
+          "decompiled/server/partial-pass/functions/0x100754b0.c": "8e4b7093dba1e7b5f3f8f707879c75a179b963dbd42d58637a05d50eb8192e4b",
+          "decompiled/server/partial-pass/functions/0x10119fe0.c": "c7bfe6105c80190b10c6b0c7b1831211984cfdd920cf0f7ea1bba8a05aab027f",
+          "decompiled/server/partial-pass/functions/0x1011a030.c": "a3da080ed476d4afbe8dd3f1ab54e5e7591b0e550d510e75f737c5ef22a4dd95",
+          "decompiled/server/partial-pass/functions/0x1000dba0.c": "08ad2f7c0a56dc8939afd8df5833f8743e709f92fc58c2956769e3108144592c",
+          "decompiled/server/partial-pass/functions/0x1000eaa0.c": "9d05d3962eb8fdc864713d6620a59f684dd7a8e08ea7bec37f985314884868c5",
+          "decompiled/server/partial-pass/functions/0x1000ea60.c": "37bb237627f2ab172797e6953a454701c77804da04a008f4f36bcbf7a99982c1",
+          "decompiled/server/partial-pass/functions/0x1011adc0.c": "430a7fd80aa40c08ecc76f66c2a60b1452dcf066103a0a096abfaca6176e4250",
+          "decompiled/server/partial-pass/functions/0x10117010.c": "098339d36b762e349f0a26f17e49d54acc696b7053e9288d62eb6884ac6f2386",
+          "decompiled/server/partial-pass/functions/0x10116990.c": "b426276999048b385d855500675e7723be4b7ce3c42598454371746950e0d7d4",
+          "decompiled/server/partial-pass/functions/0x10116a30.c": "4890cab4fd326ec2a92cba29dda1dbb32e1df530686e3de0467d8da4da8250e2",
+          "decompiled/server/partial-pass/functions/0x1000e9b0.c": "01eada57f8c4c115e5dd00d14f8d8449c878008ea46fc1e89d1b2c9bb0848a8d",
+          "decompiled/server/partial-pass/functions/0x1000e9e0.c": "9ee3dab79a7a34e167ac3c45c743068dece0c8494a2e35d721b87d4d0e13d60f",
+          "decompiled/server/partial-pass/functions/0x1000f530.c": "1c3f2a431e5270ca84a2b653321ef8805f00ea7064355d774b6ce2e6e7fca4ca",
+          "decompiled/server/partial-pass/functions/0x1000f290.c": "7cecac0e737277c060d662f8ba1a09c530430f2c26ab6b24a0d7f989f0d2ed28",
+          "decompiled/server/partial-pass/functions/0x1000e8b0.c": "993443ea6b4600ce855156babb9c5271763487508dd803a89a28042c46e2d28a",
+          "decompiled/server/partial-pass/functions/0x1000f250.c": "f2af8344660523b217410925c06cf2d58bb7d44dac3600ffedbb8a03a88ac443",
+          "decompiled/server/partial-pass/functions/0x100fc9f0.c": "256478e12487aa123d5546d9d267f8d07b5ae3604b222ff98f5e0ba2d52b2f51",
+          "decompiled/server/partial-pass/functions/0x10101ff0.c": "668232c07552aab9bb49c88b72d046203c948fd7799bb1d10505c8d84517c11a",
+          "decompiled/server/partial-pass/functions/0x100b4aa0.c": "e2bf7a43a37bf66561f8a88da81d14cf0b31098d5914c5c082328ae55d78381a",
+          "decompiled/server/partial-pass/functions/0x100135b0.c": "3af65faee9c2332c1ceec1fd4cf4b9035e4655047c117d69268aaeff05353024",
+          "decompiled/server/partial-pass/functions/0x1000db80.c": "1882ed844b758c57ad0014d477ba0169b30d0df2ab26081dc44ba335da3d249f",
+          "decompiled/server/partial-pass/functions/0x10116420.c": "3c081f05af3b459693ae84040db1b3b92177867c6bba5848a7f6d02ab2fcde68",
+          "decompiled/server/partial-pass/functions/0x1011b190.c": "dd284d7a31b08c3699e162a228999e7243fc69f3cda68bb6e420e850d9f5049c",
+          "analysis/server-statue-lifecycle/10075530-0.asm": "527df519b6af92844ff14e1fcdeea3945d43d0356e8925d9c16cdb9c35e3f12c",
+          "analysis/server-statue-lifecycle/10075660-0.asm": "de2e42dda8d1fe913822e88fed84520f66bfcd0d40e18f664494763656b35599",
+          "analysis/server-statue-lifecycle/10075790-0.asm": "58d068aef58824b05970216464e754fb646dc61870da5cbbbfea76dabe3d3326",
+          "analysis/server-statue-lifecycle/100758c0-0.asm": "82cdcf1e499fdf3e3b2804dd1c068ecd9122143e7f00e3b242a6612d88c589b9",
+          "analysis/server-statue-lifecycle/10074130-0.asm": "2914c11ec42e747d890c363ecf7318d504757147a11a3b52f1dafe5a737f8c45",
+          "analysis/server-statue-lifecycle/100741a0-0.asm": "bfaf0c6d494ac4a18bde8f3f25a7bdc26a244238fba9f00f69f5647d8627f284",
+          "analysis/server-statue-lifecycle/10074210-0.asm": "33fcdcb95ca03ed7b109cbbe77a9c7f2c297f6ca4129a394cde999314ad86a6b",
+          "analysis/server-statue-lifecycle/10074280-0.asm": "b21f588d5413937c598115161487d92eeac75e531470eee79150403834e63d74",
+          "analysis/server-statue-lifecycle/100751b0-0.asm": "01fde97321d76d6d110a10823764103678fe7c0dd76fee5db2345ed0d52f9c16",
+          "analysis/server-statue-lifecycle/10075210-0.asm": "22c123674aa2e7d2901e4b6eddb674461b9e86d7ca0da5ab27856c947bdaaa6c",
+          "analysis/server-statue-lifecycle/10075270-0.asm": "542b6811813608576989724d51007ea69c548928a5c31cbaf27ded140c5e90aa",
+          "analysis/server-statue-lifecycle/100752d0-0.asm": "984d95f692b07d5a2f46056615c7b181cc3ace8eeb818640000333ac62fbeeb1",
+          "analysis/server-statue-lifecycle/100750b0-0.asm": "1b7d48f89ccb71bde1c2a6d1901d315f9a25a64b02df60fdd03c7b5c709f9294",
+          "analysis/server-statue-lifecycle/100750f0-0.asm": "4f8cd50498f41888d2ae933a69354d9e216f49214f8941c170f79a008517cd2b",
+          "analysis/server-statue-lifecycle/10075130-0.asm": "e5a0209d4e1ec6ff2068aaae2cd8f6b067f53f8035d1843ba059f9db92dc161e",
+          "analysis/server-statue-lifecycle/10075170-0.asm": "0e1594518f6163ecadf40a4e7e19f1ab9acb4aaf063a370d73dcde6bfb0f7762",
+          "analysis/server-statue-lifecycle/100759f0-0.asm": "e1b592ec78b3de1356a8931e59a1c88b1d1e96053ed38f2bfd47850a85647864",
+          "analysis/server-statue-lifecycle/10075a20-0.asm": "be41633e90f67940521ab89a484832732c5cfac5bf85e44c987ba85e716bb365",
+          "analysis/server-statue-lifecycle/10073e50-0.asm": "aab7a518a7f589016b3c27e7dc8e4ac47407f0034c51650d7ae21f7968bf4c0a",
+          "analysis/server-statue-lifecycle/10073eb0-0.asm": "54e6a8d9396d4034d5038144037c92de094c2a41eb96b2fba6f0f02c67f1131c",
+          "analysis/server-statue-lifecycle/10073f10-0.asm": "db14d59e41f473c2a13dd801301f58f990c1f30317e5650ef3f5df44b5033d68",
+          "analysis/server-statue-lifecycle/10073f70-0.asm": "e921dcaeaf9e26c7230e439617900579f81a293531dae893ceb7f71bf6ca35f5",
+          "analysis/server-statue-lifecycle/10073fd0-0.asm": "059efec762fa1ed2d51e461b586e9213828d9b20a0c5cb1ce2e13c85f54fd267",
+          "analysis/server-statue-lifecycle/10075030-0.asm": "22814c96e05335e6518b4981020b2239846ef27fa4448f967ddd224ce771c6f5",
+          "analysis/server-statue-lifecycle/10075050-0.asm": "c380bafcb9c0912301a07043813cc317f1463d41ae04b09644939d084214d879",
+          "analysis/server-statue-lifecycle/10075070-0.asm": "c610d631dee79f47442985d81bcea06cb64124c69bc9f4fd2bb787db55f5a20c",
+          "analysis/server-statue-lifecycle/10075090-0.asm": "b09e99896001691c31407bb907e28e4e47308f79c0fa2ac185526df22183b629",
+          "analysis/server-statue-lifecycle/10074ff0-0.asm": "3b26943638f3bf2231b9d98472b1131e204102d82d1c8201afc388ee40c0bdc8",
+          "analysis/server-statue-lifecycle/10075000-0.asm": "f63ea30f0ef34da0d51762a1167acb04cb980dd9bd327f50dd0f174294b83848",
+          "analysis/server-statue-lifecycle/10075010-0.asm": "99e788429a62e1b2115ff2a123467ec40b413cdd55ab3ec10b1e7cd28cb7156e",
+          "analysis/server-statue-lifecycle/10075020-0.asm": "183702e399e1ebceed572bffeaf11be291e87ee68bb87b9106266a2939ceb916",
+          "analysis/server-statue-lifecycle/10075330-0.asm": "1e344814712a9eb95edcee984922cb586aeed701f134434b25b967df8ece7ca8",
+          "analysis/server-statue-lifecycle/100753b0-0.asm": "de5b9e40bc28816e46c35b2f636904d807b61ebd0cbed6af3ae6e02dc738f2b9",
+          "analysis/server-statue-lifecycle/10075430-0.asm": "c8d324462cbfe6e99d15266c7662c7759b60856593f58f4a2507e7ab983af1a4",
+          "analysis/server-statue-lifecycle/100754b0-0.asm": "0292381d3d95a6dd88108d7900472b632fa4a7f3ad7a251f00ee0d77a2d341ca",
+          "analysis/server-statue-lifecycle/10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+          "analysis/server-statue-lifecycle/1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+          "analysis/server-statue-lifecycle/1000dba0-0.asm": "6ffa801e62019328f81ebfdfd8b337485f2e15445076487556e9e71c9d0f5a9f",
+          "analysis/server-statue-lifecycle/1000eaa0-0.asm": "767ff65660ed91958a27b40e9b9b5e2dbc87473828934871da3da776159e10ec",
+          "analysis/server-statue-lifecycle/1000ea60-0.asm": "14e15a8e56fb189d10fbf096f338a28b60c6c5fe21d1be75e4b079da5f818af4",
+          "analysis/server-statue-lifecycle/1011adc0-0.asm": "5591c2b1f819c4d2644414502190322d4ef01c97806796f3a0bb3a49f1e8fcba",
+          "analysis/server-statue-lifecycle/10117010-0.asm": "d3d41c5fdef691ca63238fac8b11cdf6367e928a1d43f8a16f150ff9717ca4ce",
+          "analysis/server-statue-lifecycle/10116990-0.asm": "25c9ea9668039e42da502bd0bc1baaf4931578c90949a7419d5d9e38dc428ce8",
+          "analysis/server-statue-lifecycle/10116a30-0.asm": "0bd7089e7a3faad93ba23afa61a4a121d544b21afac98d3c5a28abab4ffd4273",
+          "analysis/server-statue-lifecycle/1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+          "analysis/server-statue-lifecycle/1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+          "analysis/server-statue-lifecycle/1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+          "analysis/server-statue-lifecycle/1000f290-0.asm": "0420029746cb787f2cd281b3477995cf68b8eff9765e075405d1b7386b8a9f1f",
+          "analysis/server-statue-lifecycle/1000e8b0-0.asm": "faf488b3b9d0df463430c18bc8cf02a2e664536ebaf91ac06e5e1e991b76c952",
+          "analysis/server-statue-lifecycle/1000f250-0.asm": "2f373fe2c220ad7f3f366aedc19a508c4089370155cda3c50339cba4c225ff09",
+          "analysis/server-statue-lifecycle/100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+          "analysis/server-statue-lifecycle/10101ff0-0.asm": "4bfaf5faac2a7ba8c75426c29e92c45d145883601a8550ba8185f3f518d99c5b",
+          "analysis/server-statue-lifecycle/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "analysis/server-statue-lifecycle/100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+          "analysis/server-statue-lifecycle/1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+          "analysis/server-statue-lifecycle/10116420-0.asm": "9e189b7ccf753c91f05c2882f3198dd564a9556c1655e0abe39bab3331e77865",
+          "analysis/server-statue-lifecycle/1011b190-0.asm": "478eaa6523c732afb41f4387605e737b88f16064c7d1ba433904299d38b58712",
+          "analysis/server-statue-lifecycle/bounded-100e6598.asm": "4c60c867b58e3ae06ff2dffb2df407f0969a2dd89a3735000e9cf4cc90344b54",
+          "decompiled/server/partial-pass/functions/0x100e5fc0.c": "9dee1dd77571fe01b42451837b3a9d0c3624cef77289ad83c177af0c66ed3a7b",
+          "external/hlsdk-portable/engine/eiface.h": "5a2b1a37d25364b173d312cdb26cf11e8b6dae3e0a3d495cde735fc025e910a5",
+          "analysis/server-targets/contract.md": "51d515d6c3bcd33225f8878b7c59a0cf74bc6cf004c02c81a56dfba88914226f",
+          "analysis/server-serializer/contract.md": "8b0321ff139e9ed5c4dcf5b8d2a39ea981efd4031dd3101a32b3640a47b25f81",
+          "analysis/server-handles/contract.md": "0f32d49080f3fbf3bfafb6903b824aa43f3d35df3743d9cc268a3d9eab2d58a7",
+          "analysis/server-statue-use/contract.md": "b7357a9bd07d7afc7cd4445b44dd2b154f275cce9c85f2c29c8b25f8d8384bc3",
+          "analysis/server-statue-directions/contract.md": "d2aa4917598ee54db32e18d913c680ac2a773a7e08f294bf606368f522cc3b7d",
+          "analysis/server-toggle-persistence/contract.md": "431d0f578a589301715224f747655e0543434ef2785b87d2a39c752740fdc4bd",
+          "analysis/server-animation-state/contract.md": "e512187603075bfb393545c6f58a13c4d93ace9d9de02c870f44d557cff03250",
+          "external/hlsdk-portable/engine/progdefs.h": "0bd81e4cdea857c5dbeba32590613621916d87413d1acc4aab0a2e78f5af7cf8",
+          "external/hlsdk-portable/engine/studio.h": "0be814cb0c55b58c8aace47dfa7bcdd4c3175c404cc235e953165ec56434ee18",
+          "decompiled/server/partial-pass/index.json": "26ee009f634397103deadcbdab5306eb2c63d9198079fc1cb9e503905364091e",
+          "analysis/local/fullpass42-prior-reviews.json": "76f7548c8d11456491008fbd6478ebd621fd3a00bc9fd0c316e22cf38828cb03",
+          "external/hlsdk-portable/common/const.h": "a2e3bcd0b233f975616110febe6dcf231fda619cff6843f833aa1aeda5c88fbc",
+          "analysis/network/usermessage-registry.json": "a02684fb8a45f5d201af1e3c30c86fce7c446b52aa8cf4ce34097c3be6a71f22"
+        },
+        "package_hashes": {
+          "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+          "1000dba0-0.asm": "6ffa801e62019328f81ebfdfd8b337485f2e15445076487556e9e71c9d0f5a9f",
+          "1000e8b0-0.asm": "faf488b3b9d0df463430c18bc8cf02a2e664536ebaf91ac06e5e1e991b76c952",
+          "1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+          "1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+          "1000ea60-0.asm": "14e15a8e56fb189d10fbf096f338a28b60c6c5fe21d1be75e4b079da5f818af4",
+          "1000eaa0-0.asm": "767ff65660ed91958a27b40e9b9b5e2dbc87473828934871da3da776159e10ec",
+          "1000f250-0.asm": "2f373fe2c220ad7f3f366aedc19a508c4089370155cda3c50339cba4c225ff09",
+          "1000f290-0.asm": "0420029746cb787f2cd281b3477995cf68b8eff9765e075405d1b7386b8a9f1f",
+          "1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+          "100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+          "10073e50-0.asm": "aab7a518a7f589016b3c27e7dc8e4ac47407f0034c51650d7ae21f7968bf4c0a",
+          "10073eb0-0.asm": "54e6a8d9396d4034d5038144037c92de094c2a41eb96b2fba6f0f02c67f1131c",
+          "10073f10-0.asm": "db14d59e41f473c2a13dd801301f58f990c1f30317e5650ef3f5df44b5033d68",
+          "10073f70-0.asm": "e921dcaeaf9e26c7230e439617900579f81a293531dae893ceb7f71bf6ca35f5",
+          "10073fd0-0.asm": "059efec762fa1ed2d51e461b586e9213828d9b20a0c5cb1ce2e13c85f54fd267",
+          "10074130-0.asm": "2914c11ec42e747d890c363ecf7318d504757147a11a3b52f1dafe5a737f8c45",
+          "100741a0-0.asm": "bfaf0c6d494ac4a18bde8f3f25a7bdc26a244238fba9f00f69f5647d8627f284",
+          "10074210-0.asm": "33fcdcb95ca03ed7b109cbbe77a9c7f2c297f6ca4129a394cde999314ad86a6b",
+          "10074280-0.asm": "b21f588d5413937c598115161487d92eeac75e531470eee79150403834e63d74",
+          "10074ff0-0.asm": "3b26943638f3bf2231b9d98472b1131e204102d82d1c8201afc388ee40c0bdc8",
+          "10075000-0.asm": "f63ea30f0ef34da0d51762a1167acb04cb980dd9bd327f50dd0f174294b83848",
+          "10075010-0.asm": "99e788429a62e1b2115ff2a123467ec40b413cdd55ab3ec10b1e7cd28cb7156e",
+          "10075020-0.asm": "183702e399e1ebceed572bffeaf11be291e87ee68bb87b9106266a2939ceb916",
+          "10075030-0.asm": "22814c96e05335e6518b4981020b2239846ef27fa4448f967ddd224ce771c6f5",
+          "10075050-0.asm": "c380bafcb9c0912301a07043813cc317f1463d41ae04b09644939d084214d879",
+          "10075070-0.asm": "c610d631dee79f47442985d81bcea06cb64124c69bc9f4fd2bb787db55f5a20c",
+          "10075090-0.asm": "b09e99896001691c31407bb907e28e4e47308f79c0fa2ac185526df22183b629",
+          "100750b0-0.asm": "1b7d48f89ccb71bde1c2a6d1901d315f9a25a64b02df60fdd03c7b5c709f9294",
+          "100750f0-0.asm": "4f8cd50498f41888d2ae933a69354d9e216f49214f8941c170f79a008517cd2b",
+          "10075130-0.asm": "e5a0209d4e1ec6ff2068aaae2cd8f6b067f53f8035d1843ba059f9db92dc161e",
+          "10075170-0.asm": "0e1594518f6163ecadf40a4e7e19f1ab9acb4aaf063a370d73dcde6bfb0f7762",
+          "100751b0-0.asm": "01fde97321d76d6d110a10823764103678fe7c0dd76fee5db2345ed0d52f9c16",
+          "10075210-0.asm": "22c123674aa2e7d2901e4b6eddb674461b9e86d7ca0da5ab27856c947bdaaa6c",
+          "10075270-0.asm": "542b6811813608576989724d51007ea69c548928a5c31cbaf27ded140c5e90aa",
+          "100752d0-0.asm": "984d95f692b07d5a2f46056615c7b181cc3ace8eeb818640000333ac62fbeeb1",
+          "10075330-0.asm": "1e344814712a9eb95edcee984922cb586aeed701f134434b25b967df8ece7ca8",
+          "100753b0-0.asm": "de5b9e40bc28816e46c35b2f636904d807b61ebd0cbed6af3ae6e02dc738f2b9",
+          "10075430-0.asm": "c8d324462cbfe6e99d15266c7662c7759b60856593f58f4a2507e7ab983af1a4",
+          "100754b0-0.asm": "0292381d3d95a6dd88108d7900472b632fa4a7f3ad7a251f00ee0d77a2d341ca",
+          "10075530-0.asm": "527df519b6af92844ff14e1fcdeea3945d43d0356e8925d9c16cdb9c35e3f12c",
+          "10075660-0.asm": "de2e42dda8d1fe913822e88fed84520f66bfcd0d40e18f664494763656b35599",
+          "10075790-0.asm": "58d068aef58824b05970216464e754fb646dc61870da5cbbbfea76dabe3d3326",
+          "100758c0-0.asm": "82cdcf1e499fdf3e3b2804dd1c068ecd9122143e7f00e3b242a6612d88c589b9",
+          "100759f0-0.asm": "e1b592ec78b3de1356a8931e59a1c88b1d1e96053ed38f2bfd47850a85647864",
+          "10075a20-0.asm": "be41633e90f67940521ab89a484832732c5cfac5bf85e44c987ba85e716bb365",
+          "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+          "10101ff0-0.asm": "4bfaf5faac2a7ba8c75426c29e92c45d145883601a8550ba8185f3f518d99c5b",
+          "10116420-0.asm": "9e189b7ccf753c91f05c2882f3198dd564a9556c1655e0abe39bab3331e77865",
+          "10116990-0.asm": "25c9ea9668039e42da502bd0bc1baaf4931578c90949a7419d5d9e38dc428ce8",
+          "10116a30-0.asm": "0bd7089e7a3faad93ba23afa61a4a121d544b21afac98d3c5a28abab4ffd4273",
+          "10117010-0.asm": "d3d41c5fdef691ca63238fac8b11cdf6367e928a1d43f8a16f150ff9717ca4ce",
+          "10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+          "1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+          "1011adc0-0.asm": "5591c2b1f819c4d2644414502190322d4ef01c97806796f3a0bb3a49f1e8fcba",
+          "1011b190-0.asm": "478eaa6523c732afb41f4387605e737b88f16064c7d1ba433904299d38b58712",
+          "bounded-100e6598.asm": "4c60c867b58e3ae06ff2dffb2df407f0969a2dd89a3735000e9cf4cc90344b54",
+          "capture.py": "b2c4c3c51e080bb1681ab5d5e629f7e30568b7a06bb64e9e868e7aedff374b9a",
+          "contract.md": "32b4c92bc430f3a8a37084508467ad762d4e24276fdb30102acefd15f8b3419f",
+          "evidence.json": "57db1a54a860958d28f3b6e4416287db6b5a5583b2c82b30414d7cda5a080548",
+          "notes.json": "e6e570f61e92d2f14b777a63a418ef34dcf0a1f464f400bce24b16d3d1836723",
+          "verify.py": "cf3a61d45d6c77932a7b00a578ccfa11f9c29e267ee2e7a2190386b4bf0ea9d3",
+          "write_notes.py": "9d38d437253155b59fb434fee731063f6402cc29c0f33c6f2a9e07bcec8bf3c6"
+        },
+        "target_executed": false
+      },
+      "final_hashes": {
+        "capture.py": "b2c4c3c51e080bb1681ab5d5e629f7e30568b7a06bb64e9e868e7aedff374b9a",
+        "verify.py": "cf3a61d45d6c77932a7b00a578ccfa11f9c29e267ee2e7a2190386b4bf0ea9d3",
+        "contract.md": "32b4c92bc430f3a8a37084508467ad762d4e24276fdb30102acefd15f8b3419f",
+        "notes.json": "e6e570f61e92d2f14b777a63a418ef34dcf0a1f464f400bce24b16d3d1836723",
+        "evidence.json": "57db1a54a860958d28f3b6e4416287db6b5a5583b2c82b30414d7cda5a080548",
+        "write_notes.py": "9d38d437253155b59fb434fee731063f6402cc29c0f33c6f2a9e07bcec8bf3c6"
+      }
+    },
+    {
+      "package": "analysis/server-monster-ground-probe",
+      "new_reviewed": 1,
+      "updated_existing": [],
+      "author": "weapon_peer29",
+      "reviewers": [
+        "door_finish29"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "door_finish29",
+        "package": "analysis/server-monster-ground-probe",
+        "primary": [
+          "100bc3f0"
+        ],
+        "scope": "Full saved C and native read for primary and all four retained supports, including entire RunTask. Independent struct PE mapping, all captured byte rows, nested raw, pins, descriptors, RTTI, engine slots, direct-edge and data-reference scans; contract/card checked.",
+        "full_c_native_reads": [
+          "0x100bc3f0",
+          "0x1000b2f0",
+          "0x1011a800",
+          "0x1011a030",
+          "0x100b4aa0"
+        ],
+        "counts": {
+          "pins": 21,
+          "raw_records": 230,
+          "native_byte_rows": 831,
+          "asm_ranges": 5,
+          "descriptor_rows": 178,
+          "vtables": 2
+        },
+        "semantic_checks": [
+          "925-byte thiscall no-argument body, full EAX boolean, two plain RET exits",
+          "Four trace endpoints in exact order, fresh XY and edict but cached half-size and original Z",
+          "TraceLine flag equality wrapper and unused hit/fraction/solid fields",
+          "d1 XY sum order differs from other YX sums; float32 operations then double sqrt and narrowing",
+          "Ordered JA rejects increases only; unordered and equal pass with masked FP exceptions",
+          "Two unconditional traces, up to two conditional traces, no slope/planarity normalization",
+          "Death task4e remap and pre-probe deadflag/think/framerate mutations",
+          "Fresh V bounds: failure fixed small box; success original mins and maxs.z=mins.z+1",
+          "SetSize wrapper ABI and post-size virtual12c dispatch; unrelated RunTask branches support only"
+        ],
+        "findings": [],
+        "unresolved_findings": [],
+        "final_hashes": {
+          "contract.md": "ee876c58308e88d418100005981738dad43c796e5ffac946f50073ce095d79e0",
+          "notes.json": "63228023723b3d2bb0ee6a15acf5797d797d99ef8233e7f6509dee80d3f2e52e",
+          "evidence.json": "ec627c677d0e300c896c105846678fa29eb0d78441a9f63c928093989adc4f8a"
+        },
+        "author_verify": "PASS 5 C 5 ASM 831 byte rows 229 raw 178 descriptors 1 cards",
+        "no_game_execution": true,
+        "no_primary_edits": true,
+        "package_hashes": {
+          "1000b2f0-0.asm": "603adce05fe97340e2f905ab4ff98aa24a3afaa3c3a5eb1cb494fe54d06cf608",
+          "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "100bc3f0-0.asm": "df0128d88c059d74844c9e9f3eed038f0238a53b5d767354b06a60ed0cd6814d",
+          "1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+          "1011a800-0.asm": "1d7c830060a91e3c3e3010f022dca5f7aaaf37a98e4a5ec732429fef8a99a05b",
+          "capture.py": "f260f091985efd2db88d35846c3310428480ea13e3bab281431b13c6114e5ddc",
+          "contract.md": "ee876c58308e88d418100005981738dad43c796e5ffac946f50073ce095d79e0",
+          "evidence.json": "ec627c677d0e300c896c105846678fa29eb0d78441a9f63c928093989adc4f8a",
+          "notes.json": "63228023723b3d2bb0ee6a15acf5797d797d99ef8233e7f6509dee80d3f2e52e",
+          "pending-baseline.json": "aeaf334fd162f1f9887ceaf49770fe6ee90c73b33a7fccc1d6994610eee8fa4e",
+          "verify.py": "bedc6c5d24b42a336e5bf4817f00ac1a13dae933879fba9e36095f3861368790",
+          "write_notes.py": "427d1ebd564b20e2ce96a76a7a04fe69c0b21e6703755df8db310b7685af1526"
+        }
+      },
+      "final_hashes": {
+        "capture.py": "f260f091985efd2db88d35846c3310428480ea13e3bab281431b13c6114e5ddc",
+        "verify.py": "bedc6c5d24b42a336e5bf4817f00ac1a13dae933879fba9e36095f3861368790",
+        "contract.md": "ee876c58308e88d418100005981738dad43c796e5ffac946f50073ce095d79e0",
+        "notes.json": "63228023723b3d2bb0ee6a15acf5797d797d99ef8233e7f6509dee80d3f2e52e",
+        "evidence.json": "ec627c677d0e300c896c105846678fa29eb0d78441a9f63c928093989adc4f8a",
+        "write_notes.py": "427d1ebd564b20e2ce96a76a7a04fe69c0b21e6703755df8db310b7685af1526"
+      }
+    },
+    {
+      "package": "analysis/server-monster-diagnostics-hooks",
+      "new_reviewed": 8,
+      "updated_existing": [],
+      "author": "squad_verify29",
+      "reviewers": [
+        "root"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "root",
+        "package": "analysis/server-monster-diagnostics-hooks",
+        "new_reviewed": 8,
+        "updated_existing": 0,
+        "target_executed": false,
+        "primary_full_c_and_native_read": [
+          "10013260",
+          "100c1700",
+          "100145a0",
+          "100132c0",
+          "100128f0",
+          "10013540",
+          "10014050",
+          "10012900"
+        ],
+        "observations": {
+          "status": "COMPLETE_STATIC_SEMANTIC_COMPARISON",
+          "primary_full_c_native_read": [
+            "10013260",
+            "100c1700",
+            "100145a0",
+            "100132c0",
+            "100128f0",
+            "10013540",
+            "10014050",
+            "10012900"
+          ],
+          "support_full_c_native_read": [
+            "1000afe0",
+            "1000df10",
+            "10017780",
+            "10017790",
+            "100177a0",
+            "10017ba0",
+            "10013510",
+            "10013590",
+            "100b4aa0"
+          ],
+          "observations": [
+            "Full eight primary C and native bodies read, then nine full support C/native bodies, final entire contract and all notes compared. No reliance on verifier anchors alone.",
+            "Health fraction caches V in EAX, loads health via FLD and divides maxhealth via FDIV; RET4 ignores one incoming DWORD. ST0 quotient retains x87 control-word behavior; no clamp or explicit float32 return store.",
+            "Five distinct RET0 and one RET4 no-op preserve incoming EAX and arithmetic flags; these are not explicit false returns. Generic22c and Player22c differ; other sampled bindings match.",
+            "Diagnostic entry first formats classname, then fresh unsigned state0..7; native Combat2/Alert3 order retained. Activity caches current ID and performs first-match sentinel search; captured76 records plus zero are not a native bound.",
+            "Non-null schedule prints current name or Unknown then independently obtains current task. GetTask signed index guard does not validate schedule NULL; Task varargs are taskID then fresh index, not taskdata.",
+            "Enemy EHANDLE bool then independent private getter remain separate. Serial-valid edict can have null private and native unchecked dereference remains documented. No invented safeNoEnemy fallback.",
+            "Movement predicate checks DWORD M2b8 via concrete9c. COMISS wait,now;JBE takes ordered<= OR unordered branch to virtual168, only orderedgreater prints double(f32(wait-now)). Dynamic return compared with fresh ideal activity.",
+            "Squad virtual7c result cached; invalid first handle emits not but does not stop InSquad/leader checks. Second getter after callbacks compares private to cached S. Sampled Generic/Player7c are explicit zero, not proof all subclasses omit squad behavior.",
+            "Yaw/health output reads health before yaw but passes yawDouble then healthDouble; native reuses previous eight argument bytes and cleans24 bytes. Fresh V after output; prisoner low-byte10 reloads V only after that callback, then independent DWORD100 predisaster test.",
+            "GiveFnptrsToDll copies144 DWORDs, stores globals, RET8; header maps engine callback1022303c to AlertMessage. Dynamic callback effects and CRT output are boundaries, not runtime-verified behavior.",
+            "Independent raw captures match seventeen full native ranges and saved C digests; independent state/activity/literal/vtable/data/direct-reference results agree with frozen evidence. No aligned direct E8/E9 incoming edges or exports observed, not proof no indirect callers."
+          ],
+          "remaining": []
+        },
+        "full_contract_and_notes_compared": true,
+        "independent_pe_verification": {
+          "source_files": 17,
+          "client_support_source_files": 0,
+          "assembly_ranges": 17,
+          "verified_assembly_byte_rows": 258,
+          "raw_records": 1515,
+          "decoded_save_fields": 389,
+          "pinned_paths": 49,
+          "standalone": "PASS 17 C 17 ASM 258 rows 1515 raw 389 fields 8 cards 77 activity rows"
+        },
+        "independent_raw": {
+          "status": "INDEPENDENT_RAW_NOT_SEMANTIC_REVIEW",
+          "original_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+          "target_executed": false,
+          "vtables": [
+            {
+              "vtable": "0x101ce36c",
+              "col": "0x101fef88",
+              "rtti": ".?AVCGenericMonster@@",
+              "slot": "0x20",
+              "target": "0x10013260",
+              "bytes_hex": "60320110"
+            },
+            {
+              "vtable": "0x101ce36c",
+              "col": "0x101fef88",
+              "rtti": ".?AVCGenericMonster@@",
+              "slot": "0x1b4",
+              "target": "0x100c1700",
+              "bytes_hex": "00170c10"
+            },
+            {
+              "vtable": "0x101ce36c",
+              "col": "0x101fef88",
+              "rtti": ".?AVCGenericMonster@@",
+              "slot": "0x204",
+              "target": "0x100145a0",
+              "bytes_hex": "a0450110"
+            },
+            {
+              "vtable": "0x101ce36c",
+              "col": "0x101fef88",
+              "rtti": ".?AVCGenericMonster@@",
+              "slot": "0x22c",
+              "target": "0x100132c0",
+              "bytes_hex": "c0320110"
+            },
+            {
+              "vtable": "0x101ce36c",
+              "col": "0x101fef88",
+              "rtti": ".?AVCGenericMonster@@",
+              "slot": "0x230",
+              "target": "0x100128f0",
+              "bytes_hex": "f0280110"
+            },
+            {
+              "vtable": "0x101ce36c",
+              "col": "0x101fef88",
+              "rtti": ".?AVCGenericMonster@@",
+              "slot": "0x234",
+              "target": "0x10013540",
+              "bytes_hex": "40350110"
+            },
+            {
+              "vtable": "0x101ce36c",
+              "col": "0x101fef88",
+              "rtti": ".?AVCGenericMonster@@",
+              "slot": "0x238",
+              "target": "0x10014050",
+              "bytes_hex": "50400110"
+            },
+            {
+              "vtable": "0x101ce36c",
+              "col": "0x101fef88",
+              "rtti": ".?AVCGenericMonster@@",
+              "slot": "0x23c",
+              "target": "0x10012900",
+              "bytes_hex": "00290110"
+            },
+            {
+              "vtable": "0x101a4da8",
+              "col": "0x101f8a7c",
+              "rtti": ".?AVCBasePlayer@@",
+              "slot": "0x20",
+              "target": "0x10013260",
+              "bytes_hex": "60320110"
+            },
+            {
+              "vtable": "0x101a4da8",
+              "col": "0x101f8a7c",
+              "rtti": ".?AVCBasePlayer@@",
+              "slot": "0x1b4",
+              "target": "0x100c1700",
+              "bytes_hex": "00170c10"
+            },
+            {
+              "vtable": "0x101a4da8",
+              "col": "0x101f8a7c",
+              "rtti": ".?AVCBasePlayer@@",
+              "slot": "0x204",
+              "target": "0x100145a0",
+              "bytes_hex": "a0450110"
+            },
+            {
+              "vtable": "0x101a4da8",
+              "col": "0x101f8a7c",
+              "rtti": ".?AVCBasePlayer@@",
+              "slot": "0x230",
+              "target": "0x100128f0",
+              "bytes_hex": "f0280110"
+            },
+            {
+              "vtable": "0x101a4da8",
+              "col": "0x101f8a7c",
+              "rtti": ".?AVCBasePlayer@@",
+              "slot": "0x234",
+              "target": "0x10013540",
+              "bytes_hex": "40350110"
+            },
+            {
+              "vtable": "0x101a4da8",
+              "col": "0x101f8a7c",
+              "rtti": ".?AVCBasePlayer@@",
+              "slot": "0x238",
+              "target": "0x10014050",
+              "bytes_hex": "50400110"
+            },
+            {
+              "vtable": "0x101a4da8",
+              "col": "0x101f8a7c",
+              "rtti": ".?AVCBasePlayer@@",
+              "slot": "0x23c",
+              "target": "0x10012900",
+              "bytes_hex": "00290110"
+            }
+          ],
+          "direct_edges": {
+            "10013260": [],
+            "100c1700": [],
+            "100145a0": [],
+            "100132c0": [],
+            "100128f0": [],
+            "10013540": [],
+            "10014050": [],
+            "10012900": []
+          },
+          "data_refs": {
+            "10013260": [
+              "0x101a4a5c",
+              "0x101a4dc8",
+              "0x101a7ffc",
+              "0x101a9bbc",
+              "0x101a9e24",
+              "0x101aacd8",
+              "0x101aba94",
+              "0x101abcdc",
+              "0x101ac5c0",
+              "0x101acc84",
+              "0x101ad164",
+              "0x101ad4cc",
+              "0x101ae3ac",
+              "0x101ae608",
+              "0x101aee28",
+              "0x101af904",
+              "0x101afb9c",
+              "0x101b2b50",
+              "0x101b2ea4",
+              "0x101b32c4",
+              "0x101b3630",
+              "0x101b393c",
+              "0x101b3ce4",
+              "0x101b404c",
+              "0x101b61a4",
+              "0x101b6458",
+              "0x101b66a0",
+              "0x101b68e8",
+              "0x101b6b30",
+              "0x101b7afc",
+              "0x101b7e28",
+              "0x101b833c",
+              "0x101b859c",
+              "0x101b897c",
+              "0x101b8c48",
+              "0x101b94a0",
+              "0x101b9b94",
+              "0x101b9df8",
+              "0x101ba058",
+              "0x101bac80",
+              "0x101bb590",
+              "0x101bbf94",
+              "0x101bc7f8",
+              "0x101bd154",
+              "0x101bd548",
+              "0x101bd940",
+              "0x101bdd38",
+              "0x101be5f4",
+              "0x101c36b8",
+              "0x101c3cf0",
+              "0x101c465c",
+              "0x101c4b04",
+              "0x101c4dc8",
+              "0x101c5018",
+              "0x101c5260",
+              "0x101c56e8",
+              "0x101c7c9c",
+              "0x101ca9a8",
+              "0x101ce38c",
+              "0x101ce670",
+              "0x101ce900",
+              "0x101ced6c",
+              "0x101cefb4",
+              "0x101cf218",
+              "0x101cf47c",
+              "0x101cf6dc",
+              "0x101cf93c",
+              "0x101cfba0",
+              "0x101cfe00",
+              "0x101d0064",
+              "0x101d0414",
+              "0x101d0664",
+              "0x101d08ac",
+              "0x101d0e70",
+              "0x101d483c",
+              "0x101d5664",
+              "0x101d5aa8",
+              "0x101d6b9c",
+              "0x101d9318",
+              "0x101dbd88",
+              "0x101ddb88",
+              "0x101de188"
+            ],
+            "100c1700": [
+              "0x101a4bf0",
+              "0x101a4f5c",
+              "0x101a8190",
+              "0x101a9d50",
+              "0x101a9fb8",
+              "0x101aae6c",
+              "0x101abc28",
+              "0x101abe70",
+              "0x101ac754",
+              "0x101ace18",
+              "0x101ad2f8",
+              "0x101ad660",
+              "0x101ae540",
+              "0x101ae79c",
+              "0x101aefbc",
+              "0x101afa98",
+              "0x101afd30",
+              "0x101b2ce4",
+              "0x101b3038",
+              "0x101b3458",
+              "0x101b37c4",
+              "0x101b3ad0",
+              "0x101b3e78",
+              "0x101b41e0",
+              "0x101b6338",
+              "0x101b65ec",
+              "0x101b6834",
+              "0x101b6a7c",
+              "0x101b6cc4",
+              "0x101b7c90",
+              "0x101b7fbc",
+              "0x101b84d0",
+              "0x101b8730",
+              "0x101b8b10",
+              "0x101b8ddc",
+              "0x101b9634",
+              "0x101b9d28",
+              "0x101b9f8c",
+              "0x101ba1ec",
+              "0x101bae14",
+              "0x101bb724",
+              "0x101bc128",
+              "0x101bc98c",
+              "0x101bd2e8",
+              "0x101bd6dc",
+              "0x101bdad4",
+              "0x101bdecc",
+              "0x101be788",
+              "0x101c384c",
+              "0x101c3e84",
+              "0x101c47f0",
+              "0x101c4c98",
+              "0x101c4f5c",
+              "0x101c51ac",
+              "0x101c53f4",
+              "0x101c587c",
+              "0x101c7e30",
+              "0x101cab3c",
+              "0x101ce520",
+              "0x101ce804",
+              "0x101cea94",
+              "0x101cef00",
+              "0x101cf148",
+              "0x101cf3ac",
+              "0x101cf610",
+              "0x101cf870",
+              "0x101cfad0",
+              "0x101cfd34",
+              "0x101cff94",
+              "0x101d01f8",
+              "0x101d05a8",
+              "0x101d07f8",
+              "0x101d0a40",
+              "0x101d1004",
+              "0x101d49d0",
+              "0x101d57f8",
+              "0x101d5c3c",
+              "0x101d6d30",
+              "0x101d94ac",
+              "0x101dbf1c",
+              "0x101ddd1c",
+              "0x101de31c"
+            ],
+            "100145a0": [
+              "0x101a4c40",
+              "0x101a4fac",
+              "0x101a81e0",
+              "0x101a9da0",
+              "0x101aa008",
+              "0x101aaebc",
+              "0x101abc78",
+              "0x101abec0",
+              "0x101ac7a4",
+              "0x101ace68",
+              "0x101ad348",
+              "0x101ad6b0",
+              "0x101ae590",
+              "0x101ae7ec",
+              "0x101af00c",
+              "0x101afae8",
+              "0x101afd80",
+              "0x101b2d34",
+              "0x101b3088",
+              "0x101b34a8",
+              "0x101b3814",
+              "0x101b3b20",
+              "0x101b3ec8",
+              "0x101b4230",
+              "0x101b6388",
+              "0x101b663c",
+              "0x101b6884",
+              "0x101b6acc",
+              "0x101b6d14",
+              "0x101b7ce0",
+              "0x101b800c",
+              "0x101b8520",
+              "0x101b8780",
+              "0x101b8b60",
+              "0x101b8e2c",
+              "0x101b9684",
+              "0x101b9d78",
+              "0x101b9fdc",
+              "0x101ba23c",
+              "0x101bae64",
+              "0x101bb774",
+              "0x101bc178",
+              "0x101bc9dc",
+              "0x101bd338",
+              "0x101bd72c",
+              "0x101bdb24",
+              "0x101bdf1c",
+              "0x101be7d8",
+              "0x101c389c",
+              "0x101c3ed4",
+              "0x101c4840",
+              "0x101c4ce8",
+              "0x101c4fac",
+              "0x101c51fc",
+              "0x101c5444",
+              "0x101c58cc",
+              "0x101c7e80",
+              "0x101cab8c",
+              "0x101ce570",
+              "0x101ce854",
+              "0x101ceae4",
+              "0x101cef50",
+              "0x101cf198",
+              "0x101cf3fc",
+              "0x101cf660",
+              "0x101cf8c0",
+              "0x101cfb20",
+              "0x101cfd84",
+              "0x101cffe4",
+              "0x101d0248",
+              "0x101d05f8",
+              "0x101d0848",
+              "0x101d0a90",
+              "0x101d1054",
+              "0x101d4a20",
+              "0x101d5c8c",
+              "0x101d6d80",
+              "0x101d94fc",
+              "0x101dbf6c",
+              "0x101ddd6c",
+              "0x101de36c"
+            ],
+            "100132c0": [
+              "0x101a4c68",
+              "0x101a8208",
+              "0x101a9dc8",
+              "0x101aa030",
+              "0x101aaee4",
+              "0x101abca0",
+              "0x101abee8",
+              "0x101ac7cc",
+              "0x101ace90",
+              "0x101ad370",
+              "0x101ad6d8",
+              "0x101ae5b8",
+              "0x101ae814",
+              "0x101afb10",
+              "0x101b30b0",
+              "0x101b34d0",
+              "0x101b3b48",
+              "0x101b3ef0",
+              "0x101b4258",
+              "0x101b63b0",
+              "0x101b6664",
+              "0x101b68ac",
+              "0x101b6af4",
+              "0x101b6d3c",
+              "0x101b7d08",
+              "0x101b8548",
+              "0x101b8b88",
+              "0x101b8e54",
+              "0x101b96ac",
+              "0x101b9da0",
+              "0x101ba004",
+              "0x101bb79c",
+              "0x101bca04",
+              "0x101bd360",
+              "0x101bd754",
+              "0x101bdb4c",
+              "0x101bdf44",
+              "0x101be800",
+              "0x101c38c4",
+              "0x101c3efc",
+              "0x101c4868",
+              "0x101c4d10",
+              "0x101c4fd4",
+              "0x101c5224",
+              "0x101c546c",
+              "0x101c58f4",
+              "0x101c7ea8",
+              "0x101cabb4",
+              "0x101ce598",
+              "0x101ce87c",
+              "0x101ceb0c",
+              "0x101cef78",
+              "0x101cf1c0",
+              "0x101cf424",
+              "0x101cf688",
+              "0x101cf8e8",
+              "0x101cfb48",
+              "0x101cfdac",
+              "0x101d000c",
+              "0x101d0270",
+              "0x101d0620",
+              "0x101d0870",
+              "0x101d0ab8",
+              "0x101d107c",
+              "0x101d4a48",
+              "0x101d5cb4",
+              "0x101d6da8",
+              "0x101d9524",
+              "0x101dbf94",
+              "0x101ddd94",
+              "0x101de394"
+            ],
+            "100128f0": [
+              "0x101a4c6c",
+              "0x101a4fd8",
+              "0x101a820c",
+              "0x101a9dcc",
+              "0x101aa034",
+              "0x101aaee8",
+              "0x101abeec",
+              "0x101ace94",
+              "0x101ad374",
+              "0x101ad6dc",
+              "0x101afb14",
+              "0x101b63b4",
+              "0x101b6668",
+              "0x101b68b0",
+              "0x101b6af8",
+              "0x101b6d40",
+              "0x101b7d0c",
+              "0x101b8038",
+              "0x101b87ac",
+              "0x101b96b0",
+              "0x101bca08",
+              "0x101be804",
+              "0x101c38c8",
+              "0x101c3f00",
+              "0x101c486c",
+              "0x101c4d14",
+              "0x101c4fd8",
+              "0x101c5228",
+              "0x101c5470",
+              "0x101c58f8",
+              "0x101c7eac",
+              "0x101cabb8",
+              "0x101ce59c",
+              "0x101ce880",
+              "0x101ceb10",
+              "0x101cef7c",
+              "0x101cf1c4",
+              "0x101cf428",
+              "0x101cf68c",
+              "0x101cf8ec",
+              "0x101cfb4c",
+              "0x101cfdb0",
+              "0x101d0010",
+              "0x101d0274",
+              "0x101d0624",
+              "0x101d0874",
+              "0x101d0abc",
+              "0x101d1080",
+              "0x101d4a4c",
+              "0x101d5cb8",
+              "0x101d6dac",
+              "0x101d9528",
+              "0x101dbf98",
+              "0x101ddd98",
+              "0x101de398"
+            ],
+            "10013540": [
+              "0x101a4c70",
+              "0x101a4fdc",
+              "0x101a8210",
+              "0x101a9dd0",
+              "0x101aa038",
+              "0x101aaeec",
+              "0x101abca8",
+              "0x101abef0",
+              "0x101ac7d4",
+              "0x101ace98",
+              "0x101ad378",
+              "0x101ad6e0",
+              "0x101ae5c0",
+              "0x101ae81c",
+              "0x101af03c",
+              "0x101afb18",
+              "0x101b2d64",
+              "0x101b30b8",
+              "0x101b34d8",
+              "0x101b3844",
+              "0x101b3b50",
+              "0x101b3ef8",
+              "0x101b4260",
+              "0x101b63b8",
+              "0x101b666c",
+              "0x101b68b4",
+              "0x101b6afc",
+              "0x101b6d44",
+              "0x101b7d10",
+              "0x101b803c",
+              "0x101b8550",
+              "0x101b87b0",
+              "0x101b8b90",
+              "0x101b8e5c",
+              "0x101b96b4",
+              "0x101b9da8",
+              "0x101ba00c",
+              "0x101ba26c",
+              "0x101bae94",
+              "0x101bb7a4",
+              "0x101bc1a8",
+              "0x101bca0c",
+              "0x101be808",
+              "0x101c38cc",
+              "0x101c3f04",
+              "0x101c4870",
+              "0x101c4d18",
+              "0x101c4fdc",
+              "0x101c522c",
+              "0x101c5474",
+              "0x101c58fc",
+              "0x101c7eb0",
+              "0x101cabbc",
+              "0x101ce5a0",
+              "0x101ce884",
+              "0x101ceb14",
+              "0x101cef80",
+              "0x101cf1c8",
+              "0x101cf42c",
+              "0x101cf690",
+              "0x101cf8f0",
+              "0x101cfb50",
+              "0x101cfdb4",
+              "0x101d0014",
+              "0x101d0278",
+              "0x101d0628",
+              "0x101d0878",
+              "0x101d0ac0",
+              "0x101d1084",
+              "0x101d4a50",
+              "0x101d5cbc",
+              "0x101d6db0",
+              "0x101d952c",
+              "0x101dbf9c",
+              "0x101ddd9c",
+              "0x101de39c"
+            ],
+            "10014050": [
+              "0x101a4c74",
+              "0x101a4fe0",
+              "0x101a8214",
+              "0x101a9dd4",
+              "0x101aa03c",
+              "0x101aaef0",
+              "0x101abef4",
+              "0x101ace9c",
+              "0x101ad37c",
+              "0x101ad6e4",
+              "0x101afb1c",
+              "0x101b63bc",
+              "0x101b6670",
+              "0x101b68b8",
+              "0x101b6b00",
+              "0x101b6d48",
+              "0x101b7d14",
+              "0x101b8554",
+              "0x101b87b4",
+              "0x101b96b8",
+              "0x101bae98",
+              "0x101bca10",
+              "0x101be80c",
+              "0x101c38d0",
+              "0x101c3f08",
+              "0x101c4874",
+              "0x101c4d1c",
+              "0x101c4fe0",
+              "0x101c5230",
+              "0x101c5478",
+              "0x101c5900",
+              "0x101c7eb4",
+              "0x101cabc0",
+              "0x101ce5a4",
+              "0x101ce888",
+              "0x101ceb18",
+              "0x101cef84",
+              "0x101cf1cc",
+              "0x101cf430",
+              "0x101cf694",
+              "0x101cf8f4",
+              "0x101cfb54",
+              "0x101cfdb8",
+              "0x101d0018",
+              "0x101d027c",
+              "0x101d062c",
+              "0x101d087c",
+              "0x101d0ac4",
+              "0x101d1088",
+              "0x101d4a54",
+              "0x101d5cc0",
+              "0x101d6db4",
+              "0x101d9530",
+              "0x101dbfa0",
+              "0x101ddda0",
+              "0x101de3a0"
+            ],
+            "10012900": [
+              "0x101a4c78",
+              "0x101a4fe4",
+              "0x101a8218",
+              "0x101a9dd8",
+              "0x101aa040",
+              "0x101aaef4",
+              "0x101abcb0",
+              "0x101abef8",
+              "0x101ac7dc",
+              "0x101acea0",
+              "0x101ad380",
+              "0x101ad6e8",
+              "0x101ae5c8",
+              "0x101ae824",
+              "0x101af044",
+              "0x101afb20",
+              "0x101afdb8",
+              "0x101b2d6c",
+              "0x101b30c0",
+              "0x101b34e0",
+              "0x101b384c",
+              "0x101b3b58",
+              "0x101b3f00",
+              "0x101b4268",
+              "0x101b63c0",
+              "0x101b6674",
+              "0x101b68bc",
+              "0x101b6b04",
+              "0x101b6d4c",
+              "0x101b7d18",
+              "0x101b8044",
+              "0x101b8558",
+              "0x101b87b8",
+              "0x101b8b98",
+              "0x101b8e64",
+              "0x101b96bc",
+              "0x101b9db0",
+              "0x101ba014",
+              "0x101ba274",
+              "0x101bae9c",
+              "0x101bb7ac",
+              "0x101bc1b0",
+              "0x101bca14",
+              "0x101bd370",
+              "0x101bd764",
+              "0x101bdb5c",
+              "0x101bdf54",
+              "0x101be810",
+              "0x101c38d4",
+              "0x101c3f0c",
+              "0x101c4878",
+              "0x101c4d20",
+              "0x101c4fe4",
+              "0x101c5234",
+              "0x101c547c",
+              "0x101c5904",
+              "0x101c7eb8",
+              "0x101cabc4",
+              "0x101ce5a8",
+              "0x101ce88c",
+              "0x101ceb1c",
+              "0x101cef88",
+              "0x101cf1d0",
+              "0x101cf434",
+              "0x101cf698",
+              "0x101cf8f8",
+              "0x101cfb58",
+              "0x101cfdbc",
+              "0x101d001c",
+              "0x101d0280",
+              "0x101d0630",
+              "0x101d0880",
+              "0x101d0ac8",
+              "0x101d108c",
+              "0x101d4a58",
+              "0x101d5880",
+              "0x101d5cc4",
+              "0x101d6db8",
+              "0x101d9534",
+              "0x101dbfa4",
+              "0x101ddda4",
+              "0x101de3a4"
+            ]
+          },
+          "exports": [],
+          "descriptors": [
+            {
+              "address": "0x1021aae0",
+              "bytes_hex": "01000000fc721a100000000001000000",
+              "name": "classname",
+              "offset": "0x0",
+              "type": 1,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "address": "0x1021abd0",
+              "bytes_hex": "00000000a8511e10b000000001000000",
+              "name": "yaw_speed",
+              "offset": "0xb0",
+              "type": 0,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "address": "0x1021adc0",
+              "bytes_hex": "00000000c4521e106401000001000000",
+              "name": "health",
+              "offset": "0x164",
+              "type": 0,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "address": "0x1021aea0",
+              "bytes_hex": "0a00000050531e10a401000001000000",
+              "name": "spawnflags",
+              "offset": "0x1a4",
+              "type": 10,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "address": "0x1021aee0",
+              "bytes_hex": "0000000070531e10b401000001000000",
+              "name": "max_health",
+              "offset": "0x1b4",
+              "type": 0,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "address": "0x10216e08",
+              "bytes_hex": "04000000d44a1d108401000001000000",
+              "name": "m_hEnemy",
+              "offset": "0x184",
+              "type": 4,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "address": "0x10216e88",
+              "bytes_hex": "0f000000404b1d101002000001000000",
+              "name": "m_flMoveWaitFinished",
+              "offset": "0x210",
+              "type": 15,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "address": "0x10216e98",
+              "bytes_hex": "0a000000584b1d101402000001000000",
+              "name": "m_Activity",
+              "offset": "0x214",
+              "type": 10,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "address": "0x10216ea8",
+              "bytes_hex": "0a000000644b1d101802000001000000",
+              "name": "m_IdealActivity",
+              "offset": "0x218",
+              "type": 10,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "address": "0x10216ec8",
+              "bytes_hex": "0a000000844b1d102402000001000000",
+              "name": "m_MonsterState",
+              "offset": "0x224",
+              "type": 10,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "address": "0x10216ef8",
+              "bytes_hex": "0a000000b84b1d103402000001000000",
+              "name": "m_iScheduleIndex",
+              "offset": "0x234",
+              "type": 10,
+              "count": 1,
+              "flags": 0
+            }
+          ],
+          "literals": [
+            {
+              "address": "0x101a84c8",
+              "text": "\n",
+              "bytes_hex": "0a00"
+            },
+            {
+              "address": "0x101d5124",
+              "text": "%s: ",
+              "bytes_hex": "25733a2000"
+            },
+            {
+              "address": "0x101d512c",
+              "text": "State: %s, ",
+              "bytes_hex": "53746174653a2025732c2000"
+            },
+            {
+              "address": "0x101d5138",
+              "text": "Activity %s, ",
+              "bytes_hex": "41637469766974792025732c2000"
+            },
+            {
+              "address": "0x101d5148",
+              "text": "Unknown",
+              "bytes_hex": "556e6b6e6f776e00"
+            },
+            {
+              "address": "0x101d5150",
+              "text": "Schedule %s, ",
+              "bytes_hex": "5363686564756c652025732c2000"
+            },
+            {
+              "address": "0x101d5160",
+              "text": "Task %d (#%d), ",
+              "bytes_hex": "5461736b2025642028232564292c2000"
+            },
+            {
+              "address": "0x101d5170",
+              "text": "No Schedule, ",
+              "bytes_hex": "4e6f205363686564756c652c2000"
+            },
+            {
+              "address": "0x101d5180",
+              "text": "\nEnemy is %s",
+              "bytes_hex": "0a456e656d7920697320257300"
+            },
+            {
+              "address": "0x101d5190",
+              "text": "No enemy",
+              "bytes_hex": "4e6f20656e656d7900"
+            },
+            {
+              "address": "0x101d519c",
+              "text": " Moving ",
+              "bytes_hex": "204d6f76696e672000"
+            },
+            {
+              "address": "0x101d51a8",
+              "text": ": Stopped for %.2f. ",
+              "bytes_hex": "3a2053746f7070656420666f7220252e32662e2000"
+            },
+            {
+              "address": "0x101d51c0",
+              "text": ": In stopped anim. ",
+              "bytes_hex": "3a20496e2073746f7070656420616e696d2e2000"
+            },
+            {
+              "address": "0x101d51d4",
+              "text": "not ",
+              "bytes_hex": "6e6f742000"
+            },
+            {
+              "address": "0x101d51dc",
+              "text": "In Squad, ",
+              "bytes_hex": "496e2053717561642c2000"
+            },
+            {
+              "address": "0x101d51e8",
+              "text": "Leader.",
+              "bytes_hex": "4c65616465722e00"
+            },
+            {
+              "address": "0x101d51f0",
+              "text": "Yaw speed:%3.1f,Health: %3.1f\n",
+              "bytes_hex": "5961772073706565643a25332e31662c4865616c74683a2025332e31660a00"
+            },
+            {
+              "address": "0x101d5210",
+              "text": " PRISONER! ",
+              "bytes_hex": "20505249534f4e4552212000"
+            },
+            {
+              "address": "0x101d521c",
+              "text": " Pre-Disaster! ",
+              "bytes_hex": "205072652d4469736173746572212000"
+            }
+          ],
+          "support_dispatch": [
+            {
+              "class_name": "CGenericMonster",
+              "slot": "0x7c",
+              "target": "0x1000df10"
+            },
+            {
+              "class_name": "CGenericMonster",
+              "slot": "0x9c",
+              "target": "0x10013590"
+            },
+            {
+              "class_name": "CGenericMonster",
+              "slot": "0x168",
+              "target": "0x10013510"
+            },
+            {
+              "class_name": "CBasePlayer",
+              "slot": "0x7c",
+              "target": "0x1000df10"
+            },
+            {
+              "class_name": "CBasePlayer",
+              "slot": "0x9c",
+              "target": "0x10013590"
+            },
+            {
+              "class_name": "CBasePlayer",
+              "slot": "0x168",
+              "target": "0x10013510"
+            }
+          ],
+          "states": [
+            {
+              "index": 0,
+              "address": "0x102176bc",
+              "bytes_hex": "e0501d10",
+              "string_address": "0x101d50e0",
+              "name": "None"
+            },
+            {
+              "index": 1,
+              "address": "0x102176c0",
+              "bytes_hex": "e8501d10",
+              "string_address": "0x101d50e8",
+              "name": "Idle"
+            },
+            {
+              "index": 2,
+              "address": "0x102176c4",
+              "bytes_hex": "f0501d10",
+              "string_address": "0x101d50f0",
+              "name": "Combat"
+            },
+            {
+              "index": 3,
+              "address": "0x102176c8",
+              "bytes_hex": "f8501d10",
+              "string_address": "0x101d50f8",
+              "name": "Alert"
+            },
+            {
+              "index": 4,
+              "address": "0x102176cc",
+              "bytes_hex": "00511d10",
+              "string_address": "0x101d5100",
+              "name": "Hunt"
+            },
+            {
+              "index": 5,
+              "address": "0x102176d0",
+              "bytes_hex": "08511d10",
+              "string_address": "0x101d5108",
+              "name": "Prone"
+            },
+            {
+              "index": 6,
+              "address": "0x102176d4",
+              "bytes_hex": "10511d10",
+              "string_address": "0x101d5110",
+              "name": "Scripted"
+            },
+            {
+              "index": 7,
+              "address": "0x102176d8",
+              "bytes_hex": "1c511d10",
+              "string_address": "0x101d511c",
+              "name": "Dead"
+            }
+          ],
+          "activities": [
+            {
+              "index": 0,
+              "address": "0x102111c8",
+              "bytes_hex": "01000000802e1a10",
+              "id": 1,
+              "string_address": "0x101a2e80",
+              "name": "ACT_IDLE"
+            },
+            {
+              "index": 1,
+              "address": "0x102111d0",
+              "bytes_hex": "020000008c2e1a10",
+              "id": 2,
+              "string_address": "0x101a2e8c",
+              "name": "ACT_GUARD"
+            },
+            {
+              "index": 2,
+              "address": "0x102111d8",
+              "bytes_hex": "03000000982e1a10",
+              "id": 3,
+              "string_address": "0x101a2e98",
+              "name": "ACT_WALK"
+            },
+            {
+              "index": 3,
+              "address": "0x102111e0",
+              "bytes_hex": "04000000a42e1a10",
+              "id": 4,
+              "string_address": "0x101a2ea4",
+              "name": "ACT_RUN"
+            },
+            {
+              "index": 4,
+              "address": "0x102111e8",
+              "bytes_hex": "05000000ac2e1a10",
+              "id": 5,
+              "string_address": "0x101a2eac",
+              "name": "ACT_FLY"
+            },
+            {
+              "index": 5,
+              "address": "0x102111f0",
+              "bytes_hex": "06000000b42e1a10",
+              "id": 6,
+              "string_address": "0x101a2eb4",
+              "name": "ACT_SWIM"
+            },
+            {
+              "index": 6,
+              "address": "0x102111f8",
+              "bytes_hex": "07000000c02e1a10",
+              "id": 7,
+              "string_address": "0x101a2ec0",
+              "name": "ACT_HOP"
+            },
+            {
+              "index": 7,
+              "address": "0x10211200",
+              "bytes_hex": "08000000c82e1a10",
+              "id": 8,
+              "string_address": "0x101a2ec8",
+              "name": "ACT_LEAP"
+            },
+            {
+              "index": 8,
+              "address": "0x10211208",
+              "bytes_hex": "09000000d42e1a10",
+              "id": 9,
+              "string_address": "0x101a2ed4",
+              "name": "ACT_FALL"
+            },
+            {
+              "index": 9,
+              "address": "0x10211210",
+              "bytes_hex": "0a000000e02e1a10",
+              "id": 10,
+              "string_address": "0x101a2ee0",
+              "name": "ACT_LAND"
+            },
+            {
+              "index": 10,
+              "address": "0x10211218",
+              "bytes_hex": "0b000000ec2e1a10",
+              "id": 11,
+              "string_address": "0x101a2eec",
+              "name": "ACT_STRAFE_LEFT"
+            },
+            {
+              "index": 11,
+              "address": "0x10211220",
+              "bytes_hex": "0c000000fc2e1a10",
+              "id": 12,
+              "string_address": "0x101a2efc",
+              "name": "ACT_STRAFE_RIGHT"
+            },
+            {
+              "index": 12,
+              "address": "0x10211228",
+              "bytes_hex": "0d000000102f1a10",
+              "id": 13,
+              "string_address": "0x101a2f10",
+              "name": "ACT_ROLL_LEFT"
+            },
+            {
+              "index": 13,
+              "address": "0x10211230",
+              "bytes_hex": "0e000000202f1a10",
+              "id": 14,
+              "string_address": "0x101a2f20",
+              "name": "ACT_ROLL_RIGHT"
+            },
+            {
+              "index": 14,
+              "address": "0x10211238",
+              "bytes_hex": "0f000000302f1a10",
+              "id": 15,
+              "string_address": "0x101a2f30",
+              "name": "ACT_TURN_LEFT"
+            },
+            {
+              "index": 15,
+              "address": "0x10211240",
+              "bytes_hex": "10000000402f1a10",
+              "id": 16,
+              "string_address": "0x101a2f40",
+              "name": "ACT_TURN_RIGHT"
+            },
+            {
+              "index": 16,
+              "address": "0x10211248",
+              "bytes_hex": "11000000502f1a10",
+              "id": 17,
+              "string_address": "0x101a2f50",
+              "name": "ACT_CROUCH"
+            },
+            {
+              "index": 17,
+              "address": "0x10211250",
+              "bytes_hex": "120000005c2f1a10",
+              "id": 18,
+              "string_address": "0x101a2f5c",
+              "name": "ACT_CROUCHIDLE"
+            },
+            {
+              "index": 18,
+              "address": "0x10211258",
+              "bytes_hex": "130000006c2f1a10",
+              "id": 19,
+              "string_address": "0x101a2f6c",
+              "name": "ACT_STAND"
+            },
+            {
+              "index": 19,
+              "address": "0x10211260",
+              "bytes_hex": "14000000782f1a10",
+              "id": 20,
+              "string_address": "0x101a2f78",
+              "name": "ACT_USE"
+            },
+            {
+              "index": 20,
+              "address": "0x10211268",
+              "bytes_hex": "15000000802f1a10",
+              "id": 21,
+              "string_address": "0x101a2f80",
+              "name": "ACT_SIGNAL1"
+            },
+            {
+              "index": 21,
+              "address": "0x10211270",
+              "bytes_hex": "160000008c2f1a10",
+              "id": 22,
+              "string_address": "0x101a2f8c",
+              "name": "ACT_SIGNAL2"
+            },
+            {
+              "index": 22,
+              "address": "0x10211278",
+              "bytes_hex": "17000000982f1a10",
+              "id": 23,
+              "string_address": "0x101a2f98",
+              "name": "ACT_SIGNAL3"
+            },
+            {
+              "index": 23,
+              "address": "0x10211280",
+              "bytes_hex": "18000000a42f1a10",
+              "id": 24,
+              "string_address": "0x101a2fa4",
+              "name": "ACT_TWITCH"
+            },
+            {
+              "index": 24,
+              "address": "0x10211288",
+              "bytes_hex": "19000000b02f1a10",
+              "id": 25,
+              "string_address": "0x101a2fb0",
+              "name": "ACT_COWER"
+            },
+            {
+              "index": 25,
+              "address": "0x10211290",
+              "bytes_hex": "1a000000bc2f1a10",
+              "id": 26,
+              "string_address": "0x101a2fbc",
+              "name": "ACT_SMALL_FLINCH"
+            },
+            {
+              "index": 26,
+              "address": "0x10211298",
+              "bytes_hex": "1b000000d02f1a10",
+              "id": 27,
+              "string_address": "0x101a2fd0",
+              "name": "ACT_BIG_FLINCH"
+            },
+            {
+              "index": 27,
+              "address": "0x102112a0",
+              "bytes_hex": "1c000000e02f1a10",
+              "id": 28,
+              "string_address": "0x101a2fe0",
+              "name": "ACT_RANGE_ATTACK1"
+            },
+            {
+              "index": 28,
+              "address": "0x102112a8",
+              "bytes_hex": "1d000000f42f1a10",
+              "id": 29,
+              "string_address": "0x101a2ff4",
+              "name": "ACT_RANGE_ATTACK2"
+            },
+            {
+              "index": 29,
+              "address": "0x102112b0",
+              "bytes_hex": "1e00000008301a10",
+              "id": 30,
+              "string_address": "0x101a3008",
+              "name": "ACT_MELEE_ATTACK1"
+            },
+            {
+              "index": 30,
+              "address": "0x102112b8",
+              "bytes_hex": "1f0000001c301a10",
+              "id": 31,
+              "string_address": "0x101a301c",
+              "name": "ACT_MELEE_ATTACK2"
+            },
+            {
+              "index": 31,
+              "address": "0x102112c0",
+              "bytes_hex": "2000000030301a10",
+              "id": 32,
+              "string_address": "0x101a3030",
+              "name": "ACT_RELOAD"
+            },
+            {
+              "index": 32,
+              "address": "0x102112c8",
+              "bytes_hex": "210000003c301a10",
+              "id": 33,
+              "string_address": "0x101a303c",
+              "name": "ACT_ARM"
+            },
+            {
+              "index": 33,
+              "address": "0x102112d0",
+              "bytes_hex": "2200000044301a10",
+              "id": 34,
+              "string_address": "0x101a3044",
+              "name": "ACT_DISARM"
+            },
+            {
+              "index": 34,
+              "address": "0x102112d8",
+              "bytes_hex": "2300000050301a10",
+              "id": 35,
+              "string_address": "0x101a3050",
+              "name": "ACT_EAT"
+            },
+            {
+              "index": 35,
+              "address": "0x102112e0",
+              "bytes_hex": "2400000058301a10",
+              "id": 36,
+              "string_address": "0x101a3058",
+              "name": "ACT_DIESIMPLE"
+            },
+            {
+              "index": 36,
+              "address": "0x102112e8",
+              "bytes_hex": "2500000068301a10",
+              "id": 37,
+              "string_address": "0x101a3068",
+              "name": "ACT_DIEBACKWARD"
+            },
+            {
+              "index": 37,
+              "address": "0x102112f0",
+              "bytes_hex": "2600000078301a10",
+              "id": 38,
+              "string_address": "0x101a3078",
+              "name": "ACT_DIEFORWARD"
+            },
+            {
+              "index": 38,
+              "address": "0x102112f8",
+              "bytes_hex": "2700000088301a10",
+              "id": 39,
+              "string_address": "0x101a3088",
+              "name": "ACT_DIEVIOLENT"
+            },
+            {
+              "index": 39,
+              "address": "0x10211300",
+              "bytes_hex": "2800000098301a10",
+              "id": 40,
+              "string_address": "0x101a3098",
+              "name": "ACT_BARNACLE_HIT"
+            },
+            {
+              "index": 40,
+              "address": "0x10211308",
+              "bytes_hex": "29000000ac301a10",
+              "id": 41,
+              "string_address": "0x101a30ac",
+              "name": "ACT_BARNACLE_PULL"
+            },
+            {
+              "index": 41,
+              "address": "0x10211310",
+              "bytes_hex": "2a000000c0301a10",
+              "id": 42,
+              "string_address": "0x101a30c0",
+              "name": "ACT_BARNACLE_CHOMP"
+            },
+            {
+              "index": 42,
+              "address": "0x10211318",
+              "bytes_hex": "2b000000d4301a10",
+              "id": 43,
+              "string_address": "0x101a30d4",
+              "name": "ACT_BARNACLE_CHEW"
+            },
+            {
+              "index": 43,
+              "address": "0x10211320",
+              "bytes_hex": "2c000000e8301a10",
+              "id": 44,
+              "string_address": "0x101a30e8",
+              "name": "ACT_SLEEP"
+            },
+            {
+              "index": 44,
+              "address": "0x10211328",
+              "bytes_hex": "2d000000f4301a10",
+              "id": 45,
+              "string_address": "0x101a30f4",
+              "name": "ACT_INSPECT_FLOOR"
+            },
+            {
+              "index": 45,
+              "address": "0x10211330",
+              "bytes_hex": "2e00000008311a10",
+              "id": 46,
+              "string_address": "0x101a3108",
+              "name": "ACT_INSPECT_WALL"
+            },
+            {
+              "index": 46,
+              "address": "0x10211338",
+              "bytes_hex": "2f0000001c311a10",
+              "id": 47,
+              "string_address": "0x101a311c",
+              "name": "ACT_IDLE_ANGRY"
+            },
+            {
+              "index": 47,
+              "address": "0x10211340",
+              "bytes_hex": "300000002c311a10",
+              "id": 48,
+              "string_address": "0x101a312c",
+              "name": "ACT_WALK_HURT"
+            },
+            {
+              "index": 48,
+              "address": "0x10211348",
+              "bytes_hex": "310000003c311a10",
+              "id": 49,
+              "string_address": "0x101a313c",
+              "name": "ACT_RUN_HURT"
+            },
+            {
+              "index": 49,
+              "address": "0x10211350",
+              "bytes_hex": "320000004c311a10",
+              "id": 50,
+              "string_address": "0x101a314c",
+              "name": "ACT_HOVER"
+            },
+            {
+              "index": 50,
+              "address": "0x10211358",
+              "bytes_hex": "3300000058311a10",
+              "id": 51,
+              "string_address": "0x101a3158",
+              "name": "ACT_GLIDE"
+            },
+            {
+              "index": 51,
+              "address": "0x10211360",
+              "bytes_hex": "3400000064311a10",
+              "id": 52,
+              "string_address": "0x101a3164",
+              "name": "ACT_FLY_LEFT"
+            },
+            {
+              "index": 52,
+              "address": "0x10211368",
+              "bytes_hex": "3500000074311a10",
+              "id": 53,
+              "string_address": "0x101a3174",
+              "name": "ACT_FLY_RIGHT"
+            },
+            {
+              "index": 53,
+              "address": "0x10211370",
+              "bytes_hex": "3600000084311a10",
+              "id": 54,
+              "string_address": "0x101a3184",
+              "name": "ACT_DETECT_SCENT"
+            },
+            {
+              "index": 54,
+              "address": "0x10211378",
+              "bytes_hex": "3700000098311a10",
+              "id": 55,
+              "string_address": "0x101a3198",
+              "name": "ACT_SNIFF"
+            },
+            {
+              "index": 55,
+              "address": "0x10211380",
+              "bytes_hex": "38000000a4311a10",
+              "id": 56,
+              "string_address": "0x101a31a4",
+              "name": "ACT_BITE"
+            },
+            {
+              "index": 56,
+              "address": "0x10211388",
+              "bytes_hex": "39000000b0311a10",
+              "id": 57,
+              "string_address": "0x101a31b0",
+              "name": "ACT_THREAT_DISPLAY"
+            },
+            {
+              "index": 57,
+              "address": "0x10211390",
+              "bytes_hex": "3a000000c4311a10",
+              "id": 58,
+              "string_address": "0x101a31c4",
+              "name": "ACT_FEAR_DISPLAY"
+            },
+            {
+              "index": 58,
+              "address": "0x10211398",
+              "bytes_hex": "3b000000d8311a10",
+              "id": 59,
+              "string_address": "0x101a31d8",
+              "name": "ACT_EXCITED"
+            },
+            {
+              "index": 59,
+              "address": "0x102113a0",
+              "bytes_hex": "3c000000e4311a10",
+              "id": 60,
+              "string_address": "0x101a31e4",
+              "name": "ACT_SPECIAL_ATTACK1"
+            },
+            {
+              "index": 60,
+              "address": "0x102113a8",
+              "bytes_hex": "3d000000f8311a10",
+              "id": 61,
+              "string_address": "0x101a31f8",
+              "name": "ACT_SPECIAL_ATTACK2"
+            },
+            {
+              "index": 61,
+              "address": "0x102113b0",
+              "bytes_hex": "3e0000000c321a10",
+              "id": 62,
+              "string_address": "0x101a320c",
+              "name": "ACT_COMBAT_IDLE"
+            },
+            {
+              "index": 62,
+              "address": "0x102113b8",
+              "bytes_hex": "3f0000001c321a10",
+              "id": 63,
+              "string_address": "0x101a321c",
+              "name": "ACT_WALK_SCARED"
+            },
+            {
+              "index": 63,
+              "address": "0x102113c0",
+              "bytes_hex": "400000002c321a10",
+              "id": 64,
+              "string_address": "0x101a322c",
+              "name": "ACT_RUN_SCARED"
+            },
+            {
+              "index": 64,
+              "address": "0x102113c8",
+              "bytes_hex": "410000003c321a10",
+              "id": 65,
+              "string_address": "0x101a323c",
+              "name": "ACT_VICTORY_DANCE"
+            },
+            {
+              "index": 65,
+              "address": "0x102113d0",
+              "bytes_hex": "4200000050321a10",
+              "id": 66,
+              "string_address": "0x101a3250",
+              "name": "ACT_DIE_HEADSHOT"
+            },
+            {
+              "index": 66,
+              "address": "0x102113d8",
+              "bytes_hex": "4300000064321a10",
+              "id": 67,
+              "string_address": "0x101a3264",
+              "name": "ACT_DIE_CHESTSHOT"
+            },
+            {
+              "index": 67,
+              "address": "0x102113e0",
+              "bytes_hex": "4400000078321a10",
+              "id": 68,
+              "string_address": "0x101a3278",
+              "name": "ACT_DIE_GUTSHOT"
+            },
+            {
+              "index": 68,
+              "address": "0x102113e8",
+              "bytes_hex": "4500000088321a10",
+              "id": 69,
+              "string_address": "0x101a3288",
+              "name": "ACT_DIE_BACKSHOT"
+            },
+            {
+              "index": 69,
+              "address": "0x102113f0",
+              "bytes_hex": "460000009c321a10",
+              "id": 70,
+              "string_address": "0x101a329c",
+              "name": "ACT_FLINCH_HEAD"
+            },
+            {
+              "index": 70,
+              "address": "0x102113f8",
+              "bytes_hex": "47000000ac321a10",
+              "id": 71,
+              "string_address": "0x101a32ac",
+              "name": "ACT_FLINCH_CHEST"
+            },
+            {
+              "index": 71,
+              "address": "0x10211400",
+              "bytes_hex": "48000000c0321a10",
+              "id": 72,
+              "string_address": "0x101a32c0",
+              "name": "ACT_FLINCH_STOMACH"
+            },
+            {
+              "index": 72,
+              "address": "0x10211408",
+              "bytes_hex": "49000000d4321a10",
+              "id": 73,
+              "string_address": "0x101a32d4",
+              "name": "ACT_FLINCH_LEFTARM"
+            },
+            {
+              "index": 73,
+              "address": "0x10211410",
+              "bytes_hex": "4a000000e8321a10",
+              "id": 74,
+              "string_address": "0x101a32e8",
+              "name": "ACT_FLINCH_RIGHTARM"
+            },
+            {
+              "index": 74,
+              "address": "0x10211418",
+              "bytes_hex": "4b000000fc321a10",
+              "id": 75,
+              "string_address": "0x101a32fc",
+              "name": "ACT_FLINCH_LEFTLEG"
+            },
+            {
+              "index": 75,
+              "address": "0x10211420",
+              "bytes_hex": "4c00000010331a10",
+              "id": 76,
+              "string_address": "0x101a3310",
+              "name": "ACT_FLINCH_RIGHTLEG"
+            },
+            {
+              "index": 76,
+              "address": "0x10211428",
+              "bytes_hex": "0000000000000000",
+              "id": 0,
+              "string_address": "0x0",
+              "name": null
+            }
+          ],
+          "captures": {
+            "10013260": {
+              "c_path": "decompiled/server/partial-pass/functions/0x10013260.c",
+              "c_sha256": "9424fd41df28a4601bb08d956c6540f0ab28f2eb8dc1ecf39c936f22d5ca3bbd",
+              "ranges": [
+                {
+                  "start": "0x10013260",
+                  "end_exclusive": "0x10013272",
+                  "path": "analysis/local/pass42-diagnostics-root/10013260-0.asm",
+                  "rows": 4,
+                  "sha256": "ad03dd1b34e9fc9358eb9d0f43e45ab8c5ab5c36f44b83d0947436ae3a2ec49f"
+                }
+              ]
+            },
+            "100c1700": {
+              "c_path": "decompiled/server/partial-pass/functions/0x100c1700.c",
+              "c_sha256": "7868781ccf9866522f35cafa96fc54d393851133041c6391fd311dcc44494f02",
+              "ranges": [
+                {
+                  "start": "0x100c1700",
+                  "end_exclusive": "0x100c19a0",
+                  "path": "analysis/local/pass42-diagnostics-root/100c1700-0.asm",
+                  "rows": 188,
+                  "sha256": "221f14c2c44aacc1f9840ebece97f74804ce61eb6d194a6546abd7616e3652ec"
+                }
+              ]
+            },
+            "100145a0": {
+              "c_path": "decompiled/server/partial-pass/functions/0x100145a0.c",
+              "c_sha256": "3eb5b350f114bfb9466649df1f593697958a053ca2a5a98e092427f1c69bb996",
+              "ranges": [
+                {
+                  "start": "0x100145a0",
+                  "end_exclusive": "0x100145a3",
+                  "path": "analysis/local/pass42-diagnostics-root/100145a0-0.asm",
+                  "rows": 1,
+                  "sha256": "b6cbececf1b07e74f37d57710c68c31f0b92cb08d51093252b321b07542e177b"
+                }
+              ]
+            },
+            "100132c0": {
+              "c_path": "decompiled/server/partial-pass/functions/0x100132c0.c",
+              "c_sha256": "88a7dfc210a0f808e2fbb3ae9616e16520cb2a21c42c86c09de26bed888c3739",
+              "ranges": [
+                {
+                  "start": "0x100132c0",
+                  "end_exclusive": "0x100132c3",
+                  "path": "analysis/local/pass42-diagnostics-root/100132c0-0.asm",
+                  "rows": 1,
+                  "sha256": "b6cbececf1b07e74f37d57710c68c31f0b92cb08d51093252b321b07542e177b"
+                }
+              ]
+            },
+            "100128f0": {
+              "c_path": "decompiled/server/partial-pass/functions/0x100128f0.c",
+              "c_sha256": "63c5d75666dae44738f0426cb327c1ed323695e4b0f65b0e1b06635cd0ded301",
+              "ranges": [
+                {
+                  "start": "0x100128f0",
+                  "end_exclusive": "0x100128f3",
+                  "path": "analysis/local/pass42-diagnostics-root/100128f0-0.asm",
+                  "rows": 1,
+                  "sha256": "b6cbececf1b07e74f37d57710c68c31f0b92cb08d51093252b321b07542e177b"
+                }
+              ]
+            },
+            "10013540": {
+              "c_path": "decompiled/server/partial-pass/functions/0x10013540.c",
+              "c_sha256": "f9222169bb474122b67daa3add6e66d60650d72797c26f515e920d98bc4e5e39",
+              "ranges": [
+                {
+                  "start": "0x10013540",
+                  "end_exclusive": "0x10013543",
+                  "path": "analysis/local/pass42-diagnostics-root/10013540-0.asm",
+                  "rows": 1,
+                  "sha256": "b6cbececf1b07e74f37d57710c68c31f0b92cb08d51093252b321b07542e177b"
+                }
+              ]
+            },
+            "10014050": {
+              "c_path": "decompiled/server/partial-pass/functions/0x10014050.c",
+              "c_sha256": "dd819e3390124ee3a203bc86e0817c322d0740302c8af11906d976bab833f885",
+              "ranges": [
+                {
+                  "start": "0x10014050",
+                  "end_exclusive": "0x10014053",
+                  "path": "analysis/local/pass42-diagnostics-root/10014050-0.asm",
+                  "rows": 1,
+                  "sha256": "b6cbececf1b07e74f37d57710c68c31f0b92cb08d51093252b321b07542e177b"
+                }
+              ]
+            },
+            "10012900": {
+              "c_path": "decompiled/server/partial-pass/functions/0x10012900.c",
+              "c_sha256": "0639d2f8accf7dec6d5516df018b5299f1f4152f9ed5a507b9a5e716d7183101",
+              "ranges": [
+                {
+                  "start": "0x10012900",
+                  "end_exclusive": "0x10012903",
+                  "path": "analysis/local/pass42-diagnostics-root/10012900-0.asm",
+                  "rows": 1,
+                  "sha256": "e598d0c3ba86d917b177d7adde0556aa99bc355543c57aee0a3e50b684dd7e99"
+                }
+              ]
+            },
+            "1000afe0": {
+              "c_path": "decompiled/server/partial-pass/functions/0x1000afe0.c",
+              "c_sha256": "a27ef23ef92f7e75588355dff5f6fc952f44b8c1daa32d4d99d81a7ff4e810ee",
+              "ranges": [
+                {
+                  "start": "0x1000afe0",
+                  "end_exclusive": "0x1000affe",
+                  "path": "analysis/local/pass42-diagnostics-root/1000afe0-0.asm",
+                  "rows": 11,
+                  "sha256": "d32d960a73989eaf4f02011f8666ae4630bf915775c41e1372a32cd3add92486"
+                }
+              ]
+            },
+            "1000df10": {
+              "c_path": "decompiled/server/partial-pass/functions/0x1000df10.c",
+              "c_sha256": "febdb84f940dc7f846dc941ca147ad5c5515d1c1f6d523e4d0c4f523af4254d6",
+              "ranges": [
+                {
+                  "start": "0x1000df10",
+                  "end_exclusive": "0x1000df13",
+                  "path": "analysis/local/pass42-diagnostics-root/1000df10-0.asm",
+                  "rows": 2,
+                  "sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e"
+                }
+              ]
+            },
+            "10017780": {
+              "c_path": "decompiled/server/partial-pass/functions/0x10017780.c",
+              "c_sha256": "53dc0658096d3c94a5bfff7383a67baade6b23a55a37bd0bd8f75d6576637d6e",
+              "ranges": [
+                {
+                  "start": "0x10017780",
+                  "end_exclusive": "0x1001778c",
+                  "path": "analysis/local/pass42-diagnostics-root/10017780-0.asm",
+                  "rows": 5,
+                  "sha256": "6ede1972b3d72232baa0fa671ec6d9bb11eb696d4333dead65c6ed5f242d272d"
+                }
+              ]
+            },
+            "10017790": {
+              "c_path": "decompiled/server/partial-pass/functions/0x10017790.c",
+              "c_sha256": "4dcab867b18249debc88b7e8bd5619c8dd5292be05d1f645be99c33723c09e31",
+              "ranges": [
+                {
+                  "start": "0x10017790",
+                  "end_exclusive": "0x100177a0",
+                  "path": "analysis/local/pass42-diagnostics-root/10017790-0.asm",
+                  "rows": 7,
+                  "sha256": "8dcf5ada03cdb586ce6142149eaa1f9103b43a83eab2ae937714e6c2414c0277"
+                }
+              ]
+            },
+            "100177a0": {
+              "c_path": "decompiled/server/partial-pass/functions/0x100177a0.c",
+              "c_sha256": "0d6e0e29145c88b5915644d8085d0cf51066e1da44e145ea494d434596e19abe",
+              "ranges": [
+                {
+                  "start": "0x100177a0",
+                  "end_exclusive": "0x100177b0",
+                  "path": "analysis/local/pass42-diagnostics-root/100177a0-0.asm",
+                  "rows": 7,
+                  "sha256": "5279286b145b860394013396f903703d204550b565c28ac952f2b032aa427084"
+                }
+              ]
+            },
+            "10017ba0": {
+              "c_path": "decompiled/server/partial-pass/functions/0x10017ba0.c",
+              "c_sha256": "9c6cc0af56b443513d6e16352e0f757d3a4ab57fb0486d81c2ce182827acfe0c",
+              "ranges": [
+                {
+                  "start": "0x10017ba0",
+                  "end_exclusive": "0x10017bb1",
+                  "path": "analysis/local/pass42-diagnostics-root/10017ba0-0.asm",
+                  "rows": 8,
+                  "sha256": "25fd2143abd24e7f244f564284cc71523e906ec8ee9dc5103330b67d07048fba"
+                }
+              ]
+            },
+            "10013510": {
+              "c_path": "decompiled/server/partial-pass/functions/0x10013510.c",
+              "c_sha256": "da18b0e1fe850ac27d7503fb7b579c99bc284c74d349eb6fe40a17861c7142fc",
+              "ranges": [
+                {
+                  "start": "0x10013510",
+                  "end_exclusive": "0x10013516",
+                  "path": "analysis/local/pass42-diagnostics-root/10013510-0.asm",
+                  "rows": 2,
+                  "sha256": "2db31f4e09597946e56e859813bfdad7046d457c32332c3a882654d1e3ffdf67"
+                }
+              ]
+            },
+            "10013590": {
+              "c_path": "decompiled/server/partial-pass/functions/0x10013590.c",
+              "c_sha256": "be4631a78623c93818deb6e487f1dd1ba1f52faaf564297ebf1753ae5f4b4826",
+              "ranges": [
+                {
+                  "start": "0x10013590",
+                  "end_exclusive": "0x1001359c",
+                  "path": "analysis/local/pass42-diagnostics-root/10013590-0.asm",
+                  "rows": 4,
+                  "sha256": "920f38ad44c845b67232b66d6fa95eba208dde3fa320ac16d5d4463cca848359"
+                }
+              ]
+            },
+            "100b4aa0": {
+              "c_path": "decompiled/server/partial-pass/functions/0x100b4aa0.c",
+              "c_sha256": "e2bf7a43a37bf66561f8a88da81d14cf0b31098d5914c5c082328ae55d78381a",
+              "ranges": [
+                {
+                  "start": "0x100b4aa0",
+                  "end_exclusive": "0x100b4ac2",
+                  "path": "analysis/local/pass42-diagnostics-root/100b4aa0-0.asm",
+                  "rows": 14,
+                  "sha256": "00dcba5c35371689824d0501163044c51b9696901a81b165141b5141d0a418bf"
+                }
+              ]
+            }
+          }
+        },
+        "open_findings": [],
+        "resolved_findings": [],
+        "package_hashes": {
+          "capture.py": "2465f3c3eaebede35a11194b829ff0f26c73585012239a98c1c02ebf0b2c5509",
+          "verify.py": "7d070d331aed108b9f91206a19f2bc0b13eb5189adbbc22a84548c4385f1e2cc",
+          "write_notes.py": "b7c13895a3d9c1500636ff049f45fffaee0a2c2d0cccfbccad550f8ed6944669",
+          "contract.md": "8b7238dcd3a649bd584b8fde23f8d0a2ec31785a051b9e88cc5a29d2bc0b0079",
+          "notes.json": "720594f9e1f6b6827880315e4934fd385269e591f9bfb0285b8b3f43e34fae25",
+          "evidence.json": "26d309979b283ac37239942f1e93f9f7508e15143db1f7428a9235cd83c98cd1"
+        },
+        "limits": [
+          "Static eight local contracts only; not compilable original sources or runtime equivalence.",
+          "Sampled Generic/Player vtables and raw data refs are not exhaustive ownership/reachability.",
+          "Engine callbacks, dynamic overrides and runtime console behavior remain separate."
+        ]
+      },
+      "final_hashes": {
+        "capture.py": "2465f3c3eaebede35a11194b829ff0f26c73585012239a98c1c02ebf0b2c5509",
+        "verify.py": "7d070d331aed108b9f91206a19f2bc0b13eb5189adbbc22a84548c4385f1e2cc",
+        "contract.md": "8b7238dcd3a649bd584b8fde23f8d0a2ec31785a051b9e88cc5a29d2bc0b0079",
+        "notes.json": "720594f9e1f6b6827880315e4934fd385269e591f9bfb0285b8b3f43e34fae25",
+        "evidence.json": "26d309979b283ac37239942f1e93f9f7508e15143db1f7428a9235cd83c98cd1",
+        "write_notes.py": "b7c13895a3d9c1500636ff049f45fffaee0a2c2d0cccfbccad550f8ed6944669"
+      }
+    }
+  ],
+  "verification_report_sha256": "3e735186817b8827ae78c48595fe8a90245ee2c075df0c74f6875a833bb94f05",
+  "navigation_cleanup": "27 newly reviewed contracts removed from pending; all2341 previous REVIEW bodies preserved. Central workboard/routes/line navigation updated. Historical hash-pinned contracts unchanged. Saved corpus counts are not whole-game completeness.",
+  "note_sync": {
+    "updated_ids": [
+      "server:0x100128f0",
+      "server:0x10012900",
+      "server:0x10013260",
+      "server:0x100132c0",
+      "server:0x10013540",
+      "server:0x10014050",
+      "server:0x100145a0",
+      "server:0x10074130",
+      "server:0x100741a0",
+      "server:0x10074210",
+      "server:0x10074280",
+      "server:0x100750b0",
+      "server:0x100750f0",
+      "server:0x10075130",
+      "server:0x10075170",
+      "server:0x100751b0",
+      "server:0x10075210",
+      "server:0x10075270",
+      "server:0x100752d0",
+      "server:0x10075530",
+      "server:0x10075660",
+      "server:0x10075790",
+      "server:0x100758c0",
+      "server:0x100759f0",
+      "server:0x10075a20",
+      "server:0x100bc3f0",
+      "server:0x100c1700"
+    ],
+    "changed_files": []
+  },
+  "historical_documents_unchanged": {
+    "pass42-statue-lifecycle-doc-cleanup.json": {
+      "status": "PASS",
+      "method": "Old hash-pinned contracts and sibling notes preserved byte-for-byte; new statue lifecycle contract links state creation, serialization and completion UI dispatch. Historical support classification is explicitly superseded only for exact18 new primaries. No central or old documentation edits.",
+      "changed_old_documents": [],
+      "before": {
+        "analysis/server-targets/contract.md": "51d515d6c3bcd33225f8878b7c59a0cf74bc6cf004c02c81a56dfba88914226f",
+        "analysis/server-serializer/contract.md": "8b0321ff139e9ed5c4dcf5b8d2a39ea981efd4031dd3101a32b3640a47b25f81",
+        "analysis/server-handles/contract.md": "0f32d49080f3fbf3bfafb6903b824aa43f3d35df3743d9cc268a3d9eab2d58a7",
+        "analysis/server-statue-use/contract.md": "b7357a9bd07d7afc7cd4445b44dd2b154f275cce9c85f2c29c8b25f8d8384bc3",
+        "analysis/server-statue-directions/contract.md": "d2aa4917598ee54db32e18d913c680ac2a773a7e08f294bf606368f522cc3b7d",
+        "analysis/server-toggle-persistence/contract.md": "431d0f578a589301715224f747655e0543434ef2785b87d2a39c752740fdc4bd",
+        "analysis/server-animation-state/contract.md": "e512187603075bfb393545c6f58a13c4d93ace9d9de02c870f44d557cff03250",
+        "external/hlsdk-portable/engine/progdefs.h": "0bd81e4cdea857c5dbeba32590613621916d87413d1acc4aab0a2e78f5af7cf8",
+        "external/hlsdk-portable/engine/studio.h": "0be814cb0c55b58c8aace47dfa7bcdd4c3175c404cc235e953165ec56434ee18",
+        "analysis/server-targets/notes.json": "29dca479547b63890ba8445d2f4d20431f2c02250d62d9a959302583447b4ff6",
+        "analysis/server-serializer/notes.json": "42e9d3b27f7465c16f18973b15dbf5f30ff8e3d27df79884f3cfd9ca4af176a9",
+        "analysis/server-handles/notes.json": "0f2bde9bb40efc63103f3f24c6fca19ab148829fb29a6c2de32cea6e1d045169",
+        "analysis/server-statue-use/notes.json": "00ee90222d7e7c913b6b3e16dda288b7b33c172cb3a56fca919c79e472e0cdf8",
+        "analysis/server-statue-directions/notes.json": "b4bb0b38187c2180d7c197cbd920c1b7babbd321949f9596e659af42ee16c5cd",
+        "analysis/server-toggle-persistence/notes.json": "d939a9facfb3c71c4cab78241131247dbef6639bac998dffb078c6fa822b8d08",
+        "analysis/server-animation-state/notes.json": "49c72d48ff356e099d9ac9be8373134fd649ab9ed2424dcb6dcb491dd22f8ab1"
+      },
+      "after": {
+        "analysis/server-targets/contract.md": "51d515d6c3bcd33225f8878b7c59a0cf74bc6cf004c02c81a56dfba88914226f",
+        "analysis/server-serializer/contract.md": "8b0321ff139e9ed5c4dcf5b8d2a39ea981efd4031dd3101a32b3640a47b25f81",
+        "analysis/server-handles/contract.md": "0f32d49080f3fbf3bfafb6903b824aa43f3d35df3743d9cc268a3d9eab2d58a7",
+        "analysis/server-statue-use/contract.md": "b7357a9bd07d7afc7cd4445b44dd2b154f275cce9c85f2c29c8b25f8d8384bc3",
+        "analysis/server-statue-directions/contract.md": "d2aa4917598ee54db32e18d913c680ac2a773a7e08f294bf606368f522cc3b7d",
+        "analysis/server-toggle-persistence/contract.md": "431d0f578a589301715224f747655e0543434ef2785b87d2a39c752740fdc4bd",
+        "analysis/server-animation-state/contract.md": "e512187603075bfb393545c6f58a13c4d93ace9d9de02c870f44d557cff03250",
+        "external/hlsdk-portable/engine/progdefs.h": "0bd81e4cdea857c5dbeba32590613621916d87413d1acc4aab0a2e78f5af7cf8",
+        "external/hlsdk-portable/engine/studio.h": "0be814cb0c55b58c8aace47dfa7bcdd4c3175c404cc235e953165ec56434ee18",
+        "analysis/server-targets/notes.json": "29dca479547b63890ba8445d2f4d20431f2c02250d62d9a959302583447b4ff6",
+        "analysis/server-serializer/notes.json": "42e9d3b27f7465c16f18973b15dbf5f30ff8e3d27df79884f3cfd9ca4af176a9",
+        "analysis/server-handles/notes.json": "0f2bde9bb40efc63103f3f24c6fca19ab148829fb29a6c2de32cea6e1d045169",
+        "analysis/server-statue-use/notes.json": "00ee90222d7e7c913b6b3e16dda288b7b33c172cb3a56fca919c79e472e0cdf8",
+        "analysis/server-statue-directions/notes.json": "b4bb0b38187c2180d7c197cbd920c1b7babbd321949f9596e659af42ee16c5cd",
+        "analysis/server-toggle-persistence/notes.json": "d939a9facfb3c71c4cab78241131247dbef6639bac998dffb078c6fa822b8d08",
+        "analysis/server-animation-state/notes.json": "49c72d48ff356e099d9ac9be8373134fd649ab9ed2424dcb6dcb491dd22f8ab1"
+      },
+      "new_document": "analysis/server-statue-lifecycle/contract.md",
+      "primary_count": 18
+    },
+    "pass42-ground-probe-doc-cleanup.json": {
+      "status": "PASS",
+      "method": "Historical pinned contracts/notes preserved byte-for-byte across actual replay; navigation delegated to central integration. No old primary bodies or notes edited.",
+      "before": {
+        "analysis/server-monster-nearest-route/contract.md": "8f12bb721698c6a286abc03afb92289e37c87b089f2479a8a5d75cc7ba2b9f82",
+        "analysis/server-monster-nearest-route/notes.json": "d0bf077b8c47faf8ed4735cd4b8e6dfc76a997b76f601c4bfc49af07498cf5e1",
+        "analysis/server-monster-scheduler/contract.md": "ea24f57e62bf6bdafdc4d90fb75be6ca1b79696774e475bbc4ac989582c325fb",
+        "analysis/server-monster-scheduler/notes.json": "f529deb631d290ff079fba5982d0816f339f81ab1ac5bf301c8c02c4c576e9a2"
+      },
+      "after": {
+        "analysis/server-monster-nearest-route/contract.md": "8f12bb721698c6a286abc03afb92289e37c87b089f2479a8a5d75cc7ba2b9f82",
+        "analysis/server-monster-nearest-route/notes.json": "d0bf077b8c47faf8ed4735cd4b8e6dfc76a997b76f601c4bfc49af07498cf5e1",
+        "analysis/server-monster-scheduler/contract.md": "ea24f57e62bf6bdafdc4d90fb75be6ca1b79696774e475bbc4ac989582c325fb",
+        "analysis/server-monster-scheduler/notes.json": "f529deb631d290ff079fba5982d0816f339f81ab1ac5bf301c8c02c4c576e9a2"
+      }
+    },
+    "pass42-diagnostics-hooks-doc-cleanup.json": {
+      "status": "PASS",
+      "policy": "Historical hash-pinned contracts and notes unchanged; new package links existing contracts. Central navigation is owned by parent.",
+      "before": {
+        "analysis/server-monster-decisions/contract.md": "f2820ab9f7992cad89fb4a52f8690abf85cd56ef5bcded842e5a0c72ba0c70a9",
+        "analysis/server-monster-decisions/notes.json": "ebd2cabc962bdd723ffc22b29032695c0628e9eacacc9a0db00f3f38eed359b8",
+        "analysis/server-monster-shared-hooks/contract.md": "d2d0169bf602b135358525b2f4f32fa27c79a010261c333356d029e8062a02ed",
+        "analysis/server-monster-shared-hooks/notes.json": "7d0b226d84d7aa0ee482351f20cbb7eae9ab90af7967a0a91719a54ce0e717d6",
+        "analysis/server-generic-monster-lifecycle/contract.md": "d248e179038ae66f36dec8d7d140f128a1f5a1ad7bced7b030411eb23f28d41c",
+        "analysis/server-generic-monster-lifecycle/notes.json": "551ecca51ed67b6e28897e8aec26cab3fe9489a5713dfd912bf75b8db4a71c8c",
+        "analysis/server-squad-coordination/contract.md": "73afbbd6d3c9ddb8330aede8411745e827f75a7895b5297e3359617850360454",
+        "analysis/server-squad-coordination/notes.json": "662a5d8bff4c666713c5f960de96d8b45106414a6779b41e38043dfe196c0c14",
+        "analysis/server-squad-lifecycle/contract.md": "a8199e0dd3c0b01a72df40dfceb463eae876b0e690231313be167e5a05c9b659",
+        "analysis/server-squad-lifecycle/notes.json": "b6527667568f7c2eade4e4dae8ce153e1de42ff257380d50e5f7aa9cb48858c8"
+      },
+      "after": {
+        "analysis/server-monster-decisions/contract.md": "f2820ab9f7992cad89fb4a52f8690abf85cd56ef5bcded842e5a0c72ba0c70a9",
+        "analysis/server-monster-decisions/notes.json": "ebd2cabc962bdd723ffc22b29032695c0628e9eacacc9a0db00f3f38eed359b8",
+        "analysis/server-monster-shared-hooks/contract.md": "d2d0169bf602b135358525b2f4f32fa27c79a010261c333356d029e8062a02ed",
+        "analysis/server-monster-shared-hooks/notes.json": "7d0b226d84d7aa0ee482351f20cbb7eae9ab90af7967a0a91719a54ce0e717d6",
+        "analysis/server-generic-monster-lifecycle/contract.md": "d248e179038ae66f36dec8d7d140f128a1f5a1ad7bced7b030411eb23f28d41c",
+        "analysis/server-generic-monster-lifecycle/notes.json": "551ecca51ed67b6e28897e8aec26cab3fe9489a5713dfd912bf75b8db4a71c8c",
+        "analysis/server-squad-coordination/contract.md": "73afbbd6d3c9ddb8330aede8411745e827f75a7895b5297e3359617850360454",
+        "analysis/server-squad-coordination/notes.json": "662a5d8bff4c666713c5f960de96d8b45106414a6779b41e38043dfe196c0c14",
+        "analysis/server-squad-lifecycle/contract.md": "a8199e0dd3c0b01a72df40dfceb463eae876b0e690231313be167e5a05c9b659",
+        "analysis/server-squad-lifecycle/notes.json": "b6527667568f7c2eade4e4dae8ce153e1de42ff257380d50e5f7aa9cb48858c8"
+      },
+      "byte_identical": true
+    }
+  },
+  "package_reproducibility": {
+    "pass42-statue-lifecycle-idempotence.json": {
+      "status": "PASS",
+      "files": 64,
+      "changed": [],
+      "before": {
+        "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+        "1000dba0-0.asm": "6ffa801e62019328f81ebfdfd8b337485f2e15445076487556e9e71c9d0f5a9f",
+        "1000e8b0-0.asm": "faf488b3b9d0df463430c18bc8cf02a2e664536ebaf91ac06e5e1e991b76c952",
+        "1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+        "1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+        "1000ea60-0.asm": "14e15a8e56fb189d10fbf096f338a28b60c6c5fe21d1be75e4b079da5f818af4",
+        "1000eaa0-0.asm": "767ff65660ed91958a27b40e9b9b5e2dbc87473828934871da3da776159e10ec",
+        "1000f250-0.asm": "2f373fe2c220ad7f3f366aedc19a508c4089370155cda3c50339cba4c225ff09",
+        "1000f290-0.asm": "0420029746cb787f2cd281b3477995cf68b8eff9765e075405d1b7386b8a9f1f",
+        "1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+        "100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+        "10073e50-0.asm": "aab7a518a7f589016b3c27e7dc8e4ac47407f0034c51650d7ae21f7968bf4c0a",
+        "10073eb0-0.asm": "54e6a8d9396d4034d5038144037c92de094c2a41eb96b2fba6f0f02c67f1131c",
+        "10073f10-0.asm": "db14d59e41f473c2a13dd801301f58f990c1f30317e5650ef3f5df44b5033d68",
+        "10073f70-0.asm": "e921dcaeaf9e26c7230e439617900579f81a293531dae893ceb7f71bf6ca35f5",
+        "10073fd0-0.asm": "059efec762fa1ed2d51e461b586e9213828d9b20a0c5cb1ce2e13c85f54fd267",
+        "10074130-0.asm": "2914c11ec42e747d890c363ecf7318d504757147a11a3b52f1dafe5a737f8c45",
+        "100741a0-0.asm": "bfaf0c6d494ac4a18bde8f3f25a7bdc26a244238fba9f00f69f5647d8627f284",
+        "10074210-0.asm": "33fcdcb95ca03ed7b109cbbe77a9c7f2c297f6ca4129a394cde999314ad86a6b",
+        "10074280-0.asm": "b21f588d5413937c598115161487d92eeac75e531470eee79150403834e63d74",
+        "10074ff0-0.asm": "3b26943638f3bf2231b9d98472b1131e204102d82d1c8201afc388ee40c0bdc8",
+        "10075000-0.asm": "f63ea30f0ef34da0d51762a1167acb04cb980dd9bd327f50dd0f174294b83848",
+        "10075010-0.asm": "99e788429a62e1b2115ff2a123467ec40b413cdd55ab3ec10b1e7cd28cb7156e",
+        "10075020-0.asm": "183702e399e1ebceed572bffeaf11be291e87ee68bb87b9106266a2939ceb916",
+        "10075030-0.asm": "22814c96e05335e6518b4981020b2239846ef27fa4448f967ddd224ce771c6f5",
+        "10075050-0.asm": "c380bafcb9c0912301a07043813cc317f1463d41ae04b09644939d084214d879",
+        "10075070-0.asm": "c610d631dee79f47442985d81bcea06cb64124c69bc9f4fd2bb787db55f5a20c",
+        "10075090-0.asm": "b09e99896001691c31407bb907e28e4e47308f79c0fa2ac185526df22183b629",
+        "100750b0-0.asm": "1b7d48f89ccb71bde1c2a6d1901d315f9a25a64b02df60fdd03c7b5c709f9294",
+        "100750f0-0.asm": "4f8cd50498f41888d2ae933a69354d9e216f49214f8941c170f79a008517cd2b",
+        "10075130-0.asm": "e5a0209d4e1ec6ff2068aaae2cd8f6b067f53f8035d1843ba059f9db92dc161e",
+        "10075170-0.asm": "0e1594518f6163ecadf40a4e7e19f1ab9acb4aaf063a370d73dcde6bfb0f7762",
+        "100751b0-0.asm": "01fde97321d76d6d110a10823764103678fe7c0dd76fee5db2345ed0d52f9c16",
+        "10075210-0.asm": "22c123674aa2e7d2901e4b6eddb674461b9e86d7ca0da5ab27856c947bdaaa6c",
+        "10075270-0.asm": "542b6811813608576989724d51007ea69c548928a5c31cbaf27ded140c5e90aa",
+        "100752d0-0.asm": "984d95f692b07d5a2f46056615c7b181cc3ace8eeb818640000333ac62fbeeb1",
+        "10075330-0.asm": "1e344814712a9eb95edcee984922cb586aeed701f134434b25b967df8ece7ca8",
+        "100753b0-0.asm": "de5b9e40bc28816e46c35b2f636904d807b61ebd0cbed6af3ae6e02dc738f2b9",
+        "10075430-0.asm": "c8d324462cbfe6e99d15266c7662c7759b60856593f58f4a2507e7ab983af1a4",
+        "100754b0-0.asm": "0292381d3d95a6dd88108d7900472b632fa4a7f3ad7a251f00ee0d77a2d341ca",
+        "10075530-0.asm": "527df519b6af92844ff14e1fcdeea3945d43d0356e8925d9c16cdb9c35e3f12c",
+        "10075660-0.asm": "de2e42dda8d1fe913822e88fed84520f66bfcd0d40e18f664494763656b35599",
+        "10075790-0.asm": "58d068aef58824b05970216464e754fb646dc61870da5cbbbfea76dabe3d3326",
+        "100758c0-0.asm": "82cdcf1e499fdf3e3b2804dd1c068ecd9122143e7f00e3b242a6612d88c589b9",
+        "100759f0-0.asm": "e1b592ec78b3de1356a8931e59a1c88b1d1e96053ed38f2bfd47850a85647864",
+        "10075a20-0.asm": "be41633e90f67940521ab89a484832732c5cfac5bf85e44c987ba85e716bb365",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+        "10101ff0-0.asm": "4bfaf5faac2a7ba8c75426c29e92c45d145883601a8550ba8185f3f518d99c5b",
+        "10116420-0.asm": "9e189b7ccf753c91f05c2882f3198dd564a9556c1655e0abe39bab3331e77865",
+        "10116990-0.asm": "25c9ea9668039e42da502bd0bc1baaf4931578c90949a7419d5d9e38dc428ce8",
+        "10116a30-0.asm": "0bd7089e7a3faad93ba23afa61a4a121d544b21afac98d3c5a28abab4ffd4273",
+        "10117010-0.asm": "d3d41c5fdef691ca63238fac8b11cdf6367e928a1d43f8a16f150ff9717ca4ce",
+        "10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+        "1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+        "1011adc0-0.asm": "5591c2b1f819c4d2644414502190322d4ef01c97806796f3a0bb3a49f1e8fcba",
+        "1011b190-0.asm": "478eaa6523c732afb41f4387605e737b88f16064c7d1ba433904299d38b58712",
+        "bounded-100e6598.asm": "4c60c867b58e3ae06ff2dffb2df407f0969a2dd89a3735000e9cf4cc90344b54",
+        "capture.py": "b2c4c3c51e080bb1681ab5d5e629f7e30568b7a06bb64e9e868e7aedff374b9a",
+        "contract.md": "32b4c92bc430f3a8a37084508467ad762d4e24276fdb30102acefd15f8b3419f",
+        "evidence.json": "57db1a54a860958d28f3b6e4416287db6b5a5583b2c82b30414d7cda5a080548",
+        "notes.json": "e6e570f61e92d2f14b777a63a418ef34dcf0a1f464f400bce24b16d3d1836723",
+        "verify.py": "cf3a61d45d6c77932a7b00a578ccfa11f9c29e267ee2e7a2190386b4bf0ea9d3",
+        "write_notes.py": "9d38d437253155b59fb434fee731063f6402cc29c0f33c6f2a9e07bcec8bf3c6"
+      },
+      "after": {
+        "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+        "1000dba0-0.asm": "6ffa801e62019328f81ebfdfd8b337485f2e15445076487556e9e71c9d0f5a9f",
+        "1000e8b0-0.asm": "faf488b3b9d0df463430c18bc8cf02a2e664536ebaf91ac06e5e1e991b76c952",
+        "1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+        "1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+        "1000ea60-0.asm": "14e15a8e56fb189d10fbf096f338a28b60c6c5fe21d1be75e4b079da5f818af4",
+        "1000eaa0-0.asm": "767ff65660ed91958a27b40e9b9b5e2dbc87473828934871da3da776159e10ec",
+        "1000f250-0.asm": "2f373fe2c220ad7f3f366aedc19a508c4089370155cda3c50339cba4c225ff09",
+        "1000f290-0.asm": "0420029746cb787f2cd281b3477995cf68b8eff9765e075405d1b7386b8a9f1f",
+        "1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+        "100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+        "10073e50-0.asm": "aab7a518a7f589016b3c27e7dc8e4ac47407f0034c51650d7ae21f7968bf4c0a",
+        "10073eb0-0.asm": "54e6a8d9396d4034d5038144037c92de094c2a41eb96b2fba6f0f02c67f1131c",
+        "10073f10-0.asm": "db14d59e41f473c2a13dd801301f58f990c1f30317e5650ef3f5df44b5033d68",
+        "10073f70-0.asm": "e921dcaeaf9e26c7230e439617900579f81a293531dae893ceb7f71bf6ca35f5",
+        "10073fd0-0.asm": "059efec762fa1ed2d51e461b586e9213828d9b20a0c5cb1ce2e13c85f54fd267",
+        "10074130-0.asm": "2914c11ec42e747d890c363ecf7318d504757147a11a3b52f1dafe5a737f8c45",
+        "100741a0-0.asm": "bfaf0c6d494ac4a18bde8f3f25a7bdc26a244238fba9f00f69f5647d8627f284",
+        "10074210-0.asm": "33fcdcb95ca03ed7b109cbbe77a9c7f2c297f6ca4129a394cde999314ad86a6b",
+        "10074280-0.asm": "b21f588d5413937c598115161487d92eeac75e531470eee79150403834e63d74",
+        "10074ff0-0.asm": "3b26943638f3bf2231b9d98472b1131e204102d82d1c8201afc388ee40c0bdc8",
+        "10075000-0.asm": "f63ea30f0ef34da0d51762a1167acb04cb980dd9bd327f50dd0f174294b83848",
+        "10075010-0.asm": "99e788429a62e1b2115ff2a123467ec40b413cdd55ab3ec10b1e7cd28cb7156e",
+        "10075020-0.asm": "183702e399e1ebceed572bffeaf11be291e87ee68bb87b9106266a2939ceb916",
+        "10075030-0.asm": "22814c96e05335e6518b4981020b2239846ef27fa4448f967ddd224ce771c6f5",
+        "10075050-0.asm": "c380bafcb9c0912301a07043813cc317f1463d41ae04b09644939d084214d879",
+        "10075070-0.asm": "c610d631dee79f47442985d81bcea06cb64124c69bc9f4fd2bb787db55f5a20c",
+        "10075090-0.asm": "b09e99896001691c31407bb907e28e4e47308f79c0fa2ac185526df22183b629",
+        "100750b0-0.asm": "1b7d48f89ccb71bde1c2a6d1901d315f9a25a64b02df60fdd03c7b5c709f9294",
+        "100750f0-0.asm": "4f8cd50498f41888d2ae933a69354d9e216f49214f8941c170f79a008517cd2b",
+        "10075130-0.asm": "e5a0209d4e1ec6ff2068aaae2cd8f6b067f53f8035d1843ba059f9db92dc161e",
+        "10075170-0.asm": "0e1594518f6163ecadf40a4e7e19f1ab9acb4aaf063a370d73dcde6bfb0f7762",
+        "100751b0-0.asm": "01fde97321d76d6d110a10823764103678fe7c0dd76fee5db2345ed0d52f9c16",
+        "10075210-0.asm": "22c123674aa2e7d2901e4b6eddb674461b9e86d7ca0da5ab27856c947bdaaa6c",
+        "10075270-0.asm": "542b6811813608576989724d51007ea69c548928a5c31cbaf27ded140c5e90aa",
+        "100752d0-0.asm": "984d95f692b07d5a2f46056615c7b181cc3ace8eeb818640000333ac62fbeeb1",
+        "10075330-0.asm": "1e344814712a9eb95edcee984922cb586aeed701f134434b25b967df8ece7ca8",
+        "100753b0-0.asm": "de5b9e40bc28816e46c35b2f636904d807b61ebd0cbed6af3ae6e02dc738f2b9",
+        "10075430-0.asm": "c8d324462cbfe6e99d15266c7662c7759b60856593f58f4a2507e7ab983af1a4",
+        "100754b0-0.asm": "0292381d3d95a6dd88108d7900472b632fa4a7f3ad7a251f00ee0d77a2d341ca",
+        "10075530-0.asm": "527df519b6af92844ff14e1fcdeea3945d43d0356e8925d9c16cdb9c35e3f12c",
+        "10075660-0.asm": "de2e42dda8d1fe913822e88fed84520f66bfcd0d40e18f664494763656b35599",
+        "10075790-0.asm": "58d068aef58824b05970216464e754fb646dc61870da5cbbbfea76dabe3d3326",
+        "100758c0-0.asm": "82cdcf1e499fdf3e3b2804dd1c068ecd9122143e7f00e3b242a6612d88c589b9",
+        "100759f0-0.asm": "e1b592ec78b3de1356a8931e59a1c88b1d1e96053ed38f2bfd47850a85647864",
+        "10075a20-0.asm": "be41633e90f67940521ab89a484832732c5cfac5bf85e44c987ba85e716bb365",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+        "10101ff0-0.asm": "4bfaf5faac2a7ba8c75426c29e92c45d145883601a8550ba8185f3f518d99c5b",
+        "10116420-0.asm": "9e189b7ccf753c91f05c2882f3198dd564a9556c1655e0abe39bab3331e77865",
+        "10116990-0.asm": "25c9ea9668039e42da502bd0bc1baaf4931578c90949a7419d5d9e38dc428ce8",
+        "10116a30-0.asm": "0bd7089e7a3faad93ba23afa61a4a121d544b21afac98d3c5a28abab4ffd4273",
+        "10117010-0.asm": "d3d41c5fdef691ca63238fac8b11cdf6367e928a1d43f8a16f150ff9717ca4ce",
+        "10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+        "1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+        "1011adc0-0.asm": "5591c2b1f819c4d2644414502190322d4ef01c97806796f3a0bb3a49f1e8fcba",
+        "1011b190-0.asm": "478eaa6523c732afb41f4387605e737b88f16064c7d1ba433904299d38b58712",
+        "bounded-100e6598.asm": "4c60c867b58e3ae06ff2dffb2df407f0969a2dd89a3735000e9cf4cc90344b54",
+        "capture.py": "b2c4c3c51e080bb1681ab5d5e629f7e30568b7a06bb64e9e868e7aedff374b9a",
+        "contract.md": "32b4c92bc430f3a8a37084508467ad762d4e24276fdb30102acefd15f8b3419f",
+        "evidence.json": "57db1a54a860958d28f3b6e4416287db6b5a5583b2c82b30414d7cda5a080548",
+        "notes.json": "e6e570f61e92d2f14b777a63a418ef34dcf0a1f464f400bce24b16d3d1836723",
+        "verify.py": "cf3a61d45d6c77932a7b00a578ccfa11f9c29e267ee2e7a2190386b4bf0ea9d3",
+        "write_notes.py": "9d38d437253155b59fb434fee731063f6402cc29c0f33c6f2a9e07bcec8bf3c6"
+      }
+    },
+    "pass42-ground-probe-idempotence.json": {
+      "status": "PASS",
+      "method": "Actual capture.py -> write_notes.py -> verify.py replay, files pinned before and after.",
+      "byte_identical_after_replay": true,
+      "before": {
+        "1000b2f0-0.asm": "603adce05fe97340e2f905ab4ff98aa24a3afaa3c3a5eb1cb494fe54d06cf608",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100bc3f0-0.asm": "df0128d88c059d74844c9e9f3eed038f0238a53b5d767354b06a60ed0cd6814d",
+        "1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+        "1011a800-0.asm": "1d7c830060a91e3c3e3010f022dca5f7aaaf37a98e4a5ec732429fef8a99a05b",
+        "capture.py": "f260f091985efd2db88d35846c3310428480ea13e3bab281431b13c6114e5ddc",
+        "contract.md": "ee876c58308e88d418100005981738dad43c796e5ffac946f50073ce095d79e0",
+        "evidence.json": "ec627c677d0e300c896c105846678fa29eb0d78441a9f63c928093989adc4f8a",
+        "notes.json": "63228023723b3d2bb0ee6a15acf5797d797d99ef8233e7f6509dee80d3f2e52e",
+        "pending-baseline.json": "aeaf334fd162f1f9887ceaf49770fe6ee90c73b33a7fccc1d6994610eee8fa4e",
+        "verify.py": "bedc6c5d24b42a336e5bf4817f00ac1a13dae933879fba9e36095f3861368790",
+        "write_notes.py": "427d1ebd564b20e2ce96a76a7a04fe69c0b21e6703755df8db310b7685af1526"
+      },
+      "after": {
+        "1000b2f0-0.asm": "603adce05fe97340e2f905ab4ff98aa24a3afaa3c3a5eb1cb494fe54d06cf608",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100bc3f0-0.asm": "df0128d88c059d74844c9e9f3eed038f0238a53b5d767354b06a60ed0cd6814d",
+        "1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+        "1011a800-0.asm": "1d7c830060a91e3c3e3010f022dca5f7aaaf37a98e4a5ec732429fef8a99a05b",
+        "capture.py": "f260f091985efd2db88d35846c3310428480ea13e3bab281431b13c6114e5ddc",
+        "contract.md": "ee876c58308e88d418100005981738dad43c796e5ffac946f50073ce095d79e0",
+        "evidence.json": "ec627c677d0e300c896c105846678fa29eb0d78441a9f63c928093989adc4f8a",
+        "notes.json": "63228023723b3d2bb0ee6a15acf5797d797d99ef8233e7f6509dee80d3f2e52e",
+        "pending-baseline.json": "aeaf334fd162f1f9887ceaf49770fe6ee90c73b33a7fccc1d6994610eee8fa4e",
+        "verify.py": "bedc6c5d24b42a336e5bf4817f00ac1a13dae933879fba9e36095f3861368790",
+        "write_notes.py": "427d1ebd564b20e2ce96a76a7a04fe69c0b21e6703755df8db310b7685af1526"
+      },
+      "files": {
+        "1000b2f0-0.asm": "603adce05fe97340e2f905ab4ff98aa24a3afaa3c3a5eb1cb494fe54d06cf608",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100bc3f0-0.asm": "df0128d88c059d74844c9e9f3eed038f0238a53b5d767354b06a60ed0cd6814d",
+        "1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+        "1011a800-0.asm": "1d7c830060a91e3c3e3010f022dca5f7aaaf37a98e4a5ec732429fef8a99a05b",
+        "capture.py": "f260f091985efd2db88d35846c3310428480ea13e3bab281431b13c6114e5ddc",
+        "contract.md": "ee876c58308e88d418100005981738dad43c796e5ffac946f50073ce095d79e0",
+        "evidence.json": "ec627c677d0e300c896c105846678fa29eb0d78441a9f63c928093989adc4f8a",
+        "notes.json": "63228023723b3d2bb0ee6a15acf5797d797d99ef8233e7f6509dee80d3f2e52e",
+        "pending-baseline.json": "aeaf334fd162f1f9887ceaf49770fe6ee90c73b33a7fccc1d6994610eee8fa4e",
+        "verify.py": "bedc6c5d24b42a336e5bf4817f00ac1a13dae933879fba9e36095f3861368790",
+        "write_notes.py": "427d1ebd564b20e2ce96a76a7a04fe69c0b21e6703755df8db310b7685af1526"
+      }
+    },
+    "pass42-diagnostics-hooks-idempotence.json": {
+      "status": "PASS",
+      "before": {
+        "analysis/server-monster-diagnostics-hooks/1000afe0-0.asm": "7e1d558665d602930acf2bb218a5c84766b87aec4c7dd285ba12086926821656",
+        "analysis/server-monster-diagnostics-hooks/1000df10-0.asm": "035eadcd185b5802b734602bbc86cb1fd65f5d330ea6e5abe25037e823ed0211",
+        "analysis/server-monster-diagnostics-hooks/100128f0-0.asm": "f416db75cf0257ad47c2be6254be42de0ea7c86cf819a77c536875c4de574cbe",
+        "analysis/server-monster-diagnostics-hooks/10012900-0.asm": "94226a5b8fbb056e9fd173464a7e446c171756b9f0028d3868a8ca50f7df8fac",
+        "analysis/server-monster-diagnostics-hooks/10013260-0.asm": "ee6fe1c11835e13b3f2b89771e4144e459a5526dadb8a03b435bfdaca7c8589b",
+        "analysis/server-monster-diagnostics-hooks/100132c0-0.asm": "7278d531eb0a2d68ee839e136ae0ad6c796c0bdbf70d3d92e43a3169f4d6dc2f",
+        "analysis/server-monster-diagnostics-hooks/10013510-0.asm": "3ea053572bad21b0a4dfa2f9f2e21438ba72c36427126f35113501d9c7a5983b",
+        "analysis/server-monster-diagnostics-hooks/10013540-0.asm": "f2e86a0986912803273048cd03be9b05bda6becec9f24937ee6818686a3ec151",
+        "analysis/server-monster-diagnostics-hooks/10013590-0.asm": "d47427a0f1e7827fb3535bf1a0d51a26930a6e70d7d1da15407e2ec6e85c19ae",
+        "analysis/server-monster-diagnostics-hooks/10014050-0.asm": "41e8f3280ca78151b9b20042bb995be39393a1bf0f6665428a8bd5bd43b2f708",
+        "analysis/server-monster-diagnostics-hooks/100145a0-0.asm": "07bb92990b2a1f3e60cb55d197ed6859cbf11fb809a05e5f3b77065c2ea9b31b",
+        "analysis/server-monster-diagnostics-hooks/10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+        "analysis/server-monster-diagnostics-hooks/10017790-0.asm": "a683b07be261b23f676e67571b9e75bca40359222b2c764386453f151a656433",
+        "analysis/server-monster-diagnostics-hooks/100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+        "analysis/server-monster-diagnostics-hooks/10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+        "analysis/server-monster-diagnostics-hooks/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "analysis/server-monster-diagnostics-hooks/100c1700-0.asm": "ac93913998388aa649ed02378be5cdfc5152a973f852b8b7678f25fe068bce47",
+        "analysis/server-monster-diagnostics-hooks/capture.py": "2465f3c3eaebede35a11194b829ff0f26c73585012239a98c1c02ebf0b2c5509",
+        "analysis/server-monster-diagnostics-hooks/contract.md": "8b7238dcd3a649bd584b8fde23f8d0a2ec31785a051b9e88cc5a29d2bc0b0079",
+        "analysis/server-monster-diagnostics-hooks/evidence.json": "26d309979b283ac37239942f1e93f9f7508e15143db1f7428a9235cd83c98cd1",
+        "analysis/server-monster-diagnostics-hooks/notes.json": "720594f9e1f6b6827880315e4934fd385269e591f9bfb0285b8b3f43e34fae25",
+        "analysis/server-monster-diagnostics-hooks/verify.py": "7d070d331aed108b9f91206a19f2bc0b13eb5189adbbc22a84548c4385f1e2cc",
+        "analysis/server-monster-diagnostics-hooks/write_notes.py": "b7c13895a3d9c1500636ff049f45fffaee0a2c2d0cccfbccad550f8ed6944669"
+      },
+      "after": {
+        "analysis/server-monster-diagnostics-hooks/1000afe0-0.asm": "7e1d558665d602930acf2bb218a5c84766b87aec4c7dd285ba12086926821656",
+        "analysis/server-monster-diagnostics-hooks/1000df10-0.asm": "035eadcd185b5802b734602bbc86cb1fd65f5d330ea6e5abe25037e823ed0211",
+        "analysis/server-monster-diagnostics-hooks/100128f0-0.asm": "f416db75cf0257ad47c2be6254be42de0ea7c86cf819a77c536875c4de574cbe",
+        "analysis/server-monster-diagnostics-hooks/10012900-0.asm": "94226a5b8fbb056e9fd173464a7e446c171756b9f0028d3868a8ca50f7df8fac",
+        "analysis/server-monster-diagnostics-hooks/10013260-0.asm": "ee6fe1c11835e13b3f2b89771e4144e459a5526dadb8a03b435bfdaca7c8589b",
+        "analysis/server-monster-diagnostics-hooks/100132c0-0.asm": "7278d531eb0a2d68ee839e136ae0ad6c796c0bdbf70d3d92e43a3169f4d6dc2f",
+        "analysis/server-monster-diagnostics-hooks/10013510-0.asm": "3ea053572bad21b0a4dfa2f9f2e21438ba72c36427126f35113501d9c7a5983b",
+        "analysis/server-monster-diagnostics-hooks/10013540-0.asm": "f2e86a0986912803273048cd03be9b05bda6becec9f24937ee6818686a3ec151",
+        "analysis/server-monster-diagnostics-hooks/10013590-0.asm": "d47427a0f1e7827fb3535bf1a0d51a26930a6e70d7d1da15407e2ec6e85c19ae",
+        "analysis/server-monster-diagnostics-hooks/10014050-0.asm": "41e8f3280ca78151b9b20042bb995be39393a1bf0f6665428a8bd5bd43b2f708",
+        "analysis/server-monster-diagnostics-hooks/100145a0-0.asm": "07bb92990b2a1f3e60cb55d197ed6859cbf11fb809a05e5f3b77065c2ea9b31b",
+        "analysis/server-monster-diagnostics-hooks/10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+        "analysis/server-monster-diagnostics-hooks/10017790-0.asm": "a683b07be261b23f676e67571b9e75bca40359222b2c764386453f151a656433",
+        "analysis/server-monster-diagnostics-hooks/100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+        "analysis/server-monster-diagnostics-hooks/10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+        "analysis/server-monster-diagnostics-hooks/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "analysis/server-monster-diagnostics-hooks/100c1700-0.asm": "ac93913998388aa649ed02378be5cdfc5152a973f852b8b7678f25fe068bce47",
+        "analysis/server-monster-diagnostics-hooks/capture.py": "2465f3c3eaebede35a11194b829ff0f26c73585012239a98c1c02ebf0b2c5509",
+        "analysis/server-monster-diagnostics-hooks/contract.md": "8b7238dcd3a649bd584b8fde23f8d0a2ec31785a051b9e88cc5a29d2bc0b0079",
+        "analysis/server-monster-diagnostics-hooks/evidence.json": "26d309979b283ac37239942f1e93f9f7508e15143db1f7428a9235cd83c98cd1",
+        "analysis/server-monster-diagnostics-hooks/notes.json": "720594f9e1f6b6827880315e4934fd385269e591f9bfb0285b8b3f43e34fae25",
+        "analysis/server-monster-diagnostics-hooks/verify.py": "7d070d331aed108b9f91206a19f2bc0b13eb5189adbbc22a84548c4385f1e2cc",
+        "analysis/server-monster-diagnostics-hooks/write_notes.py": "b7c13895a3d9c1500636ff049f45fffaee0a2c2d0cccfbccad550f8ed6944669"
+      },
+      "files": 23,
+      "byte_identical_after_replay": true,
+      "steps": [
+        {
+          "command": [
+            "C:\\Users\\xModea\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+            "-X",
+            "utf8",
+            "D:\\github\\cry-of-fear-src\\analysis\\server-monster-diagnostics-hooks\\capture.py"
+          ],
+          "returncode": 0,
+          "stdout": "PASS 17 C 17 ASM 1515 raw",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\xModea\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+            "-X",
+            "utf8",
+            "D:\\github\\cry-of-fear-src\\analysis\\server-monster-diagnostics-hooks\\write_notes.py"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\xModea\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+            "-X",
+            "utf8",
+            "D:\\github\\cry-of-fear-src\\analysis\\server-monster-diagnostics-hooks\\verify.py"
+          ],
+          "returncode": 0,
+          "stdout": "PASS 17 C 17 ASM 258 rows 1515 raw 389 fields 8 cards 77 activity rows",
+          "stderr": ""
+        }
+      ]
+    }
+  },
+  "integration_script_audit": {
+    "status": "PASS",
+    "scope": "Read-only five-script and packet readiness audit; only --pe-only verifiers executed, not integration/merge/full verifier/finalizer/postintegration replay.",
+    "baseline": {
+      "reviewed": 2341,
+      "pending": 6314,
+      "catalog_equals_prior_snapshot": true
+    },
+    "delta": {
+      "new": 27,
+      "refinements": 0,
+      "expected_reviewed": 2368,
+      "expected_pending": 6287
+    },
+    "checks": [
+      "Preintegration requires actual three semantic peer PASS/current hashes and final audit PASS before any mutation",
+      "Verifier retains independent secondary-PE mapping with fixed client SHA; current three packages use server ranges",
+      "Five scripts read and parsed; expected18+1+8 primary sets and current route replacements reviewed",
+      "Merge preserves evidence and synchronizes duplicate notes; actual available canonical duplicate checks pass",
+      "Full verifier checks all canonical catalog bodies and all2341 prior REVIEW bodies",
+      "Full verifier checks totals, current evidence paths, PE/native/descriptors, standalone verifiers, catalog idempotence/tests, main and static-only scope",
+      "Historical documents remain unchanged; all available old-doc proof hashes independently match",
+      "Actual available idempotence reports PASS and every stored file pin matches current package",
+      "Finalizer checks actual peer PASS/current pins and final audit PASS; embeds cleanup and replay reports",
+      "Postintegration replay script requires2368, replays capture/writer/verify all3, checks allpackagefiles and catalog/oldfooters unchanged; actual replay intentionally deferred until integration"
+    ],
+    "findings": [],
+    "pending_readiness": [],
+    "integration_executed": false,
+    "postintegration_replay_executed": false,
+    "file_accounting_check": {
+      "total": 8767,
+      "before_reviewed": 2453,
+      "available_new": 27,
+      "expected_new": 27,
+      "expected_reviewed": 2480,
+      "expected_pending": 6287
+    },
+    "primary_sets": {
+      "server-statue-lifecycle": [
+        "server:0x10074130",
+        "server:0x100741a0",
+        "server:0x10074210",
+        "server:0x10074280",
+        "server:0x100750b0",
+        "server:0x100750f0",
+        "server:0x10075130",
+        "server:0x10075170",
+        "server:0x100751b0",
+        "server:0x10075210",
+        "server:0x10075270",
+        "server:0x100752d0",
+        "server:0x10075530",
+        "server:0x10075660",
+        "server:0x10075790",
+        "server:0x100758c0",
+        "server:0x100759f0",
+        "server:0x10075a20"
+      ],
+      "server-monster-ground-probe": [
+        "server:0x100bc3f0"
+      ],
+      "server-monster-diagnostics-hooks": [
+        "server:0x100128f0",
+        "server:0x10012900",
+        "server:0x10013260",
+        "server:0x100132c0",
+        "server:0x10013540",
+        "server:0x10014050",
+        "server:0x100145a0",
+        "server:0x100c1700"
+      ]
+    },
+    "generic_pe_results": {
+      "server-statue-lifecycle": {
+        "source_files": 57,
+        "client_support_source_files": 0,
+        "assembly_ranges": 58,
+        "verified_assembly_byte_rows": 2175,
+        "raw_records": 685,
+        "decoded_save_fields": 133,
+        "pinned_paths": 130,
+        "standalone": "PASS 57 C 58 ASM 2175 byte rows 685 raw 133 descriptors 18 cards"
+      },
+      "server-monster-ground-probe": {
+        "source_files": 5,
+        "client_support_source_files": 0,
+        "assembly_ranges": 5,
+        "verified_assembly_byte_rows": 831,
+        "raw_records": 230,
+        "decoded_save_fields": 178,
+        "pinned_paths": 19,
+        "standalone": "PASS 5 C 5 ASM 831 byte rows 229 raw 178 descriptors 1 cards"
+      },
+      "server-monster-diagnostics-hooks": {
+        "source_files": 17,
+        "client_support_source_files": 0,
+        "assembly_ranges": 17,
+        "verified_assembly_byte_rows": 258,
+        "raw_records": 1515,
+        "decoded_save_fields": 389,
+        "pinned_paths": 49,
+        "standalone": "PASS 17 C 17 ASM 258 rows 1515 raw 389 fields 8 cards 77 activity rows"
+      }
+    },
+    "actual_replay_checks": {
+      "server-statue-lifecycle": {
+        "path": "analysis/local/pass42-statue-lifecycle-idempotence.json",
+        "files": 64,
+        "current_pins_match": true
+      },
+      "server-monster-ground-probe": {
+        "path": "analysis/local/pass42-ground-probe-idempotence.json",
+        "files": 12,
+        "current_pins_match": true
+      },
+      "server-monster-diagnostics-hooks": {
+        "path": "analysis/local/pass42-diagnostics-hooks-idempotence.json",
+        "files": 23,
+        "current_pins_match": true
+      }
+    },
+    "actual_peer_checks": {
+      "server-statue-lifecycle": {
+        "path": "analysis/local/fullpass42-statue-lifecycle-weapon-peer.json",
+        "current_pins_match": true
+      },
+      "server-monster-ground-probe": {
+        "path": "analysis/local/fullpass42-ground-probe-door-peer.json",
+        "current_pins_match": true
+      },
+      "server-monster-diagnostics-hooks": {
+        "path": "analysis/local/fullpass42-diagnostics-hooks-root-peer.json",
+        "current_pins_match": true
+      }
+    },
+    "pins": {
+      "analysis/local/integrate_fullpass42.py": "7453fd44763a07bb8b197c117e8f8d66e9f45406ea3f0bd3b9214200ef98cbe1",
+      "analysis/local/merge_fullpass42_notes.py": "7f25ceef1cca3add2eeeb7f9caa06cc7f7322250b4bcf3b62faedadaee9f663d",
+      "analysis/local/verify_fullpass42.py": "ad5b239f9ad37b814120cb94b9b63108d7b4a83bd2a069aaf24978daca775d4f",
+      "analysis/local/finalize_fullpass42.py": "158465a86a1104fe72a686274aa28c496e622b05f98a1d6b8f264244d8374164",
+      "analysis/local/replay_fullpass42_after_integration.py": "4ea8ac4963a6a2c9e6116773d7ad5084987093162ebf049b50f311d61f189e97",
+      "analysis/server-statue-lifecycle/1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+      "analysis/server-statue-lifecycle/1000dba0-0.asm": "6ffa801e62019328f81ebfdfd8b337485f2e15445076487556e9e71c9d0f5a9f",
+      "analysis/server-statue-lifecycle/1000e8b0-0.asm": "faf488b3b9d0df463430c18bc8cf02a2e664536ebaf91ac06e5e1e991b76c952",
+      "analysis/server-statue-lifecycle/1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+      "analysis/server-statue-lifecycle/1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+      "analysis/server-statue-lifecycle/1000ea60-0.asm": "14e15a8e56fb189d10fbf096f338a28b60c6c5fe21d1be75e4b079da5f818af4",
+      "analysis/server-statue-lifecycle/1000eaa0-0.asm": "767ff65660ed91958a27b40e9b9b5e2dbc87473828934871da3da776159e10ec",
+      "analysis/server-statue-lifecycle/1000f250-0.asm": "2f373fe2c220ad7f3f366aedc19a508c4089370155cda3c50339cba4c225ff09",
+      "analysis/server-statue-lifecycle/1000f290-0.asm": "0420029746cb787f2cd281b3477995cf68b8eff9765e075405d1b7386b8a9f1f",
+      "analysis/server-statue-lifecycle/1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+      "analysis/server-statue-lifecycle/100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+      "analysis/server-statue-lifecycle/10073e50-0.asm": "aab7a518a7f589016b3c27e7dc8e4ac47407f0034c51650d7ae21f7968bf4c0a",
+      "analysis/server-statue-lifecycle/10073eb0-0.asm": "54e6a8d9396d4034d5038144037c92de094c2a41eb96b2fba6f0f02c67f1131c",
+      "analysis/server-statue-lifecycle/10073f10-0.asm": "db14d59e41f473c2a13dd801301f58f990c1f30317e5650ef3f5df44b5033d68",
+      "analysis/server-statue-lifecycle/10073f70-0.asm": "e921dcaeaf9e26c7230e439617900579f81a293531dae893ceb7f71bf6ca35f5",
+      "analysis/server-statue-lifecycle/10073fd0-0.asm": "059efec762fa1ed2d51e461b586e9213828d9b20a0c5cb1ce2e13c85f54fd267",
+      "analysis/server-statue-lifecycle/10074130-0.asm": "2914c11ec42e747d890c363ecf7318d504757147a11a3b52f1dafe5a737f8c45",
+      "analysis/server-statue-lifecycle/100741a0-0.asm": "bfaf0c6d494ac4a18bde8f3f25a7bdc26a244238fba9f00f69f5647d8627f284",
+      "analysis/server-statue-lifecycle/10074210-0.asm": "33fcdcb95ca03ed7b109cbbe77a9c7f2c297f6ca4129a394cde999314ad86a6b",
+      "analysis/server-statue-lifecycle/10074280-0.asm": "b21f588d5413937c598115161487d92eeac75e531470eee79150403834e63d74",
+      "analysis/server-statue-lifecycle/10074ff0-0.asm": "3b26943638f3bf2231b9d98472b1131e204102d82d1c8201afc388ee40c0bdc8",
+      "analysis/server-statue-lifecycle/10075000-0.asm": "f63ea30f0ef34da0d51762a1167acb04cb980dd9bd327f50dd0f174294b83848",
+      "analysis/server-statue-lifecycle/10075010-0.asm": "99e788429a62e1b2115ff2a123467ec40b413cdd55ab3ec10b1e7cd28cb7156e",
+      "analysis/server-statue-lifecycle/10075020-0.asm": "183702e399e1ebceed572bffeaf11be291e87ee68bb87b9106266a2939ceb916",
+      "analysis/server-statue-lifecycle/10075030-0.asm": "22814c96e05335e6518b4981020b2239846ef27fa4448f967ddd224ce771c6f5",
+      "analysis/server-statue-lifecycle/10075050-0.asm": "c380bafcb9c0912301a07043813cc317f1463d41ae04b09644939d084214d879",
+      "analysis/server-statue-lifecycle/10075070-0.asm": "c610d631dee79f47442985d81bcea06cb64124c69bc9f4fd2bb787db55f5a20c",
+      "analysis/server-statue-lifecycle/10075090-0.asm": "b09e99896001691c31407bb907e28e4e47308f79c0fa2ac185526df22183b629",
+      "analysis/server-statue-lifecycle/100750b0-0.asm": "1b7d48f89ccb71bde1c2a6d1901d315f9a25a64b02df60fdd03c7b5c709f9294",
+      "analysis/server-statue-lifecycle/100750f0-0.asm": "4f8cd50498f41888d2ae933a69354d9e216f49214f8941c170f79a008517cd2b",
+      "analysis/server-statue-lifecycle/10075130-0.asm": "e5a0209d4e1ec6ff2068aaae2cd8f6b067f53f8035d1843ba059f9db92dc161e",
+      "analysis/server-statue-lifecycle/10075170-0.asm": "0e1594518f6163ecadf40a4e7e19f1ab9acb4aaf063a370d73dcde6bfb0f7762",
+      "analysis/server-statue-lifecycle/100751b0-0.asm": "01fde97321d76d6d110a10823764103678fe7c0dd76fee5db2345ed0d52f9c16",
+      "analysis/server-statue-lifecycle/10075210-0.asm": "22c123674aa2e7d2901e4b6eddb674461b9e86d7ca0da5ab27856c947bdaaa6c",
+      "analysis/server-statue-lifecycle/10075270-0.asm": "542b6811813608576989724d51007ea69c548928a5c31cbaf27ded140c5e90aa",
+      "analysis/server-statue-lifecycle/100752d0-0.asm": "984d95f692b07d5a2f46056615c7b181cc3ace8eeb818640000333ac62fbeeb1",
+      "analysis/server-statue-lifecycle/10075330-0.asm": "1e344814712a9eb95edcee984922cb586aeed701f134434b25b967df8ece7ca8",
+      "analysis/server-statue-lifecycle/100753b0-0.asm": "de5b9e40bc28816e46c35b2f636904d807b61ebd0cbed6af3ae6e02dc738f2b9",
+      "analysis/server-statue-lifecycle/10075430-0.asm": "c8d324462cbfe6e99d15266c7662c7759b60856593f58f4a2507e7ab983af1a4",
+      "analysis/server-statue-lifecycle/100754b0-0.asm": "0292381d3d95a6dd88108d7900472b632fa4a7f3ad7a251f00ee0d77a2d341ca",
+      "analysis/server-statue-lifecycle/10075530-0.asm": "527df519b6af92844ff14e1fcdeea3945d43d0356e8925d9c16cdb9c35e3f12c",
+      "analysis/server-statue-lifecycle/10075660-0.asm": "de2e42dda8d1fe913822e88fed84520f66bfcd0d40e18f664494763656b35599",
+      "analysis/server-statue-lifecycle/10075790-0.asm": "58d068aef58824b05970216464e754fb646dc61870da5cbbbfea76dabe3d3326",
+      "analysis/server-statue-lifecycle/100758c0-0.asm": "82cdcf1e499fdf3e3b2804dd1c068ecd9122143e7f00e3b242a6612d88c589b9",
+      "analysis/server-statue-lifecycle/100759f0-0.asm": "e1b592ec78b3de1356a8931e59a1c88b1d1e96053ed38f2bfd47850a85647864",
+      "analysis/server-statue-lifecycle/10075a20-0.asm": "be41633e90f67940521ab89a484832732c5cfac5bf85e44c987ba85e716bb365",
+      "analysis/server-statue-lifecycle/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+      "analysis/server-statue-lifecycle/100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+      "analysis/server-statue-lifecycle/10101ff0-0.asm": "4bfaf5faac2a7ba8c75426c29e92c45d145883601a8550ba8185f3f518d99c5b",
+      "analysis/server-statue-lifecycle/10116420-0.asm": "9e189b7ccf753c91f05c2882f3198dd564a9556c1655e0abe39bab3331e77865",
+      "analysis/server-statue-lifecycle/10116990-0.asm": "25c9ea9668039e42da502bd0bc1baaf4931578c90949a7419d5d9e38dc428ce8",
+      "analysis/server-statue-lifecycle/10116a30-0.asm": "0bd7089e7a3faad93ba23afa61a4a121d544b21afac98d3c5a28abab4ffd4273",
+      "analysis/server-statue-lifecycle/10117010-0.asm": "d3d41c5fdef691ca63238fac8b11cdf6367e928a1d43f8a16f150ff9717ca4ce",
+      "analysis/server-statue-lifecycle/10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+      "analysis/server-statue-lifecycle/1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+      "analysis/server-statue-lifecycle/1011adc0-0.asm": "5591c2b1f819c4d2644414502190322d4ef01c97806796f3a0bb3a49f1e8fcba",
+      "analysis/server-statue-lifecycle/1011b190-0.asm": "478eaa6523c732afb41f4387605e737b88f16064c7d1ba433904299d38b58712",
+      "analysis/server-statue-lifecycle/bounded-100e6598.asm": "4c60c867b58e3ae06ff2dffb2df407f0969a2dd89a3735000e9cf4cc90344b54",
+      "analysis/server-statue-lifecycle/capture.py": "b2c4c3c51e080bb1681ab5d5e629f7e30568b7a06bb64e9e868e7aedff374b9a",
+      "analysis/server-statue-lifecycle/contract.md": "32b4c92bc430f3a8a37084508467ad762d4e24276fdb30102acefd15f8b3419f",
+      "analysis/server-statue-lifecycle/evidence.json": "57db1a54a860958d28f3b6e4416287db6b5a5583b2c82b30414d7cda5a080548",
+      "analysis/server-statue-lifecycle/notes.json": "e6e570f61e92d2f14b777a63a418ef34dcf0a1f464f400bce24b16d3d1836723",
+      "analysis/server-statue-lifecycle/verify.py": "cf3a61d45d6c77932a7b00a578ccfa11f9c29e267ee2e7a2190386b4bf0ea9d3",
+      "analysis/server-statue-lifecycle/write_notes.py": "9d38d437253155b59fb434fee731063f6402cc29c0f33c6f2a9e07bcec8bf3c6",
+      "analysis/local/pass42-statue-lifecycle-idempotence.json": "01ff0e92b6b8ee2eabe4e9fe0da8098aead6a304c142bb05b11c10c7e2bf54fe",
+      "analysis/server-targets/contract.md": "51d515d6c3bcd33225f8878b7c59a0cf74bc6cf004c02c81a56dfba88914226f",
+      "analysis/server-serializer/contract.md": "8b0321ff139e9ed5c4dcf5b8d2a39ea981efd4031dd3101a32b3640a47b25f81",
+      "analysis/server-handles/contract.md": "0f32d49080f3fbf3bfafb6903b824aa43f3d35df3743d9cc268a3d9eab2d58a7",
+      "analysis/server-statue-use/contract.md": "b7357a9bd07d7afc7cd4445b44dd2b154f275cce9c85f2c29c8b25f8d8384bc3",
+      "analysis/server-statue-directions/contract.md": "d2aa4917598ee54db32e18d913c680ac2a773a7e08f294bf606368f522cc3b7d",
+      "analysis/server-toggle-persistence/contract.md": "431d0f578a589301715224f747655e0543434ef2785b87d2a39c752740fdc4bd",
+      "analysis/server-animation-state/contract.md": "e512187603075bfb393545c6f58a13c4d93ace9d9de02c870f44d557cff03250",
+      "external/hlsdk-portable/engine/progdefs.h": "0bd81e4cdea857c5dbeba32590613621916d87413d1acc4aab0a2e78f5af7cf8",
+      "external/hlsdk-portable/engine/studio.h": "0be814cb0c55b58c8aace47dfa7bcdd4c3175c404cc235e953165ec56434ee18",
+      "analysis/server-targets/notes.json": "29dca479547b63890ba8445d2f4d20431f2c02250d62d9a959302583447b4ff6",
+      "analysis/server-serializer/notes.json": "42e9d3b27f7465c16f18973b15dbf5f30ff8e3d27df79884f3cfd9ca4af176a9",
+      "analysis/server-handles/notes.json": "0f2bde9bb40efc63103f3f24c6fca19ab148829fb29a6c2de32cea6e1d045169",
+      "analysis/server-statue-use/notes.json": "00ee90222d7e7c913b6b3e16dda288b7b33c172cb3a56fca919c79e472e0cdf8",
+      "analysis/server-statue-directions/notes.json": "b4bb0b38187c2180d7c197cbd920c1b7babbd321949f9596e659af42ee16c5cd",
+      "analysis/server-toggle-persistence/notes.json": "d939a9facfb3c71c4cab78241131247dbef6639bac998dffb078c6fa822b8d08",
+      "analysis/server-animation-state/notes.json": "49c72d48ff356e099d9ac9be8373134fd649ab9ed2424dcb6dcb491dd22f8ab1",
+      "analysis/local/pass42-statue-lifecycle-doc-cleanup.json": "eadba4ea6871d1e014b5d74cb2ca91a3bab4c46e5c197c2db70386f2ea4f17a3",
+      "analysis/local/fullpass42-statue-lifecycle-weapon-peer.json": "5b41eee3d18cc23d7b3a906cc09c6270d6ef2e7b61dc7a777a5af41d1a9d3f64",
+      "analysis/server-monster-ground-probe/1000b2f0-0.asm": "603adce05fe97340e2f905ab4ff98aa24a3afaa3c3a5eb1cb494fe54d06cf608",
+      "analysis/server-monster-ground-probe/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+      "analysis/server-monster-ground-probe/100bc3f0-0.asm": "df0128d88c059d74844c9e9f3eed038f0238a53b5d767354b06a60ed0cd6814d",
+      "analysis/server-monster-ground-probe/1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+      "analysis/server-monster-ground-probe/1011a800-0.asm": "1d7c830060a91e3c3e3010f022dca5f7aaaf37a98e4a5ec732429fef8a99a05b",
+      "analysis/server-monster-ground-probe/capture.py": "f260f091985efd2db88d35846c3310428480ea13e3bab281431b13c6114e5ddc",
+      "analysis/server-monster-ground-probe/contract.md": "ee876c58308e88d418100005981738dad43c796e5ffac946f50073ce095d79e0",
+      "analysis/server-monster-ground-probe/evidence.json": "ec627c677d0e300c896c105846678fa29eb0d78441a9f63c928093989adc4f8a",
+      "analysis/server-monster-ground-probe/notes.json": "63228023723b3d2bb0ee6a15acf5797d797d99ef8233e7f6509dee80d3f2e52e",
+      "analysis/server-monster-ground-probe/pending-baseline.json": "aeaf334fd162f1f9887ceaf49770fe6ee90c73b33a7fccc1d6994610eee8fa4e",
+      "analysis/server-monster-ground-probe/verify.py": "bedc6c5d24b42a336e5bf4817f00ac1a13dae933879fba9e36095f3861368790",
+      "analysis/server-monster-ground-probe/write_notes.py": "427d1ebd564b20e2ce96a76a7a04fe69c0b21e6703755df8db310b7685af1526",
+      "analysis/local/pass42-ground-probe-idempotence.json": "4aad0772114513b5f96889628f47435895089c053244215bce681f8754d4a393",
+      "analysis/server-monster-nearest-route/contract.md": "8f12bb721698c6a286abc03afb92289e37c87b089f2479a8a5d75cc7ba2b9f82",
+      "analysis/server-monster-nearest-route/notes.json": "d0bf077b8c47faf8ed4735cd4b8e6dfc76a997b76f601c4bfc49af07498cf5e1",
+      "analysis/server-monster-scheduler/contract.md": "ea24f57e62bf6bdafdc4d90fb75be6ca1b79696774e475bbc4ac989582c325fb",
+      "analysis/server-monster-scheduler/notes.json": "f529deb631d290ff079fba5982d0816f339f81ab1ac5bf301c8c02c4c576e9a2",
+      "analysis/local/pass42-ground-probe-doc-cleanup.json": "0471b21c344322a14c7205b9c1a023200a0c66146d7b0cb2a33313fd6b154e98",
+      "analysis/local/fullpass42-ground-probe-door-peer.json": "a2b7f7e779b4fa83af25c104eff1d3a278349c4bcad0b9590d8b76a60ba43e16",
+      "analysis/server-monster-diagnostics-hooks/1000afe0-0.asm": "7e1d558665d602930acf2bb218a5c84766b87aec4c7dd285ba12086926821656",
+      "analysis/server-monster-diagnostics-hooks/1000df10-0.asm": "035eadcd185b5802b734602bbc86cb1fd65f5d330ea6e5abe25037e823ed0211",
+      "analysis/server-monster-diagnostics-hooks/100128f0-0.asm": "f416db75cf0257ad47c2be6254be42de0ea7c86cf819a77c536875c4de574cbe",
+      "analysis/server-monster-diagnostics-hooks/10012900-0.asm": "94226a5b8fbb056e9fd173464a7e446c171756b9f0028d3868a8ca50f7df8fac",
+      "analysis/server-monster-diagnostics-hooks/10013260-0.asm": "ee6fe1c11835e13b3f2b89771e4144e459a5526dadb8a03b435bfdaca7c8589b",
+      "analysis/server-monster-diagnostics-hooks/100132c0-0.asm": "7278d531eb0a2d68ee839e136ae0ad6c796c0bdbf70d3d92e43a3169f4d6dc2f",
+      "analysis/server-monster-diagnostics-hooks/10013510-0.asm": "3ea053572bad21b0a4dfa2f9f2e21438ba72c36427126f35113501d9c7a5983b",
+      "analysis/server-monster-diagnostics-hooks/10013540-0.asm": "f2e86a0986912803273048cd03be9b05bda6becec9f24937ee6818686a3ec151",
+      "analysis/server-monster-diagnostics-hooks/10013590-0.asm": "d47427a0f1e7827fb3535bf1a0d51a26930a6e70d7d1da15407e2ec6e85c19ae",
+      "analysis/server-monster-diagnostics-hooks/10014050-0.asm": "41e8f3280ca78151b9b20042bb995be39393a1bf0f6665428a8bd5bd43b2f708",
+      "analysis/server-monster-diagnostics-hooks/100145a0-0.asm": "07bb92990b2a1f3e60cb55d197ed6859cbf11fb809a05e5f3b77065c2ea9b31b",
+      "analysis/server-monster-diagnostics-hooks/10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+      "analysis/server-monster-diagnostics-hooks/10017790-0.asm": "a683b07be261b23f676e67571b9e75bca40359222b2c764386453f151a656433",
+      "analysis/server-monster-diagnostics-hooks/100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+      "analysis/server-monster-diagnostics-hooks/10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+      "analysis/server-monster-diagnostics-hooks/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+      "analysis/server-monster-diagnostics-hooks/100c1700-0.asm": "ac93913998388aa649ed02378be5cdfc5152a973f852b8b7678f25fe068bce47",
+      "analysis/server-monster-diagnostics-hooks/capture.py": "2465f3c3eaebede35a11194b829ff0f26c73585012239a98c1c02ebf0b2c5509",
+      "analysis/server-monster-diagnostics-hooks/contract.md": "8b7238dcd3a649bd584b8fde23f8d0a2ec31785a051b9e88cc5a29d2bc0b0079",
+      "analysis/server-monster-diagnostics-hooks/evidence.json": "26d309979b283ac37239942f1e93f9f7508e15143db1f7428a9235cd83c98cd1",
+      "analysis/server-monster-diagnostics-hooks/notes.json": "720594f9e1f6b6827880315e4934fd385269e591f9bfb0285b8b3f43e34fae25",
+      "analysis/server-monster-diagnostics-hooks/verify.py": "7d070d331aed108b9f91206a19f2bc0b13eb5189adbbc22a84548c4385f1e2cc",
+      "analysis/server-monster-diagnostics-hooks/write_notes.py": "b7c13895a3d9c1500636ff049f45fffaee0a2c2d0cccfbccad550f8ed6944669",
+      "analysis/local/pass42-diagnostics-hooks-idempotence.json": "abe719b7a5d6e14aebb8ebd0a0b5c71cc07f1caead50d4e99cab382c8b061400",
+      "analysis/server-monster-decisions/contract.md": "f2820ab9f7992cad89fb4a52f8690abf85cd56ef5bcded842e5a0c72ba0c70a9",
+      "analysis/server-monster-decisions/notes.json": "ebd2cabc962bdd723ffc22b29032695c0628e9eacacc9a0db00f3f38eed359b8",
+      "analysis/server-monster-shared-hooks/contract.md": "d2d0169bf602b135358525b2f4f32fa27c79a010261c333356d029e8062a02ed",
+      "analysis/server-monster-shared-hooks/notes.json": "7d0b226d84d7aa0ee482351f20cbb7eae9ab90af7967a0a91719a54ce0e717d6",
+      "analysis/server-generic-monster-lifecycle/contract.md": "d248e179038ae66f36dec8d7d140f128a1f5a1ad7bced7b030411eb23f28d41c",
+      "analysis/server-generic-monster-lifecycle/notes.json": "551ecca51ed67b6e28897e8aec26cab3fe9489a5713dfd912bf75b8db4a71c8c",
+      "analysis/server-squad-coordination/contract.md": "73afbbd6d3c9ddb8330aede8411745e827f75a7895b5297e3359617850360454",
+      "analysis/server-squad-coordination/notes.json": "662a5d8bff4c666713c5f960de96d8b45106414a6779b41e38043dfe196c0c14",
+      "analysis/server-squad-lifecycle/contract.md": "a8199e0dd3c0b01a72df40dfceb463eae876b0e690231313be167e5a05c9b659",
+      "analysis/server-squad-lifecycle/notes.json": "b6527667568f7c2eade4e4dae8ce153e1de42ff257380d50e5f7aa9cb48858c8",
+      "analysis/local/pass42-diagnostics-hooks-doc-cleanup.json": "67fc5e6cbcd91c03f61da661c0609ef57b194534dc8fb410075ab997fe4af1a6",
+      "analysis/local/fullpass42-diagnostics-hooks-root-peer.json": "524673148b250df0c2402671f087f0e60698b1f2d01acea0a86ec0ea019cb745"
+    }
+  },
+  "postintegration_replay": {
+    "status": "PASS",
+    "scope": "Replay after catalog integration; no target execution",
+    "reviewed_at_replay": 2368,
+    "packages": {
+      "server-statue-lifecycle": {
+        "files": 64,
+        "hashes": {
+          "analysis/server-statue-lifecycle/1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+          "analysis/server-statue-lifecycle/1000dba0-0.asm": "6ffa801e62019328f81ebfdfd8b337485f2e15445076487556e9e71c9d0f5a9f",
+          "analysis/server-statue-lifecycle/1000e8b0-0.asm": "faf488b3b9d0df463430c18bc8cf02a2e664536ebaf91ac06e5e1e991b76c952",
+          "analysis/server-statue-lifecycle/1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+          "analysis/server-statue-lifecycle/1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+          "analysis/server-statue-lifecycle/1000ea60-0.asm": "14e15a8e56fb189d10fbf096f338a28b60c6c5fe21d1be75e4b079da5f818af4",
+          "analysis/server-statue-lifecycle/1000eaa0-0.asm": "767ff65660ed91958a27b40e9b9b5e2dbc87473828934871da3da776159e10ec",
+          "analysis/server-statue-lifecycle/1000f250-0.asm": "2f373fe2c220ad7f3f366aedc19a508c4089370155cda3c50339cba4c225ff09",
+          "analysis/server-statue-lifecycle/1000f290-0.asm": "0420029746cb787f2cd281b3477995cf68b8eff9765e075405d1b7386b8a9f1f",
+          "analysis/server-statue-lifecycle/1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+          "analysis/server-statue-lifecycle/100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+          "analysis/server-statue-lifecycle/10073e50-0.asm": "aab7a518a7f589016b3c27e7dc8e4ac47407f0034c51650d7ae21f7968bf4c0a",
+          "analysis/server-statue-lifecycle/10073eb0-0.asm": "54e6a8d9396d4034d5038144037c92de094c2a41eb96b2fba6f0f02c67f1131c",
+          "analysis/server-statue-lifecycle/10073f10-0.asm": "db14d59e41f473c2a13dd801301f58f990c1f30317e5650ef3f5df44b5033d68",
+          "analysis/server-statue-lifecycle/10073f70-0.asm": "e921dcaeaf9e26c7230e439617900579f81a293531dae893ceb7f71bf6ca35f5",
+          "analysis/server-statue-lifecycle/10073fd0-0.asm": "059efec762fa1ed2d51e461b586e9213828d9b20a0c5cb1ce2e13c85f54fd267",
+          "analysis/server-statue-lifecycle/10074130-0.asm": "2914c11ec42e747d890c363ecf7318d504757147a11a3b52f1dafe5a737f8c45",
+          "analysis/server-statue-lifecycle/100741a0-0.asm": "bfaf0c6d494ac4a18bde8f3f25a7bdc26a244238fba9f00f69f5647d8627f284",
+          "analysis/server-statue-lifecycle/10074210-0.asm": "33fcdcb95ca03ed7b109cbbe77a9c7f2c297f6ca4129a394cde999314ad86a6b",
+          "analysis/server-statue-lifecycle/10074280-0.asm": "b21f588d5413937c598115161487d92eeac75e531470eee79150403834e63d74",
+          "analysis/server-statue-lifecycle/10074ff0-0.asm": "3b26943638f3bf2231b9d98472b1131e204102d82d1c8201afc388ee40c0bdc8",
+          "analysis/server-statue-lifecycle/10075000-0.asm": "f63ea30f0ef34da0d51762a1167acb04cb980dd9bd327f50dd0f174294b83848",
+          "analysis/server-statue-lifecycle/10075010-0.asm": "99e788429a62e1b2115ff2a123467ec40b413cdd55ab3ec10b1e7cd28cb7156e",
+          "analysis/server-statue-lifecycle/10075020-0.asm": "183702e399e1ebceed572bffeaf11be291e87ee68bb87b9106266a2939ceb916",
+          "analysis/server-statue-lifecycle/10075030-0.asm": "22814c96e05335e6518b4981020b2239846ef27fa4448f967ddd224ce771c6f5",
+          "analysis/server-statue-lifecycle/10075050-0.asm": "c380bafcb9c0912301a07043813cc317f1463d41ae04b09644939d084214d879",
+          "analysis/server-statue-lifecycle/10075070-0.asm": "c610d631dee79f47442985d81bcea06cb64124c69bc9f4fd2bb787db55f5a20c",
+          "analysis/server-statue-lifecycle/10075090-0.asm": "b09e99896001691c31407bb907e28e4e47308f79c0fa2ac185526df22183b629",
+          "analysis/server-statue-lifecycle/100750b0-0.asm": "1b7d48f89ccb71bde1c2a6d1901d315f9a25a64b02df60fdd03c7b5c709f9294",
+          "analysis/server-statue-lifecycle/100750f0-0.asm": "4f8cd50498f41888d2ae933a69354d9e216f49214f8941c170f79a008517cd2b",
+          "analysis/server-statue-lifecycle/10075130-0.asm": "e5a0209d4e1ec6ff2068aaae2cd8f6b067f53f8035d1843ba059f9db92dc161e",
+          "analysis/server-statue-lifecycle/10075170-0.asm": "0e1594518f6163ecadf40a4e7e19f1ab9acb4aaf063a370d73dcde6bfb0f7762",
+          "analysis/server-statue-lifecycle/100751b0-0.asm": "01fde97321d76d6d110a10823764103678fe7c0dd76fee5db2345ed0d52f9c16",
+          "analysis/server-statue-lifecycle/10075210-0.asm": "22c123674aa2e7d2901e4b6eddb674461b9e86d7ca0da5ab27856c947bdaaa6c",
+          "analysis/server-statue-lifecycle/10075270-0.asm": "542b6811813608576989724d51007ea69c548928a5c31cbaf27ded140c5e90aa",
+          "analysis/server-statue-lifecycle/100752d0-0.asm": "984d95f692b07d5a2f46056615c7b181cc3ace8eeb818640000333ac62fbeeb1",
+          "analysis/server-statue-lifecycle/10075330-0.asm": "1e344814712a9eb95edcee984922cb586aeed701f134434b25b967df8ece7ca8",
+          "analysis/server-statue-lifecycle/100753b0-0.asm": "de5b9e40bc28816e46c35b2f636904d807b61ebd0cbed6af3ae6e02dc738f2b9",
+          "analysis/server-statue-lifecycle/10075430-0.asm": "c8d324462cbfe6e99d15266c7662c7759b60856593f58f4a2507e7ab983af1a4",
+          "analysis/server-statue-lifecycle/100754b0-0.asm": "0292381d3d95a6dd88108d7900472b632fa4a7f3ad7a251f00ee0d77a2d341ca",
+          "analysis/server-statue-lifecycle/10075530-0.asm": "527df519b6af92844ff14e1fcdeea3945d43d0356e8925d9c16cdb9c35e3f12c",
+          "analysis/server-statue-lifecycle/10075660-0.asm": "de2e42dda8d1fe913822e88fed84520f66bfcd0d40e18f664494763656b35599",
+          "analysis/server-statue-lifecycle/10075790-0.asm": "58d068aef58824b05970216464e754fb646dc61870da5cbbbfea76dabe3d3326",
+          "analysis/server-statue-lifecycle/100758c0-0.asm": "82cdcf1e499fdf3e3b2804dd1c068ecd9122143e7f00e3b242a6612d88c589b9",
+          "analysis/server-statue-lifecycle/100759f0-0.asm": "e1b592ec78b3de1356a8931e59a1c88b1d1e96053ed38f2bfd47850a85647864",
+          "analysis/server-statue-lifecycle/10075a20-0.asm": "be41633e90f67940521ab89a484832732c5cfac5bf85e44c987ba85e716bb365",
+          "analysis/server-statue-lifecycle/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "analysis/server-statue-lifecycle/100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+          "analysis/server-statue-lifecycle/10101ff0-0.asm": "4bfaf5faac2a7ba8c75426c29e92c45d145883601a8550ba8185f3f518d99c5b",
+          "analysis/server-statue-lifecycle/10116420-0.asm": "9e189b7ccf753c91f05c2882f3198dd564a9556c1655e0abe39bab3331e77865",
+          "analysis/server-statue-lifecycle/10116990-0.asm": "25c9ea9668039e42da502bd0bc1baaf4931578c90949a7419d5d9e38dc428ce8",
+          "analysis/server-statue-lifecycle/10116a30-0.asm": "0bd7089e7a3faad93ba23afa61a4a121d544b21afac98d3c5a28abab4ffd4273",
+          "analysis/server-statue-lifecycle/10117010-0.asm": "d3d41c5fdef691ca63238fac8b11cdf6367e928a1d43f8a16f150ff9717ca4ce",
+          "analysis/server-statue-lifecycle/10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+          "analysis/server-statue-lifecycle/1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+          "analysis/server-statue-lifecycle/1011adc0-0.asm": "5591c2b1f819c4d2644414502190322d4ef01c97806796f3a0bb3a49f1e8fcba",
+          "analysis/server-statue-lifecycle/1011b190-0.asm": "478eaa6523c732afb41f4387605e737b88f16064c7d1ba433904299d38b58712",
+          "analysis/server-statue-lifecycle/bounded-100e6598.asm": "4c60c867b58e3ae06ff2dffb2df407f0969a2dd89a3735000e9cf4cc90344b54",
+          "analysis/server-statue-lifecycle/capture.py": "b2c4c3c51e080bb1681ab5d5e629f7e30568b7a06bb64e9e868e7aedff374b9a",
+          "analysis/server-statue-lifecycle/contract.md": "32b4c92bc430f3a8a37084508467ad762d4e24276fdb30102acefd15f8b3419f",
+          "analysis/server-statue-lifecycle/evidence.json": "57db1a54a860958d28f3b6e4416287db6b5a5583b2c82b30414d7cda5a080548",
+          "analysis/server-statue-lifecycle/notes.json": "e6e570f61e92d2f14b777a63a418ef34dcf0a1f464f400bce24b16d3d1836723",
+          "analysis/server-statue-lifecycle/verify.py": "cf3a61d45d6c77932a7b00a578ccfa11f9c29e267ee2e7a2190386b4bf0ea9d3",
+          "analysis/server-statue-lifecycle/write_notes.py": "9d38d437253155b59fb434fee731063f6402cc29c0f33c6f2a9e07bcec8bf3c6"
+        },
+        "commands": {
+          "capture.py": "PASS 57 C 58 ASM 685 raw",
+          "write_notes.py": "PASS 18 full cards",
+          "verify.py": "PASS 57 C 58 ASM 2175 byte rows 685 raw 133 descriptors 18 cards"
+        },
+        "byte_identical": true
+      },
+      "server-monster-ground-probe": {
+        "files": 12,
+        "hashes": {
+          "analysis/server-monster-ground-probe/1000b2f0-0.asm": "603adce05fe97340e2f905ab4ff98aa24a3afaa3c3a5eb1cb494fe54d06cf608",
+          "analysis/server-monster-ground-probe/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "analysis/server-monster-ground-probe/100bc3f0-0.asm": "df0128d88c059d74844c9e9f3eed038f0238a53b5d767354b06a60ed0cd6814d",
+          "analysis/server-monster-ground-probe/1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+          "analysis/server-monster-ground-probe/1011a800-0.asm": "1d7c830060a91e3c3e3010f022dca5f7aaaf37a98e4a5ec732429fef8a99a05b",
+          "analysis/server-monster-ground-probe/capture.py": "f260f091985efd2db88d35846c3310428480ea13e3bab281431b13c6114e5ddc",
+          "analysis/server-monster-ground-probe/contract.md": "ee876c58308e88d418100005981738dad43c796e5ffac946f50073ce095d79e0",
+          "analysis/server-monster-ground-probe/evidence.json": "ec627c677d0e300c896c105846678fa29eb0d78441a9f63c928093989adc4f8a",
+          "analysis/server-monster-ground-probe/notes.json": "63228023723b3d2bb0ee6a15acf5797d797d99ef8233e7f6509dee80d3f2e52e",
+          "analysis/server-monster-ground-probe/pending-baseline.json": "aeaf334fd162f1f9887ceaf49770fe6ee90c73b33a7fccc1d6994610eee8fa4e",
+          "analysis/server-monster-ground-probe/verify.py": "bedc6c5d24b42a336e5bf4817f00ac1a13dae933879fba9e36095f3861368790",
+          "analysis/server-monster-ground-probe/write_notes.py": "427d1ebd564b20e2ce96a76a7a04fe69c0b21e6703755df8db310b7685af1526"
+        },
+        "commands": {
+          "capture.py": "PASS 5 C 5 ASM 229 raw",
+          "write_notes.py": "PASS 1 cards",
+          "verify.py": "PASS 5 C 5 ASM 831 byte rows 229 raw 178 descriptors 1 cards"
+        },
+        "byte_identical": true
+      },
+      "server-monster-diagnostics-hooks": {
+        "files": 23,
+        "hashes": {
+          "analysis/server-monster-diagnostics-hooks/1000afe0-0.asm": "7e1d558665d602930acf2bb218a5c84766b87aec4c7dd285ba12086926821656",
+          "analysis/server-monster-diagnostics-hooks/1000df10-0.asm": "035eadcd185b5802b734602bbc86cb1fd65f5d330ea6e5abe25037e823ed0211",
+          "analysis/server-monster-diagnostics-hooks/100128f0-0.asm": "f416db75cf0257ad47c2be6254be42de0ea7c86cf819a77c536875c4de574cbe",
+          "analysis/server-monster-diagnostics-hooks/10012900-0.asm": "94226a5b8fbb056e9fd173464a7e446c171756b9f0028d3868a8ca50f7df8fac",
+          "analysis/server-monster-diagnostics-hooks/10013260-0.asm": "ee6fe1c11835e13b3f2b89771e4144e459a5526dadb8a03b435bfdaca7c8589b",
+          "analysis/server-monster-diagnostics-hooks/100132c0-0.asm": "7278d531eb0a2d68ee839e136ae0ad6c796c0bdbf70d3d92e43a3169f4d6dc2f",
+          "analysis/server-monster-diagnostics-hooks/10013510-0.asm": "3ea053572bad21b0a4dfa2f9f2e21438ba72c36427126f35113501d9c7a5983b",
+          "analysis/server-monster-diagnostics-hooks/10013540-0.asm": "f2e86a0986912803273048cd03be9b05bda6becec9f24937ee6818686a3ec151",
+          "analysis/server-monster-diagnostics-hooks/10013590-0.asm": "d47427a0f1e7827fb3535bf1a0d51a26930a6e70d7d1da15407e2ec6e85c19ae",
+          "analysis/server-monster-diagnostics-hooks/10014050-0.asm": "41e8f3280ca78151b9b20042bb995be39393a1bf0f6665428a8bd5bd43b2f708",
+          "analysis/server-monster-diagnostics-hooks/100145a0-0.asm": "07bb92990b2a1f3e60cb55d197ed6859cbf11fb809a05e5f3b77065c2ea9b31b",
+          "analysis/server-monster-diagnostics-hooks/10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+          "analysis/server-monster-diagnostics-hooks/10017790-0.asm": "a683b07be261b23f676e67571b9e75bca40359222b2c764386453f151a656433",
+          "analysis/server-monster-diagnostics-hooks/100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+          "analysis/server-monster-diagnostics-hooks/10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+          "analysis/server-monster-diagnostics-hooks/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "analysis/server-monster-diagnostics-hooks/100c1700-0.asm": "ac93913998388aa649ed02378be5cdfc5152a973f852b8b7678f25fe068bce47",
+          "analysis/server-monster-diagnostics-hooks/capture.py": "2465f3c3eaebede35a11194b829ff0f26c73585012239a98c1c02ebf0b2c5509",
+          "analysis/server-monster-diagnostics-hooks/contract.md": "8b7238dcd3a649bd584b8fde23f8d0a2ec31785a051b9e88cc5a29d2bc0b0079",
+          "analysis/server-monster-diagnostics-hooks/evidence.json": "26d309979b283ac37239942f1e93f9f7508e15143db1f7428a9235cd83c98cd1",
+          "analysis/server-monster-diagnostics-hooks/notes.json": "720594f9e1f6b6827880315e4934fd385269e591f9bfb0285b8b3f43e34fae25",
+          "analysis/server-monster-diagnostics-hooks/verify.py": "7d070d331aed108b9f91206a19f2bc0b13eb5189adbbc22a84548c4385f1e2cc",
+          "analysis/server-monster-diagnostics-hooks/write_notes.py": "b7c13895a3d9c1500636ff049f45fffaee0a2c2d0cccfbccad550f8ed6944669"
+        },
+        "commands": {
+          "capture.py": "PASS 17 C 17 ASM 1515 raw",
+          "write_notes.py": "",
+          "verify.py": "PASS 17 C 17 ASM 258 rows 1515 raw 389 fields 8 cards 77 activity rows"
+        },
+        "byte_identical": true
+      }
+    },
+    "central_and_old_footer_hashes_unchanged": {
+      "decompiled/FUNCTION_CATALOG.txt": "d2e5c1bfcb0b1f8b095f2ba78c1695b8ec47efc87a3858e3dafaee4aba4ca304",
+      "decompiled/PROGRESS.json": "6de2cd4762a7bdce4dff0528048332b44ecf5585f55440278479b72a4f0f5a13",
+      "analysis/server-statue-directions/contract.md": "d2aa4917598ee54db32e18d913c680ac2a773a7e08f294bf606368f522cc3b7d",
+      "analysis/server-monster-nearest-route/contract.md": "8f12bb721698c6a286abc03afb92289e37c87b089f2479a8a5d75cc7ba2b9f82",
+      "analysis/server-monster-shared-hooks/contract.md": "d2d0169bf602b135358525b2f4f32fa27c79a010261c333356d029e8062a02ed",
+      "analysis/server-monster-scheduler/contract.md": "ea24f57e62bf6bdafdc4d90fb75be6ca1b79696774e475bbc4ac989582c325fb"
+    }
+  }
+}

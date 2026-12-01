@@ -6,7 +6,7 @@ from index_evidence import pe_metadata
 B=Path('D:/Steam/steamapps/common/Cry of Fear/cryoffear/cl_dlls/hl.dll');b=B.read_bytes();SHA='751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641'
 assert hashlib.sha256(b).hexdigest()==SHA;pe=pe_metadata(b);BASE=int(pe['image_base'],16)
 PRIMARY='10074030 100742f0 100743c0 10074490 10074560 10074630 10074700 100747d0 100748a0 10074970 10074a40 10074b10 10074be0 10074cb0 10074d80 10074e50 10074f20 100e8eb0'.split()
-SUPPORT='10075330 100753b0 10075430 100754b0 10073e50 10073eb0 10073f10 10073f70 10073fd0 10075a20 10118460 10118480 1000e9b0 1000e9e0 1000f530 1000f290 1000e8b0 100fc9f0 10101ff0 100b4aa0 100135b0 1000aba0 100125e0'.split()
+SUPPORT='10075330 100753b0 10075430 100754b0 10073e50 10073eb0 10073f10 10073f70 10073fd0 10075a20 10118460 10118480 1000e9b0 1000e9e0 1000f530 1000f290 1000e8b0 1000f250 100fc9f0 10101ff0 100b4aa0 100135b0 1000aba0 100125e0'.split()
 
 def h(x):return hashlib.sha256(x).hexdigest()
 def raw(a,n):
@@ -65,6 +65,10 @@ for cls,a,n in [('ENTVARS',0x1021aae0,102),('BASE',0x10211760,22),('ANIMATING',0
   t,nm,off,c,fl=struct.unpack_from('<IIIhh',x,i*16);rr['fields'].append(dict(type_id=t,name=st(nm),offset=hex(off),count=c,flags=fl))
  e['save_tables'].append(rr)
 e['bounded_callers']=[]
+for entry,start,end,label in [('10018d60',0x1001cb87,0x1001cbde,'movestatue command arm only'),('100e5fc0',0x100e6598,0x100e65b6,'Statue registration only')]:
+ cmd=[shutil.which('objdump'),'-d','-M','intel',f'--start-address={start:#x}',f'--stop-address={end:#x}',str(B)];p=OUT/f'bounded-{start:08x}.asm';p.write_text(subprocess.check_output(cmd,text=True),encoding='utf8',newline='\n')
+ e['ranges'].append(dict(**ref(p),command=cmd,entry='0x'+entry,start=hex(start),end_exclusive=hex(end),binary_range_sha256=h(raw(start,end-start)[0]),scope=label))
+ e['bounded_callers'].append(dict(**ref(ROOT/f'decompiled/server/partial-pass/functions/0x{entry}.c'),scope=label))
 e['dispatch_tables']=[]
 for a in [0x100e91d8,0x100e91e8,0x100e91f8,0x100e9208,0x100e9218]:
  e['dispatch_tables'].append(dict(address=hex(a),targets=[hex(x)for x in struct.unpack('<4I',keep(a,16,'four-entry dispatcher switch'))]))
@@ -97,7 +101,7 @@ e['index']=ref(ROOT/'decompiled/server/partial-pass/index.json')
 
 keep(0x1021b140,72,'serialized FIELD type width table')
 
-e['mutable_bss_inputs']=[dict(address='0x102265c8',size=4,meaning='Statue registered message ID; no fixed runtime number'),dict(address='0x10226584',size=4,meaning='board registered message ID; no fixed runtime number')]
+e['mutable_bss_inputs']=[dict(address='0x102265c8',size=4,meaning='Statue registered message ID; no fixed runtime number'),dict(address='0x10226489',size=1,meaning='Sound volume modifier byte; not assigned by directional handlers')]
 # Native export bindings and bounded exact LE32 references; absence is not a full call graph.
 nt=struct.unpack_from('<I',b,0x3c)[0];erv=struct.unpack_from('<I',b,nt+24+96)[0]
 ex=struct.unpack('<IIHHIIIIIII',keep(BASE+erv,40,'PE export directory'));ob,nf,nn,funcs,names,ords=ex[5:]

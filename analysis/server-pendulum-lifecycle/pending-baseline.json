@@ -1,0 +1,51 @@
+{
+  "accounting": {
+    "new_primary": [
+      "1000fe60",
+      "10012520",
+      "100118a0",
+      "100107f0",
+      "10010980",
+      "10011180",
+      "10010ec0"
+    ],
+    "updated_existing": [],
+    "support_review_count": 0,
+    "baseline_reviewed": 2400,
+    "baseline_pending": 6255
+  },
+  "pending_checks": [
+    {
+      "entry": "0x1000fe60",
+      "block": "\n  Символ тела: FUN_1000fe60\n  Декларация Ghidra: void FUN_1000fe60(int param_1)\n  Статус: не разобрана\n  Назначение/граница знания: Конкретное игровое назначение пока не установлено. Ниже сохранены наблюдаемые связи и данные для следующего разбора.\n  Файл: decompiled/server/partial-pass/functions/0x1000fe60.c\n    SHA-256: 8991296ec8ff418ca815cdfbcd868e38dd67fd971312467874fcdf07d1a110ba; селектор=0x1000fe60; вход=0x1000fe60; основание=индекс Ghidra\n    Provenance: decompiled/server/partial-pass/index.json\n  Классы vtable:\n    CPendulum\n  Глобальные метки (упоминания):\n    DAT_10222f9c\n    DAT_10223044\n  Машинные диапазоны из экспорта (псевдокод может разворачивать thunk):\n    0x1000fe60-0x1000febb inclusive\n  Есть косвенные указатели/вызовы: получатели не разрешены по одному тексту.\n  Форма эталонного тела: if=2, циклы=0, switch=0.\n  Выражения return (Ghidra): void\n[/FUNCTION]\n\n"
+    },
+    {
+      "entry": "0x10012520",
+      "block": "\n  Символ тела: func_pendulum\n  Декларация Ghidra: void func_pendulum(int param_1)\n  Статус: шаблон\n  Экспорт: func_pendulum; evidence=ev_d4edd1dd254aef37e75f3bdfb0bc60500eefa5ad1fbfdde88f14ec4baf91ead0\n  Назначение/граница знания: Фабрика сущности: получает/проверяет private data, вызывает выделение через DAT_10223044, записывает vtable CPendulum и привязывает param_1. Это создание объекта; его игровое поведение здесь не реализовано.\n  Файл: decompiled/server/partial-pass/functions/0x10012520.c\n    SHA-256: 87d1716dd32d26ee8dcb4dfc65a817ee438b0a88d0c4f909c53dd53a1157011d; селектор=0x10012520; вход=0x10012520; основание=индекс Ghidra\n    Provenance: decompiled/server/partial-pass/index.json\n  Классы vtable:\n    CPendulum\n  Глобальные метки (упоминания):\n    DAT_10222f9c\n    DAT_10223044\n  Машинные диапазоны из экспорта (псевдокод может разворачивать thunk):\n    0x10012520-0x10012524 inclusive\n  Есть косвенные указатели/вызовы: получатели не разрешены по одному тексту.\n  Форма эталонного тела: if=2, циклы=0, switch=0.\n  Выражения return (Ghidra): void\n[/FUNCTION]\n\n"
+    },
+    {
+      "entry": "0x100118a0",
+      "block": "\n  Символ тела: FUN_100118a0\n  Декларация Ghidra: void FUN_100118a0(void)\n  Статус: не разобрана\n  Назначение/граница знания: Конкретное игровое назначение пока не установлено. Ниже сохранены наблюдаемые связи и данные для следующего разбора.\n  Файл: decompiled/server/partial-pass/functions/0x100118a0.c\n    SHA-256: 09c9c61f43569c40f5eea892f254dbde2c4f65f3e234c76c0b80e82ecd6ad32f; селектор=0x100118a0; вход=0x100118a0; основание=индекс Ghidra\n    Provenance: decompiled/server/partial-pass/index.json\n  Именованные вызовы (лексически):\n    FUN_10101e00\n    FUN_10119fe0\n    ABS\n  Глобальные метки (упоминания):\n    DAT_10222f50\n    DAT_10223188\n  Машинные диапазоны из экспорта (псевдокод может разворачивать thunk):\n    0x100118a0-0x10011a2d inclusive\n  Есть косвенные указатели/вызовы: получатели не разрешены по одному тексту.\n  Вызовы в каталоге: server:0x10101e00, server:0x10119fe0\n  Форма эталонного тела: if=4, циклы=0, switch=0.\n  Выражения return (Ghidra): void\n[/FUNCTION]\n\n"
+    },
+    {
+      "entry": "0x100107f0",
+      "block": "\n  Символ тела: FUN_100107f0\n  Декларация Ghidra: void FUN_100107f0(int param_1)\n  Статус: не разобрана\n  Назначение/граница знания: Конкретное игровое назначение пока не установлено. Ниже сохранены наблюдаемые связи и данные для следующего разбора.\n  Файл: decompiled/server/partial-pass/functions/0x100107f0.c\n    SHA-256: b8d65c2bc1e52c3aff3ec3a8e870442042a9276c56570dbaa9a5882ea94676c8; селектор=0x100107f0; вход=0x100107f0; основание=индекс Ghidra\n    Provenance: decompiled/server/partial-pass/index.json\n  Именованные вызовы (лексически):\n    FID_conflict__atof\n    FUN_1011a6c0\n    FUN_1000dba0\n  Глобальные метки (упоминания):\n    DAT_101a4010\n    DAT_101a41b0\n  Строки/ресурсы:\n    \"distance\"\n  Машинные диапазоны из экспорта (псевдокод может разворачивать thunk):\n    0x100107f0-0x100108fe inclusive\n  Вызовы в каталоге: server:0x1000dba0, server:0x1011a6c0\n  Форма эталонного тела: if=12, циклы=3, switch=0.\n  Выражения return (Ghidra): void\n[/FUNCTION]\n\n"
+    },
+    {
+      "entry": "0x10010980",
+      "block": "\n  Символ тела: FUN_10010980\n  Декларация Ghidra: undefined4 FUN_10010980(void)\n  Статус: не разобрана\n  Назначение/граница знания: Конкретное игровое назначение пока не установлено. Ниже сохранены наблюдаемые связи и данные для следующего разбора.\n  Файл: decompiled/server/partial-pass/functions/0x10010980.c\n    SHA-256: 12533fb6c833918888ec993afd9309981dd5c6387badbca029937d7171085ee1; селектор=0x10010980; вход=0x10010980; основание=индекс Ghidra\n    Provenance: decompiled/server/partial-pass/index.json\n  Машинные диапазоны из экспорта (псевдокод может разворачивать thunk):\n    0x10010980-0x1001098e inclusive\n  Есть косвенные указатели/вызовы: получатели не разрешены по одному тексту.\n  Форма эталонного тела: if=1, циклы=0, switch=0.\n  Выражения return (Ghidra): 0\n[/FUNCTION]\n\n"
+    },
+    {
+      "entry": "0x10011180",
+      "block": "\n  Символ тела: FUN_10011180\n  Декларация Ghidra: void FUN_10011180(undefined4 param_1)\n  Статус: не разобрана\n  Назначение/граница знания: Конкретное игровое назначение пока не установлено. Ниже сохранены наблюдаемые связи и данные для следующего разбора.\n  Файл: decompiled/server/partial-pass/functions/0x10011180.c\n    SHA-256: e3a10a6b9847297f338836cc67e015bb0492d233167337b1522ef3081190743f; селектор=0x10011180; вход=0x10011180; основание=индекс Ghidra\n    Provenance: decompiled/server/partial-pass/index.json\n  Именованные вызовы (лексически):\n    FUN_10018000\n    FUN_1011adc0\n  Глобальные метки (упоминания):\n    DAT_10211490\n    DAT_10223188\n  Строки/ресурсы:\n    \"CPendulum\"\n  Машинные диапазоны из экспорта (псевдокод может разворачивать thunk):\n    0x10011180-0x100111de inclusive\n  Вызовы в каталоге: server:0x10018000, server:0x1011adc0\n  Форма эталонного тела: if=2, циклы=0, switch=0.\n  Выражения return (Ghidra): void\n[/FUNCTION]\n\n"
+    },
+    {
+      "entry": "0x10010ec0",
+      "block": "\n  Символ тела: FUN_10010ec0\n  Декларация Ghidra: void FUN_10010ec0(undefined4 param_1)\n  Статус: не разобрана\n  Назначение/граница знания: Конкретное игровое назначение пока не установлено. Ниже сохранены наблюдаемые связи и данные для следующего разбора.\n  Файл: decompiled/server/partial-pass/functions/0x10010ec0.c\n    SHA-256: f10af4cb57be5d85d093446ef6e8d344d2dd62723e62dd5c77b4afe2b2a20e09; селектор=0x10010ec0; вход=0x10010ec0; основание=индекс Ghidra\n    Provenance: decompiled/server/partial-pass/index.json\n  Именованные вызовы (лексически):\n    FUN_10017f30\n    FUN_10117010\n  Глобальные метки (упоминания):\n    DAT_10211490\n  Строки/ресурсы:\n    \"CPendulum\"\n  Машинные диапазоны из экспорта (псевдокод может разворачивать thunk):\n    0x10010ec0-0x10010ef0 inclusive\n  Вызовы в каталоге: server:0x10017f30, server:0x10117010\n  Форма эталонного тела: if=1, циклы=0, switch=0.\n  Выражения return (Ghidra): void\n[/FUNCTION]\n\n"
+    }
+  ],
+  "baseline_report": {
+    "path": "analysis/full-reverse-pass43-verification.json",
+    "sha256": "356ff61ec457dc1b6709f65fab5f03db218bb6cf511f15a92409067295ab23eb"
+  }
+}

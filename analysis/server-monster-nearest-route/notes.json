@@ -1,0 +1,61 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x100bc940",
+      "proposed_name": "Monster_BuildNearestRouteByMutableGraphCursor [high]",
+      "subsystem": "monsters",
+      "summary_ru": "Выбирает первый прошедший distance/visibility/BuildRoute узел в оригинальном изменяемом обходе графа.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100bc940.c",
+        "decompiled/server/partial-pass/functions/0x100cd530.c",
+        "decompiled/server/partial-pass/functions/0x100cde50.c",
+        "decompiled/server/partial-pass/functions/0x100ce830.c",
+        "decompiled/server/partial-pass/functions/0x1011a800.c",
+        "decompiled/server/partial-pass/functions/0x100bcbc0.c",
+        "decompiled/server/partial-pass/functions/0x100c1ab0.c",
+        "decompiled/server/partial-pass/functions/0x100c1a20.c",
+        "decompiled/server/partial-pass/functions/0x100c1ad0.c",
+        "decompiled/server/partial-pass/functions/0x100bdc10.c",
+        "decompiled/server/partial-pass/functions/0x100b4aa0.c",
+        "analysis/server-monster-nearest-route/100bc940-0.asm",
+        "analysis/server-monster-nearest-route/100cd530-0.asm",
+        "analysis/server-monster-nearest-route/100cde50-0.asm",
+        "analysis/server-monster-nearest-route/100ce830-0.asm",
+        "analysis/server-monster-nearest-route/1011a800-0.asm",
+        "analysis/server-monster-nearest-route/100bcbc0-0.asm",
+        "analysis/server-monster-nearest-route/100c1ab0-0.asm",
+        "analysis/server-monster-nearest-route/100c1a20-0.asm",
+        "analysis/server-monster-nearest-route/100c1ad0-0.asm",
+        "analysis/server-monster-nearest-route/100bdc10-0.asm",
+        "analysis/server-monster-nearest-route/100b4aa0-0.asm",
+        "analysis/server-monster-navigation/contract.md",
+        "analysis/server-monster-pathfinding/contract.md",
+        "analysis/server-graph-helpers/contract.md",
+        "analysis/server-monster-route-execution/contract.md",
+        "analysis/server-flier-tasks-movement/contract.md",
+        "analysis/network/usermessage-registry.json",
+        "external/hlsdk-portable/engine/eiface.h",
+        "external/hlsdk-portable/engine/progdefs.h",
+        "external/hlsdk-portable/common/const.h",
+        "analysis/server-monster-nearest-route/contract.md",
+        "analysis/server-monster-nearest-route/evidence.json"
+      ],
+      "details_ru": [
+        "Выбирает первый узел, прошедший distance, visibility и BuildRoute, в оригинальном изменяемом обходе графа. Слово Nearest в diagnostic не означает сортировку всех кандидатов по расстоянию или гарантированно кратчайший итоговый путь.",
+        "ABI: ECX=S; восемь stack DWORD — `target.x,y,z`, `targetOffset.x,y,z`, `minDistance`, `maxDistance`, то есть две vec3 by value и два float32. Все обычные выходы `RET 32`, полный EAX0/1. Input object, entvars, graph arrays и float values не валидируются отдельно. Аргументы находятся в собственном caller-stack frame; clamp изменяет stack-копии min/max, а не внешний vector pointer.",
+        "Подготовка дистанций: `UCOMISS max,0; LAHF; TEST AH,44; JP` заменяет только ordered +0/-0 max на float784 (`101a5e20`); NaN остаётся. Затем max расширяется в double, умножается через MULSD на raw double0.5 (`101a1e48`). Min также расширяется в double; только ordered `min > double(max)*0.5` (`COMISD; JBE` на пропуск) заменяет min округлённым обратно float32 halfMax. Равенство и unordered не меняют min. Это не float32 MULSS и не общее ограничение min>=0/max>0. Описание NaN предполагает masked FP exceptions; иной FP control state может дать исключение.",
+        "Если G+0 или G+4 равны0, вызвать engine AlertMessage severity2 с literal `Graph not ready for BuildNearestRoute!\\n` (`101d4fcc`) и вернуть0. Иначе вызвать `100cd530` с ECX=G, arguments `(&V.origin,S)`, сохранить полный sourceNode; затем, ещё до проверки sourceNode, вызвать `100cde50(S)` и сохранить hull. Лишь exact sourceNode==-1 вызывает AlertMessage2 `BuildNearestRoute() - %s has no nearest node!\\n` (`101d4ff4`), где classname вычислен из свежих `[S+4]` и globals.stringBase+98; затем0. Другие отрицательные значения sourceNode не отсекаются локально. Hull helper не использует переданный ему ECX; его результат — индекс, не category mask.",
+        "После успешного sourceNode вычислить один раз local sightEnd=target+targetOffset, по каждой координате scalar ADDSS. Считать signed nodeCount=[G+18]=[102238c8]; при count<=0 вернуть0. `i=0`; на каждой итерации прочитать global cursor=[10225978], выполнить wrap32(cursor+i), CDQ и signed IDIV текущим count. Остаток j используется как candidate index без исправления отрицательного результата. Сначала вычисляется j*58, затем global cursor=wrap32(j+1), затем прибавляется свежий nodes pointer=[G+c]=[102238bc] для cached node pointer N. После этого вызвать `100ce830` с ECX=G и `(sourceNode,j,hull,0)`. Нулевой последний mode передаётся буквально: primary не подставляет S.capabilities.",
+        "Если decoder вернул sourceNode, кандидат пропускается; любой отличный результат допускает дальнейшие проверки, в том числе отрицательный. Декодированный nextNode не используется как candidate position: расстояние и trace берутся от исходного N. Cached N остаётся тем же pointer после decoder и последующих callbacks. Для расстояния dx=target.x-N.x, dy=target.y-N.y, dz=target.z-N.z через SUBSS; квадраты MULSS; сумма float32 в порядке `(dy²+dx²)+dz²`, затем расширение double. Ordered отрицательная double сумма вызывает math fallback1016be90; иначе, включая NaN при masked exceptions, SQRTSD. Полученный double сужается в float32 d. Продолжение только при ordered `d>minDistance` и ordered `maxDistance>d`: обе native COMISS/JBE ветки отвергают равенство и unordered. Это расстояние до target, не до sightEnd или monster origin.",
+        "Для подходящего d перечитать V. TraceStart=(N.x+V.view_ofs.x,N.y+V.view_ofs.y,N.z+V.view_ofs.z); фактические ADDSS имеют operand order `view_ofs + N`. Вызов cdecl `1011a800(&traceStart,&sightEnd,1,V.pContainingEntity,&trace)`; caller снимает20 bytes. N и sightEnd не становятся собственностью engine. Bridge сравнивает третий argument с1, заменяет его на exact0/1 и tail-jumps engine TraceLine slot31=`10222fc4`. Native initializer100b4aa0 копирует144 DWORD API table в10222f48; AlertMessage slot61=`1022303c`. TraceResult+10 — flFraction по сохранённому eiface.h и stack addressing; только ordered fraction==1.0 разрешает BuildRoute. Allsolid/startsolid, hit identity и прочие trace fields здесь отдельно не проверяются. Engine trace implementation остаётся внешней границей.",
+        "Вызвать напрямую `100bcbc0` с ECX=S, arguments `(N,40,0)`, а не virtual BuildRoute и не stack-копию N.xyz. Любой nonzero EAX считается успехом. Тогда заново прочитать N.xy через MOVQ, записать S+2c4/+2c8, затем заново N.z и записать S+2cc; вернуть1. Native MONSTER descriptors называют эту тройку `m_vecMoveGoal` (type8 POSITION_VECTOR, count1). Это свежие координаты через прежний cached node pointer после BuildRoute: callback мог изменить содержимое или graph pointers, а primary не заново вычисляет N. Нет повторной trace/distance/source/hull проверки после callback. Успех означает найденный допустимый кандидат и успешный BuildRoute, не достижение исходной target.",
+        "На любом пропуске или EAX0 от BuildRoute перечитать nodeCount, увеличить i на1 и продолжать, пока signed i<freshCount. Readiness, исходный sourceNode/hull и sightEnd заново не проверяются; nodes pointer и global cursor перечитываются при следующей итерации. При обычном стабильном положительном count выполняется не больше count попыток; при изменяемом count общий фиксированный предел не установлен. Повторный input cursor включает предыдущую запись j+1, поэтому это не `(initialCursor+i)%count` и не гарантированный обход каждого узла. Например, при count4, cursor0 и четырёх неудачных попытках индексы0,2,1,1: узел3 пропущен. При выходе0 global cursor не восстанавливается. Reentrant callbacks могут менять cursor/count/arrays; синхронизации, snapshot ownership, отрицательного index guard, проверки overflow и rollback нет.",
+        "Связанные helpers проверены как support, без новых REVIEW: `100cd530` (RET8) вызывает category classifier100ce8c0 и nearest-node100ccea0, возвращая EAX последнего; его cache/search side effects описаны соседними пакетами. `100cde50` (RET4) возвращает3 для movetype5, иначе0 для exact ordered mins(-12,-12,0),2 для(-32,-32,0),1 для остальных; повторный native тест первого triple сохранён, NaN equality не проходит. `100ce830` (RET16) читает compressed stream по graph nodes/source/hull/mode, проходит signed-byte run coding и возвращает next index; readiness/bounds не проверяет. Отрицательный run использует byte NEG, затем MOVSX, поэтому encoded80 не превращается в положительное128. Здесь source/hull берутся от прежних helpers, mode всегда0; не выводится гарантия корректного stream.",
+        "Support `100bcbc0` (RET12) сначала вызывает100c1ab0: обнуляет flags первого route record S+244 и index2bc. Затем100c1a20(40) даёт goalKind40 вS+2b8; N.xyz копируется в первый inline waypoint S+238/+23c/+240, flags=c0. Virtual158 local probe получает fresh origin,N,NULL,&localDistance; код2 немедленно даёт1, код1 идёт к graph fallback, прочие к virtual1bc triangulation. Успешный detour создаёт два waypoint с flags48/c0 и вызывает100c1ad0(NULL). Иначе100bdc10 получает N.xyz by value; его0 возвращает0 без отката уже записанного route. При его успехе BuildRoute также копирует N.xyz в m_vecMoveGoal и вызывает simplifier, а primary после возврата повторно копирует свежие N.xyz. Это объясняет, почему неуспешная попытка уже может изменить маршрут, а early graph/trace rejection этого не делает собственными writes.",
+        "Support boundaries:100bdc10 (RET12) связывает два nearest-node вызова, hull и100cd5e0 с capability304, заполняет максимум8 inline waypoint, может вернуть1 с усечённым путём и не добавлять terminal goal при восьми точках. Его временный output для path finder не защищён самим post-call clamp8.100c1ad0 (RET4) упрощает маршрут через virtual158; native запрещённая для simplification ветка дополнительно продвигает output pointer/count и читает ещё не заполненную запись. Эти известные особенности полностью bounded support C/native перечитаны и не исправляются здесь; подробности в pathfinding contract. Поведение derived probes, graph producer validity, decoder malformed-stream termination, CRT math fallback, engine callbacks и runtime FP controls не объявлены восстановленными этой одной карточкой. Полный локальный control flow primary подтверждён; проверок игры или новой реализации не было."
+      ]
+    }
+  ]
+}
