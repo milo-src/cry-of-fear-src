@@ -38,7 +38,7 @@ WORKBOARD = re.compile(r"^\[WORKBOARD\]\n(.*?)^\[/WORKBOARD\]", re.M | re.S)
 # from binary strings. These labels describe where to read, not port readiness.
 TOPICS = {
     "foundation": ("ABI и сущности", "abi, entity, callbacks, Use, Think, private data",
-                   "Сверить engine callbacks и calling convention → описать private data → переносить lifecycle сущности. Вычисления map entities: analysis/server-calculation-resolvers/contract.md → analysis/server-calc-position/contract.md → analysis/server-calc-ratio/contract.md → analysis/server-calc-subvelocity/contract.md; числовой разбор, context lookup и порядок float операций сохранять по native.",
+                   "Сверить engine callbacks и calling convention → описать private data → переносить lifecycle сущности. Вычисления map entities: analysis/server-calculation-resolvers/contract.md → analysis/server-calc-position/contract.md → analysis/server-calc-ratio/contract.md → analysis/server-calc-subvelocity/contract.md → analysis/server-calc-velocity-path/contract.md → analysis/server-calc-velocity-polar/contract.md → analysis/server-locus-alias/contract.md → analysis/server-locus-beam/contract.md → analysis/server-beam-lifecycle/contract.md; числовой разбор, context lookup и порядок float операций сохранять по native.",
                    "Размеры структур, владение указателями, виртуальные слоты и сохранение полей.",
                    "analysis/abi/capture.json"),
     "doors": ("Двери, кнопки и взаимодействия", "door, дверь, button, unlock, ключ, Use",
