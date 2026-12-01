@@ -1,0 +1,36 @@
+{
+  "baseline_report": {
+    "path": "analysis/full-reverse-pass33-verification.json",
+    "sha256": "875c0e02da9671deda0d1fe562797af540a8a8b0d61fbb183a325d7df9a75a7c"
+  },
+  "accounting": {
+    "new_primary": [
+      "1008f8c0",
+      "100aa220",
+      "1009ca30",
+      "100a2320"
+    ],
+    "updated_existing": [],
+    "support_review_count": 0,
+    "baseline_reviewed": 2189,
+    "baseline_pending": 6466
+  },
+  "pending_checks": [
+    {
+      "entry": "0x1008f8c0",
+      "block": "\n  Символ тела: FUN_1008f8c0\n  Декларация Ghidra: void FUN_1008f8c0(int param_1)\n  Статус: не разобрана\n  Назначение/граница знания: Конкретное игровое назначение пока не установлено. Ниже сохранены наблюдаемые связи и данные для следующего разбора.\n  Файл: decompiled/server/partial-pass/functions/0x1008f8c0.c\n    SHA-256: 116fdd5d0f11ef7f1c335f8edd2c31a05e63eed9f1ffac0390bb3c39a8827370; селектор=0x1008f8c0; вход=0x1008f8c0; основание=индекс Ghidra\n    Provenance: decompiled/server/partial-pass/index.json\n  Классы vtable:\n    CCoFCoopGameOver\n  Глобальные метки (упоминания):\n    DAT_10222f9c\n    DAT_10223044\n  Машинные диапазоны из экспорта (псевдокод может разворачивать thunk):\n    0x1008f8c0-0x1008f91b inclusive\n  Есть косвенные указатели/вызовы: получатели не разрешены по одному тексту.\n  Форма эталонного тела: if=2, циклы=0, switch=0.\n  Выражения return (Ghidra): void\n"
+    },
+    {
+      "entry": "0x100aa220",
+      "block": "\n  Символ тела: cof_coopgameover\n  Декларация Ghidra: void cof_coopgameover(int param_1)\n  Статус: шаблон\n  Экспорт: cof_coopgameover; evidence=ev_d4edd1dd254aef37e75f3bdfb0bc60500eefa5ad1fbfdde88f14ec4baf91ead0\n  Назначение/граница знания: Фабрика сущности: получает/проверяет private data, вызывает выделение через DAT_10223044, записывает vtable CCoFCoopGameOver и привязывает param_1. Это создание объекта; его игровое поведение здесь не реализовано.\n  Файл: decompiled/server/partial-pass/functions/0x100aa220.c\n    SHA-256: bf136bb15cfd05c0e7b921952b78b21ecd0d1b41f2f0e07f76969c3de1686a12; селектор=0x100aa220; вход=0x100aa220; основание=индекс Ghidra\n    Provenance: decompiled/server/partial-pass/index.json\n  Классы vtable:\n    CCoFCoopGameOver\n  Глобальные метки (упоминания):\n    DAT_10222f9c\n    DAT_10223044\n  Машинные диапазоны из экспорта (псевдокод может разворачивать thunk):\n    0x100aa220-0x100aa224 inclusive\n  Есть косвенные указатели/вызовы: получатели не разрешены по одному тексту.\n  Форма эталонного тела: if=2, циклы=0, switch=0.\n  Выражения return (Ghidra): void\n"
+    },
+    {
+      "entry": "0x1009ca30",
+      "block": "\n  Символ тела: FUN_1009ca30\n  Декларация Ghidra: void FUN_1009ca30(void)\n  Статус: не разобрана\n  Назначение/граница знания: Конкретное игровое назначение пока не установлено. Ниже сохранены наблюдаемые связи и данные для следующего разбора.\n  Файл: decompiled/server/partial-pass/functions/0x1009ca30.c\n    SHA-256: ff51bd56ebde20d3eb743a8d7e4c0ee67809107261fd9036c372692bae6edc8b; селектор=0x1009ca30; вход=0x1009ca30; основание=индекс Ghidra\n    Provenance: decompiled/server/partial-pass/index.json\n  Именованные вызовы (лексически):\n    FUN_10119fe0\n  Глобальные метки (упоминания):\n    DAT_10222f34\n    DAT_10222f3c\n  Машинные диапазоны из экспорта (псевдокод может разворачивать thunk):\n    0x1009ca30-0x1009ca76 inclusive\n  Вызовы в каталоге: server:0x10119fe0\n  Форма эталонного тела: if=0, циклы=0, switch=0.\n  Выражения return (Ghidra): void\n"
+    },
+    {
+      "entry": "0x100a2320",
+      "block": "\n  Символ тела: FUN_100a2320\n  Декларация Ghidra: void FUN_100a2320(void)\n  Статус: не разобрана\n  Назначение/граница знания: Конкретное игровое назначение пока не установлено. Ниже сохранены наблюдаемые связи и данные для следующего разбора.\n  Файл: decompiled/server/partial-pass/functions/0x100a2320.c\n    SHA-256: 42769f2193cd95e2e6c818ecd28f379cc2925a4ee10b0575b602742bd8c17d7f; селектор=0x100a2320; вход=0x100a2320; основание=индекс Ghidra\n    Provenance: decompiled/server/partial-pass/index.json\n  Именованные вызовы (лексически):\n    FUN_10118460\n    FUN_10119680\n    FUN_100deff0\n  Глобальные метки (упоминания):\n    DAT_101ca428\n    DAT_10223000\n    DAT_10223004\n    DAT_10223008\n    DAT_1022301c\n    DAT_10223020\n    DAT_10223188\n    DAT_10226544\n    DAT_10226658\n    DAT_1022667c\n  Строки/ресурсы:\n    \"cof_survivalmode\"\n    \"game_over.mp3\"\n  Машинные диапазоны из экспорта (псевдокод может разворачивать thunk):\n    0x100a2320-0x100a24ad inclusive\n  Есть косвенные указатели/вызовы: получатели не разрешены по одному тексту.\n  Вызовы в каталоге: server:0x100deff0, server:0x10118460, server:0x10119680\n  Форма эталонного тела: if=2, циклы=2, switch=0.\n  Выражения return (Ghidra): void\n"
+    }
+  ]
+}

@@ -1,0 +1,1786 @@
+{
+  "scope": "Static reverse only; no target execution, game implementation, resource changes or commits",
+  "date": "2026-12-01",
+  "result": "PASS",
+  "new_reviewed": 16,
+  "updated_existing": [],
+  "prior_review_bodies_exactly_preserved": 2245,
+  "packages": [
+    {
+      "package": "analysis/server-puzzle-bar-button",
+      "new_reviewed": 8,
+      "updated_existing": [],
+      "author": "door_finish29",
+      "reviewers": [
+        "squad_verify29"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "squad_verify29",
+        "package": "analysis/server-puzzle-bar-button",
+        "primary": [
+          "100187a0",
+          "100636c0",
+          "10063320",
+          "10063340",
+          "10063380",
+          "100633e0",
+          "10063460",
+          "10063590"
+        ],
+        "semantic_review": "All8 primary full saved C/native, all22 retained full support bodies, final full contract and exact notes paragraphs read. Complete bounded boilercheck block and two bounded registration blocks read; full ClientCommand/LinkUserMessages not claimed. Independent struct PE map verifies all rows/raw/descriptors/pins/RTTI/export/API/direct scans.",
+        "semantic_findings": [
+          {
+            "address": "0x100187a0",
+            "result": "PASS",
+            "checked": "Full C/native cdecl92bytes; CreateEntity, return existingprivate without RTTI, allocate0x188 and write vptr/pev only, original failure null dereferences retained."
+          },
+          {
+            "address": "0x100636c0",
+            "result": "PASS",
+            "checked": "Full5-byte tailJMP factory and PE export491 verified independently."
+          },
+          {
+            "address": "0x10063320",
+            "result": "PASS",
+            "checked": "Full24bytes; exact two ordered sound precache calls, no inherited/model precache."
+          },
+          {
+            "address": "0x10063340",
+            "result": "PASS",
+            "checked": "Full49bytes RET4; inherited toggle Restore status gate then own table2 FIELD_TIME, raw status propagated."
+          },
+          {
+            "address": "0x10063380",
+            "result": "PASS",
+            "checked": "Full95bytes RET4; inherited toggle Save status gate then targetname1d0/classname0 label after callbacks, table2 FIELD_TIME."
+          },
+          {
+            "address": "0x100633e0",
+            "result": "PASS",
+            "checked": "Full128bytes; Precache then solid4/movetype7, SetOrigin/SetSize before SetModel; timer0/2 stores after engine callbacks, no solved reset."
+          },
+          {
+            "address": "0x10063460",
+            "result": "PASS",
+            "checked": "Full280bytes RET8 and separate16-byte dispatch; ECX unread, index1..4 unsigned bound, both lookups before two callbacks, nullablefirst/second independent, sound only first after callbacks, no cooldown/solved gate."
+          },
+          {
+            "address": "0x10063590",
+            "result": "PASS",
+            "checked": "Full294bytes RET16; four Use args onlyactivator read; virtuald0 then COMISS/JA allowing unordered, player factory, EHANDLEbefore solved, message1d8 camera selector, EntOffset gate, UIbyte1 despite camera failure, fresh interval+time ADDSS tail, no handleclear."
+          }
+        ],
+        "support_full_c_native_read": [
+          "10102890",
+          "10102b20",
+          "10118590",
+          "10118980",
+          "10119810",
+          "10119fe0",
+          "10116a30",
+          "10017740",
+          "10017780",
+          "100177a0",
+          "100125e0",
+          "10118460",
+          "10118480",
+          "10117180",
+          "100fc9f0",
+          "1011a030",
+          "100b4aa0",
+          "1000db80",
+          "100135b0",
+          "1000aba0",
+          "100135a0",
+          "10017ba0"
+        ],
+        "bounded_native_context": [
+          "1001b8a4..1001b957 boilercheck",
+          "100e6484..100e64a1 Puzzlebar registration",
+          "100e66d5..100e66ed ModelAttach registration"
+        ],
+        "independent_checks": {
+          "pins": 87,
+          "raw_records": 685,
+          "native_byte_rows": 982,
+          "asm_ranges": 33,
+          "descriptor_rows": 361,
+          "vtables": 2
+        },
+        "open_findings": [],
+        "resolved_findings": [
+          {
+            "location": "V1d8 camera selector in field table/Use contract",
+            "issue": "Draft mislabeled selector netname; raw ENTVARS proves message1d8 and netname1d4.",
+            "resolution": "Author self-audit independently caught same issue; final contract/cards/verifier use message1d8 and explicitly assert both offsets."
+          }
+        ],
+        "author_verifier_stdout": "PASS 30 C 33 ASM 982 rows 682 raw 361 fields 8 cards",
+        "binary_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+        "package_hashes": {
+          "1000aba0-0.asm": "fa2084ab6b299921292f0b4d53597f7162a79045604b187c6bc6bb6c2b9c8805",
+          "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+          "100125e0-0.asm": "84e01032997691d6b4443c1d2bc75fda715de5e63ab919e7d654b1f7abed890e",
+          "100135a0-0.asm": "eb7f0b482def8ce897b4db5e351829a3ce5fcd6e9beefed54a3d9cd28a84abb5",
+          "100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+          "10017740-0.asm": "e6ee7776918105965c76b785d2d5eea0c90316ec755d06b6e03802579c77b424",
+          "10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+          "100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+          "10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+          "100187a0-0.asm": "b4664aa22c9805e60f74e48fdffa6ae10615e6cb17368fcc74a9fe758310904a",
+          "10063320-0.asm": "a0b240d98f414612f28c499864495f44a4614876fb2e2e88a2279301e83e4221",
+          "10063340-0.asm": "d6e96a0cfcb915427a90cf549aa500725bae5c6df9b2f570cc91a3d4f7cf63b8",
+          "10063380-0.asm": "9a43e535e5ed0f91233ac2d4a65dac2d47be89e9449d0c21aaff074c24793924",
+          "100633e0-0.asm": "efa9390097709559fef02df5764fc4f8d569d27c25fc9595f81e2314283c8558",
+          "10063460-0.asm": "50fc998e3acc0a7a86540f0872cd893288e9e09365b768eda4ae410a84e35ed1",
+          "10063590-0.asm": "51c8d465a8120577f3999f277ae6435d58ced0de088ad3c1244040c0d3d9eb85",
+          "100636c0-0.asm": "7354981879179e66ee3b372502a99d90d64441dc4d0446359f31dca0da582f89",
+          "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+          "10102890-0.asm": "3ef36526ba4499d85ee50e17747974023871f3d2e083f9d38003f9e5fa90750f",
+          "10102b20-0.asm": "2568ca23a70268935f9fb1880de417a28af8621c69c7973c49a201df4c38ac1d",
+          "10116a30-0.asm": "0bd7089e7a3faad93ba23afa61a4a121d544b21afac98d3c5a28abab4ffd4273",
+          "10117180-0.asm": "77674fe67beaa9e94223d58202d4c961b2013bfec940d4b7d96e3e4c1bc33d46",
+          "10118460-0.asm": "ead4010a25b33cdeaf44c8f28634eb5dd1adec663d2852909b01e9ab7aaf9276",
+          "10118480-0.asm": "681d126797903f50ab566c83ae4b7aa0ce51c2e9605bb5100338998b0163838c",
+          "10118590-0.asm": "7eec108a0da469cb2fb2370c91550d39117e044f725ee9481263a76391d3d421",
+          "10118980-0.asm": "96ad8b37ece4b987c4b6f6c43e136a70cd1a85236c3d7e9fc8a743a09c349cbf",
+          "10119810-0.asm": "e3fbaa61712a1846353e072ea2379be992ed78ab9664ffbbbe40a14e8771cfed",
+          "10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+          "1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+          "boilercheck-1001b8a4.asm": "264feda5e6dba218f36e4e54d78ec1dea1d7b2b71cc25a9604700c38803ed33d",
+          "capture.py": "25be8f9bc823b948933782db1401d5ca2bf033e55bf9e24eeb82b7a21984c92c",
+          "contract.md": "12bafaa112bac3a9b8ebef511b0755c3018406e3a0aa4ae1771368844bf58339",
+          "evidence.json": "1316b432730e9b30902bae3681d670c5b12af0112b18560642896ec234d410eb",
+          "notes.json": "3ccef2a231b2317d52ea617c89676814ee6eafb1f4d7638b5b773981668923a7",
+          "registry-100e6484.asm": "5428d7bb5c81b2b0dca71285ef25d2e0bd32b38ce65ca77df485341d4415bea1",
+          "registry-100e66d5.asm": "cd4b6859755de18955ff3ba749631ea8d8633367c709f7a8e78e1d2f583668c5",
+          "verify.py": "8db42cb67d74bacf0a0aae45dc9d5a60c448a4a17b3cda9688af7e1b419eda32",
+          "write_notes.py": "3eea0a6571a39ee1e239bde7c319fc495e25574c2353773995914990994a7775"
+        },
+        "limitations": [
+          "Static only; no target execution, UI/render/audio parity verified.",
+          "Entire ClientCommand, alias resolvers, serializer subordinate implementation and client Puzzlebar consumers remain linked external contracts/boundaries.",
+          "This closes eight local server bodies, not all puzzles/maps/game. No old pinned documents changed."
+        ]
+      },
+      "final_hashes": {
+        "capture.py": "25be8f9bc823b948933782db1401d5ca2bf033e55bf9e24eeb82b7a21984c92c",
+        "verify.py": "8db42cb67d74bacf0a0aae45dc9d5a60c448a4a17b3cda9688af7e1b419eda32",
+        "contract.md": "12bafaa112bac3a9b8ebef511b0755c3018406e3a0aa4ae1771368844bf58339",
+        "notes.json": "3ccef2a231b2317d52ea617c89676814ee6eafb1f4d7638b5b773981668923a7",
+        "evidence.json": "1316b432730e9b30902bae3681d670c5b12af0112b18560642896ec234d410eb",
+        "write_notes.py": "3eea0a6571a39ee1e239bde7c319fc495e25574c2353773995914990994a7775"
+      }
+    },
+    {
+      "package": "analysis/server-monster-gib-policy",
+      "new_reviewed": 7,
+      "updated_existing": [],
+      "author": "squad_verify29",
+      "reviewers": [
+        "door_finish29"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "door_finish29",
+        "package": "analysis/server-monster-gib-policy",
+        "scope": "Independent full7 primary C/native, all21 retained supports full C/native, full final contract and corresponding7 notes. Independent struct PE mapping, raw/pins/descriptors/RTTI/direct scans plus native semantic review; static only.",
+        "new_reviewed": 7,
+        "updated_existing": 0,
+        "semantic_findings": [
+          {
+            "address": "0x10089d40",
+            "result": "PASS",
+            "checked": "Sound before gates; player flags before rounded cvar; ordered-zero cvar only; exact7 single bodies; custom/human/alien priority; selected latch even disabled cvar; second d0 and callback-before-relative0 vs fade path."
+          },
+          {
+            "address": "0x1008a280",
+            "result": "PASS",
+            "checked": "Classify callback first; reject0/1; fresh bloodColor195; fullEAX boolean."
+          },
+          {
+            "address": "0x1008a2b0",
+            "result": "PASS",
+            "checked": "Classify callback first; reject0/1; fresh bloodColor247; fullEAX boolean."
+          },
+          {
+            "address": "0x1008b0b0",
+            "result": "PASS",
+            "checked": "Exact configDWORD==1 selects German model; otherwise human; NULL source forwarded."
+          },
+          {
+            "address": "0x1008b0e0",
+            "result": "PASS",
+            "checked": "Creation before NULLsource; body0; axis operand order; FindClient plus always integer RNG; signed<=5; cached target during normalization; random/angular ranges; edict-offset fallback with unguarded private; single health load and NaN4x; final limit."
+          },
+          {
+            "address": "0x1008b390",
+            "result": "PASS",
+            "checked": "Config1 forces German/headskip regardless input flag; human nonzero vs alienzero otherwise; count unchanged."
+          },
+          {
+            "address": "0x1008b400",
+            "result": "PASS",
+            "checked": "Zero vs negative count distinctions; initial allocation/modelheader before signed gate; cached header across all gibs; wrapped upper body bound;9float+1integer per populated iteration; x87 product/jitter semantics; fresh/cached pointers; health thresholds and Zfirst; solid2+zero bounds onlynonnullsource; limit and local countdown."
+          }
+        ],
+        "resolved_findings": [],
+        "unresolved_findings": [],
+        "support_full_c_native_read": [
+          "0x100b4aa0",
+          "0x1002a8e0",
+          "0x1008ac80",
+          "0x1008ad80",
+          "0x1008a440",
+          "0x100fc9f0",
+          "0x100125e0",
+          "0x10013520",
+          "0x100b0690",
+          "0x100b0650",
+          "0x100dd970",
+          "0x100135b0",
+          "0x1000db80",
+          "0x10012910",
+          "0x10088470",
+          "0x101028e0",
+          "0x1000e1f0",
+          "0x10017110",
+          "0x10017e70",
+          "0x1011a030",
+          "0x1008ac50"
+        ],
+        "independent_checks": {
+          "pins": 70,
+          "raw_records": 769,
+          "native_byte_rows": 1363,
+          "asm_ranges": 28,
+          "descriptor_rows": 385,
+          "vtables": 3
+        },
+        "additional_independent_checks": [
+          "Repeated full aligned direct E8/E9 scan10 edges and exact LE32 data refs",
+          "Concrete generic/player/CGib RTTI tables and selected virtual slots",
+          "Descriptor body114 versus skin110; avelocity5c versus v_angle74; m_bloodColor31c",
+          "Raw scalar0.7,4,300,1500,-50,-200 and double0.25 constants",
+          "Native x87 FADD/FMUL ordering and scalar rounded cvar NaN policy",
+          "Count0/negative allocation distinction and first-header caching; 9float1integer RNG calls in populated random-body loop",
+          "Final contract/notes equality and author verification"
+        ],
+        "author_verifier_stdout": "PASS 28 C 28 ASM 1363 byte rows 759 raw 385 descriptors 7 cards",
+        "binary_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+        "package_hashes": {
+          "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+          "1000e1f0-0.asm": "f5c3d3caa5fe51029018790813af7344fb56f3a417efb2f6e4052f717dc81d13",
+          "100125e0-0.asm": "84e01032997691d6b4443c1d2bc75fda715de5e63ab919e7d654b1f7abed890e",
+          "10012910-0.asm": "af49256f7875620f6009adba270d9ab1b61d759837f71cbd83b901246e60c03b",
+          "10013520-0.asm": "45f9e65ba0518a63ae49d154e68350119bbe37ce8ed644c465b8683ffb88aeab",
+          "100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+          "10017110-0.asm": "80243a96a52e0ed40746dc22ecf057f73caa71fc959b9772804bd560b4451f27",
+          "10017e70-0.asm": "8c57391cf14ffaec03599e343fa3a09a042cfd8801b68c2ae3fe033444749fcc",
+          "1002a8e0-0.asm": "95c0acc2c9d9c1170924cd85dbba3a09e685e940405beb66c1bddaefe37aa958",
+          "10088470-0.asm": "834b8c561b30600dab2dbba60e3aa22cd3b213ccffc5775bf0b900bcf7f9c238",
+          "10089d40-0.asm": "9d665b55e3ecea9939864525360a598b81cec9f9cda929f4e9d0ee4f5cdd873b",
+          "1008a280-0.asm": "e8e679faa7e353268f7bd6f588ceb202c3a84c2d8d3c8edcd501764beea0b890",
+          "1008a2b0-0.asm": "4c97eedecfff42fc79c66733f6dd2f40553498869ab230571e2d3da4221d7e5a",
+          "1008a440-0.asm": "b970f8ad34a379a8c4ad863532ee43bf83d6e00ef22b3002ca1a86514d41d71d",
+          "1008ac50-0.asm": "986c21b01e4282d18958484be50dfdddd84afcc5c70ad2e319b5b2609e791680",
+          "1008ac80-0.asm": "f32e38df64d1dfecaeb4a53bf91d708e4ab6698de7cf86c4d64c9106fe1252d9",
+          "1008ad80-0.asm": "b568b503d9aaaf4dc47eb0de27d84b8367ab2db03c1bb67bcd54dc5f1b438354",
+          "1008b0b0-0.asm": "b51b7ecf8cd5a7db21779b9b78e988ada435647cd2461eaf0b227b82517d2e29",
+          "1008b0e0-0.asm": "18f18eabe42f0c9a37712a43cf61ff2a7cd3b2a446266c4ef28197ecd41fd71d",
+          "1008b390-0.asm": "45eec3f23666eab4741a4c446d902616b1c29aa879acc3f705fce7fe9121dc43",
+          "1008b400-0.asm": "7f859c3cf088557cc3bdcdd950de53cf9b281b342e8c0d18f35ba5a38bfe7d3a",
+          "100b0650-0.asm": "4a075b392a1162a96d52fa962eda01e2dd0dcbb18b031dde7347953635fc19d2",
+          "100b0690-0.asm": "4cf58925e9600a5fd478eb8e1f81d799f78f3e306d9456fb7b6205bcca30fd2b",
+          "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "100dd970-0.asm": "c3dda71f551925a9484c3398ae197f5ad558fd605c585ca8fda18e0977ddd783",
+          "100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+          "101028e0-0.asm": "b3f6efddbe90fde353f99bc1a32ff03acac10e49aa265ecc54ac8aebef62c47c",
+          "1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+          "capture.py": "e9ead4a8c53b05f002159122cd72fa0bd6c8cd4c6ef53161606a0551984558b4",
+          "contract.md": "7913dbf8e902bf622f0cbb4128f8523d77855f80ed669e72452d4cad2e7d7206",
+          "evidence.json": "8c13cd0441d7f309df07bcc41b633a4773a0e03c1f1a557cae0043e1741131af",
+          "notes.json": "14c7271350df55f6fc799813090b8b01775492c699a51fbce5ad583e52ba66a8",
+          "verify.py": "50776fa065b25a56de695f29a9acd134f397e32737acc248db6a75dfcc01ed26",
+          "write_notes.py": "8ab695875688cf1f4d9ed062087107782d1679cff3f529f9b34f7126efe7effc"
+        },
+        "limitations": [
+          "No runtime parity or game execution. Engine callbacks, RNG implementation, physics, client rendering/model availability and wider death orchestration remain external. No new REVIEW for retained supports; no packet edits by reviewer."
+        ]
+      },
+      "final_hashes": {
+        "capture.py": "e9ead4a8c53b05f002159122cd72fa0bd6c8cd4c6ef53161606a0551984558b4",
+        "verify.py": "50776fa065b25a56de695f29a9acd134f397e32737acc248db6a75dfcc01ed26",
+        "contract.md": "7913dbf8e902bf622f0cbb4128f8523d77855f80ed669e72452d4cad2e7d7206",
+        "notes.json": "14c7271350df55f6fc799813090b8b01775492c699a51fbce5ad583e52ba66a8",
+        "evidence.json": "8c13cd0441d7f309df07bcc41b633a4773a0e03c1f1a557cae0043e1741131af",
+        "write_notes.py": "8ab695875688cf1f4d9ed062087107782d1679cff3f529f9b34f7126efe7effc"
+      }
+    },
+    {
+      "package": "analysis/server-player-animation-request",
+      "new_reviewed": 1,
+      "updated_existing": [],
+      "author": "weapon_peer29",
+      "reviewers": [
+        "root"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "root",
+        "package": "analysis/server-player-animation-request",
+        "new_reviewed": 1,
+        "updated_existing": 0,
+        "target_executed": false,
+        "primary_full_c_and_native_read": [
+          "100ea240"
+        ],
+        "critical_support_native_read_this_pass": [
+          "1000e9b0",
+          "1000f530",
+          "1000f390",
+          "1000e9e0",
+          "1000f290",
+          "1000e8b0",
+          "1000f250"
+        ],
+        "critical_support_c_read_this_pass": [
+          "1000f390",
+          "1000e9b0",
+          "1000e9e0"
+        ],
+        "observations": {
+          "status": "COMPLETE_STATIC_SEMANTIC_COMPARISON",
+          "target_executed": false,
+          "primary_full_saved_c_and_native_read": [
+            "100ea240"
+          ],
+          "support_full_native_read": [
+            "1000e9b0",
+            "1000f530",
+            "1000f390",
+            "1000e9e0",
+            "1000f290",
+            "1000e8b0",
+            "1000f250"
+          ],
+          "support_full_c_read": [
+            "1000f390",
+            "1000e9b0",
+            "1000e9e0"
+          ],
+          "observations": [
+            "thiscall, RET8, name DWORD stack arg and only LOW BYTE of second stack slot; no alive/CPR guards.",
+            "LookupSequence wrapper returns EAX (Ghidra void is wrong). Only exact -1 aborts. Null model maps to 0 via lookup helper, not -1.",
+            "Initial frame zero iff current body sequence differs OR DWORD sequence-loop flag fc is zero. Same nonlooping restarts frame; same looping preserves it.",
+            "Optional gait sequence written before GetModelPtr/duration. Pre-pushed sequence index belongs to duration(model,index), not engine callback. Each engine GetModelPtr has exactly one edict arg.",
+            "Optional gait deadline504 then mandatory body deadline4f4: two distinct GetModelPtr calls, duration computations, and gpGlobals time reads. Preserve x87 addition to SSE-rounded duration before FSTP float32.",
+            "Duration null model or index >= signed sequence count or frames<=1 yields zero. No index-negative or fps-positive guard; SSE divide can produce nonfinite/negative values.",
+            "After body deadline written, compare body again: unchanged skips ResetSequenceInfo but deadline already refreshed. Changed writes body, reloads pev, frame0, then ResetSequenceInfo.",
+            "ResetSequenceInfo recomputes model rate/groundspeed, loop flag&1, animtime, framerate1, finished0 and last event check. Additional model calls occur inside reset. Null model leaves rate/speed unchanged but loop flags zero.",
+            "Independent whole .text disassembly enumeration yields63 direct calls; no literal LE32 primary pointer in .rdata/.data; no named export. This does not exclude dynamic indirect calls.",
+            "Native descriptor names prove frame/sequence/animtime/framerate and animating offsets. No matched PLAYER save descriptors for4f4/504; deadline role is inferred from code, no fabricated original field names."
+          ],
+          "remaining": [],
+          "final_checks": [
+            "Frozen complete contract and all notes compared against full primary C/native and seven supporting native bodies.",
+            "Independent63direct calls and no exact .rdata/.data references or named exports match author.",
+            "Independent PE checks285native rows,516nested raw records,362descriptors,34pins PASS; byte equality is not treated as semantic proof.",
+            "Glock bounded call setup and pistol_shoot literal independently verified; not counted as another recovered function.",
+            "Comparator scope clarified: Ghidra library identity, not reverified full CRT locale semantics."
+          ]
+        },
+        "full_contract_and_notes_compared": true,
+        "independent_pe_verification": {
+          "source_files": 9,
+          "assembly_ranges": 10,
+          "verified_assembly_byte_rows": 285,
+          "raw_records": 516,
+          "decoded_save_fields": 362,
+          "pinned_paths": 34,
+          "standalone": "PASS 9 C 10 ASM 285 byte rows 453 raw 362 descriptors 1 cards"
+        },
+        "independent_raw": {
+          "target_executed": false,
+          "original_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+          "functions": {
+            "100ea240": {
+              "source": "decompiled/server/partial-pass/functions/0x100ea240.c",
+              "source_sha256": "62e94f6eb572e86b29d78e06135a74e55ee9a935d4c77edcb7bc6851bd02332c",
+              "ranges": [
+                {
+                  "start": "0x100ea240",
+                  "end_exclusive": "0x100ea304",
+                  "rows": 56,
+                  "bytes_sha256": "24c086d2efd9b843945df2c7603dfc5d12a168d20324c140ef21e60516c34404"
+                }
+              ]
+            },
+            "1000e9b0": {
+              "source": "decompiled/server/partial-pass/functions/0x1000e9b0.c",
+              "source_sha256": "01eada57f8c4c115e5dd00d14f8d8449c878008ea46fc1e89d1b2c9bb0848a8d",
+              "ranges": [
+                {
+                  "start": "0x1000e9b0",
+                  "end_exclusive": "0x1000e9d2",
+                  "rows": 11,
+                  "bytes_sha256": "b21a2f16137b0f173e9929ad613ce3ce4e928a10b1ba0e155523bc73c9f13378"
+                }
+              ]
+            },
+            "1000f530": {
+              "source": "decompiled/server/partial-pass/functions/0x1000f530.c",
+              "source_sha256": "1c3f2a431e5270ca84a2b653321ef8805f00ea7064355d774b6ce2e6e7fca4ca",
+              "ranges": [
+                {
+                  "start": "0x1000f530",
+                  "end_exclusive": "0x1000f582",
+                  "rows": 39,
+                  "bytes_sha256": "49f38915f001fde9dacb1e6b2812f8efbf73027ea19eec4849df179cd164fe52"
+                }
+              ]
+            },
+            "1000f390": {
+              "source": "decompiled/server/partial-pass/functions/0x1000f390.c",
+              "source_sha256": "b36b759ade59f36bf884446fa59aeb63763cbde516a4ca6936c479b1e60c0855",
+              "ranges": [
+                {
+                  "start": "0x1000f390",
+                  "end_exclusive": "0x1000f3d8",
+                  "rows": 25,
+                  "bytes_sha256": "66e4b82a27e204250ac23f6e2371634228deed3d11927798a2a42468ac32f8dd"
+                }
+              ]
+            },
+            "1000e9e0": {
+              "source": "decompiled/server/partial-pass/functions/0x1000e9e0.c",
+              "source_sha256": "9ee3dab79a7a34e167ac3c45c743068dece0c8494a2e35d721b87d4d0e13d60f",
+              "ranges": [
+                {
+                  "start": "0x1000e9e0",
+                  "end_exclusive": "0x1000ea52",
+                  "rows": 31,
+                  "bytes_sha256": "2956047e2d36457de38b57509e4b628f5fa1fede39b1651efe00a4c6bb9198a6"
+                }
+              ]
+            },
+            "1000f290": {
+              "source": "decompiled/server/partial-pass/functions/0x1000f290.c",
+              "source_sha256": "7cecac0e737277c060d662f8ba1a09c530430f2c26ab6b24a0d7f989f0d2ed28",
+              "ranges": [
+                {
+                  "start": "0x1000f290",
+                  "end_exclusive": "0x1000f381",
+                  "rows": 73,
+                  "bytes_sha256": "459f4e9c7cc288fa1289afe581068d66cc5a3fec7cff82281c770e4f1692f063"
+                }
+              ]
+            },
+            "1000e8b0": {
+              "source": "decompiled/server/partial-pass/functions/0x1000e8b0.c",
+              "source_sha256": "993443ea6b4600ce855156babb9c5271763487508dd803a89a28042c46e2d28a",
+              "ranges": [
+                {
+                  "start": "0x1000e8b0",
+                  "end_exclusive": "0x1000e8d0",
+                  "rows": 11,
+                  "bytes_sha256": "d7bd07b576b11812b88d10735473f150b336440cc9001514f063646eaad4f5c9"
+                }
+              ]
+            },
+            "1000f250": {
+              "source": "decompiled/server/partial-pass/functions/0x1000f250.c",
+              "source_sha256": "f2af8344660523b217410925c06cf2d58bb7d44dac3600ffedbb8a03a88ac443",
+              "ranges": [
+                {
+                  "start": "0x1000f250",
+                  "end_exclusive": "0x1000f281",
+                  "rows": 17,
+                  "bytes_sha256": "8cfca2297567fc10a843d0cca2834bb7455f3999c52be978e1de5304995e0d62"
+                }
+              ]
+            }
+          },
+          "direct_calls": [
+            {
+              "address": "0x1001a3f3",
+              "bytes_hex": "e848fe0c00",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1001a62c",
+              "bytes_hex": "e80ffc0c00",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10025c45",
+              "bytes_hex": "e8f6450c00",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10025d29",
+              "bytes_hex": "e812450c00",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1003ec6c",
+              "bytes_hex": "e8cfb50a00",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1003fdac",
+              "bytes_hex": "e88fa40a00",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10044a1b",
+              "bytes_hex": "e820580a00",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10044e29",
+              "bytes_hex": "e812540a00",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10044e4d",
+              "bytes_hex": "e8ee530a00",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10044f0b",
+              "bytes_hex": "e830530a00",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x100470d1",
+              "bytes_hex": "e86a310a00",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10047683",
+              "bytes_hex": "e8b82b0a00",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x100476a7",
+              "bytes_hex": "e8942b0a00",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1004772e",
+              "bytes_hex": "e80d2b0a00",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1005077c",
+              "bytes_hex": "e8bf9a0900",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10051fe7",
+              "bytes_hex": "e854820900",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10052017",
+              "bytes_hex": "e824820900",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1005203b",
+              "bytes_hex": "e800820900",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x100520ea",
+              "bytes_hex": "e851810900",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x100524d2",
+              "bytes_hex": "e8697d0900",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1005b7ca",
+              "bytes_hex": "e871ea0800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1005bc33",
+              "bytes_hex": "e808e60800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1005bc50",
+              "bytes_hex": "e8ebe50800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1005bcda",
+              "bytes_hex": "e861e50800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1005d236",
+              "bytes_hex": "e805d00800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1005f01b",
+              "bytes_hex": "e820b20800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1005f409",
+              "bytes_hex": "e832ae0800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1005f42d",
+              "bytes_hex": "e80eae0800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1005f4be",
+              "bytes_hex": "e87dad0800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x100615ef",
+              "bytes_hex": "e84c8c0800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10061bc2",
+              "bytes_hex": "e879860800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10063866",
+              "bytes_hex": "e8d5690800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10065000",
+              "bytes_hex": "e83b520800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x100653df",
+              "bytes_hex": "e85c4e0800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10065477",
+              "bytes_hex": "e8c44d0800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1006557e",
+              "bytes_hex": "e8bd4c0800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x100655fe",
+              "bytes_hex": "e83d4c0800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10065716",
+              "bytes_hex": "e8254b0800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1006601e",
+              "bytes_hex": "e81d420800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10066187",
+              "bytes_hex": "e8b4400800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10067460",
+              "bytes_hex": "e8db2d0800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10067b3b",
+              "bytes_hex": "e800270800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10067e23",
+              "bytes_hex": "e818240800",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1006d76e",
+              "bytes_hex": "e8cdca0700",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1006d80b",
+              "bytes_hex": "e830ca0700",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1006e1bc",
+              "bytes_hex": "e87fc00700",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1006e529",
+              "bytes_hex": "e812bd0700",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1006e596",
+              "bytes_hex": "e8a5bc0700",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1006e6ba",
+              "bytes_hex": "e881bb0700",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10071724",
+              "bytes_hex": "e8178b0700",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1007a0af",
+              "bytes_hex": "e88c010700",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1007b083",
+              "bytes_hex": "e8b8f10600",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1007b4ed",
+              "bytes_hex": "e84eed0600",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1007b5b9",
+              "bytes_hex": "e882ec0600",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1007f52f",
+              "bytes_hex": "e80cad0600",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1007f9a7",
+              "bytes_hex": "e894a80600",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1007f9cb",
+              "bytes_hex": "e870a80600",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x1007fa56",
+              "bytes_hex": "e8e5a70600",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10084b99",
+              "bytes_hex": "e8a2560600",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10084bdf",
+              "bytes_hex": "e85c560600",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10084c96",
+              "bytes_hex": "e8a5550600",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x10084f9b",
+              "bytes_hex": "e8a0520600",
+              "mnemonic": "call"
+            },
+            {
+              "address": "0x100ee406",
+              "bytes_hex": "e835beffff",
+              "mnemonic": "call"
+            }
+          ],
+          "data_refs": [],
+          "named_exports": [],
+          "selected_descriptors": [
+            {
+              "table": "ENTVARS",
+              "address": "0x1021ad10",
+              "bytes_hex": "0000000048521e103401000001000000",
+              "name": "frame",
+              "offset": "0x134",
+              "type": 0,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "ENTVARS",
+              "address": "0x1021ad30",
+              "bytes_hex": "0a00000058521e102c01000001000000",
+              "name": "sequence",
+              "offset": "0x12c",
+              "type": 10,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "ENTVARS",
+              "address": "0x1021ad40",
+              "bytes_hex": "0f00000064521e103801000001000000",
+              "name": "animtime",
+              "offset": "0x138",
+              "type": 15,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "ENTVARS",
+              "address": "0x1021ad50",
+              "bytes_hex": "0000000070521e103c01000001000000",
+              "name": "framerate",
+              "offset": "0x13c",
+              "type": 0,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "ANIMATING",
+              "address": "0x10211178",
+              "bytes_hex": "00000000dc2d1a10ec00000001000000",
+              "name": "m_flFrameRate",
+              "offset": "0xec",
+              "type": 0,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "ANIMATING",
+              "address": "0x10211188",
+              "bytes_hex": "00000000ec2d1a10f000000001000000",
+              "name": "m_flGroundSpeed",
+              "offset": "0xf0",
+              "type": 0,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "ANIMATING",
+              "address": "0x10211198",
+              "bytes_hex": "0f000000fc2d1a10f400000001000000",
+              "name": "m_flLastEventCheck",
+              "offset": "0xf4",
+              "type": 15,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "ANIMATING",
+              "address": "0x102111a8",
+              "bytes_hex": "0c000000102e1a10f800000001000000",
+              "name": "m_fSequenceFinished",
+              "offset": "0xf8",
+              "type": 12,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "ANIMATING",
+              "address": "0x102111b8",
+              "bytes_hex": "0c000000242e1a10fc00000001000000",
+              "name": "m_fSequenceLoops",
+              "offset": "0xfc",
+              "type": 12,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "ITEM",
+              "address": "0x1021b188",
+              "bytes_hex": "0300000038971a106001000001000000",
+              "name": "m_pPlayer",
+              "offset": "0x160",
+              "type": 3,
+              "count": 1,
+              "flags": 0
+            }
+          ],
+          "bounded_caller": {
+            "start": "0x100470c1",
+            "end_exclusive": "0x100470e3",
+            "bytes_hex": "8b8f6001000083c4306a006854081b10e86a310a008b8f600100006a05e86db90a00",
+            "label": "pistol_shoot",
+            "scope": "Only request and selector call setup; not full caller review"
+          }
+        },
+        "open_findings": [],
+        "resolved_findings": [
+          "Case-insensitive lookup wording now explicitly marks Ghidra __stricmp boundary; locale folding not claimed reverified."
+        ],
+        "package_hashes": {
+          "capture.py": "a04a46778f73476177f250880e40b4c420da274d8d2fcddb432d1c5dbff873da",
+          "verify.py": "656e1770b236834a24ea7479edf07d24ec43149d2d387c7ffa08b401b2c47b4d",
+          "write_notes.py": "12d5c92cfb963b49b078bdec3b38df86d7b617643610c2ab7205ca2b5babef25",
+          "contract.md": "f6024a2765d14bc0b1f8b36959d22485404bb760c61e9791a0b603286c8776d3",
+          "notes.json": "7ced39ba40e91efdb395f9942f3548bbd573c3b48bde0d006ec34fcd795f887d",
+          "evidence.json": "de2a32dcdb8a14f4b6a6217146e8fb3cec438563cda4a6109856a28347de9246"
+        },
+        "limits": [
+          "Static one-primary behavior contract, not original compilable source or runtime equivalence.",
+          "63incoming instructions are call-site evidence, not63new fully reviewed callers.",
+          "Engine callbacks, concrete model assets, CRT comparer locale behavior and dynamic indirect callers retain stated external boundaries."
+        ]
+      },
+      "final_hashes": {
+        "capture.py": "a04a46778f73476177f250880e40b4c420da274d8d2fcddb432d1c5dbff873da",
+        "verify.py": "656e1770b236834a24ea7479edf07d24ec43149d2d387c7ffa08b401b2c47b4d",
+        "contract.md": "f6024a2765d14bc0b1f8b36959d22485404bb760c61e9791a0b603286c8776d3",
+        "notes.json": "7ced39ba40e91efdb395f9942f3548bbd573c3b48bde0d006ec34fcd795f887d",
+        "evidence.json": "de2a32dcdb8a14f4b6a6217146e8fb3cec438563cda4a6109856a28347de9246",
+        "write_notes.py": "12d5c92cfb963b49b078bdec3b38df86d7b617643610c2ab7205ca2b5babef25"
+      }
+    }
+  ],
+  "verification_report_sha256": "b902f028e97d233bc8c9163d67310bf820c6ed8e02a8d5e98ee480e1cb3290a4",
+  "navigation_cleanup": "16 newly reviewed contracts removed from pending; all2245 previous REVIEW bodies preserved. Central workboard/routes/line navigation updated. Historical hash-pinned contracts unchanged. Saved corpus counts are not whole-game completeness.",
+  "note_sync": {
+    "updated_ids": [
+      "server:0x100187a0",
+      "server:0x10063320",
+      "server:0x10063340",
+      "server:0x10063380",
+      "server:0x100633e0",
+      "server:0x10063460",
+      "server:0x10063590",
+      "server:0x100636c0",
+      "server:0x10089d40",
+      "server:0x1008a280",
+      "server:0x1008a2b0",
+      "server:0x1008b0b0",
+      "server:0x1008b0e0",
+      "server:0x1008b390",
+      "server:0x1008b400",
+      "server:0x100ea240"
+    ],
+    "changed_files": []
+  },
+  "historical_documents_unchanged": {
+    "pass38-puzzle-bar-button-doc-cleanup.json": {
+      "status": "PASS",
+      "method": "Old hash-pinned contracts and sibling notes preserved byte-for-byte; new button contract links prior bars/target/serializer/handles and explicitly supersedes historical pending navigation locally. No central or old documentation edits.",
+      "changed_old_documents": [],
+      "before": {
+        "analysis/server-targets/contract.md": "51d515d6c3bcd33225f8878b7c59a0cf74bc6cf004c02c81a56dfba88914226f",
+        "analysis/server-serializer/contract.md": "8b0321ff139e9ed5c4dcf5b8d2a39ea981efd4031dd3101a32b3640a47b25f81",
+        "analysis/server-handles/contract.md": "0f32d49080f3fbf3bfafb6903b824aa43f3d35df3743d9cc268a3d9eab2d58a7",
+        "analysis/server-puzzle-bars/contract.md": "a5490fc960016e628ba18fbb9677d6b51e9224e584c2abfcfb5a93a20c88fca4",
+        "analysis/server-toggle-persistence/contract.md": "431d0f578a589301715224f747655e0543434ef2785b87d2a39c752740fdc4bd",
+        "analysis/server-animation-state/contract.md": "e512187603075bfb393545c6f58a13c4d93ace9d9de02c870f44d557cff03250",
+        "external/hlsdk-portable/engine/progdefs.h": "0bd81e4cdea857c5dbeba32590613621916d87413d1acc4aab0a2e78f5af7cf8",
+        "external/hlsdk-portable/engine/studio.h": "0be814cb0c55b58c8aace47dfa7bcdd4c3175c404cc235e953165ec56434ee18",
+        "analysis/server-targets/notes.json": "29dca479547b63890ba8445d2f4d20431f2c02250d62d9a959302583447b4ff6",
+        "analysis/server-serializer/notes.json": "42e9d3b27f7465c16f18973b15dbf5f30ff8e3d27df79884f3cfd9ca4af176a9",
+        "analysis/server-handles/notes.json": "0f2bde9bb40efc63103f3f24c6fca19ab148829fb29a6c2de32cea6e1d045169",
+        "analysis/server-puzzle-bars/notes.json": "975d8b423f2dcf2a089bbb48ea13ac8ba2f77c6eb840b6625168c5b5fc2c8248",
+        "analysis/server-toggle-persistence/notes.json": "d939a9facfb3c71c4cab78241131247dbef6639bac998dffb078c6fa822b8d08",
+        "analysis/server-animation-state/notes.json": "49c72d48ff356e099d9ac9be8373134fd649ab9ed2424dcb6dcb491dd22f8ab1"
+      },
+      "after": {
+        "analysis/server-targets/contract.md": "51d515d6c3bcd33225f8878b7c59a0cf74bc6cf004c02c81a56dfba88914226f",
+        "analysis/server-serializer/contract.md": "8b0321ff139e9ed5c4dcf5b8d2a39ea981efd4031dd3101a32b3640a47b25f81",
+        "analysis/server-handles/contract.md": "0f32d49080f3fbf3bfafb6903b824aa43f3d35df3743d9cc268a3d9eab2d58a7",
+        "analysis/server-puzzle-bars/contract.md": "a5490fc960016e628ba18fbb9677d6b51e9224e584c2abfcfb5a93a20c88fca4",
+        "analysis/server-toggle-persistence/contract.md": "431d0f578a589301715224f747655e0543434ef2785b87d2a39c752740fdc4bd",
+        "analysis/server-animation-state/contract.md": "e512187603075bfb393545c6f58a13c4d93ace9d9de02c870f44d557cff03250",
+        "external/hlsdk-portable/engine/progdefs.h": "0bd81e4cdea857c5dbeba32590613621916d87413d1acc4aab0a2e78f5af7cf8",
+        "external/hlsdk-portable/engine/studio.h": "0be814cb0c55b58c8aace47dfa7bcdd4c3175c404cc235e953165ec56434ee18",
+        "analysis/server-targets/notes.json": "29dca479547b63890ba8445d2f4d20431f2c02250d62d9a959302583447b4ff6",
+        "analysis/server-serializer/notes.json": "42e9d3b27f7465c16f18973b15dbf5f30ff8e3d27df79884f3cfd9ca4af176a9",
+        "analysis/server-handles/notes.json": "0f2bde9bb40efc63103f3f24c6fca19ab148829fb29a6c2de32cea6e1d045169",
+        "analysis/server-puzzle-bars/notes.json": "975d8b423f2dcf2a089bbb48ea13ac8ba2f77c6eb840b6625168c5b5fc2c8248",
+        "analysis/server-toggle-persistence/notes.json": "d939a9facfb3c71c4cab78241131247dbef6639bac998dffb078c6fa822b8d08",
+        "analysis/server-animation-state/notes.json": "49c72d48ff356e099d9ac9be8373134fd649ab9ed2424dcb6dcb491dd22f8ab1"
+      },
+      "new_document": "analysis/server-puzzle-bar-button/contract.md",
+      "primary_count": 8
+    },
+    "pass38-gib-policy-doc-cleanup.json": {
+      "status": "PASS",
+      "policy": "No old hash-pinned contracts/cards edited. Central navigation integration owned by root. Notes before hashes sampled immediately before replay; contracts additionally match capture pins.",
+      "files": [
+        {
+          "path": "analysis/server-monster-death/contract.md",
+          "before": "362756c566c2b38f1da06a5982a86999daf8568a8c1314ec51e78886d11f0e9d",
+          "after": "362756c566c2b38f1da06a5982a86999daf8568a8c1314ec51e78886d11f0e9d",
+          "unchanged": true
+        },
+        {
+          "path": "analysis/server-monster-death/notes.json",
+          "before": "2302b1b44ddd8dc514b02e8d9db3eddc1c544ada801c8066307deff1fccc0fe1",
+          "after": "2302b1b44ddd8dc514b02e8d9db3eddc1c544ada801c8066307deff1fccc0fe1",
+          "unchanged": true
+        },
+        {
+          "path": "analysis/server-flier-death-damage/contract.md",
+          "before": "9c07276a5823658939425ede10bf9e8d3479f82df47262da1398437af9f778aa",
+          "after": "9c07276a5823658939425ede10bf9e8d3479f82df47262da1398437af9f778aa",
+          "unchanged": true
+        },
+        {
+          "path": "analysis/server-flier-death-damage/notes.json",
+          "before": "d4c9d42a19d86c844c772d40aed89eb2225a57741bde8bb6a730877ca3145f8a",
+          "after": "d4c9d42a19d86c844c772d40aed89eb2225a57741bde8bb6a730877ca3145f8a",
+          "unchanged": true
+        },
+        {
+          "path": "analysis/server-monster-death-activity/contract.md",
+          "before": "7f0f805d2868bae9d013da413bb13f2251eb2cc9a100090b217629141a947cad",
+          "after": "7f0f805d2868bae9d013da413bb13f2251eb2cc9a100090b217629141a947cad",
+          "unchanged": true
+        },
+        {
+          "path": "analysis/server-monster-death-activity/notes.json",
+          "before": "242f7de0cd2629db2a581d235579d26eb666552c51102bdf3fd1797e6027d6b5",
+          "after": "242f7de0cd2629db2a581d235579d26eb666552c51102bdf3fd1797e6027d6b5",
+          "unchanged": true
+        },
+        {
+          "path": "analysis/server-entity-damage-visibility/contract.md",
+          "before": "b0803e2472d1b9023dde3baba2b797005681734c77945d1c8686007504126005",
+          "after": "b0803e2472d1b9023dde3baba2b797005681734c77945d1c8686007504126005",
+          "unchanged": true
+        },
+        {
+          "path": "analysis/server-entity-damage-visibility/notes.json",
+          "before": "9098d4b7dc027957078f2406ac7334c608e82be5672fd94da8aa770e6da3bf79",
+          "after": "9098d4b7dc027957078f2406ac7334c608e82be5672fd94da8aa770e6da3bf79",
+          "unchanged": true
+        }
+      ]
+    },
+    "pass38-animation-request-doc-cleanup.json": {
+      "status": "PASS",
+      "method": "Historical pinned contracts/notes preserved byte-for-byte across actual replay; navigation delegated to central integration. No old primary bodies or notes edited.",
+      "before": {
+        "analysis/server-animation-state/contract.md": "e512187603075bfb393545c6f58a13c4d93ace9d9de02c870f44d557cff03250",
+        "analysis/server-animation-state/notes.json": "49c72d48ff356e099d9ac9be8373134fd649ab9ed2424dcb6dcb491dd22f8ab1",
+        "analysis/server-handles/contract.md": "0f32d49080f3fbf3bfafb6903b824aa43f3d35df3743d9cc268a3d9eab2d58a7",
+        "analysis/server-handles/notes.json": "0f2bde9bb40efc63103f3f24c6fca19ab148829fb29a6c2de32cea6e1d045169",
+        "analysis/server-player-animation-selector/contract.md": "327c939758b9460dcc5f13d5b2acc66e96b4375f4e7902a7ce549e224b13c507",
+        "analysis/server-player-animation-selector/notes.json": "73575dee9504c7efa2ffa657db2b05e1ac8c6c7c657259263ddbe8e5a53cd8fb",
+        "analysis/server-player-multiplayer-death/contract.md": "bd7f8baff0aa8d093516726a6e89cfddc8ec77c3af0e3b893754ff3a9426afe9",
+        "analysis/server-player-multiplayer-death/notes.json": "8e65cc78ca9dc19ac7738ceec006b6949897a59d50bc17e4f6cb0bc1c43b8f6e",
+        "analysis/server-player-use-revive/contract.md": "8119ff4eba545542340faad1e72e89bd4e3980beff44f91fe23ac32eb7eeb9e2",
+        "analysis/server-player-use-revive/notes.json": "251a9051a74e3ff74c2dd9e7493dc8a38c44133cdaa6fdeda5530deab217974a",
+        "analysis/server-serializer/contract.md": "8b0321ff139e9ed5c4dcf5b8d2a39ea981efd4031dd3101a32b3640a47b25f81",
+        "analysis/server-serializer/notes.json": "42e9d3b27f7465c16f18973b15dbf5f30ff8e3d27df79884f3cfd9ca4af176a9"
+      },
+      "after": {
+        "analysis/server-animation-state/contract.md": "e512187603075bfb393545c6f58a13c4d93ace9d9de02c870f44d557cff03250",
+        "analysis/server-animation-state/notes.json": "49c72d48ff356e099d9ac9be8373134fd649ab9ed2424dcb6dcb491dd22f8ab1",
+        "analysis/server-handles/contract.md": "0f32d49080f3fbf3bfafb6903b824aa43f3d35df3743d9cc268a3d9eab2d58a7",
+        "analysis/server-handles/notes.json": "0f2bde9bb40efc63103f3f24c6fca19ab148829fb29a6c2de32cea6e1d045169",
+        "analysis/server-player-animation-selector/contract.md": "327c939758b9460dcc5f13d5b2acc66e96b4375f4e7902a7ce549e224b13c507",
+        "analysis/server-player-animation-selector/notes.json": "73575dee9504c7efa2ffa657db2b05e1ac8c6c7c657259263ddbe8e5a53cd8fb",
+        "analysis/server-player-multiplayer-death/contract.md": "bd7f8baff0aa8d093516726a6e89cfddc8ec77c3af0e3b893754ff3a9426afe9",
+        "analysis/server-player-multiplayer-death/notes.json": "8e65cc78ca9dc19ac7738ceec006b6949897a59d50bc17e4f6cb0bc1c43b8f6e",
+        "analysis/server-player-use-revive/contract.md": "8119ff4eba545542340faad1e72e89bd4e3980beff44f91fe23ac32eb7eeb9e2",
+        "analysis/server-player-use-revive/notes.json": "251a9051a74e3ff74c2dd9e7493dc8a38c44133cdaa6fdeda5530deab217974a",
+        "analysis/server-serializer/contract.md": "8b0321ff139e9ed5c4dcf5b8d2a39ea981efd4031dd3101a32b3640a47b25f81",
+        "analysis/server-serializer/notes.json": "42e9d3b27f7465c16f18973b15dbf5f30ff8e3d27df79884f3cfd9ca4af176a9"
+      }
+    }
+  },
+  "package_reproducibility": {
+    "pass38-puzzle-bar-button-idempotence.json": {
+      "status": "PASS",
+      "files": 39,
+      "changed": [],
+      "before": {
+        "1000aba0-0.asm": "fa2084ab6b299921292f0b4d53597f7162a79045604b187c6bc6bb6c2b9c8805",
+        "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+        "100125e0-0.asm": "84e01032997691d6b4443c1d2bc75fda715de5e63ab919e7d654b1f7abed890e",
+        "100135a0-0.asm": "eb7f0b482def8ce897b4db5e351829a3ce5fcd6e9beefed54a3d9cd28a84abb5",
+        "100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+        "10017740-0.asm": "e6ee7776918105965c76b785d2d5eea0c90316ec755d06b6e03802579c77b424",
+        "10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+        "100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+        "10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+        "100187a0-0.asm": "b4664aa22c9805e60f74e48fdffa6ae10615e6cb17368fcc74a9fe758310904a",
+        "10063320-0.asm": "a0b240d98f414612f28c499864495f44a4614876fb2e2e88a2279301e83e4221",
+        "10063340-0.asm": "d6e96a0cfcb915427a90cf549aa500725bae5c6df9b2f570cc91a3d4f7cf63b8",
+        "10063380-0.asm": "9a43e535e5ed0f91233ac2d4a65dac2d47be89e9449d0c21aaff074c24793924",
+        "100633e0-0.asm": "efa9390097709559fef02df5764fc4f8d569d27c25fc9595f81e2314283c8558",
+        "10063460-0.asm": "50fc998e3acc0a7a86540f0872cd893288e9e09365b768eda4ae410a84e35ed1",
+        "10063590-0.asm": "51c8d465a8120577f3999f277ae6435d58ced0de088ad3c1244040c0d3d9eb85",
+        "100636c0-0.asm": "7354981879179e66ee3b372502a99d90d64441dc4d0446359f31dca0da582f89",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+        "10102890-0.asm": "3ef36526ba4499d85ee50e17747974023871f3d2e083f9d38003f9e5fa90750f",
+        "10102b20-0.asm": "2568ca23a70268935f9fb1880de417a28af8621c69c7973c49a201df4c38ac1d",
+        "10116a30-0.asm": "0bd7089e7a3faad93ba23afa61a4a121d544b21afac98d3c5a28abab4ffd4273",
+        "10117180-0.asm": "77674fe67beaa9e94223d58202d4c961b2013bfec940d4b7d96e3e4c1bc33d46",
+        "10118460-0.asm": "ead4010a25b33cdeaf44c8f28634eb5dd1adec663d2852909b01e9ab7aaf9276",
+        "10118480-0.asm": "681d126797903f50ab566c83ae4b7aa0ce51c2e9605bb5100338998b0163838c",
+        "10118590-0.asm": "7eec108a0da469cb2fb2370c91550d39117e044f725ee9481263a76391d3d421",
+        "10118980-0.asm": "96ad8b37ece4b987c4b6f6c43e136a70cd1a85236c3d7e9fc8a743a09c349cbf",
+        "10119810-0.asm": "e3fbaa61712a1846353e072ea2379be992ed78ab9664ffbbbe40a14e8771cfed",
+        "10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+        "1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+        "boilercheck-1001b8a4.asm": "264feda5e6dba218f36e4e54d78ec1dea1d7b2b71cc25a9604700c38803ed33d",
+        "capture.py": "25be8f9bc823b948933782db1401d5ca2bf033e55bf9e24eeb82b7a21984c92c",
+        "contract.md": "12bafaa112bac3a9b8ebef511b0755c3018406e3a0aa4ae1771368844bf58339",
+        "evidence.json": "1316b432730e9b30902bae3681d670c5b12af0112b18560642896ec234d410eb",
+        "notes.json": "3ccef2a231b2317d52ea617c89676814ee6eafb1f4d7638b5b773981668923a7",
+        "registry-100e6484.asm": "5428d7bb5c81b2b0dca71285ef25d2e0bd32b38ce65ca77df485341d4415bea1",
+        "registry-100e66d5.asm": "cd4b6859755de18955ff3ba749631ea8d8633367c709f7a8e78e1d2f583668c5",
+        "verify.py": "8db42cb67d74bacf0a0aae45dc9d5a60c448a4a17b3cda9688af7e1b419eda32",
+        "write_notes.py": "3eea0a6571a39ee1e239bde7c319fc495e25574c2353773995914990994a7775"
+      },
+      "after": {
+        "1000aba0-0.asm": "fa2084ab6b299921292f0b4d53597f7162a79045604b187c6bc6bb6c2b9c8805",
+        "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+        "100125e0-0.asm": "84e01032997691d6b4443c1d2bc75fda715de5e63ab919e7d654b1f7abed890e",
+        "100135a0-0.asm": "eb7f0b482def8ce897b4db5e351829a3ce5fcd6e9beefed54a3d9cd28a84abb5",
+        "100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+        "10017740-0.asm": "e6ee7776918105965c76b785d2d5eea0c90316ec755d06b6e03802579c77b424",
+        "10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+        "100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+        "10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+        "100187a0-0.asm": "b4664aa22c9805e60f74e48fdffa6ae10615e6cb17368fcc74a9fe758310904a",
+        "10063320-0.asm": "a0b240d98f414612f28c499864495f44a4614876fb2e2e88a2279301e83e4221",
+        "10063340-0.asm": "d6e96a0cfcb915427a90cf549aa500725bae5c6df9b2f570cc91a3d4f7cf63b8",
+        "10063380-0.asm": "9a43e535e5ed0f91233ac2d4a65dac2d47be89e9449d0c21aaff074c24793924",
+        "100633e0-0.asm": "efa9390097709559fef02df5764fc4f8d569d27c25fc9595f81e2314283c8558",
+        "10063460-0.asm": "50fc998e3acc0a7a86540f0872cd893288e9e09365b768eda4ae410a84e35ed1",
+        "10063590-0.asm": "51c8d465a8120577f3999f277ae6435d58ced0de088ad3c1244040c0d3d9eb85",
+        "100636c0-0.asm": "7354981879179e66ee3b372502a99d90d64441dc4d0446359f31dca0da582f89",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+        "10102890-0.asm": "3ef36526ba4499d85ee50e17747974023871f3d2e083f9d38003f9e5fa90750f",
+        "10102b20-0.asm": "2568ca23a70268935f9fb1880de417a28af8621c69c7973c49a201df4c38ac1d",
+        "10116a30-0.asm": "0bd7089e7a3faad93ba23afa61a4a121d544b21afac98d3c5a28abab4ffd4273",
+        "10117180-0.asm": "77674fe67beaa9e94223d58202d4c961b2013bfec940d4b7d96e3e4c1bc33d46",
+        "10118460-0.asm": "ead4010a25b33cdeaf44c8f28634eb5dd1adec663d2852909b01e9ab7aaf9276",
+        "10118480-0.asm": "681d126797903f50ab566c83ae4b7aa0ce51c2e9605bb5100338998b0163838c",
+        "10118590-0.asm": "7eec108a0da469cb2fb2370c91550d39117e044f725ee9481263a76391d3d421",
+        "10118980-0.asm": "96ad8b37ece4b987c4b6f6c43e136a70cd1a85236c3d7e9fc8a743a09c349cbf",
+        "10119810-0.asm": "e3fbaa61712a1846353e072ea2379be992ed78ab9664ffbbbe40a14e8771cfed",
+        "10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+        "1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+        "boilercheck-1001b8a4.asm": "264feda5e6dba218f36e4e54d78ec1dea1d7b2b71cc25a9604700c38803ed33d",
+        "capture.py": "25be8f9bc823b948933782db1401d5ca2bf033e55bf9e24eeb82b7a21984c92c",
+        "contract.md": "12bafaa112bac3a9b8ebef511b0755c3018406e3a0aa4ae1771368844bf58339",
+        "evidence.json": "1316b432730e9b30902bae3681d670c5b12af0112b18560642896ec234d410eb",
+        "notes.json": "3ccef2a231b2317d52ea617c89676814ee6eafb1f4d7638b5b773981668923a7",
+        "registry-100e6484.asm": "5428d7bb5c81b2b0dca71285ef25d2e0bd32b38ce65ca77df485341d4415bea1",
+        "registry-100e66d5.asm": "cd4b6859755de18955ff3ba749631ea8d8633367c709f7a8e78e1d2f583668c5",
+        "verify.py": "8db42cb67d74bacf0a0aae45dc9d5a60c448a4a17b3cda9688af7e1b419eda32",
+        "write_notes.py": "3eea0a6571a39ee1e239bde7c319fc495e25574c2353773995914990994a7775"
+      }
+    },
+    "pass38-gib-policy-idempotence.json": {
+      "status": "PASS",
+      "files": {
+        "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+        "1000e1f0-0.asm": "f5c3d3caa5fe51029018790813af7344fb56f3a417efb2f6e4052f717dc81d13",
+        "100125e0-0.asm": "84e01032997691d6b4443c1d2bc75fda715de5e63ab919e7d654b1f7abed890e",
+        "10012910-0.asm": "af49256f7875620f6009adba270d9ab1b61d759837f71cbd83b901246e60c03b",
+        "10013520-0.asm": "45f9e65ba0518a63ae49d154e68350119bbe37ce8ed644c465b8683ffb88aeab",
+        "100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+        "10017110-0.asm": "80243a96a52e0ed40746dc22ecf057f73caa71fc959b9772804bd560b4451f27",
+        "10017e70-0.asm": "8c57391cf14ffaec03599e343fa3a09a042cfd8801b68c2ae3fe033444749fcc",
+        "1002a8e0-0.asm": "95c0acc2c9d9c1170924cd85dbba3a09e685e940405beb66c1bddaefe37aa958",
+        "10088470-0.asm": "834b8c561b30600dab2dbba60e3aa22cd3b213ccffc5775bf0b900bcf7f9c238",
+        "10089d40-0.asm": "9d665b55e3ecea9939864525360a598b81cec9f9cda929f4e9d0ee4f5cdd873b",
+        "1008a280-0.asm": "e8e679faa7e353268f7bd6f588ceb202c3a84c2d8d3c8edcd501764beea0b890",
+        "1008a2b0-0.asm": "4c97eedecfff42fc79c66733f6dd2f40553498869ab230571e2d3da4221d7e5a",
+        "1008a440-0.asm": "b970f8ad34a379a8c4ad863532ee43bf83d6e00ef22b3002ca1a86514d41d71d",
+        "1008ac50-0.asm": "986c21b01e4282d18958484be50dfdddd84afcc5c70ad2e319b5b2609e791680",
+        "1008ac80-0.asm": "f32e38df64d1dfecaeb4a53bf91d708e4ab6698de7cf86c4d64c9106fe1252d9",
+        "1008ad80-0.asm": "b568b503d9aaaf4dc47eb0de27d84b8367ab2db03c1bb67bcd54dc5f1b438354",
+        "1008b0b0-0.asm": "b51b7ecf8cd5a7db21779b9b78e988ada435647cd2461eaf0b227b82517d2e29",
+        "1008b0e0-0.asm": "18f18eabe42f0c9a37712a43cf61ff2a7cd3b2a446266c4ef28197ecd41fd71d",
+        "1008b390-0.asm": "45eec3f23666eab4741a4c446d902616b1c29aa879acc3f705fce7fe9121dc43",
+        "1008b400-0.asm": "7f859c3cf088557cc3bdcdd950de53cf9b281b342e8c0d18f35ba5a38bfe7d3a",
+        "100b0650-0.asm": "4a075b392a1162a96d52fa962eda01e2dd0dcbb18b031dde7347953635fc19d2",
+        "100b0690-0.asm": "4cf58925e9600a5fd478eb8e1f81d799f78f3e306d9456fb7b6205bcca30fd2b",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100dd970-0.asm": "c3dda71f551925a9484c3398ae197f5ad558fd605c585ca8fda18e0977ddd783",
+        "100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+        "101028e0-0.asm": "b3f6efddbe90fde353f99bc1a32ff03acac10e49aa265ecc54ac8aebef62c47c",
+        "1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+        "capture.py": "e9ead4a8c53b05f002159122cd72fa0bd6c8cd4c6ef53161606a0551984558b4",
+        "contract.md": "7913dbf8e902bf622f0cbb4128f8523d77855f80ed669e72452d4cad2e7d7206",
+        "evidence.json": "8c13cd0441d7f309df07bcc41b633a4773a0e03c1f1a557cae0043e1741131af",
+        "notes.json": "14c7271350df55f6fc799813090b8b01775492c699a51fbce5ad583e52ba66a8",
+        "verify.py": "50776fa065b25a56de695f29a9acd134f397e32737acc248db6a75dfcc01ed26",
+        "write_notes.py": "8ab695875688cf1f4d9ed062087107782d1679cff3f529f9b34f7126efe7effc"
+      },
+      "file_count": 34,
+      "before": {
+        "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+        "1000e1f0-0.asm": "f5c3d3caa5fe51029018790813af7344fb56f3a417efb2f6e4052f717dc81d13",
+        "100125e0-0.asm": "84e01032997691d6b4443c1d2bc75fda715de5e63ab919e7d654b1f7abed890e",
+        "10012910-0.asm": "af49256f7875620f6009adba270d9ab1b61d759837f71cbd83b901246e60c03b",
+        "10013520-0.asm": "45f9e65ba0518a63ae49d154e68350119bbe37ce8ed644c465b8683ffb88aeab",
+        "100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+        "10017110-0.asm": "80243a96a52e0ed40746dc22ecf057f73caa71fc959b9772804bd560b4451f27",
+        "10017e70-0.asm": "8c57391cf14ffaec03599e343fa3a09a042cfd8801b68c2ae3fe033444749fcc",
+        "1002a8e0-0.asm": "95c0acc2c9d9c1170924cd85dbba3a09e685e940405beb66c1bddaefe37aa958",
+        "10088470-0.asm": "834b8c561b30600dab2dbba60e3aa22cd3b213ccffc5775bf0b900bcf7f9c238",
+        "10089d40-0.asm": "9d665b55e3ecea9939864525360a598b81cec9f9cda929f4e9d0ee4f5cdd873b",
+        "1008a280-0.asm": "e8e679faa7e353268f7bd6f588ceb202c3a84c2d8d3c8edcd501764beea0b890",
+        "1008a2b0-0.asm": "4c97eedecfff42fc79c66733f6dd2f40553498869ab230571e2d3da4221d7e5a",
+        "1008a440-0.asm": "b970f8ad34a379a8c4ad863532ee43bf83d6e00ef22b3002ca1a86514d41d71d",
+        "1008ac50-0.asm": "986c21b01e4282d18958484be50dfdddd84afcc5c70ad2e319b5b2609e791680",
+        "1008ac80-0.asm": "f32e38df64d1dfecaeb4a53bf91d708e4ab6698de7cf86c4d64c9106fe1252d9",
+        "1008ad80-0.asm": "b568b503d9aaaf4dc47eb0de27d84b8367ab2db03c1bb67bcd54dc5f1b438354",
+        "1008b0b0-0.asm": "b51b7ecf8cd5a7db21779b9b78e988ada435647cd2461eaf0b227b82517d2e29",
+        "1008b0e0-0.asm": "18f18eabe42f0c9a37712a43cf61ff2a7cd3b2a446266c4ef28197ecd41fd71d",
+        "1008b390-0.asm": "45eec3f23666eab4741a4c446d902616b1c29aa879acc3f705fce7fe9121dc43",
+        "1008b400-0.asm": "7f859c3cf088557cc3bdcdd950de53cf9b281b342e8c0d18f35ba5a38bfe7d3a",
+        "100b0650-0.asm": "4a075b392a1162a96d52fa962eda01e2dd0dcbb18b031dde7347953635fc19d2",
+        "100b0690-0.asm": "4cf58925e9600a5fd478eb8e1f81d799f78f3e306d9456fb7b6205bcca30fd2b",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100dd970-0.asm": "c3dda71f551925a9484c3398ae197f5ad558fd605c585ca8fda18e0977ddd783",
+        "100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+        "101028e0-0.asm": "b3f6efddbe90fde353f99bc1a32ff03acac10e49aa265ecc54ac8aebef62c47c",
+        "1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+        "capture.py": "e9ead4a8c53b05f002159122cd72fa0bd6c8cd4c6ef53161606a0551984558b4",
+        "contract.md": "7913dbf8e902bf622f0cbb4128f8523d77855f80ed669e72452d4cad2e7d7206",
+        "evidence.json": "8c13cd0441d7f309df07bcc41b633a4773a0e03c1f1a557cae0043e1741131af",
+        "notes.json": "14c7271350df55f6fc799813090b8b01775492c699a51fbce5ad583e52ba66a8",
+        "verify.py": "50776fa065b25a56de695f29a9acd134f397e32737acc248db6a75dfcc01ed26",
+        "write_notes.py": "8ab695875688cf1f4d9ed062087107782d1679cff3f529f9b34f7126efe7effc"
+      },
+      "after": {
+        "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+        "1000e1f0-0.asm": "f5c3d3caa5fe51029018790813af7344fb56f3a417efb2f6e4052f717dc81d13",
+        "100125e0-0.asm": "84e01032997691d6b4443c1d2bc75fda715de5e63ab919e7d654b1f7abed890e",
+        "10012910-0.asm": "af49256f7875620f6009adba270d9ab1b61d759837f71cbd83b901246e60c03b",
+        "10013520-0.asm": "45f9e65ba0518a63ae49d154e68350119bbe37ce8ed644c465b8683ffb88aeab",
+        "100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+        "10017110-0.asm": "80243a96a52e0ed40746dc22ecf057f73caa71fc959b9772804bd560b4451f27",
+        "10017e70-0.asm": "8c57391cf14ffaec03599e343fa3a09a042cfd8801b68c2ae3fe033444749fcc",
+        "1002a8e0-0.asm": "95c0acc2c9d9c1170924cd85dbba3a09e685e940405beb66c1bddaefe37aa958",
+        "10088470-0.asm": "834b8c561b30600dab2dbba60e3aa22cd3b213ccffc5775bf0b900bcf7f9c238",
+        "10089d40-0.asm": "9d665b55e3ecea9939864525360a598b81cec9f9cda929f4e9d0ee4f5cdd873b",
+        "1008a280-0.asm": "e8e679faa7e353268f7bd6f588ceb202c3a84c2d8d3c8edcd501764beea0b890",
+        "1008a2b0-0.asm": "4c97eedecfff42fc79c66733f6dd2f40553498869ab230571e2d3da4221d7e5a",
+        "1008a440-0.asm": "b970f8ad34a379a8c4ad863532ee43bf83d6e00ef22b3002ca1a86514d41d71d",
+        "1008ac50-0.asm": "986c21b01e4282d18958484be50dfdddd84afcc5c70ad2e319b5b2609e791680",
+        "1008ac80-0.asm": "f32e38df64d1dfecaeb4a53bf91d708e4ab6698de7cf86c4d64c9106fe1252d9",
+        "1008ad80-0.asm": "b568b503d9aaaf4dc47eb0de27d84b8367ab2db03c1bb67bcd54dc5f1b438354",
+        "1008b0b0-0.asm": "b51b7ecf8cd5a7db21779b9b78e988ada435647cd2461eaf0b227b82517d2e29",
+        "1008b0e0-0.asm": "18f18eabe42f0c9a37712a43cf61ff2a7cd3b2a446266c4ef28197ecd41fd71d",
+        "1008b390-0.asm": "45eec3f23666eab4741a4c446d902616b1c29aa879acc3f705fce7fe9121dc43",
+        "1008b400-0.asm": "7f859c3cf088557cc3bdcdd950de53cf9b281b342e8c0d18f35ba5a38bfe7d3a",
+        "100b0650-0.asm": "4a075b392a1162a96d52fa962eda01e2dd0dcbb18b031dde7347953635fc19d2",
+        "100b0690-0.asm": "4cf58925e9600a5fd478eb8e1f81d799f78f3e306d9456fb7b6205bcca30fd2b",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100dd970-0.asm": "c3dda71f551925a9484c3398ae197f5ad558fd605c585ca8fda18e0977ddd783",
+        "100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+        "101028e0-0.asm": "b3f6efddbe90fde353f99bc1a32ff03acac10e49aa265ecc54ac8aebef62c47c",
+        "1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+        "capture.py": "e9ead4a8c53b05f002159122cd72fa0bd6c8cd4c6ef53161606a0551984558b4",
+        "contract.md": "7913dbf8e902bf622f0cbb4128f8523d77855f80ed669e72452d4cad2e7d7206",
+        "evidence.json": "8c13cd0441d7f309df07bcc41b633a4773a0e03c1f1a557cae0043e1741131af",
+        "notes.json": "14c7271350df55f6fc799813090b8b01775492c699a51fbce5ad583e52ba66a8",
+        "verify.py": "50776fa065b25a56de695f29a9acd134f397e32737acc248db6a75dfcc01ed26",
+        "write_notes.py": "8ab695875688cf1f4d9ed062087107782d1679cff3f529f9b34f7126efe7effc"
+      },
+      "byte_identical_after_replay": true,
+      "steps": [
+        {
+          "script": "capture.py",
+          "stdout": "PASS 28 C 28 ASM 759 raw"
+        },
+        {
+          "script": "write_notes.py",
+          "stdout": ""
+        },
+        {
+          "script": "verify.py",
+          "stdout": "PASS 28 C 28 ASM 1363 byte rows 759 raw 385 descriptors 7 cards"
+        }
+      ]
+    },
+    "pass38-animation-request-idempotence.json": {
+      "status": "PASS",
+      "method": "Actual capture.py -> write_notes.py -> verify.py replay, files pinned before and after.",
+      "byte_identical_after_replay": true,
+      "before": {
+        "1000e8b0-0.asm": "faf488b3b9d0df463430c18bc8cf02a2e664536ebaf91ac06e5e1e991b76c952",
+        "1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+        "1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+        "1000f250-0.asm": "2f373fe2c220ad7f3f366aedc19a508c4089370155cda3c50339cba4c225ff09",
+        "1000f290-0.asm": "0420029746cb787f2cd281b3477995cf68b8eff9765e075405d1b7386b8a9f1f",
+        "1000f390-0.asm": "2cb0fe0acde87d87f920212ce3b8585ea2030db13bbfddd344f64a45f76c4246",
+        "1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100ea240-0.asm": "de1c2ab43ded521cf28d74551691a99881c2a9f7943b55c12f2f774ea1bec716",
+        "capture.py": "a04a46778f73476177f250880e40b4c420da274d8d2fcddb432d1c5dbff873da",
+        "contract.md": "f6024a2765d14bc0b1f8b36959d22485404bb760c61e9791a0b603286c8776d3",
+        "evidence.json": "de2a32dcdb8a14f4b6a6217146e8fb3cec438563cda4a6109856a28347de9246",
+        "glock-animation-call.asm": "8624d13b4fbf6daee9a6f9b9d190cf34d8f3b1baa970b436314bd63ee557d2d7",
+        "notes.json": "7ced39ba40e91efdb395f9942f3548bbd573c3b48bde0d006ec34fcd795f887d",
+        "pending-baseline.json": "16be92c92e2e0ce72996a861e0ae87831537a98ff0aefe4cb9b747ccfe75bddd",
+        "verify.py": "656e1770b236834a24ea7479edf07d24ec43149d2d387c7ffa08b401b2c47b4d",
+        "write_notes.py": "12d5c92cfb963b49b078bdec3b38df86d7b617643610c2ab7205ca2b5babef25"
+      },
+      "after": {
+        "1000e8b0-0.asm": "faf488b3b9d0df463430c18bc8cf02a2e664536ebaf91ac06e5e1e991b76c952",
+        "1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+        "1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+        "1000f250-0.asm": "2f373fe2c220ad7f3f366aedc19a508c4089370155cda3c50339cba4c225ff09",
+        "1000f290-0.asm": "0420029746cb787f2cd281b3477995cf68b8eff9765e075405d1b7386b8a9f1f",
+        "1000f390-0.asm": "2cb0fe0acde87d87f920212ce3b8585ea2030db13bbfddd344f64a45f76c4246",
+        "1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100ea240-0.asm": "de1c2ab43ded521cf28d74551691a99881c2a9f7943b55c12f2f774ea1bec716",
+        "capture.py": "a04a46778f73476177f250880e40b4c420da274d8d2fcddb432d1c5dbff873da",
+        "contract.md": "f6024a2765d14bc0b1f8b36959d22485404bb760c61e9791a0b603286c8776d3",
+        "evidence.json": "de2a32dcdb8a14f4b6a6217146e8fb3cec438563cda4a6109856a28347de9246",
+        "glock-animation-call.asm": "8624d13b4fbf6daee9a6f9b9d190cf34d8f3b1baa970b436314bd63ee557d2d7",
+        "notes.json": "7ced39ba40e91efdb395f9942f3548bbd573c3b48bde0d006ec34fcd795f887d",
+        "pending-baseline.json": "16be92c92e2e0ce72996a861e0ae87831537a98ff0aefe4cb9b747ccfe75bddd",
+        "verify.py": "656e1770b236834a24ea7479edf07d24ec43149d2d387c7ffa08b401b2c47b4d",
+        "write_notes.py": "12d5c92cfb963b49b078bdec3b38df86d7b617643610c2ab7205ca2b5babef25"
+      },
+      "files": {
+        "1000e8b0-0.asm": "faf488b3b9d0df463430c18bc8cf02a2e664536ebaf91ac06e5e1e991b76c952",
+        "1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+        "1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+        "1000f250-0.asm": "2f373fe2c220ad7f3f366aedc19a508c4089370155cda3c50339cba4c225ff09",
+        "1000f290-0.asm": "0420029746cb787f2cd281b3477995cf68b8eff9765e075405d1b7386b8a9f1f",
+        "1000f390-0.asm": "2cb0fe0acde87d87f920212ce3b8585ea2030db13bbfddd344f64a45f76c4246",
+        "1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100ea240-0.asm": "de1c2ab43ded521cf28d74551691a99881c2a9f7943b55c12f2f774ea1bec716",
+        "capture.py": "a04a46778f73476177f250880e40b4c420da274d8d2fcddb432d1c5dbff873da",
+        "contract.md": "f6024a2765d14bc0b1f8b36959d22485404bb760c61e9791a0b603286c8776d3",
+        "evidence.json": "de2a32dcdb8a14f4b6a6217146e8fb3cec438563cda4a6109856a28347de9246",
+        "glock-animation-call.asm": "8624d13b4fbf6daee9a6f9b9d190cf34d8f3b1baa970b436314bd63ee557d2d7",
+        "notes.json": "7ced39ba40e91efdb395f9942f3548bbd573c3b48bde0d006ec34fcd795f887d",
+        "pending-baseline.json": "16be92c92e2e0ce72996a861e0ae87831537a98ff0aefe4cb9b747ccfe75bddd",
+        "verify.py": "656e1770b236834a24ea7479edf07d24ec43149d2d387c7ffa08b401b2c47b4d",
+        "write_notes.py": "12d5c92cfb963b49b078bdec3b38df86d7b617643610c2ab7205ca2b5babef25"
+      }
+    }
+  },
+  "integration_script_audit": {
+    "status": "PASS",
+    "scope": "Read-only five-script and packet readiness audit; only --pe-only verifiers executed, not integration/merge/full verifier/finalizer/postintegration replay.",
+    "baseline": {
+      "reviewed": 2245,
+      "pending": 6410,
+      "catalog_equals_prior_snapshot": true
+    },
+    "delta": {
+      "new": 16,
+      "refinements": 0,
+      "expected_reviewed": 2261,
+      "expected_pending": 6394
+    },
+    "checks": [
+      "Five scripts read and parsed; expected8+7+1 primary sets and current route replacements reviewed",
+      "Merge preserves evidence and synchronizes duplicate notes; actual available canonical duplicate checks pass",
+      "Full verifier checks all canonical catalog bodies and all2245 prior REVIEW bodies",
+      "Full verifier checks totals, current evidence paths, PE/native/descriptors, standalone verifiers, catalog idempotence/tests, main and static-only scope",
+      "Historical documents remain unchanged; all available old-doc proof hashes independently match",
+      "Actual available idempotence reports PASS and every stored file pin matches current package",
+      "Finalizer checks actual peer PASS/current pins and final audit PASS; embeds cleanup and replay reports",
+      "Postintegration replay script requires2261, replays capture/writer/verify all3, checks allpackagefiles and catalog/oldfooters unchanged; actual replay intentionally deferred until integration"
+    ],
+    "findings": [],
+    "pending_readiness": [],
+    "integration_executed": false,
+    "postintegration_replay_executed": false,
+    "file_accounting_check": {
+      "total": 8767,
+      "before_reviewed": 2357,
+      "available_new": 16,
+      "expected_new": 16,
+      "expected_reviewed": 2373,
+      "expected_pending": 6394
+    },
+    "primary_sets": {
+      "server-puzzle-bar-button": [
+        "server:0x100187a0",
+        "server:0x10063320",
+        "server:0x10063340",
+        "server:0x10063380",
+        "server:0x100633e0",
+        "server:0x10063460",
+        "server:0x10063590",
+        "server:0x100636c0"
+      ],
+      "server-monster-gib-policy": [
+        "server:0x10089d40",
+        "server:0x1008a280",
+        "server:0x1008a2b0",
+        "server:0x1008b0b0",
+        "server:0x1008b0e0",
+        "server:0x1008b390",
+        "server:0x1008b400"
+      ],
+      "server-player-animation-request": [
+        "server:0x100ea240"
+      ]
+    },
+    "generic_pe_results": {
+      "server-puzzle-bar-button": {
+        "source_files": 30,
+        "assembly_ranges": 33,
+        "verified_assembly_byte_rows": 982,
+        "raw_records": 685,
+        "decoded_save_fields": 361,
+        "pinned_paths": 78,
+        "standalone": "PASS 30 C 33 ASM 982 rows 682 raw 361 fields 8 cards"
+      },
+      "server-monster-gib-policy": {
+        "source_files": 28,
+        "assembly_ranges": 28,
+        "verified_assembly_byte_rows": 1363,
+        "raw_records": 769,
+        "decoded_save_fields": 385,
+        "pinned_paths": 70,
+        "standalone": "PASS 28 C 28 ASM 1363 byte rows 759 raw 385 descriptors 7 cards"
+      },
+      "server-player-animation-request": {
+        "source_files": 9,
+        "assembly_ranges": 10,
+        "verified_assembly_byte_rows": 285,
+        "raw_records": 516,
+        "decoded_save_fields": 362,
+        "pinned_paths": 34,
+        "standalone": "PASS 9 C 10 ASM 285 byte rows 453 raw 362 descriptors 1 cards"
+      }
+    },
+    "actual_replay_checks": {
+      "server-puzzle-bar-button": {
+        "path": "analysis/local/pass38-puzzle-bar-button-idempotence.json",
+        "files": 39,
+        "current_pins_match": true
+      },
+      "server-monster-gib-policy": {
+        "path": "analysis/local/pass38-gib-policy-idempotence.json",
+        "files": 34,
+        "current_pins_match": true
+      },
+      "server-player-animation-request": {
+        "path": "analysis/local/pass38-animation-request-idempotence.json",
+        "files": 17,
+        "current_pins_match": true
+      }
+    },
+    "actual_peer_checks": {
+      "server-puzzle-bar-button": {
+        "path": "analysis/local/fullpass38-puzzle-bar-button-squad-peer.json",
+        "current_pins_match": true
+      },
+      "server-monster-gib-policy": {
+        "path": "analysis/local/fullpass38-gib-policy-door-peer.json",
+        "current_pins_match": true
+      },
+      "server-player-animation-request": {
+        "path": "analysis/local/fullpass38-animation-request-root-peer.json",
+        "current_pins_match": true
+      }
+    },
+    "pins": {
+      "analysis/local/integrate_fullpass38.py": "de72b52095c9e50f8c315c00284f76fc7d3e56d5824f3de79d27e541b5cd76ec",
+      "analysis/local/merge_fullpass38_notes.py": "d6b7eafc46a257200d9718986955e1d6fa2ed5f507536526f1034d0ad9b655f3",
+      "analysis/local/verify_fullpass38.py": "363a960cdfaaeb0be3afd433e9c53661cd012165069e1ef24adb501b85c81c80",
+      "analysis/local/finalize_fullpass38.py": "d3f79bd76bbf140f3963bbb7346dcdbc8259beec18c2aac678b30ac675f8b31f",
+      "analysis/local/replay_fullpass38_after_integration.py": "fb8dc39aca90bc4af8790536daa5d41ccd9ea18845c1fad315143888275b0ece",
+      "analysis/server-puzzle-bar-button/1000aba0-0.asm": "fa2084ab6b299921292f0b4d53597f7162a79045604b187c6bc6bb6c2b9c8805",
+      "analysis/server-puzzle-bar-button/1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+      "analysis/server-puzzle-bar-button/100125e0-0.asm": "84e01032997691d6b4443c1d2bc75fda715de5e63ab919e7d654b1f7abed890e",
+      "analysis/server-puzzle-bar-button/100135a0-0.asm": "eb7f0b482def8ce897b4db5e351829a3ce5fcd6e9beefed54a3d9cd28a84abb5",
+      "analysis/server-puzzle-bar-button/100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+      "analysis/server-puzzle-bar-button/10017740-0.asm": "e6ee7776918105965c76b785d2d5eea0c90316ec755d06b6e03802579c77b424",
+      "analysis/server-puzzle-bar-button/10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+      "analysis/server-puzzle-bar-button/100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+      "analysis/server-puzzle-bar-button/10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+      "analysis/server-puzzle-bar-button/100187a0-0.asm": "b4664aa22c9805e60f74e48fdffa6ae10615e6cb17368fcc74a9fe758310904a",
+      "analysis/server-puzzle-bar-button/10063320-0.asm": "a0b240d98f414612f28c499864495f44a4614876fb2e2e88a2279301e83e4221",
+      "analysis/server-puzzle-bar-button/10063340-0.asm": "d6e96a0cfcb915427a90cf549aa500725bae5c6df9b2f570cc91a3d4f7cf63b8",
+      "analysis/server-puzzle-bar-button/10063380-0.asm": "9a43e535e5ed0f91233ac2d4a65dac2d47be89e9449d0c21aaff074c24793924",
+      "analysis/server-puzzle-bar-button/100633e0-0.asm": "efa9390097709559fef02df5764fc4f8d569d27c25fc9595f81e2314283c8558",
+      "analysis/server-puzzle-bar-button/10063460-0.asm": "50fc998e3acc0a7a86540f0872cd893288e9e09365b768eda4ae410a84e35ed1",
+      "analysis/server-puzzle-bar-button/10063590-0.asm": "51c8d465a8120577f3999f277ae6435d58ced0de088ad3c1244040c0d3d9eb85",
+      "analysis/server-puzzle-bar-button/100636c0-0.asm": "7354981879179e66ee3b372502a99d90d64441dc4d0446359f31dca0da582f89",
+      "analysis/server-puzzle-bar-button/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+      "analysis/server-puzzle-bar-button/100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+      "analysis/server-puzzle-bar-button/10102890-0.asm": "3ef36526ba4499d85ee50e17747974023871f3d2e083f9d38003f9e5fa90750f",
+      "analysis/server-puzzle-bar-button/10102b20-0.asm": "2568ca23a70268935f9fb1880de417a28af8621c69c7973c49a201df4c38ac1d",
+      "analysis/server-puzzle-bar-button/10116a30-0.asm": "0bd7089e7a3faad93ba23afa61a4a121d544b21afac98d3c5a28abab4ffd4273",
+      "analysis/server-puzzle-bar-button/10117180-0.asm": "77674fe67beaa9e94223d58202d4c961b2013bfec940d4b7d96e3e4c1bc33d46",
+      "analysis/server-puzzle-bar-button/10118460-0.asm": "ead4010a25b33cdeaf44c8f28634eb5dd1adec663d2852909b01e9ab7aaf9276",
+      "analysis/server-puzzle-bar-button/10118480-0.asm": "681d126797903f50ab566c83ae4b7aa0ce51c2e9605bb5100338998b0163838c",
+      "analysis/server-puzzle-bar-button/10118590-0.asm": "7eec108a0da469cb2fb2370c91550d39117e044f725ee9481263a76391d3d421",
+      "analysis/server-puzzle-bar-button/10118980-0.asm": "96ad8b37ece4b987c4b6f6c43e136a70cd1a85236c3d7e9fc8a743a09c349cbf",
+      "analysis/server-puzzle-bar-button/10119810-0.asm": "e3fbaa61712a1846353e072ea2379be992ed78ab9664ffbbbe40a14e8771cfed",
+      "analysis/server-puzzle-bar-button/10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+      "analysis/server-puzzle-bar-button/1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+      "analysis/server-puzzle-bar-button/boilercheck-1001b8a4.asm": "264feda5e6dba218f36e4e54d78ec1dea1d7b2b71cc25a9604700c38803ed33d",
+      "analysis/server-puzzle-bar-button/capture.py": "25be8f9bc823b948933782db1401d5ca2bf033e55bf9e24eeb82b7a21984c92c",
+      "analysis/server-puzzle-bar-button/contract.md": "12bafaa112bac3a9b8ebef511b0755c3018406e3a0aa4ae1771368844bf58339",
+      "analysis/server-puzzle-bar-button/evidence.json": "1316b432730e9b30902bae3681d670c5b12af0112b18560642896ec234d410eb",
+      "analysis/server-puzzle-bar-button/notes.json": "3ccef2a231b2317d52ea617c89676814ee6eafb1f4d7638b5b773981668923a7",
+      "analysis/server-puzzle-bar-button/registry-100e6484.asm": "5428d7bb5c81b2b0dca71285ef25d2e0bd32b38ce65ca77df485341d4415bea1",
+      "analysis/server-puzzle-bar-button/registry-100e66d5.asm": "cd4b6859755de18955ff3ba749631ea8d8633367c709f7a8e78e1d2f583668c5",
+      "analysis/server-puzzle-bar-button/verify.py": "8db42cb67d74bacf0a0aae45dc9d5a60c448a4a17b3cda9688af7e1b419eda32",
+      "analysis/server-puzzle-bar-button/write_notes.py": "3eea0a6571a39ee1e239bde7c319fc495e25574c2353773995914990994a7775",
+      "analysis/local/pass38-puzzle-bar-button-idempotence.json": "bd6406361b2bc56b7820e6c8d4a8a8c6e51a4669db9d626b42fed157f20f8483",
+      "analysis/server-targets/contract.md": "51d515d6c3bcd33225f8878b7c59a0cf74bc6cf004c02c81a56dfba88914226f",
+      "analysis/server-serializer/contract.md": "8b0321ff139e9ed5c4dcf5b8d2a39ea981efd4031dd3101a32b3640a47b25f81",
+      "analysis/server-handles/contract.md": "0f32d49080f3fbf3bfafb6903b824aa43f3d35df3743d9cc268a3d9eab2d58a7",
+      "analysis/server-puzzle-bars/contract.md": "a5490fc960016e628ba18fbb9677d6b51e9224e584c2abfcfb5a93a20c88fca4",
+      "analysis/server-toggle-persistence/contract.md": "431d0f578a589301715224f747655e0543434ef2785b87d2a39c752740fdc4bd",
+      "analysis/server-animation-state/contract.md": "e512187603075bfb393545c6f58a13c4d93ace9d9de02c870f44d557cff03250",
+      "external/hlsdk-portable/engine/progdefs.h": "0bd81e4cdea857c5dbeba32590613621916d87413d1acc4aab0a2e78f5af7cf8",
+      "external/hlsdk-portable/engine/studio.h": "0be814cb0c55b58c8aace47dfa7bcdd4c3175c404cc235e953165ec56434ee18",
+      "analysis/server-targets/notes.json": "29dca479547b63890ba8445d2f4d20431f2c02250d62d9a959302583447b4ff6",
+      "analysis/server-serializer/notes.json": "42e9d3b27f7465c16f18973b15dbf5f30ff8e3d27df79884f3cfd9ca4af176a9",
+      "analysis/server-handles/notes.json": "0f2bde9bb40efc63103f3f24c6fca19ab148829fb29a6c2de32cea6e1d045169",
+      "analysis/server-puzzle-bars/notes.json": "975d8b423f2dcf2a089bbb48ea13ac8ba2f77c6eb840b6625168c5b5fc2c8248",
+      "analysis/server-toggle-persistence/notes.json": "d939a9facfb3c71c4cab78241131247dbef6639bac998dffb078c6fa822b8d08",
+      "analysis/server-animation-state/notes.json": "49c72d48ff356e099d9ac9be8373134fd649ab9ed2424dcb6dcb491dd22f8ab1",
+      "analysis/local/pass38-puzzle-bar-button-doc-cleanup.json": "727769e480d5dbcd3145ef9e77ecf2528c1ae537ec7c39a91b4e820dbf4143a2",
+      "analysis/local/fullpass38-puzzle-bar-button-squad-peer.json": "ae20d562100d7ba5154a18367d76978cc1db1327a9510371dc0e72d3e059236d",
+      "analysis/server-monster-gib-policy/1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+      "analysis/server-monster-gib-policy/1000e1f0-0.asm": "f5c3d3caa5fe51029018790813af7344fb56f3a417efb2f6e4052f717dc81d13",
+      "analysis/server-monster-gib-policy/100125e0-0.asm": "84e01032997691d6b4443c1d2bc75fda715de5e63ab919e7d654b1f7abed890e",
+      "analysis/server-monster-gib-policy/10012910-0.asm": "af49256f7875620f6009adba270d9ab1b61d759837f71cbd83b901246e60c03b",
+      "analysis/server-monster-gib-policy/10013520-0.asm": "45f9e65ba0518a63ae49d154e68350119bbe37ce8ed644c465b8683ffb88aeab",
+      "analysis/server-monster-gib-policy/100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+      "analysis/server-monster-gib-policy/10017110-0.asm": "80243a96a52e0ed40746dc22ecf057f73caa71fc959b9772804bd560b4451f27",
+      "analysis/server-monster-gib-policy/10017e70-0.asm": "8c57391cf14ffaec03599e343fa3a09a042cfd8801b68c2ae3fe033444749fcc",
+      "analysis/server-monster-gib-policy/1002a8e0-0.asm": "95c0acc2c9d9c1170924cd85dbba3a09e685e940405beb66c1bddaefe37aa958",
+      "analysis/server-monster-gib-policy/10088470-0.asm": "834b8c561b30600dab2dbba60e3aa22cd3b213ccffc5775bf0b900bcf7f9c238",
+      "analysis/server-monster-gib-policy/10089d40-0.asm": "9d665b55e3ecea9939864525360a598b81cec9f9cda929f4e9d0ee4f5cdd873b",
+      "analysis/server-monster-gib-policy/1008a280-0.asm": "e8e679faa7e353268f7bd6f588ceb202c3a84c2d8d3c8edcd501764beea0b890",
+      "analysis/server-monster-gib-policy/1008a2b0-0.asm": "4c97eedecfff42fc79c66733f6dd2f40553498869ab230571e2d3da4221d7e5a",
+      "analysis/server-monster-gib-policy/1008a440-0.asm": "b970f8ad34a379a8c4ad863532ee43bf83d6e00ef22b3002ca1a86514d41d71d",
+      "analysis/server-monster-gib-policy/1008ac50-0.asm": "986c21b01e4282d18958484be50dfdddd84afcc5c70ad2e319b5b2609e791680",
+      "analysis/server-monster-gib-policy/1008ac80-0.asm": "f32e38df64d1dfecaeb4a53bf91d708e4ab6698de7cf86c4d64c9106fe1252d9",
+      "analysis/server-monster-gib-policy/1008ad80-0.asm": "b568b503d9aaaf4dc47eb0de27d84b8367ab2db03c1bb67bcd54dc5f1b438354",
+      "analysis/server-monster-gib-policy/1008b0b0-0.asm": "b51b7ecf8cd5a7db21779b9b78e988ada435647cd2461eaf0b227b82517d2e29",
+      "analysis/server-monster-gib-policy/1008b0e0-0.asm": "18f18eabe42f0c9a37712a43cf61ff2a7cd3b2a446266c4ef28197ecd41fd71d",
+      "analysis/server-monster-gib-policy/1008b390-0.asm": "45eec3f23666eab4741a4c446d902616b1c29aa879acc3f705fce7fe9121dc43",
+      "analysis/server-monster-gib-policy/1008b400-0.asm": "7f859c3cf088557cc3bdcdd950de53cf9b281b342e8c0d18f35ba5a38bfe7d3a",
+      "analysis/server-monster-gib-policy/100b0650-0.asm": "4a075b392a1162a96d52fa962eda01e2dd0dcbb18b031dde7347953635fc19d2",
+      "analysis/server-monster-gib-policy/100b0690-0.asm": "4cf58925e9600a5fd478eb8e1f81d799f78f3e306d9456fb7b6205bcca30fd2b",
+      "analysis/server-monster-gib-policy/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+      "analysis/server-monster-gib-policy/100dd970-0.asm": "c3dda71f551925a9484c3398ae197f5ad558fd605c585ca8fda18e0977ddd783",
+      "analysis/server-monster-gib-policy/100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+      "analysis/server-monster-gib-policy/101028e0-0.asm": "b3f6efddbe90fde353f99bc1a32ff03acac10e49aa265ecc54ac8aebef62c47c",
+      "analysis/server-monster-gib-policy/1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+      "analysis/server-monster-gib-policy/capture.py": "e9ead4a8c53b05f002159122cd72fa0bd6c8cd4c6ef53161606a0551984558b4",
+      "analysis/server-monster-gib-policy/contract.md": "7913dbf8e902bf622f0cbb4128f8523d77855f80ed669e72452d4cad2e7d7206",
+      "analysis/server-monster-gib-policy/evidence.json": "8c13cd0441d7f309df07bcc41b633a4773a0e03c1f1a557cae0043e1741131af",
+      "analysis/server-monster-gib-policy/notes.json": "14c7271350df55f6fc799813090b8b01775492c699a51fbce5ad583e52ba66a8",
+      "analysis/server-monster-gib-policy/verify.py": "50776fa065b25a56de695f29a9acd134f397e32737acc248db6a75dfcc01ed26",
+      "analysis/server-monster-gib-policy/write_notes.py": "8ab695875688cf1f4d9ed062087107782d1679cff3f529f9b34f7126efe7effc",
+      "analysis/local/pass38-gib-policy-idempotence.json": "1cbfb032fe81592748b764ea106a7e728c0abe7aab5e5dda1f063c0ecd51eaa1",
+      "analysis/server-monster-death/contract.md": "362756c566c2b38f1da06a5982a86999daf8568a8c1314ec51e78886d11f0e9d",
+      "analysis/server-monster-death/notes.json": "2302b1b44ddd8dc514b02e8d9db3eddc1c544ada801c8066307deff1fccc0fe1",
+      "analysis/server-flier-death-damage/contract.md": "9c07276a5823658939425ede10bf9e8d3479f82df47262da1398437af9f778aa",
+      "analysis/server-flier-death-damage/notes.json": "d4c9d42a19d86c844c772d40aed89eb2225a57741bde8bb6a730877ca3145f8a",
+      "analysis/server-monster-death-activity/contract.md": "7f0f805d2868bae9d013da413bb13f2251eb2cc9a100090b217629141a947cad",
+      "analysis/server-monster-death-activity/notes.json": "242f7de0cd2629db2a581d235579d26eb666552c51102bdf3fd1797e6027d6b5",
+      "analysis/server-entity-damage-visibility/contract.md": "b0803e2472d1b9023dde3baba2b797005681734c77945d1c8686007504126005",
+      "analysis/server-entity-damage-visibility/notes.json": "9098d4b7dc027957078f2406ac7334c608e82be5672fd94da8aa770e6da3bf79",
+      "analysis/local/pass38-gib-policy-doc-cleanup.json": "23b2e12989d8c698ec6987ba5560891bb6b4630c1edea7fd6525ea83649f0acb",
+      "analysis/local/fullpass38-gib-policy-door-peer.json": "66289a563fe3e10bcdc986cedb2b371508d31ef1d1f730b90d4938c7eabc5d20",
+      "analysis/server-player-animation-request/1000e8b0-0.asm": "faf488b3b9d0df463430c18bc8cf02a2e664536ebaf91ac06e5e1e991b76c952",
+      "analysis/server-player-animation-request/1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+      "analysis/server-player-animation-request/1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+      "analysis/server-player-animation-request/1000f250-0.asm": "2f373fe2c220ad7f3f366aedc19a508c4089370155cda3c50339cba4c225ff09",
+      "analysis/server-player-animation-request/1000f290-0.asm": "0420029746cb787f2cd281b3477995cf68b8eff9765e075405d1b7386b8a9f1f",
+      "analysis/server-player-animation-request/1000f390-0.asm": "2cb0fe0acde87d87f920212ce3b8585ea2030db13bbfddd344f64a45f76c4246",
+      "analysis/server-player-animation-request/1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+      "analysis/server-player-animation-request/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+      "analysis/server-player-animation-request/100ea240-0.asm": "de1c2ab43ded521cf28d74551691a99881c2a9f7943b55c12f2f774ea1bec716",
+      "analysis/server-player-animation-request/capture.py": "a04a46778f73476177f250880e40b4c420da274d8d2fcddb432d1c5dbff873da",
+      "analysis/server-player-animation-request/contract.md": "f6024a2765d14bc0b1f8b36959d22485404bb760c61e9791a0b603286c8776d3",
+      "analysis/server-player-animation-request/evidence.json": "de2a32dcdb8a14f4b6a6217146e8fb3cec438563cda4a6109856a28347de9246",
+      "analysis/server-player-animation-request/glock-animation-call.asm": "8624d13b4fbf6daee9a6f9b9d190cf34d8f3b1baa970b436314bd63ee557d2d7",
+      "analysis/server-player-animation-request/notes.json": "7ced39ba40e91efdb395f9942f3548bbd573c3b48bde0d006ec34fcd795f887d",
+      "analysis/server-player-animation-request/pending-baseline.json": "16be92c92e2e0ce72996a861e0ae87831537a98ff0aefe4cb9b747ccfe75bddd",
+      "analysis/server-player-animation-request/verify.py": "656e1770b236834a24ea7479edf07d24ec43149d2d387c7ffa08b401b2c47b4d",
+      "analysis/server-player-animation-request/write_notes.py": "12d5c92cfb963b49b078bdec3b38df86d7b617643610c2ab7205ca2b5babef25",
+      "analysis/local/pass38-animation-request-idempotence.json": "17765d0e5a0aa95d281ac20cf8092cce129a533940a41ff80e972bc83f608195",
+      "analysis/server-player-animation-selector/contract.md": "327c939758b9460dcc5f13d5b2acc66e96b4375f4e7902a7ce549e224b13c507",
+      "analysis/server-player-animation-selector/notes.json": "73575dee9504c7efa2ffa657db2b05e1ac8c6c7c657259263ddbe8e5a53cd8fb",
+      "analysis/server-player-multiplayer-death/contract.md": "bd7f8baff0aa8d093516726a6e89cfddc8ec77c3af0e3b893754ff3a9426afe9",
+      "analysis/server-player-multiplayer-death/notes.json": "8e65cc78ca9dc19ac7738ceec006b6949897a59d50bc17e4f6cb0bc1c43b8f6e",
+      "analysis/server-player-use-revive/contract.md": "8119ff4eba545542340faad1e72e89bd4e3980beff44f91fe23ac32eb7eeb9e2",
+      "analysis/server-player-use-revive/notes.json": "251a9051a74e3ff74c2dd9e7493dc8a38c44133cdaa6fdeda5530deab217974a",
+      "analysis/local/pass38-animation-request-doc-cleanup.json": "67d6eb84e6ea24579e5e658ffe8d22baed1893b14b43ef596f01c83c10c98c03",
+      "analysis/local/fullpass38-animation-request-root-peer.json": "2443f3537c282c4778e718ee090cbee539cbd902a4e9ee86e95adcd83341d22f"
+    }
+  },
+  "postintegration_replay": {
+    "status": "PASS",
+    "scope": "Replay after catalog integration; no target execution",
+    "reviewed_at_replay": 2261,
+    "packages": {
+      "server-puzzle-bar-button": {
+        "files": 39,
+        "hashes": {
+          "analysis/server-puzzle-bar-button/1000aba0-0.asm": "fa2084ab6b299921292f0b4d53597f7162a79045604b187c6bc6bb6c2b9c8805",
+          "analysis/server-puzzle-bar-button/1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+          "analysis/server-puzzle-bar-button/100125e0-0.asm": "84e01032997691d6b4443c1d2bc75fda715de5e63ab919e7d654b1f7abed890e",
+          "analysis/server-puzzle-bar-button/100135a0-0.asm": "eb7f0b482def8ce897b4db5e351829a3ce5fcd6e9beefed54a3d9cd28a84abb5",
+          "analysis/server-puzzle-bar-button/100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+          "analysis/server-puzzle-bar-button/10017740-0.asm": "e6ee7776918105965c76b785d2d5eea0c90316ec755d06b6e03802579c77b424",
+          "analysis/server-puzzle-bar-button/10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+          "analysis/server-puzzle-bar-button/100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+          "analysis/server-puzzle-bar-button/10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+          "analysis/server-puzzle-bar-button/100187a0-0.asm": "b4664aa22c9805e60f74e48fdffa6ae10615e6cb17368fcc74a9fe758310904a",
+          "analysis/server-puzzle-bar-button/10063320-0.asm": "a0b240d98f414612f28c499864495f44a4614876fb2e2e88a2279301e83e4221",
+          "analysis/server-puzzle-bar-button/10063340-0.asm": "d6e96a0cfcb915427a90cf549aa500725bae5c6df9b2f570cc91a3d4f7cf63b8",
+          "analysis/server-puzzle-bar-button/10063380-0.asm": "9a43e535e5ed0f91233ac2d4a65dac2d47be89e9449d0c21aaff074c24793924",
+          "analysis/server-puzzle-bar-button/100633e0-0.asm": "efa9390097709559fef02df5764fc4f8d569d27c25fc9595f81e2314283c8558",
+          "analysis/server-puzzle-bar-button/10063460-0.asm": "50fc998e3acc0a7a86540f0872cd893288e9e09365b768eda4ae410a84e35ed1",
+          "analysis/server-puzzle-bar-button/10063590-0.asm": "51c8d465a8120577f3999f277ae6435d58ced0de088ad3c1244040c0d3d9eb85",
+          "analysis/server-puzzle-bar-button/100636c0-0.asm": "7354981879179e66ee3b372502a99d90d64441dc4d0446359f31dca0da582f89",
+          "analysis/server-puzzle-bar-button/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "analysis/server-puzzle-bar-button/100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+          "analysis/server-puzzle-bar-button/10102890-0.asm": "3ef36526ba4499d85ee50e17747974023871f3d2e083f9d38003f9e5fa90750f",
+          "analysis/server-puzzle-bar-button/10102b20-0.asm": "2568ca23a70268935f9fb1880de417a28af8621c69c7973c49a201df4c38ac1d",
+          "analysis/server-puzzle-bar-button/10116a30-0.asm": "0bd7089e7a3faad93ba23afa61a4a121d544b21afac98d3c5a28abab4ffd4273",
+          "analysis/server-puzzle-bar-button/10117180-0.asm": "77674fe67beaa9e94223d58202d4c961b2013bfec940d4b7d96e3e4c1bc33d46",
+          "analysis/server-puzzle-bar-button/10118460-0.asm": "ead4010a25b33cdeaf44c8f28634eb5dd1adec663d2852909b01e9ab7aaf9276",
+          "analysis/server-puzzle-bar-button/10118480-0.asm": "681d126797903f50ab566c83ae4b7aa0ce51c2e9605bb5100338998b0163838c",
+          "analysis/server-puzzle-bar-button/10118590-0.asm": "7eec108a0da469cb2fb2370c91550d39117e044f725ee9481263a76391d3d421",
+          "analysis/server-puzzle-bar-button/10118980-0.asm": "96ad8b37ece4b987c4b6f6c43e136a70cd1a85236c3d7e9fc8a743a09c349cbf",
+          "analysis/server-puzzle-bar-button/10119810-0.asm": "e3fbaa61712a1846353e072ea2379be992ed78ab9664ffbbbe40a14e8771cfed",
+          "analysis/server-puzzle-bar-button/10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+          "analysis/server-puzzle-bar-button/1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+          "analysis/server-puzzle-bar-button/boilercheck-1001b8a4.asm": "264feda5e6dba218f36e4e54d78ec1dea1d7b2b71cc25a9604700c38803ed33d",
+          "analysis/server-puzzle-bar-button/capture.py": "25be8f9bc823b948933782db1401d5ca2bf033e55bf9e24eeb82b7a21984c92c",
+          "analysis/server-puzzle-bar-button/contract.md": "12bafaa112bac3a9b8ebef511b0755c3018406e3a0aa4ae1771368844bf58339",
+          "analysis/server-puzzle-bar-button/evidence.json": "1316b432730e9b30902bae3681d670c5b12af0112b18560642896ec234d410eb",
+          "analysis/server-puzzle-bar-button/notes.json": "3ccef2a231b2317d52ea617c89676814ee6eafb1f4d7638b5b773981668923a7",
+          "analysis/server-puzzle-bar-button/registry-100e6484.asm": "5428d7bb5c81b2b0dca71285ef25d2e0bd32b38ce65ca77df485341d4415bea1",
+          "analysis/server-puzzle-bar-button/registry-100e66d5.asm": "cd4b6859755de18955ff3ba749631ea8d8633367c709f7a8e78e1d2f583668c5",
+          "analysis/server-puzzle-bar-button/verify.py": "8db42cb67d74bacf0a0aae45dc9d5a60c448a4a17b3cda9688af7e1b419eda32",
+          "analysis/server-puzzle-bar-button/write_notes.py": "3eea0a6571a39ee1e239bde7c319fc495e25574c2353773995914990994a7775"
+        },
+        "commands": {
+          "capture.py": "PASS 30 C 33 ASM 682 raw",
+          "write_notes.py": "PASS 8 full cards",
+          "verify.py": "PASS 30 C 33 ASM 982 rows 682 raw 361 fields 8 cards"
+        },
+        "byte_identical": true
+      },
+      "server-monster-gib-policy": {
+        "files": 34,
+        "hashes": {
+          "analysis/server-monster-gib-policy/1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+          "analysis/server-monster-gib-policy/1000e1f0-0.asm": "f5c3d3caa5fe51029018790813af7344fb56f3a417efb2f6e4052f717dc81d13",
+          "analysis/server-monster-gib-policy/100125e0-0.asm": "84e01032997691d6b4443c1d2bc75fda715de5e63ab919e7d654b1f7abed890e",
+          "analysis/server-monster-gib-policy/10012910-0.asm": "af49256f7875620f6009adba270d9ab1b61d759837f71cbd83b901246e60c03b",
+          "analysis/server-monster-gib-policy/10013520-0.asm": "45f9e65ba0518a63ae49d154e68350119bbe37ce8ed644c465b8683ffb88aeab",
+          "analysis/server-monster-gib-policy/100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+          "analysis/server-monster-gib-policy/10017110-0.asm": "80243a96a52e0ed40746dc22ecf057f73caa71fc959b9772804bd560b4451f27",
+          "analysis/server-monster-gib-policy/10017e70-0.asm": "8c57391cf14ffaec03599e343fa3a09a042cfd8801b68c2ae3fe033444749fcc",
+          "analysis/server-monster-gib-policy/1002a8e0-0.asm": "95c0acc2c9d9c1170924cd85dbba3a09e685e940405beb66c1bddaefe37aa958",
+          "analysis/server-monster-gib-policy/10088470-0.asm": "834b8c561b30600dab2dbba60e3aa22cd3b213ccffc5775bf0b900bcf7f9c238",
+          "analysis/server-monster-gib-policy/10089d40-0.asm": "9d665b55e3ecea9939864525360a598b81cec9f9cda929f4e9d0ee4f5cdd873b",
+          "analysis/server-monster-gib-policy/1008a280-0.asm": "e8e679faa7e353268f7bd6f588ceb202c3a84c2d8d3c8edcd501764beea0b890",
+          "analysis/server-monster-gib-policy/1008a2b0-0.asm": "4c97eedecfff42fc79c66733f6dd2f40553498869ab230571e2d3da4221d7e5a",
+          "analysis/server-monster-gib-policy/1008a440-0.asm": "b970f8ad34a379a8c4ad863532ee43bf83d6e00ef22b3002ca1a86514d41d71d",
+          "analysis/server-monster-gib-policy/1008ac50-0.asm": "986c21b01e4282d18958484be50dfdddd84afcc5c70ad2e319b5b2609e791680",
+          "analysis/server-monster-gib-policy/1008ac80-0.asm": "f32e38df64d1dfecaeb4a53bf91d708e4ab6698de7cf86c4d64c9106fe1252d9",
+          "analysis/server-monster-gib-policy/1008ad80-0.asm": "b568b503d9aaaf4dc47eb0de27d84b8367ab2db03c1bb67bcd54dc5f1b438354",
+          "analysis/server-monster-gib-policy/1008b0b0-0.asm": "b51b7ecf8cd5a7db21779b9b78e988ada435647cd2461eaf0b227b82517d2e29",
+          "analysis/server-monster-gib-policy/1008b0e0-0.asm": "18f18eabe42f0c9a37712a43cf61ff2a7cd3b2a446266c4ef28197ecd41fd71d",
+          "analysis/server-monster-gib-policy/1008b390-0.asm": "45eec3f23666eab4741a4c446d902616b1c29aa879acc3f705fce7fe9121dc43",
+          "analysis/server-monster-gib-policy/1008b400-0.asm": "7f859c3cf088557cc3bdcdd950de53cf9b281b342e8c0d18f35ba5a38bfe7d3a",
+          "analysis/server-monster-gib-policy/100b0650-0.asm": "4a075b392a1162a96d52fa962eda01e2dd0dcbb18b031dde7347953635fc19d2",
+          "analysis/server-monster-gib-policy/100b0690-0.asm": "4cf58925e9600a5fd478eb8e1f81d799f78f3e306d9456fb7b6205bcca30fd2b",
+          "analysis/server-monster-gib-policy/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "analysis/server-monster-gib-policy/100dd970-0.asm": "c3dda71f551925a9484c3398ae197f5ad558fd605c585ca8fda18e0977ddd783",
+          "analysis/server-monster-gib-policy/100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+          "analysis/server-monster-gib-policy/101028e0-0.asm": "b3f6efddbe90fde353f99bc1a32ff03acac10e49aa265ecc54ac8aebef62c47c",
+          "analysis/server-monster-gib-policy/1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+          "analysis/server-monster-gib-policy/capture.py": "e9ead4a8c53b05f002159122cd72fa0bd6c8cd4c6ef53161606a0551984558b4",
+          "analysis/server-monster-gib-policy/contract.md": "7913dbf8e902bf622f0cbb4128f8523d77855f80ed669e72452d4cad2e7d7206",
+          "analysis/server-monster-gib-policy/evidence.json": "8c13cd0441d7f309df07bcc41b633a4773a0e03c1f1a557cae0043e1741131af",
+          "analysis/server-monster-gib-policy/notes.json": "14c7271350df55f6fc799813090b8b01775492c699a51fbce5ad583e52ba66a8",
+          "analysis/server-monster-gib-policy/verify.py": "50776fa065b25a56de695f29a9acd134f397e32737acc248db6a75dfcc01ed26",
+          "analysis/server-monster-gib-policy/write_notes.py": "8ab695875688cf1f4d9ed062087107782d1679cff3f529f9b34f7126efe7effc"
+        },
+        "commands": {
+          "capture.py": "PASS 28 C 28 ASM 759 raw",
+          "write_notes.py": "",
+          "verify.py": "PASS 28 C 28 ASM 1363 byte rows 759 raw 385 descriptors 7 cards"
+        },
+        "byte_identical": true
+      },
+      "server-player-animation-request": {
+        "files": 17,
+        "hashes": {
+          "analysis/server-player-animation-request/1000e8b0-0.asm": "faf488b3b9d0df463430c18bc8cf02a2e664536ebaf91ac06e5e1e991b76c952",
+          "analysis/server-player-animation-request/1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+          "analysis/server-player-animation-request/1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+          "analysis/server-player-animation-request/1000f250-0.asm": "2f373fe2c220ad7f3f366aedc19a508c4089370155cda3c50339cba4c225ff09",
+          "analysis/server-player-animation-request/1000f290-0.asm": "0420029746cb787f2cd281b3477995cf68b8eff9765e075405d1b7386b8a9f1f",
+          "analysis/server-player-animation-request/1000f390-0.asm": "2cb0fe0acde87d87f920212ce3b8585ea2030db13bbfddd344f64a45f76c4246",
+          "analysis/server-player-animation-request/1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+          "analysis/server-player-animation-request/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "analysis/server-player-animation-request/100ea240-0.asm": "de1c2ab43ded521cf28d74551691a99881c2a9f7943b55c12f2f774ea1bec716",
+          "analysis/server-player-animation-request/capture.py": "a04a46778f73476177f250880e40b4c420da274d8d2fcddb432d1c5dbff873da",
+          "analysis/server-player-animation-request/contract.md": "f6024a2765d14bc0b1f8b36959d22485404bb760c61e9791a0b603286c8776d3",
+          "analysis/server-player-animation-request/evidence.json": "de2a32dcdb8a14f4b6a6217146e8fb3cec438563cda4a6109856a28347de9246",
+          "analysis/server-player-animation-request/glock-animation-call.asm": "8624d13b4fbf6daee9a6f9b9d190cf34d8f3b1baa970b436314bd63ee557d2d7",
+          "analysis/server-player-animation-request/notes.json": "7ced39ba40e91efdb395f9942f3548bbd573c3b48bde0d006ec34fcd795f887d",
+          "analysis/server-player-animation-request/pending-baseline.json": "16be92c92e2e0ce72996a861e0ae87831537a98ff0aefe4cb9b747ccfe75bddd",
+          "analysis/server-player-animation-request/verify.py": "656e1770b236834a24ea7479edf07d24ec43149d2d387c7ffa08b401b2c47b4d",
+          "analysis/server-player-animation-request/write_notes.py": "12d5c92cfb963b49b078bdec3b38df86d7b617643610c2ab7205ca2b5babef25"
+        },
+        "commands": {
+          "capture.py": "PASS 9 C 10 ASM 453 raw",
+          "write_notes.py": "PASS 1 cards",
+          "verify.py": "PASS 9 C 10 ASM 285 byte rows 453 raw 362 descriptors 1 cards"
+        },
+        "byte_identical": true
+      }
+    },
+    "central_and_old_footer_hashes_unchanged": {
+      "decompiled/FUNCTION_CATALOG.txt": "8ef107b573b02f7b65777197ae60116d725ebb34180620253185a86e004703d3",
+      "decompiled/PROGRESS.json": "520cad97b268708136d8a22b42c5fd1d58da20620fc0cc49a2af2e4dbb43b40b",
+      "analysis/server-puzzle-bars/contract.md": "a5490fc960016e628ba18fbb9677d6b51e9224e584c2abfcfb5a93a20c88fca4",
+      "analysis/server-monster-death-activity/contract.md": "7f0f805d2868bae9d013da413bb13f2251eb2cc9a100090b217629141a947cad",
+      "analysis/server-player-animation-selector/contract.md": "327c939758b9460dcc5f13d5b2acc66e96b4375f4e7902a7ce549e224b13c507"
+    }
+  }
+}

@@ -152,3 +152,8 @@ Thiscall, RET. Virtualcc0→10119900(this) и выход. Иначе1000eda0(thi
 Затем свежий now сравнивается с dmgtime: COMISS/JB пропускает при now<deadline или unordered; иначе Think+78=100b1490. При equality назначает Detonate, но НЕ вызывает сразу и не заменяет ранее запрошенную задержку0.1f. Ни sound insertion failure, ни callback assignment не прерывают water damping.
 
 Если waterlevel!=0 и signed watertype>-17, velocity*=0.5f и pev.framerate+13c=0.2f. Остальные типы/нулевой level не меняют эти поля; выход из воды сам framerate обратно не восстанавливает. OriginLead/sound рассчитаны до damping. Все full explosion/BounceTouch/Smoke эффекты остаются отдельно.
+
+
+## Продолжение разбора: pass32
+
+Отдельный [targeting policy](../server-monster-attack-policy/contract.md) закрывает scalar volume-minus-distance100bdd30 и priority mask100c1a20. Это дополняет pool/Listen/Best consumers без подмены audible playback; остальные derived masks, schedule consumers и engine/audio границы сохраняются. Исходные REVIEW выше сохранены.

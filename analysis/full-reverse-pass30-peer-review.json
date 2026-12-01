@@ -1,0 +1,495 @@
+{
+  "scope": "Static reverse only; no target execution, game implementation, resource changes or commits",
+  "date": "2026-12-01",
+  "result": "PASS",
+  "new_reviewed": 27,
+  "updated_existing": [
+    "server:0x100456c0",
+    "server:0x10046c30",
+    "server:0x10047b70"
+  ],
+  "prior_review_bodies_exactly_preserved": 2101,
+  "packages": [
+    {
+      "package": "analysis/server-momentary-button-lifecycle",
+      "new_reviewed": 15,
+      "updated_existing": [],
+      "author": "door_finish29",
+      "reviewers": [
+        "squad_verify29"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "squad_verify29",
+        "package": "analysis/server-momentary-button-lifecycle",
+        "primary": [
+          "100127c0",
+          "10013c40",
+          "10013fb0",
+          "10013fe0",
+          "10014060",
+          "100147f0",
+          "10014870",
+          "10014a60",
+          "100151d0",
+          "10015c00",
+          "10015cc0",
+          "10015e30",
+          "10015ee0",
+          "100164b0",
+          "100167b0"
+        ],
+        "semantic_review": "Read complete saved C and native ASM for all15primary, full contract, and critical axis/locking/handle/search/scheduler/parser supports. All branches/ABI/side effects match final descriptions. Independent raw PE verification also passed; no target execution.",
+        "verified_details": [
+          "Factory unsafe null-allocation path and cdecl export thunk; concrete RTTI/vtable and six native persistence fields.",
+          "KeyValue byte comparisons/float and int stores; caps parent callback result discarded then fresh flag read.",
+          "Off return-speed NaN gate, direction store after callback; Return preserves pre-callback fraction and sends output only ordered >0.",
+          "Spawn negative-distance ordered branch, NaN to nonnegative branch, sign XOR, exact solid/movetype and resource order.",
+          "UpdateAll target search versus UpdateTarget targetname/special resolver, EntOffsetOfPEntity rather than IndexOfEdict, direct sibling callbacks versus virtual Use.",
+          "UpdateSelf first-use direction reversal and first schedule before endpoint tests; unordered L/N chooses absolute schedule with double N+0.1 rounded float32.",
+          "UpdateSelfReturn inclusive endpoint with parent/linked cancellation scope and NaN motion branch.",
+          "Use RET16 ignores all incoming arguments, master uses stored activator; ideal_yaw scratchfraction and predicted-angle output are separate."
+        ],
+        "support_entries_read": [
+          "10101dc0",
+          "10101e00",
+          "10102320",
+          "101184e0",
+          "10118480",
+          "10118590",
+          "10017ad0",
+          "1000e1f0",
+          "1000d3b0",
+          "10017110",
+          "100171b0",
+          "1011a6c0"
+        ],
+        "independent_pe_revalidation": {
+          "source_files": 42,
+          "assembly_ranges": 43,
+          "verified_assembly_byte_rows": 1942,
+          "raw_records": 306,
+          "decoded_save_fields": 158,
+          "pinned_paths": 102,
+          "standalone": "PASS 42 C 43 ASM 1942 byte rows 306 raw 158 descriptors 15 new cards"
+        },
+        "open_findings": [],
+        "resolved_findings": [],
+        "limitations": [
+          "Static C/native and PE evidence only; no runtime/visual/audio verification.",
+          "Saved-C lexical and LE32 data refs are bounded navigation, not complete native call graph.",
+          "Engine scheduling/motion, mutable shared vector initialization, callback lifetime and deep CRT behavior remain external."
+        ],
+        "package_hashes": {
+          "contract.md": "029d08a1a8f220b007d707ff6c1fdef57f319dcec29e7a46ca604eb17d14435f",
+          "notes.json": "6dbc299f3a2263a8648f043f2259df906c10156b43ba99f87a082eec752d33ff",
+          "evidence.json": "17ccc8c928bd228251ef5216aff9ecb8ac9e4a04c47fa07890cec5498e326f66"
+        }
+      },
+      "final_hashes": {
+        "capture.py": "d3889e27e15b4272073834de57ab0c423d49fc9183a4cbcf5d07d6b7426192f9",
+        "verify.py": "b2eea73d7002b3dfb055ebcd8dac85d624af70b71043bf34d4e3bb851b359fd1",
+        "contract.md": "029d08a1a8f220b007d707ff6c1fdef57f319dcec29e7a46ca604eb17d14435f",
+        "notes.json": "6dbc299f3a2263a8648f043f2259df906c10156b43ba99f87a082eec752d33ff",
+        "evidence.json": "17ccc8c928bd228251ef5216aff9ecb8ac9e4a04c47fa07890cec5498e326f66",
+        "write_notes.py": "948c0bd119eede4795382a44f13430fb1df89716f4266d3b803065b6e0615819"
+      }
+    },
+    {
+      "package": "analysis/server-squad-lifecycle",
+      "new_reviewed": 11,
+      "updated_existing": [],
+      "author": "squad_verify29",
+      "reviewers": [
+        "root"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "root",
+        "primary_full_c_and_native_read": [
+          "10100c20",
+          "10100ca0",
+          "10100ce0",
+          "10100d30",
+          "10100da0",
+          "10101130",
+          "10101170",
+          "101011d0",
+          "100d2bf0",
+          "100d2c00",
+          "100d2c50"
+        ],
+        "critical_support_native_read": [
+          "10017740",
+          "10017780",
+          "10017790",
+          "100177a0",
+          "10101550",
+          "10101230",
+          "10101490",
+          "1000b000",
+          "10101980",
+          "1011a8d0",
+          "10119320",
+          "100132a0",
+          "10040770",
+          "100c27c0",
+          "10101380",
+          "100c19a0",
+          "100c1ec0",
+          "10017ba0",
+          "10041a40",
+          "10041b90",
+          "10101080",
+          "1000d4a0"
+        ],
+        "observations": [
+          "10100c20: RET4 ignores caller stack argument; uses own EHANDLE184 for base100bd100, stores full EAX in EDI across callbacks; compares freshly resolved leader/fallback self enemy with own and synchronizes LKP out on nonzero, in on zero; returns saved result.",
+          "10100ca0: RET4. Valid leader gate then10101490(point,128.0); nonzero means false; no other cover validity checks; helper tests XY range including leader and all members, does not exclude self.",
+          "10100ce0: calls InterruptConditions and discards EAX; current state224 exactly1 or3 plus condition180 mask10000 and valid leader triggers BroadcastEnemy with resolved own enemy; tail JMP100c27c0, no independent return-normalization.",
+          "10100d30: type13 decimal returns static schedule10213718; other IDs tail JMP1008ca70 with ECX and original argument; both RET4 ABI paths.",
+          "10100da0: if includeClient==0 and invalid leader return1; otherwise construct three planes, invalid enemy returns0. Valid enemy private can still be NULL then unsafe vtable dereference. Enemy virtualfc hidden result pointer is used; current pev captured before callback for direction subtraction. VecToAngles then MakeVectors establish globals; right=G40, forward=G28. Twice computes float32(double(size.x)*1.5). Uses side bases origin±right*width, normals right and right*-1; forward plane at current origin. Includes on-plane positions, no distance cap or vertical bounds. Iterates cached leader/fallback self four member handles then leader, skipping self/null. Optional FindClientInPVS and EntOffsetOfPEntity gate, edict+88 origin, not serial/private-data gate. Any point passing all three planes returns0, else1.",
+          "10101130: Restore calls base100c19a0 then ReadFields10117010 with CSquadMonster,5 descriptors; preserves EAX result, RET4.",
+          "10101170: Save calls base100c1ec0 then WriteFields1011adc0 using targetname when nonzero else classname as context; preserves EAX result, RET4.",
+          "101011d0: exactly five-byte tail JMP10101980 slot release, no expanded copied body. Release only if myslot nonzero and leader handle valid; otherwise myslot remains; leader fallback private-null means self; removes mask from390 then clears original39c.",
+          "100d2bf0: DWORD active+10=0 only, EAX=this; rest uninitialized/unmodified; RET.",
+          "100d2c00: RET8 copies normal before reading point, computes dot in y*ny+x*nx order then z*nz; DWORD active1 write before final sum/distance store; no normalization. Potential aliases follow literal write/read order.",
+          "100d2c50: RET4 compares integer DWORD active nonzero, not float; computes same ordered f32 dot minus distance then COMISS zero/JB, negative or NaN false, equality true. Does not read point when inactive. No finite/clamp/tolerance."
+        ],
+        "package": "analysis/server-squad-lifecycle",
+        "new_reviewed": 11,
+        "updated_existing": 0,
+        "target_executed": false,
+        "full_contract_and_notes_compared": true,
+        "independent_pe_verification": {
+          "source_files": 39,
+          "assembly_ranges": 40,
+          "verified_assembly_byte_rows": 1870,
+          "raw_records_including_edges": 581,
+          "package_raw_records": 566,
+          "decoded_save_fields": 183,
+          "pinned_paths": 96,
+          "standalone": "PASS 39 C 40 ASM 1870 byte rows 566 raw 183 descriptors 11 cards"
+        },
+        "resolved_findings": [
+          {
+            "address": "0x10100da0",
+            "finding": "Initial draft said initializer checks active flags.",
+            "resolution": "Writer, contract and notes now correctly state that initializer zeroes only the active DWORD, confirmed from full native 100d2bf0."
+          }
+        ],
+        "open_findings": [],
+        "package_hashes": {
+          "capture.py": "34c58035f16155ab7ad9830df34418d5fcfe9b44ed226ddc581ea0aa0a098898",
+          "verify.py": "19a389ebf999b4597785163bb9fe8c7003585be19e783c6e8c75f03c6d79ff37",
+          "write_notes.py": "796f8c477400964be1a7c383ff4e3a15013b99f329dc267fca60e36dbd23fee6",
+          "contract.md": "559e906dc35ffbbc06af8b5b57036bbfda774f29bbbc05c53e4d6d4421c8e5ec",
+          "notes.json": "b6527667568f7c2eade4e4dae8ce153e1de42ff257380d50e5f7aa9cb48858c8",
+          "evidence.json": "df663dcbd7f9e17198cca95b2fddee8c90f5602cddcca3de1771f7350e452541"
+        },
+        "limits": [
+          "Static local behavior, not runtime gameplay or whole-game reconstruction.",
+          "Base CheckEnemy and arbitrary derived/engine callback policies remain explicit separate work; supporting native reads do not promote those functions to REVIEW."
+        ]
+      },
+      "final_hashes": {
+        "capture.py": "34c58035f16155ab7ad9830df34418d5fcfe9b44ed226ddc581ea0aa0a098898",
+        "verify.py": "19a389ebf999b4597785163bb9fe8c7003585be19e783c6e8c75f03c6d79ff37",
+        "contract.md": "559e906dc35ffbbc06af8b5b57036bbfda774f29bbbc05c53e4d6d4421c8e5ec",
+        "notes.json": "b6527667568f7c2eade4e4dae8ce153e1de42ff257380d50e5f7aa9cb48858c8",
+        "evidence.json": "df663dcbd7f9e17198cca95b2fddee8c90f5602cddcca3de1771f7350e452541",
+        "write_notes.py": "796f8c477400964be1a7c383ff4e3a15013b99f329dc267fca60e36dbd23fee6"
+      }
+    },
+    {
+      "package": "analysis/server-glock-suicide-taclight",
+      "new_reviewed": 1,
+      "updated_existing": [
+        "server:0x10047b70",
+        "server:0x100456c0",
+        "server:0x10046c30"
+      ],
+      "author": "weapon_peer29",
+      "reviewers": [
+        "door_finish29"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "door_finish29",
+        "package": "analysis/server-glock-suicide-taclight",
+        "scope": "Independent full semantic reading of four primary C/native bodies, contract/cards and critical supports, followed by separate struct PE byte/pin/table checks. No target execution.",
+        "new_reviewed": 1,
+        "updated_existing": 3,
+        "semantic_findings": [
+          {
+            "address": "0x10047b70",
+            "result": "PASS",
+            "checked": "Nonzero signed-or-negative clip gate, health then death6c(P.entvars,1), owner reload, hidden eye vector and all8 PlaySFX arguments; no clip decrement. Empty branch sound then double+0.25 narrowed deadline and real tail17c EndSuicide."
+          },
+          {
+            "address": "0x100456c0",
+            "result": "PASS",
+            "checked": "Weapon-edict sound first; BYTE taclight/latch, mask04 body1/2, callback reloads, literal-relative hint offset/RET8, clip6/7 animation. Two fresh player+1 writes and tertiary/secondary/primary; idle untouched."
+          },
+          {
+            "address": "0x10046c30",
+            "result": "PASS",
+            "checked": "Sound then scheduler8(1), callback assigned only after scheduler returns; x87+1 versus separate ADDSS+5 action block; tertiary not idle, fresh owner/time and lack of guards."
+          },
+          {
+            "address": "0x100f3d90",
+            "result": "PASS",
+            "checked": "RET8 with unused second arg; nullable rules gate; full byte-string slots1..31 of33, zero-offset comparisons; first-free mark before callbacks; FSTP/CVTTSS2SI, unsigned bounds, exact8 jumps/7 NUL paths; fresh S after MessageBegin, ControlHint and absent rollback/success guarantee."
+          }
+        ],
+        "unresolved_findings": [],
+        "support_full_c_native_read": [
+          "1000d5a0",
+          "10116a40",
+          "1011f680",
+          "1011ab20",
+          "1011f5d0",
+          "1011f640",
+          "10047a70",
+          "100e59f0",
+          "1011e4a0"
+        ],
+        "independent_checks": {
+          "asm_ranges": 17,
+          "native_byte_rows": 1148,
+          "raw_records": 533,
+          "pins": 46,
+          "descriptor_rows": 386,
+          "vtables": 4,
+          "hint_paths": 7,
+          "jump_entries": 8,
+          "notes_contract_parity": 4,
+          "prior_evidence_preserved": 3
+        },
+        "author_verifier_stdout": "PASS 17 C 17 ASM 1148 byte rows 533 raw 386 descriptors 4 cards",
+        "binary_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+        "package_hashes": {
+          "1000d5a0-0.asm": "1283de1e906a2ace9e91ef348af854153a7b3ae98cb39422aa995e9595dbccd3",
+          "100456c0-0.asm": "c9366102c7f61996ca66ee6626a76116a10b39c7f88a1e18ed4802c1161b0095",
+          "10046c30-0.asm": "66cbf90fe7e6ee3d93948a8ecdb11954eb78230e7389175909996ec602ffe54f",
+          "10047a70-0.asm": "daba01dd3bde4899d56e1649cbec0ca3b63ae8803042cfa7ab619159d08764f3",
+          "10047b70-0.asm": "eba2065fe43d27ac9308075a1f85510cd86e1e929b6da70421b8c963dfc4b6d0",
+          "10047db0-0.asm": "875d884982441e4651d947161ea4cfc3d3bd66400555f092fe9482c665b9816f",
+          "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "100e59f0-0.asm": "3c6a46ed5af4b8e6ae85887422402ce130fca7cb8b8361f12aed4ffa5afb9519",
+          "100f3d90-0.asm": "b9397d758668f0ab3433194aa2c3382b2e39b334abfbbd605147c61e013044a7",
+          "100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+          "10116a40-0.asm": "97375b23780af9845f7e4ea50f69bcfccd2e579499d48af84972cb07643a9509",
+          "1011ab20-0.asm": "cb986b0b4931510e66830e7058bdb1f9d0b7b459e546570ff2d48a9047fcf145",
+          "1011e4a0-0.asm": "150441512f5f852d67cb3d35235c199d99d1e6261e3ac68368272fce1b2ed213",
+          "1011f5d0-0.asm": "e9cd961a70bbcc02b8575bca40f78cd92d5671410ba5e715aa52464bd37d1eed",
+          "1011f640-0.asm": "63c3f2f18854108f5bafa5270536b22a2df7df6de7c29a97d504adecc930f10f",
+          "1011f680-0.asm": "0c422fd0578861107d358795e0b8852aa4e4cd91f426b924fb0b7bb15b558e1c",
+          "1013dbb3-0.asm": "02bee63155d42cd5a5639e43bee3736be6c62d8e4e6584ac4ea8aca180d2eed4",
+          "capture.py": "465ac723b9ed2895b383df4fdac41d87530512e594d78095ffda964a641c1d4f",
+          "contract.md": "514ff0e2861d1b6d79c7459926affcfc5febefafe355bd09843cf1a90fea6d99",
+          "evidence.json": "20b455303b4149934bd259698ce8ca672d7a660746e78eedec0d2ca8735317a3",
+          "notes.json": "51921504df601d01a067844168503eef0ae8224c2bbf73f48d2ae8e253f37a34",
+          "verify.py": "402237a91cbb7e477c095d5a3abe919a634480de392d674cbc7c9f7970f66b0b",
+          "write_notes.py": "c11d3a41b053bd5cccb2d66683d25da558a52bdf08316aaea67d701ebbf86ac6"
+        },
+        "limitations": [
+          "Static verification only; arbitrary virtual overrides, multiplayer death internals and client presentation are not promoted to full REVIEW by this peer."
+        ]
+      },
+      "final_hashes": {
+        "capture.py": "465ac723b9ed2895b383df4fdac41d87530512e594d78095ffda964a641c1d4f",
+        "verify.py": "402237a91cbb7e477c095d5a3abe919a634480de392d674cbc7c9f7970f66b0b",
+        "contract.md": "514ff0e2861d1b6d79c7459926affcfc5febefafe355bd09843cf1a90fea6d99",
+        "notes.json": "51921504df601d01a067844168503eef0ae8224c2bbf73f48d2ae8e253f37a34",
+        "evidence.json": "20b455303b4149934bd259698ce8ca672d7a660746e78eedec0d2ca8735317a3",
+        "write_notes.py": "c11d3a41b053bd5cccb2d66683d25da558a52bdf08316aaea67d701ebbf86ac6"
+      }
+    }
+  ],
+  "verification_report_sha256": "bf6b63b1c27ab5ceefc646bdaefeb56a2671f4641c670020e2d937295fd6c94b",
+  "navigation_cleanup": "27 new local contracts removed from pending; three existing Glock cards fully refined with old evidence retained and duplicate notes synchronized. Routes/workboard/line numbers regenerated. Closed momentary button and squad local contracts linked from prior packages; native restore/save labels and taclight tertiary deadlines clarified. Dynamic overrides, downstream death, client effects and engine boundaries remain explicit; saved corpus completeness is separate from whole-game completeness.",
+  "note_sync": {
+    "updated_ids": [
+      "server:0x100127c0",
+      "server:0x10013c40",
+      "server:0x10013fb0",
+      "server:0x10013fe0",
+      "server:0x10014060",
+      "server:0x100147f0",
+      "server:0x10014870",
+      "server:0x10014a60",
+      "server:0x100151d0",
+      "server:0x10015c00",
+      "server:0x10015cc0",
+      "server:0x10015e30",
+      "server:0x10015ee0",
+      "server:0x100164b0",
+      "server:0x100167b0",
+      "server:0x100456c0",
+      "server:0x10046c30",
+      "server:0x10047b70",
+      "server:0x100d2bf0",
+      "server:0x100d2c00",
+      "server:0x100d2c50",
+      "server:0x100f3d90",
+      "server:0x10100c20",
+      "server:0x10100ca0",
+      "server:0x10100ce0",
+      "server:0x10100d30",
+      "server:0x10100da0",
+      "server:0x10101130",
+      "server:0x10101170",
+      "server:0x101011d0"
+    ],
+    "changed_files": []
+  },
+  "navigation_cleanup_evidence": {
+    "pass30-momentary-doc-cleanup.json": {
+      "status": "PASS",
+      "scope": "Button-variants footer navigation only",
+      "primary_text_sha256": "5232a9780cade0a748f8c6f8748b76c1538c27e3f28c7d678d7ce4d2f84b6a77",
+      "notes_sha256": "d81a02f0d932927fbe1f480db7f515f4bba0fbbb2c6ede10d8c37b47cea9a0e1"
+    },
+    "pass30-squad-footer-cleanup.json": {
+      "contract": "analysis\\server-squad-coordination\\contract.md",
+      "before": "a1a5ce2a3dd2f1079f590d4a23efcf9e9680d152e046f93ee902a063fa0b4ada",
+      "after": "73afbbd6d3c9ddb8330aede8411745e827f75a7895b5297e3359617850360454",
+      "old_notes_unchanged": "662a5d8bff4c666713c5f960de96d8b45106414a6779b41e38043dfe196c0c14"
+    },
+    "pass30-glock-navigation-cleanup.json": [
+      {
+        "package": "server-glock-actions",
+        "old_notes_sha256": "3862e3c1753ef045eb4ec5b2e5999d223941e673ca20c834d876c0b9af96a11e",
+        "notes_unchanged": true
+      },
+      {
+        "package": "server-glock-frame",
+        "old_notes_sha256": "29ee6e070e27b38c6eb6807c16c26ea37faa1d5d87aac689f85babf504303db9",
+        "notes_unchanged": true
+      },
+      {
+        "package": "server-glock-persistence-sync",
+        "old_notes_sha256": "cd5898553d34c302d0c60318329874df39959722b91cb5de10ef442a75161c3c",
+        "notes_unchanged": true
+      }
+    ]
+  },
+  "integration_script_audit": {
+    "result": "PASS_SCRIPT_AND_PACKAGE_READINESS_AUDIT",
+    "scope": "Read-only pre-integration script and accounting audit; no integration executed or catalog edited",
+    "reviewer": "weapon_peer29",
+    "baseline": {
+      "reviewed": 2104,
+      "pending": 6551,
+      "current_reviews_exactly_match_snapshot": true
+    },
+    "packages": [
+      {
+        "package": "server-momentary-button-lifecycle",
+        "primary": 15,
+        "new": 15,
+        "refined": [],
+        "notes_present": true,
+        "notes_primary_match": true,
+        "notes_sha256": "6dbc299f3a2263a8648f043f2259df906c10156b43ba99f87a082eec752d33ff"
+      },
+      {
+        "package": "server-squad-lifecycle",
+        "primary": 11,
+        "new": 11,
+        "refined": [],
+        "notes_present": true,
+        "notes_primary_match": true,
+        "notes_sha256": "b6527667568f7c2eade4e4dae8ce153e1de42ff257380d50e5f7aa9cb48858c8"
+      },
+      {
+        "package": "server-glock-suicide-taclight",
+        "primary": 4,
+        "new": 1,
+        "refined": [
+          "server:0x100456c0",
+          "server:0x10046c30",
+          "server:0x10047b70"
+        ],
+        "notes_present": true,
+        "notes_primary_match": true,
+        "notes_sha256": "51921504df601d01a067844168503eef0ae8224c2bbf73f48d2ae8e253f37a34"
+      }
+    ],
+    "derived": {
+      "new": 27,
+      "refined": [
+        "server:0x100456c0",
+        "server:0x10046c30",
+        "server:0x10047b70"
+      ],
+      "expected_reviewed": 2131,
+      "expected_pending": 6524,
+      "expected_unchanged_review_bodies": 2101
+    },
+    "checks": {
+      "scripts_parse": true,
+      "canonical_primary_sets_disjoint": true,
+      "workboard_replacement_occurrences": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "route_replacement_occurrences": [
+        1,
+        1,
+        1
+      ],
+      "merge_preserves_prior_evidence": true,
+      "merge_synchronizes_duplicate_notes": true,
+      "finalizer_checks_actual_peer_pins": true,
+      "canonical_body_equality_gap_resolved": true
+    },
+    "findings": [
+      {
+        "id": "catalog_body_equality",
+        "severity": "verification_gap",
+        "file": "analysis/local/verify_fullpass30.py",
+        "line": 56,
+        "description": "Canonical ID presence and unchanged old-body checks do not compare the 30 changed catalog bodies against their canonical notes. Regeneration without --notes preserves any stale changed body, so idempotence does not fill this gap.",
+        "recommendation": "Read expected bodies with tools.catalog_decompiled.review_blocks(package_note_paths); assert reviews[k].rstrip()==expected[k] for each canonical key.",
+        "status": "resolved",
+        "resolution": "Root added expected bodies from review_blocks(package note paths) and exact rstrip comparison for every canonical ID; audit re-read confirmed it and report boolean catalog_matches_all_canonical_notes."
+      },
+      {
+        "id": "squad_readiness",
+        "severity": "pending_author_work",
+        "file": "analysis/server-squad-lifecycle/notes.json",
+        "description": "File was absent when audit started; actual evidence lists11 pending primaries, which establishes intended counts but not final note completeness.",
+        "recommendation": "Require final notes, standalone verifier and peer report before integration.",
+        "status": "resolved",
+        "resolution": "Frozen notes now contain11 exactly matching evidence primary addresses; root semantic peer exists."
+      },
+      {
+        "id": "squad_navigation",
+        "severity": "pending_author_work",
+        "file": "analysis/server-squad-coordination/contract.md",
+        "description": "Current final paragraphs still describe10101130/10101170 and10100c20/10100ca0 as support/future and say adjacent squad overrides/persistence are open.",
+        "recommendation": "Replace only stale continuation/footer navigation with new squad-lifecycle link; preserve existing REVIEW bodies/evidence.",
+        "status": "resolved",
+        "resolution": "Re-read final continuation paragraphs: link to server-squad-lifecycle closes explicit bodies and fixes Restore10101130/Save10101170 labels; residual boundaries remain explicit."
+      }
+    ],
+    "script_hashes": {
+      "analysis/local/integrate_fullpass30.py": "6d9498f676769cdbb7cb8c92cd4d659363a4b4d987348567b8492f7f63e302db",
+      "analysis/local/verify_fullpass30.py": "282c031bf1cbc010536dd94eecb1554f7c055fdba5ec35b37baebb0cbcfdc2f3",
+      "analysis/local/finalize_fullpass30.py": "d4fbf9b948480f31364eb262e4140ba4f66db0d13b8954d0a77ad16a27c1d179",
+      "analysis/local/merge_fullpass30_notes.py": "2098aeeca352f8c11dd4275205b9c86fe2bc7c37015c10b91d80654b1b806e61"
+    },
+    "limitations": [
+      "Readiness audit is not a semantic review of squad or momentary packets.",
+      "Audit did not execute integration, verification full-mode or finalization; actual final checks and peer completion remain root work."
+    ],
+    "pending_peer_files": []
+  }
+}

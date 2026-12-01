@@ -1,0 +1,714 @@
+{
+  "scope": "Static reverse only; no target execution, game implementation, resource changes or commits",
+  "date": "2026-12-01",
+  "result": "PASS",
+  "new_reviewed": 19,
+  "updated_existing": [],
+  "prior_review_bodies_exactly_preserved": 2150,
+  "packages": [
+    {
+      "package": "analysis/server-flier-combat",
+      "new_reviewed": 9,
+      "updated_existing": [],
+      "author": "door_finish29",
+      "reviewers": [
+        "squad_verify29"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "squad_verify29",
+        "package": "analysis/server-flier-combat",
+        "primary": [
+          "10040600",
+          "10040670",
+          "100406c0",
+          "100408d0",
+          "10040960",
+          "10041a90",
+          "10041bf0",
+          "10041cb0",
+          "10040e80"
+        ],
+        "semantic_review": "Read complete saved C and native ASM for all9 primary and complete contract. Read critical predicate/handle/yaw/sound/schedule-lookup supports; deeper base scheduler/task bodies remain callback boundaries, not newly semantically closed. Independently mapped all saved raw bytes/ASM/pins and decoded concrete schedule data. No target execution.",
+        "verified_details": [
+          "Melee1 ignores dot, abs height JA rejects ordered>32 only so NaN may pass; second distance JB rejects NaN; serial-valid handle then unguarded private resolve and flag200.",
+          "Melee2 signedheight[32,96),distance<=48 rejectsNaN, no handle or grounding requirement.",
+          "Range check queries movementGoal twice, early moving distance512 gate then strictdot0.5/distance256 and inclusive2048/deadline; reservesfreshnow+5 or+2 before projectile creation.",
+          "GetSchedule state2/conditions110000 and30 gates, cone150 thenfreshcondition20000 andBestSound; snapshotorigin→MakeIdealYaw→YawSpeed→type5, base tailfallback otherwise.",
+          "Type dispatch raw30byte map/5jump targets plus3descriptors22task pairs independently decoded;29h checksalive andfresh20bit thenvirtual18c(18h), otherwisebaseoriginaltype.",
+          "RunTask5ch does own targetalive/LKP/yaw setup, CVTTSS2SI yaw_speed intointeger130 then discardsST0; allnormalpaths callbase1000b2f0 exactlyonce.",
+          "Schedule name lookup checks pointerNULL rather than empty string, own3schedule table thenbase40;caseinsensitive native CRT behavior remainsexternal.",
+          "SetYawSpeed usesmovementGoalcallback: anynonzero→60float else180float;idle attack1 sample uses2argRNG then7arg sound wrapper withmutabletable."
+        ],
+        "support_entries_read": [
+          "10017780",
+          "100177a0",
+          "10017ba0",
+          "10013590",
+          "10013550",
+          "10088180",
+          "100c1400",
+          "100c00f0",
+          "100bcdc0",
+          "1008cd80",
+          "1008cd60",
+          "100fc9f0",
+          "100b4aa0"
+        ],
+        "independent_pe_revalidation": {
+          "source_files": 27,
+          "assembly_ranges": 27,
+          "verified_assembly_byte_rows": 2043,
+          "raw_records": 421,
+          "decoded_save_fields": 184,
+          "pinned_paths": 72,
+          "standalone": "PASS 27 C 27 ASM 2043 byte rows 421 raw 184 descriptors 9 new cards; 3 schedules/22 tasks"
+        },
+        "schedule_records_independently_decoded": 3,
+        "task_pairs_independently_decoded": 22,
+        "open_findings": [],
+        "resolved_findings": [
+          {
+            "entry": "10041bf0 support1008cd80",
+            "issue": "Draft said nonempty names; native checks NULL pointers only, empty strings can reach stricmp.",
+            "resolution": "Author changed finalcontract/notes to strings with nonNULL name pointers; verifier remainsPASS."
+          }
+        ],
+        "limitations": [
+          "Static C/native and PE evidence only; no runtime/visual/audio verification.",
+          "Saved-C lexical and LE32 data refs are bounded navigation, not complete native callgraph.",
+          "Deeper base scheduler/task consumers, animation events/projectiles, engine RNG/physics/callbacklifetime and FPexceptionconfiguration remainoutside this primary9."
+        ],
+        "package_hashes": {
+          "contract.md": "d4482e695c99866bb6ed1714d1f7add3e7649aca053986b5437e5ed4752a5592",
+          "notes.json": "4b4f25b14f1c5d5a6ac761c5f598b9cccf567fede1e91f35a4132d1c202d61a4",
+          "evidence.json": "c42e2ea44411fa1d27283ca9ec4f575aae82ef98ff9d8dfaa93241f1fb50eeb9"
+        }
+      },
+      "final_hashes": {
+        "capture.py": "356e5a199d35d660c2bbd5f4505c4f2cbbeaed22963f50f1bf4494ee066f6b7a",
+        "verify.py": "a25fb0f3b39b23ab5bcc76de0b1413735f49c9ae444ccb8330f54372b7f00f8b",
+        "contract.md": "d4482e695c99866bb6ed1714d1f7add3e7649aca053986b5437e5ed4752a5592",
+        "notes.json": "4b4f25b14f1c5d5a6ac761c5f598b9cccf567fede1e91f35a4132d1c202d61a4",
+        "evidence.json": "c42e2ea44411fa1d27283ca9ec4f575aae82ef98ff9d8dfaa93241f1fb50eeb9",
+        "write_notes.py": "68629ac0304726a0eb986cda5d9aa4d743389d9d17728c62d283112bad3eb6f6"
+      }
+    },
+    {
+      "package": "analysis/server-monster-attack-policy",
+      "new_reviewed": 7,
+      "updated_existing": [],
+      "author": "squad_verify29",
+      "reviewers": [
+        "door_finish29"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "door_finish29",
+        "package": "analysis/server-monster-attack-policy",
+        "scope": "Independent full primary C/native, contract and cards semantic review; 15 critical full C/native supports and independent struct PE bytes/pins/descriptors/vtables. Static only.",
+        "new_reviewed": 7,
+        "updated_existing": 0,
+        "semantic_findings": [
+          {
+            "address": "0x100bc7e0",
+            "result": "PASS",
+            "checked": "Full C/native: fresh double/triple relationship calls, signed ranks, float32-to-CVTTSS2SI distance, later-wins ties, integer-indefinite negative comparison, fresh intrusive next link, no enemy assignment."
+          },
+          {
+            "address": "0x100c2150",
+            "result": "PASS",
+            "checked": "Full C/native: script M18c vs own M184, two private resolutions, first absmax/second absmin, saved original M despite Ghidra unaff_EBX, callback-returned body vector and cached enemyV, LKP delta, ordered-zero/NaN normalize, global forward fallback, RET8/output ABI."
+          },
+          {
+            "address": "0x100bcdc0",
+            "result": "PASS",
+            "checked": "Full C/native: int32 speed MOVD/CVTDQ2PS, equality early return, frameTime*10, one-shot inclusive halfturn correction, MINSS/MAXSS operand order, literal negative normalize helper behavior, strict controller residual gates and discarded helper ST0."
+          },
+          {
+            "address": "0x100c2760",
+            "result": "PASS",
+            "checked": "Full C/native: all-three ordered zero fallback, signed zero accepted/NaN delegated, by-value vector RET12, engine slot9 VecToYaw wrapper, no local normalization."
+          },
+          {
+            "address": "0x100bdd30",
+            "result": "PASS",
+            "checked": "Full C/native: signed integer sound volume MOVD/CVTDQ2PS, float32 distance accumulation/double sqrt/narrowing, scalar difference without clamp, late volume read and ST0 result."
+          },
+          {
+            "address": "0x100c1a20",
+            "result": "PASS",
+            "checked": "Full C/native: lowbyte priority1/2/10/20/40, full EAX and RET4, ignores other bits; semantic label appropriately cautious with route and flier consumers remaining external."
+          },
+          {
+            "address": "0x100c2650",
+            "result": "PASS",
+            "checked": "Full C/native: raw goal assignment precedes NULL diagnostic, targetname vs target fields distinguished; cached movetype selects movement activity, route failure continues, state1 and virtual schedule2 assignment without NULL guard/rollback."
+          }
+        ],
+        "unresolved_findings": [],
+        "support_full_c_native_read": [
+          "10017e70",
+          "10117420",
+          "1011a930",
+          "1000aa50",
+          "100c2a70",
+          "10012920",
+          "100129d0",
+          "1000eb70",
+          "100bddb0",
+          "10017780",
+          "100177a0",
+          "10017ba0",
+          "10013550",
+          "100bf7f0",
+          "100c2450"
+        ],
+        "independent_checks": {
+          "pins": 75,
+          "raw_records": 808,
+          "native_byte_rows": 1334,
+          "asm_ranges": 26,
+          "descriptor_rows": 183,
+          "vtables": 2
+        },
+        "author_verifier_stdout": "PASS 26 C 26 ASM 1334 byte rows 797 raw 183 descriptors 7 cards",
+        "binary_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+        "package_hashes": {
+          "1000aa50-0.asm": "d78a87ce960c032421f35a3f876df7bb7ee3ae5a30f33982e8176fa7abe97cb2",
+          "1000eb70-0.asm": "8839213b1bb823f38c4b2f05f259847e6f6c94422fc5624d9a1d275976dbb6a1",
+          "10012920-0.asm": "e33e6084d9eab612af788026a81b84ba2b1e9c11b905565b1b7b07108de01729",
+          "100129d0-0.asm": "9b433611d51d4f44d0d7ffe36f6cc813f6fd6ffbe7e44eb92ac02d316d1da721",
+          "10013550-0.asm": "9cf65cba2a52234299c4f82c0259bcf4e8ca6c73ab912bc0a49c653051ab138c",
+          "10013ef0-0.asm": "c3066df2ce81e3c2d78c425c03335c6c7bcdc2b39ee91e7b705492f39750e02f",
+          "10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+          "100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+          "10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+          "10017e70-0.asm": "8c57391cf14ffaec03599e343fa3a09a042cfd8801b68c2ae3fe033444749fcc",
+          "1008ca70-0.asm": "8ae8a98a2ca5d3890260006bccb60ae0677370bb6db92ca04978e3040b4717a3",
+          "100b05e0-0.asm": "08c7e8e27f983e3311a19bdc34f72a12698ea5bb5c497074403a5201517a031d",
+          "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "100bc7e0-0.asm": "285d4a9ebb08a4bd91b107aa901594433b40217f80c849d9e30502b42788da3b",
+          "100bcdc0-0.asm": "92b6471741f1efd17d68b333291af9e1765f8ad10fe128386d97c5cb1d9a4cb8",
+          "100bdd30-0.asm": "4e6319af7ac82163f161d2cd11e4239fa1d82024995ef15cf8a4b7032be641e7",
+          "100bddb0-0.asm": "f8811ffa471e511105384a7800aae9583af3c1566053e037f67f25203e86359d",
+          "100bf7f0-0.asm": "c602ad511d86eb6f5de418043b43517355d9f7afedef890d648b5fa531133383",
+          "100c1a20-0.asm": "9121dc1622fc4bb03854353a9f5619c35e595116bb3e3d1def9c7d0b756d6b78",
+          "100c2150-0.asm": "5d334e5d2f1b854e96addd1600692bb4770fc681666af71a97e5f76d4e58efb0",
+          "100c2450-0.asm": "79155ee634db0673fd085fc0ce4d3536d45130f5b9926c08a384f589c1d16a03",
+          "100c2650-0.asm": "8755533409b0eba0e92f2eba6d27fff9bb6cc79d86df8ae2d3e763d3b8ad285d",
+          "100c2760-0.asm": "4828c159a328d205b61394a12101adbec964d51a46f004c21ebbdcb03d646121",
+          "100c2a70-0.asm": "36c3a2f5d565771458fd30b9b55d7d008e89fd165caababda5cfc69eac150104",
+          "10117420-0.asm": "1cc2d89cfedb55f5e053890f9b12e6f55b009135cf281e945d28201d44dd0463",
+          "1011a930-0.asm": "dd955c8ef46af02b839fe3cf3d6c71ee7dea0c22019f9d3d3097c7f07b4ac75d",
+          "capture.py": "58b785854a2b30e467cc84cad80ddad41a00b41b67131b689d003c64969b0295",
+          "contract.md": "4d87dfd2227ed2385742a71b0e9df28ec688c0d3ce491fb71d669fba084026a1",
+          "evidence.json": "95c1625a9ca36b9d501de4a21699acaccac3529338925cdfcf9e0e0326d70ba9",
+          "notes.json": "3393b1bf334fe59373d4db10c2d64c4f30276cf96bad4f201240e98592fc2f17",
+          "verify.py": "a970af038f8c436683a8d76ae65ddd7b1b44e7a8b540e64eca03f411826f14a3",
+          "write_notes.py": "74a7864c08c1b4208a629bed6b53152e5d33cf1e6cc9e912102bbaff2390d137"
+        },
+        "limitations": [
+          "No target execution, engine callback/model/trace parity or arbitrary malformed-pointer safety established."
+        ]
+      },
+      "final_hashes": {
+        "capture.py": "58b785854a2b30e467cc84cad80ddad41a00b41b67131b689d003c64969b0295",
+        "verify.py": "a970af038f8c436683a8d76ae65ddd7b1b44e7a8b540e64eca03f411826f14a3",
+        "contract.md": "4d87dfd2227ed2385742a71b0e9df28ec688c0d3ce491fb71d669fba084026a1",
+        "notes.json": "3393b1bf334fe59373d4db10c2d64c4f30276cf96bad4f201240e98592fc2f17",
+        "evidence.json": "95c1625a9ca36b9d501de4a21699acaccac3529338925cdfcf9e0e0326d70ba9",
+        "write_notes.py": "74a7864c08c1b4208a629bed6b53152e5d33cf1e6cc9e912102bbaff2390d137"
+      }
+    },
+    {
+      "package": "analysis/server-player-multiplayer-death",
+      "new_reviewed": 3,
+      "updated_existing": [],
+      "author": "weapon_peer29",
+      "reviewers": [
+        "root"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "root",
+        "package": "analysis/server-player-multiplayer-death",
+        "new_reviewed": 3,
+        "updated_existing": 0,
+        "target_executed": false,
+        "primary_full_c_and_native_read": [
+          "100e9230",
+          "100f68a0",
+          "10090400"
+        ],
+        "critical_support_native_read": [
+          "100f9140",
+          "100f91b0",
+          "1000e9b0",
+          "1000e9e0",
+          "1000f390",
+          "1000f530",
+          "10118460",
+          "10118480",
+          "10013560",
+          "100c9160"
+        ],
+        "observations": [
+          "100e9230 ECX=P RET8; attacker first argument only used for rules74; second gib argument never read. No health write/gib selection. ViewLock helper(false,0) before reading yaw; CVTTSS2SI yaw→3a4 with zero→1 and masked invalid INT_MIN preserved. Assign MultiplayerPlayerDeathThink100e9ab0 before virtual8(.1); two separate ADDSS now+60 writes3d4/3d0, then x87 cvar sv_auto_respawn_time+fresh now→1f2c.",
+          "Emit null sound channel1/volume1/atten.8/flags0/pitch100; clear EHANDLE2698 and26a0; fresh now rawcopy26ac. Conditional EnableControl1 if flags1000. Enumerate all cof_survivalmode instances to NULL while latching existence; no instance use during this scan. Later failure branch refinds first from exhausted NULL cursor; callbacks may change list between scans.",
+          "Survivor scan1..fresh maxClients includes dying player, before deadflag change. Both LookupSequence calls use ECX=dying P and compare recipient sequence. Recipient V cached after first lookup and reused through second; require fuser4 ordered0 plus recipient virtualbc nonzero OR sequence equal revived/crouch_revived. Sequence OR latched before virtualbc; no requirement that lookup index>=0. Scan does not stop after finding candidate; stack latch preserves any candidate across remaining slots. Zero clients means no survivor.",
+          "No survivor with survival entity: per valid client Timer BYTE0,0,0,0,SHORT0 then QueueMusicStop1. Captured first-survival private restored after loop, no revalidation. If nonNULL, V.iuser3==0 and target!=0, factory10090400(V), unchecked resultBYTEdd=0, fresh survivalV.iuser3=1, fresh target string FireTargets(target,survival,survival,3,float0). No current entity self-reset, failure flag and target must both match.",
+          "No survivor/no survival: per valid client byte1f28=0,byte4e8=1,ADDSS now+10→1f24,fresh nowraw→4ec,DWORD10→4f0. GreyFade bytes0,2; Chapter first string native literal101ca428 and second rawNULL pointer (not converted by caller to empty text); PlayMP3 bytes1,1,COORD0,string game_over.mp3. Then common branch regardless survivor outcome.",
+          "Common calls ThirdPerson100f68a0; active item unschedule then reload active pointer and clear think78 without second guard; punch helper(5,10,80) uses rules-dependent PlaybackEvent/vuser3 path. Waterlevel signed>=3 OR27 deathbits, separately fresh MP gate OR6; clear byte1ea4/DWORD5d0; ordered90 camera gate and CameraZoom150,0,1 thenV274=90. Fresh active Holster, unguarded fresh rules74(P,attacker,global102266fc), tank/spec tank Use and reset, AI sound record clear follow SP equivalent.",
+          "Animation selection byte3a8!=0 chooses taller_lie; else flags4000 chooses crouch_death, otherwise death. Lookup only index==-1 maps0. Frame134 and gaitsequence130 reset. Native PUSH sequence remains across GetModelPtr cleanup4 then pushes header for cdecl1000f390(header,sequence), Ghidra omits second arg. x87 duration+fresh time→4f4, sequence12c stored,frame reset,ResetSequenceInfo. Velocity copies sharedvector,modelindex global,deadflag1,then x/y recopied separately,movetype6. No flags200 clear, RNG impulse, SP fallfreeze or gib branch here.",
+          "Suit clear retains own gates,dual-viewmodel0,ammo-2,24f8/428zero. Health recipients use fresh ownhealthbyte/index/rules20; CurWeapon0,ff,ff;250c/2508/V218zero;SetFOV0. DeathSound gated1f29/deathbits1. Finally fresh anglesx/z zero and bytes50c/500zero; original MultiplayerPlayerDeathThink scheduled at beginning is not restored after callbacks.",
+          "100f68a0 ThirdPerson no-arg ECX=P RET. Begin(dest1,id10226628,NULL,ownedict),BYTE1 before rules gate. If rulesnonNULL MP and EHANDLE2698 valid, separately resolve private with no NULL guard then IndexOfEdict and SHORT fullindex; else SHORT literal255 (00ff, not ffff). End then DWORD2814=1 in both branches. Callback loads are fresh; no rollback/lifetime guarantee and no actual item drop.",
+          "10090400 cdecl E=entvars*, returnsEAX private. NULL E creates engine entity then usesedict+80 on success; CreateEntityNULL leads real [NULL+20c]read. Existing edict/private returned unchanged no typecheck. Else allocate0x100, success writes vptr101c3458 andpevE only; allocationNULL real EAXzero,[EAX+4]=E write before nominalreturn. No Spawn/Precache call, blanket zeroing, safe allocation failure or implied survival flag initialization."
+        ],
+        "full_contract_and_notes_compared": true,
+        "independent_pe_verification": {
+          "source_files": 36,
+          "assembly_ranges": 36,
+          "verified_assembly_byte_rows": 2291,
+          "raw_records": 472,
+          "decoded_save_fields": 386,
+          "pinned_paths": 85,
+          "standalone": "PASS 36 C 36 ASM 2291 byte rows 471 raw 386 descriptors 3 cards"
+        },
+        "resolved_findings": [
+          {
+            "address": "0x100f68a0",
+            "finding": "Initial task shorthand incorrectly suggested item-drop; registry and native identify ThirdPerson message.",
+            "resolution": "Final contract names ThirdPerson producer and m_iViewValue latch, states absence of item-drop actions."
+          },
+          {
+            "address": "0x100f68a0",
+            "finding": "Draft wire00ff notation could be mistaken for transmitted byte order.",
+            "resolution": "Contract explicitly labels the SHORT scalar value0x00ff rather than ambiguous wire bytes."
+          }
+        ],
+        "open_findings": [],
+        "package_hashes": {
+          "capture.py": "2b4e3a7e97c13153e0f162d98c1372c2ea97109e3756c80759448958002c0e64",
+          "verify.py": "ab898ee7e9862d6650cceab96a3f3f67c810b0b6381c6642905ddfb1ab3688df",
+          "write_notes.py": "7b0524086ce58a57f53bb4ba052dd8af564f55dbcf046aab0038aa68b7baf6e4",
+          "contract.md": "08919f3ac9134d06ca5ff3000314f1a70903abf874109049aba77c3cde63da65",
+          "notes.json": "8e65cc78ca9dc19ac7738ceec006b6949897a59d50bc17e4f6cb0bc1c43b8f6e",
+          "evidence.json": "d726d104104f5926b0d248da65c2e858cac10bffcf3d1f567c307148d2a29e8d"
+        },
+        "limits": [
+          "Static local behavior, not gameplay parity or whole-game reconstruction.",
+          "MP death body is fully primary-reviewed; downstream deaththink/respawn, survival entity lifecycle and arbitrary callbacks remain separate contracts. Captured supports do not gain REVIEW automatically."
+        ]
+      },
+      "final_hashes": {
+        "capture.py": "2b4e3a7e97c13153e0f162d98c1372c2ea97109e3756c80759448958002c0e64",
+        "verify.py": "ab898ee7e9862d6650cceab96a3f3f67c810b0b6381c6642905ddfb1ab3688df",
+        "contract.md": "08919f3ac9134d06ca5ff3000314f1a70903abf874109049aba77c3cde63da65",
+        "notes.json": "8e65cc78ca9dc19ac7738ceec006b6949897a59d50bc17e4f6cb0bc1c43b8f6e",
+        "evidence.json": "d726d104104f5926b0d248da65c2e858cac10bffcf3d1f567c307148d2a29e8d",
+        "write_notes.py": "7b0524086ce58a57f53bb4ba052dd8af564f55dbcf046aab0038aa68b7baf6e4"
+      }
+    }
+  ],
+  "verification_report_sha256": "8f7efda6675692e6fd1015f13cb55a412650128e6169c21291f4ebf49c2cba42",
+  "navigation_cleanup": "19 newly reviewed local contracts removed from pending; all 2150 prior REVIEW bodies unchanged. Routes, workboard, line navigation regenerated. Old AI/flier/player-death package navigation points to the new primary analysis. MP death entry is now described; further revive/respawn, flier projectiles/events, engine and runtime parity remain separate boundaries. Counts describe saved C corpus, not whole-game completeness.",
+  "note_sync": {
+    "updated_ids": [
+      "server:0x10040600",
+      "server:0x10040670",
+      "server:0x100406c0",
+      "server:0x100408d0",
+      "server:0x10040960",
+      "server:0x10040e80",
+      "server:0x10041a90",
+      "server:0x10041bf0",
+      "server:0x10041cb0",
+      "server:0x10090400",
+      "server:0x100bc7e0",
+      "server:0x100bcdc0",
+      "server:0x100bdd30",
+      "server:0x100c1a20",
+      "server:0x100c2150",
+      "server:0x100c2650",
+      "server:0x100c2760",
+      "server:0x100e9230",
+      "server:0x100f68a0"
+    ],
+    "changed_files": []
+  },
+  "navigation_cleanup_evidence": {
+    "pass32-flier-doc-cleanup.json": {
+      "status": "PASS",
+      "path": "analysis/server-flier-lifecycle/contract.md",
+      "prior_file_sha256": "dbcb175debd1da41ecf5d11749cee8fec286a0f0e069415616dae51c82af6692",
+      "prior_text_preserved": true,
+      "notes_sha256_unchanged": "c5bbce407cc5f613d034e5513fd277b3a3d47f5d941b8cb807eafca9c01e0e2c",
+      "scope": "Append footer link only; original12cards/primary paragraphs preserved; generator reproduces footer."
+    },
+    "pass32-policy-doc-cleanup.json": {
+      "status": "PASS",
+      "packages": [
+        {
+          "contract": "analysis/server-monster-decisions/contract.md",
+          "before": "444ad138fcdb66315082f4d086fd8920f7131af2977bfc0ba1589fadbe0f926e",
+          "after": "f2820ab9f7992cad89fb4a52f8690abf85cd56ef5bcded842e5a0c72ba0c70a9",
+          "old_notes_unchanged": "ebd2cabc962bdd723ffc22b29032695c0628e9eacacc9a0db00f3f38eed359b8",
+          "old_contract_prefix_unchanged": true
+        },
+        {
+          "contract": "analysis/server-monster-senses/contract.md",
+          "before": "5d631ad04e9068a6c45a18c8e5f5b7df18f8d52477535a0b8d0487b284044a51",
+          "after": "8ae4e5009e5057f4c6f57717577c8bde6b81cd845fe7c8b728ff7eeef6395ae4",
+          "old_notes_unchanged": "c5220e62aaae6b54f8a2eba0d47a999eb15b7d5a378250960d7552a30d5925f5",
+          "old_contract_prefix_unchanged": true
+        },
+        {
+          "contract": "analysis/server-monster-attack-dispatch/contract.md",
+          "before": "8219fe89bd447e8fb38c65e0b25a942973c70c613fca32b6cdcdf5feeba35b86",
+          "after": "e50c2cebcddad571f2dacfccbb2b268ed2a017f4670d77e5332725b0f42254b6",
+          "old_notes_unchanged": "4ef61c6f9ca79fc3ce2e7b901e83e6a23ccb41f84eb51918dde849d4f5b9930f",
+          "old_contract_prefix_unchanged": true
+        }
+      ]
+    },
+    "pass32-mp-death-doc-cleanup.json": {
+      "status": "PASS",
+      "changes": [
+        {
+          "path": "analysis/server-player-death-entry/contract.md",
+          "before_sha256": "2171ca2621cbc1f4ce7df694fca88f1908a951bac262fedf16e315ec080f9bf9",
+          "after_sha256": "7da8dbd528e6df878d8aa92548bff89846552c1bf4247e45b918836c423a9d95",
+          "primary_bodies_preserved": true,
+          "notes_sha256": "a584cfde48bd47069c437172f536551f3acb8dedce47af5b78552a96e3f80c24",
+          "notes_unchanged": true
+        },
+        {
+          "path": "analysis/server-glock-suicide-taclight/contract.md",
+          "before_sha256": "927b0a1d30c171f17c05343e51a9642e9ed659a1f38b9f7c1455931fd240adfe",
+          "after_sha256": "468d6011eb3d0072426e4425ac752757ccf5f2a9b4118cd882b7760ca7a948e9",
+          "primary_bodies_preserved": true,
+          "notes_sha256": "51921504df601d01a067844168503eef0ae8224c2bbf73f48d2ae8e253f37a34",
+          "notes_unchanged": true
+        }
+      ],
+      "remaining": "MP deaththink/respawn consumers and survival lifecycle; local entry closed, whole feature not asserted complete"
+    }
+  },
+  "package_reproducibility": {
+    "pass32-flier-idempotence.json": {
+      "status": "PASS",
+      "files": 33,
+      "changed": [],
+      "before": {
+        "1000abf0-0.asm": "6dc082b683edef0b8a82e24ed7094fa3e7721155a4c0fa2a85e8b7ef27825258",
+        "1000b2f0-0.asm": "603adce05fe97340e2f905ab4ff98aa24a3afaa3c3a5eb1cb494fe54d06cf608",
+        "10013550-0.asm": "9cf65cba2a52234299c4f82c0259bcf4e8ca6c73ab912bc0a49c653051ab138c",
+        "10013590-0.asm": "d47427a0f1e7827fb3535bf1a0d51a26930a6e70d7d1da15407e2ec6e85c19ae",
+        "10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+        "10017790-0.asm": "a683b07be261b23f676e67571b9e75bca40359222b2c764386453f151a656433",
+        "100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+        "10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+        "10040600-0.asm": "c779d249e0f82511ad3b04547497e718cef34c12b55a69f2e274a25bae1c8e68",
+        "10040670-0.asm": "37645820342da2a8c5e533aa71b6ef51447141efb5c18b6348f14b89e1ca0c1c",
+        "100406c0-0.asm": "71f7fbfa48df2c2255197bec46e4388d6dd8f794c8796a9a97eb7e50957690ff",
+        "100408d0-0.asm": "d7c3223bfda0cb86bf53f1c0a7beabcc41392b1adfc471f75ea4ca7c4b447e3a",
+        "10040960-0.asm": "cf2368df83e1269ad3ae818ef42b592dc1f5692189241357fd6604fc2090eba9",
+        "10040e80-0.asm": "7e4dbe05cbf81f5f276962d88738ce6792e37fc9b547a02c176be0c89b30869d",
+        "10041a90-0.asm": "4946300c66887e67064658acd3226c30e7707c80821228d658e850572be22d39",
+        "10041bf0-0.asm": "07307ccff82b8b702880a8354c6f4329d3665469b238dcf32424a5e49c7ca269",
+        "10041cb0-0.asm": "3424e8f1dd1e68490af7dbc3d902624838009c81fcc2bbe1f1eb3f96e485c4ca",
+        "100880a0-0.asm": "660d4c3963a990c42af90b84bbe16bca96f07b64c94a32c38b80d217576bbb35",
+        "10088180-0.asm": "d515e67e5a96aab6c9e6171b935c8a699d1d17f529277c23a3b471b9ad198c90",
+        "1008ca70-0.asm": "8ae8a98a2ca5d3890260006bccb60ae0677370bb6db92ca04978e3040b4717a3",
+        "1008cd60-0.asm": "2a722da9ad2e188e400cffbd0d9f61325b1f65077bc0a6b65a0e9aafaf7b0433",
+        "1008cd80-0.asm": "5feedc88184b22ba9064238459d09d8e5e651a925bb302d981bb227e322c774f",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100bcdc0-0.asm": "92b6471741f1efd17d68b333291af9e1765f8ad10fe128386d97c5cb1d9a4cb8",
+        "100c00f0-0.asm": "0824d61927cb13372f8b2f33dc33dc5ab44a6e907615b5df34d1e0c583887b6e",
+        "100c1400-0.asm": "d7601a796e438d4cddcf15a7b6f05d375002e826492a03b5b9705dc07007b0c0",
+        "100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+        "capture.py": "356e5a199d35d660c2bbd5f4505c4f2cbbeaed22963f50f1bf4494ee066f6b7a",
+        "contract.md": "d4482e695c99866bb6ed1714d1f7add3e7649aca053986b5437e5ed4752a5592",
+        "evidence.json": "c42e2ea44411fa1d27283ca9ec4f575aae82ef98ff9d8dfaa93241f1fb50eeb9",
+        "notes.json": "4b4f25b14f1c5d5a6ac761c5f598b9cccf567fede1e91f35a4132d1c202d61a4",
+        "verify.py": "a25fb0f3b39b23ab5bcc76de0b1413735f49c9ae444ccb8330f54372b7f00f8b",
+        "write_notes.py": "68629ac0304726a0eb986cda5d9aa4d743389d9d17728c62d283112bad3eb6f6"
+      },
+      "after": {
+        "1000abf0-0.asm": "6dc082b683edef0b8a82e24ed7094fa3e7721155a4c0fa2a85e8b7ef27825258",
+        "1000b2f0-0.asm": "603adce05fe97340e2f905ab4ff98aa24a3afaa3c3a5eb1cb494fe54d06cf608",
+        "10013550-0.asm": "9cf65cba2a52234299c4f82c0259bcf4e8ca6c73ab912bc0a49c653051ab138c",
+        "10013590-0.asm": "d47427a0f1e7827fb3535bf1a0d51a26930a6e70d7d1da15407e2ec6e85c19ae",
+        "10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+        "10017790-0.asm": "a683b07be261b23f676e67571b9e75bca40359222b2c764386453f151a656433",
+        "100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+        "10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+        "10040600-0.asm": "c779d249e0f82511ad3b04547497e718cef34c12b55a69f2e274a25bae1c8e68",
+        "10040670-0.asm": "37645820342da2a8c5e533aa71b6ef51447141efb5c18b6348f14b89e1ca0c1c",
+        "100406c0-0.asm": "71f7fbfa48df2c2255197bec46e4388d6dd8f794c8796a9a97eb7e50957690ff",
+        "100408d0-0.asm": "d7c3223bfda0cb86bf53f1c0a7beabcc41392b1adfc471f75ea4ca7c4b447e3a",
+        "10040960-0.asm": "cf2368df83e1269ad3ae818ef42b592dc1f5692189241357fd6604fc2090eba9",
+        "10040e80-0.asm": "7e4dbe05cbf81f5f276962d88738ce6792e37fc9b547a02c176be0c89b30869d",
+        "10041a90-0.asm": "4946300c66887e67064658acd3226c30e7707c80821228d658e850572be22d39",
+        "10041bf0-0.asm": "07307ccff82b8b702880a8354c6f4329d3665469b238dcf32424a5e49c7ca269",
+        "10041cb0-0.asm": "3424e8f1dd1e68490af7dbc3d902624838009c81fcc2bbe1f1eb3f96e485c4ca",
+        "100880a0-0.asm": "660d4c3963a990c42af90b84bbe16bca96f07b64c94a32c38b80d217576bbb35",
+        "10088180-0.asm": "d515e67e5a96aab6c9e6171b935c8a699d1d17f529277c23a3b471b9ad198c90",
+        "1008ca70-0.asm": "8ae8a98a2ca5d3890260006bccb60ae0677370bb6db92ca04978e3040b4717a3",
+        "1008cd60-0.asm": "2a722da9ad2e188e400cffbd0d9f61325b1f65077bc0a6b65a0e9aafaf7b0433",
+        "1008cd80-0.asm": "5feedc88184b22ba9064238459d09d8e5e651a925bb302d981bb227e322c774f",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100bcdc0-0.asm": "92b6471741f1efd17d68b333291af9e1765f8ad10fe128386d97c5cb1d9a4cb8",
+        "100c00f0-0.asm": "0824d61927cb13372f8b2f33dc33dc5ab44a6e907615b5df34d1e0c583887b6e",
+        "100c1400-0.asm": "d7601a796e438d4cddcf15a7b6f05d375002e826492a03b5b9705dc07007b0c0",
+        "100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+        "capture.py": "356e5a199d35d660c2bbd5f4505c4f2cbbeaed22963f50f1bf4494ee066f6b7a",
+        "contract.md": "d4482e695c99866bb6ed1714d1f7add3e7649aca053986b5437e5ed4752a5592",
+        "evidence.json": "c42e2ea44411fa1d27283ca9ec4f575aae82ef98ff9d8dfaa93241f1fb50eeb9",
+        "notes.json": "4b4f25b14f1c5d5a6ac761c5f598b9cccf567fede1e91f35a4132d1c202d61a4",
+        "verify.py": "a25fb0f3b39b23ab5bcc76de0b1413735f49c9ae444ccb8330f54372b7f00f8b",
+        "write_notes.py": "68629ac0304726a0eb986cda5d9aa4d743389d9d17728c62d283112bad3eb6f6"
+      },
+      "commands": [
+        {
+          "command": "capture.py",
+          "returncode": 0,
+          "stdout": "PASS 27 C 27 ASM 421 raw\n",
+          "stderr": ""
+        },
+        {
+          "command": "write_notes.py",
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": "verify.py",
+          "returncode": 0,
+          "stdout": "PASS 27 C 27 ASM 2043 byte rows 421 raw 184 descriptors 9 new cards; 3 schedules/22 tasks\n",
+          "stderr": ""
+        }
+      ],
+      "semantic_peer_pins_match": true,
+      "semantic_peer_report": "analysis/local/fullpass32-flier-squad-peer.json"
+    },
+    "pass32-policy-idempotence.json": {
+      "status": "PASS",
+      "package": "analysis/server-monster-attack-policy",
+      "files": 32,
+      "hashes_before": {
+        "1000aa50-0.asm": "d78a87ce960c032421f35a3f876df7bb7ee3ae5a30f33982e8176fa7abe97cb2",
+        "1000eb70-0.asm": "8839213b1bb823f38c4b2f05f259847e6f6c94422fc5624d9a1d275976dbb6a1",
+        "10012920-0.asm": "e33e6084d9eab612af788026a81b84ba2b1e9c11b905565b1b7b07108de01729",
+        "100129d0-0.asm": "9b433611d51d4f44d0d7ffe36f6cc813f6fd6ffbe7e44eb92ac02d316d1da721",
+        "10013550-0.asm": "9cf65cba2a52234299c4f82c0259bcf4e8ca6c73ab912bc0a49c653051ab138c",
+        "10013ef0-0.asm": "c3066df2ce81e3c2d78c425c03335c6c7bcdc2b39ee91e7b705492f39750e02f",
+        "10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+        "100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+        "10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+        "10017e70-0.asm": "8c57391cf14ffaec03599e343fa3a09a042cfd8801b68c2ae3fe033444749fcc",
+        "1008ca70-0.asm": "8ae8a98a2ca5d3890260006bccb60ae0677370bb6db92ca04978e3040b4717a3",
+        "100b05e0-0.asm": "08c7e8e27f983e3311a19bdc34f72a12698ea5bb5c497074403a5201517a031d",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100bc7e0-0.asm": "285d4a9ebb08a4bd91b107aa901594433b40217f80c849d9e30502b42788da3b",
+        "100bcdc0-0.asm": "92b6471741f1efd17d68b333291af9e1765f8ad10fe128386d97c5cb1d9a4cb8",
+        "100bdd30-0.asm": "4e6319af7ac82163f161d2cd11e4239fa1d82024995ef15cf8a4b7032be641e7",
+        "100bddb0-0.asm": "f8811ffa471e511105384a7800aae9583af3c1566053e037f67f25203e86359d",
+        "100bf7f0-0.asm": "c602ad511d86eb6f5de418043b43517355d9f7afedef890d648b5fa531133383",
+        "100c1a20-0.asm": "9121dc1622fc4bb03854353a9f5619c35e595116bb3e3d1def9c7d0b756d6b78",
+        "100c2150-0.asm": "5d334e5d2f1b854e96addd1600692bb4770fc681666af71a97e5f76d4e58efb0",
+        "100c2450-0.asm": "79155ee634db0673fd085fc0ce4d3536d45130f5b9926c08a384f589c1d16a03",
+        "100c2650-0.asm": "8755533409b0eba0e92f2eba6d27fff9bb6cc79d86df8ae2d3e763d3b8ad285d",
+        "100c2760-0.asm": "4828c159a328d205b61394a12101adbec964d51a46f004c21ebbdcb03d646121",
+        "100c2a70-0.asm": "36c3a2f5d565771458fd30b9b55d7d008e89fd165caababda5cfc69eac150104",
+        "10117420-0.asm": "1cc2d89cfedb55f5e053890f9b12e6f55b009135cf281e945d28201d44dd0463",
+        "1011a930-0.asm": "dd955c8ef46af02b839fe3cf3d6c71ee7dea0c22019f9d3d3097c7f07b4ac75d",
+        "capture.py": "58b785854a2b30e467cc84cad80ddad41a00b41b67131b689d003c64969b0295",
+        "contract.md": "4d87dfd2227ed2385742a71b0e9df28ec688c0d3ce491fb71d669fba084026a1",
+        "evidence.json": "95c1625a9ca36b9d501de4a21699acaccac3529338925cdfcf9e0e0326d70ba9",
+        "notes.json": "3393b1bf334fe59373d4db10c2d64c4f30276cf96bad4f201240e98592fc2f17",
+        "verify.py": "a970af038f8c436683a8d76ae65ddd7b1b44e7a8b540e64eca03f411826f14a3",
+        "write_notes.py": "74a7864c08c1b4208a629bed6b53152e5d33cf1e6cc9e912102bbaff2390d137"
+      },
+      "hashes_after": {
+        "1000aa50-0.asm": "d78a87ce960c032421f35a3f876df7bb7ee3ae5a30f33982e8176fa7abe97cb2",
+        "1000eb70-0.asm": "8839213b1bb823f38c4b2f05f259847e6f6c94422fc5624d9a1d275976dbb6a1",
+        "10012920-0.asm": "e33e6084d9eab612af788026a81b84ba2b1e9c11b905565b1b7b07108de01729",
+        "100129d0-0.asm": "9b433611d51d4f44d0d7ffe36f6cc813f6fd6ffbe7e44eb92ac02d316d1da721",
+        "10013550-0.asm": "9cf65cba2a52234299c4f82c0259bcf4e8ca6c73ab912bc0a49c653051ab138c",
+        "10013ef0-0.asm": "c3066df2ce81e3c2d78c425c03335c6c7bcdc2b39ee91e7b705492f39750e02f",
+        "10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+        "100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+        "10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+        "10017e70-0.asm": "8c57391cf14ffaec03599e343fa3a09a042cfd8801b68c2ae3fe033444749fcc",
+        "1008ca70-0.asm": "8ae8a98a2ca5d3890260006bccb60ae0677370bb6db92ca04978e3040b4717a3",
+        "100b05e0-0.asm": "08c7e8e27f983e3311a19bdc34f72a12698ea5bb5c497074403a5201517a031d",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100bc7e0-0.asm": "285d4a9ebb08a4bd91b107aa901594433b40217f80c849d9e30502b42788da3b",
+        "100bcdc0-0.asm": "92b6471741f1efd17d68b333291af9e1765f8ad10fe128386d97c5cb1d9a4cb8",
+        "100bdd30-0.asm": "4e6319af7ac82163f161d2cd11e4239fa1d82024995ef15cf8a4b7032be641e7",
+        "100bddb0-0.asm": "f8811ffa471e511105384a7800aae9583af3c1566053e037f67f25203e86359d",
+        "100bf7f0-0.asm": "c602ad511d86eb6f5de418043b43517355d9f7afedef890d648b5fa531133383",
+        "100c1a20-0.asm": "9121dc1622fc4bb03854353a9f5619c35e595116bb3e3d1def9c7d0b756d6b78",
+        "100c2150-0.asm": "5d334e5d2f1b854e96addd1600692bb4770fc681666af71a97e5f76d4e58efb0",
+        "100c2450-0.asm": "79155ee634db0673fd085fc0ce4d3536d45130f5b9926c08a384f589c1d16a03",
+        "100c2650-0.asm": "8755533409b0eba0e92f2eba6d27fff9bb6cc79d86df8ae2d3e763d3b8ad285d",
+        "100c2760-0.asm": "4828c159a328d205b61394a12101adbec964d51a46f004c21ebbdcb03d646121",
+        "100c2a70-0.asm": "36c3a2f5d565771458fd30b9b55d7d008e89fd165caababda5cfc69eac150104",
+        "10117420-0.asm": "1cc2d89cfedb55f5e053890f9b12e6f55b009135cf281e945d28201d44dd0463",
+        "1011a930-0.asm": "dd955c8ef46af02b839fe3cf3d6c71ee7dea0c22019f9d3d3097c7f07b4ac75d",
+        "capture.py": "58b785854a2b30e467cc84cad80ddad41a00b41b67131b689d003c64969b0295",
+        "contract.md": "4d87dfd2227ed2385742a71b0e9df28ec688c0d3ce491fb71d669fba084026a1",
+        "evidence.json": "95c1625a9ca36b9d501de4a21699acaccac3529338925cdfcf9e0e0326d70ba9",
+        "notes.json": "3393b1bf334fe59373d4db10c2d64c4f30276cf96bad4f201240e98592fc2f17",
+        "verify.py": "a970af038f8c436683a8d76ae65ddd7b1b44e7a8b540e64eca03f411826f14a3",
+        "write_notes.py": "74a7864c08c1b4208a629bed6b53152e5d33cf1e6cc9e912102bbaff2390d137"
+      },
+      "outputs": [
+        {
+          "script": "capture.py",
+          "output": "PASS 26 C 26 ASM 797 raw"
+        },
+        {
+          "script": "write_notes.py",
+          "output": ""
+        },
+        {
+          "script": "verify.py",
+          "output": "PASS 26 C 26 ASM 1334 byte rows 797 raw 183 descriptors 7 cards"
+        }
+      ],
+      "independent_pe": {
+        "server-monster-attack-policy": {
+          "source_files": 26,
+          "assembly_ranges": 26,
+          "verified_assembly_byte_rows": 1334,
+          "raw_records": 808,
+          "decoded_save_fields": 183,
+          "pinned_paths": 75,
+          "standalone": "PASS 26 C 26 ASM 1334 byte rows 797 raw 183 descriptors 7 cards"
+        }
+      }
+    },
+    "pass32-mp-death-idempotence.json": {
+      "status": "PASS",
+      "file_count": 42,
+      "files": {
+        "1000e1f0-0.asm": "f5c3d3caa5fe51029018790813af7344fb56f3a417efb2f6e4052f717dc81d13",
+        "1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+        "1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+        "1000f390-0.asm": "2cb0fe0acde87d87f920212ce3b8585ea2030db13bbfddd344f64a45f76c4246",
+        "1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+        "10013560-0.asm": "4876caae0c46f70b97de11f0a0b51aaf270201887d83e4b50cf5fc6a3f6430cc",
+        "10017110-0.asm": "80243a96a52e0ed40746dc22ecf057f73caa71fc959b9772804bd560b4451f27",
+        "10017740-0.asm": "e6ee7776918105965c76b785d2d5eea0c90316ec755d06b6e03802579c77b424",
+        "10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+        "100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+        "10017ad0-0.asm": "8a1887017c62a5fd322f27ade1b380c5f7e9ff1172ae45e5dacae949d2fa48d1",
+        "10090400-0.asm": "19a7238d9527a275448e56192daa77b2060835038776f1c518e336fda53ea5e5",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100c90b0-0.asm": "c8453eb9bb22f3b5e3b9188c4ecc02a7cbfd73e73acbada07f8dd28ebce9602e",
+        "100c9160-0.asm": "ece3d787fa3bb6f7c7b5645706e870f58821331febf8757e788e3a5540f90817",
+        "100ddc60-0.asm": "76ca28c4142cde5a4625ac44e3cd8d463b1876249d7c489ff464cc7e0d53f89a",
+        "100deff0-0.asm": "6312d0b5d917fff431ef976d6651a11e0de45ea82c19cb944693de42d7ddf5ab",
+        "100e59f0-0.asm": "3c6a46ed5af4b8e6ae85887422402ce130fca7cb8b8361f12aed4ffa5afb9519",
+        "100e9230-0.asm": "1c331aa0de42c6275b6d900bc8b99b5ba5406658eee72a8bebb1840b53ef4d4d",
+        "100e9ab0-0.asm": "4a52016b07873ff8e7fc50d4f1be43a4398fa16f4cd8248ba4323545c3329a9b",
+        "100ea600-0.asm": "4eccf171fd49142e95c1770357f76b490c4d5f4eb96849ba6109a8e7d014873c",
+        "100f2e10-0.asm": "32db76461d8e9281161487e6120ee12ab3ea3ad9931089d3c988a421de34a96b",
+        "100f3a40-0.asm": "16e50fe348d920572b807cc815109e615ca5950341e266c0dd75885e783b5e15",
+        "100f68a0-0.asm": "ddfcedc1243fa48f6595ef34a2ad797fc135d84d4bdca009aaf6daf7e1a0aa7a",
+        "100f9140-0.asm": "4d44ba449f9e9562b65baa50ca0198b0f75dd3a03a053ef30fe747f5592d3ee4",
+        "100f91b0-0.asm": "3ec1259be979d2875833aab86b856ef375a39775be37d93d86a624b5c6f302c2",
+        "100fc430-0.asm": "de86362d70fcd89936fa4b154c15b6262e946347f4630f1f35e8346355d6868a",
+        "100fc4b0-0.asm": "0361e433a913989a4647142e286d60417882284e26ab98b04cea15142b34dcf1",
+        "100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+        "101005c0-0.asm": "2d432f86619a9891042a647c03baee4ff7a5e9bf5f6ee30c807b2ddf867798a1",
+        "101008e0-0.asm": "789005872497e3b6e59ef072121e29e864a2d607d4bf469bc6cfb1a09ef83b52",
+        "10100910-0.asm": "56935d581790c04c36191ac74afac71601f32f2dd8b1583d1bb454670b11510c",
+        "10101ff0-0.asm": "4bfaf5faac2a7ba8c75426c29e92c45d145883601a8550ba8185f3f518d99c5b",
+        "10118460-0.asm": "ead4010a25b33cdeaf44c8f28634eb5dd1adec663d2852909b01e9ab7aaf9276",
+        "10118480-0.asm": "681d126797903f50ab566c83ae4b7aa0ce51c2e9605bb5100338998b0163838c",
+        "10119680-0.asm": "0ec74a53a6699a9e0e0efcffa29368d8326a3d8f3f807aeac4c4c592b82b0e87",
+        "capture.py": "2b4e3a7e97c13153e0f162d98c1372c2ea97109e3756c80759448958002c0e64",
+        "contract.md": "08919f3ac9134d06ca5ff3000314f1a70903abf874109049aba77c3cde63da65",
+        "evidence.json": "d726d104104f5926b0d248da65c2e858cac10bffcf3d1f567c307148d2a29e8d",
+        "notes.json": "8e65cc78ca9dc19ac7738ceec006b6949897a59d50bc17e4f6cb0bc1c43b8f6e",
+        "verify.py": "ab898ee7e9862d6650cceab96a3f3f67c810b0b6381c6642905ddfb1ab3688df",
+        "write_notes.py": "7b0524086ce58a57f53bb4ba052dd8af564f55dbcf046aab0038aa68b7baf6e4"
+      },
+      "checks": [
+        "PASS 36 C 36 ASM 471 raw",
+        "PASS 3 cards",
+        "PASS 36 C 36 ASM 2291 byte rows 471 raw 386 descriptors 3 cards"
+      ]
+    }
+  },
+  "integration_script_audit": {
+    "status": "PASS",
+    "scope": "Read-only four-script and final-packet readiness audit; no integration/merge/full verifier/finalization executed. Independent --pe-only execution for all3 packages passed.",
+    "baseline": {
+      "reviewed": 2150,
+      "pending": 6505,
+      "catalog_equals_prior_snapshot": true
+    },
+    "delta": {
+      "new": 19,
+      "refinements": 0,
+      "expected_reviewed": 2169,
+      "expected_pending": 6486
+    },
+    "checks": [
+      "All four scripts parse; exact intended packages and primary sets9+7+3",
+      "Merge preserves existing evidence and synchronizes duplicate cards; actual canonical duplicates have no mismatch",
+      "Full verifier compares every canonical catalog body and all previous2150 REVIEW bodies",
+      "Full verifier checks duplicate notes, referenced files, package PE bytes, native rows, descriptors and standalone verifiers",
+      "All3 --pe-only and standalone checks pass; all3 actual semantic peer reports PASS; every stored peer pin matches FINAL current files",
+      "Full verifier guards expected totals, catalog generator idempotence, tests, main/scope/diff and original DLL hashes",
+      "Finalizer validates actual peer pins and final audit status PASS, embeds3 PASS idempotence and3 cleanup reports",
+      "Historical flier/policy/MP entry navigation footers point to new contracts; old notes hashes verified unchanged",
+      "All pins rebuilt from final current files including latest flier contract/notes; no provisional hashes retained"
+    ],
+    "findings": [],
+    "pending_readiness": [],
+    "pending_semantic_peers": [],
+    "integration_executed": false,
+    "pins": {
+      "analysis/local/integrate_fullpass32.py": "2ddc06adc19ea4e3444d03650444163c3daa2bd957c10634b0b26805173ec475",
+      "analysis/local/merge_fullpass32_notes.py": "36a12b77c666efd57639fded82095ca20028907d6e7c4506dc91893dea00ba4c",
+      "analysis/local/verify_fullpass32.py": "3067778c18759808abfa32fe178a0b5d57b55b9eb9cdb571be129db105f3a51d",
+      "analysis/local/finalize_fullpass32.py": "8c3046b860d3d8c97ca9c81e2ba9de3ada89039cef76583c0681dced114bfe6a",
+      "analysis/server-flier-combat/capture.py": "356e5a199d35d660c2bbd5f4505c4f2cbbeaed22963f50f1bf4494ee066f6b7a",
+      "analysis/server-flier-combat/write_notes.py": "68629ac0304726a0eb986cda5d9aa4d743389d9d17728c62d283112bad3eb6f6",
+      "analysis/server-flier-combat/verify.py": "a25fb0f3b39b23ab5bcc76de0b1413735f49c9ae444ccb8330f54372b7f00f8b",
+      "analysis/server-flier-combat/notes.json": "4b4f25b14f1c5d5a6ac761c5f598b9cccf567fede1e91f35a4132d1c202d61a4",
+      "analysis/server-flier-combat/evidence.json": "c42e2ea44411fa1d27283ca9ec4f575aae82ef98ff9d8dfaa93241f1fb50eeb9",
+      "analysis/server-flier-combat/contract.md": "d4482e695c99866bb6ed1714d1f7add3e7649aca053986b5437e5ed4752a5592",
+      "analysis/local/fullpass32-flier-squad-peer.json": "1c68e7ab34beadfcd97029afc0547405f9cce16208fe4d41790ecdb2fda30385",
+      "analysis/server-monster-attack-policy/capture.py": "58b785854a2b30e467cc84cad80ddad41a00b41b67131b689d003c64969b0295",
+      "analysis/server-monster-attack-policy/write_notes.py": "74a7864c08c1b4208a629bed6b53152e5d33cf1e6cc9e912102bbaff2390d137",
+      "analysis/server-monster-attack-policy/verify.py": "a970af038f8c436683a8d76ae65ddd7b1b44e7a8b540e64eca03f411826f14a3",
+      "analysis/server-monster-attack-policy/notes.json": "3393b1bf334fe59373d4db10c2d64c4f30276cf96bad4f201240e98592fc2f17",
+      "analysis/server-monster-attack-policy/evidence.json": "95c1625a9ca36b9d501de4a21699acaccac3529338925cdfcf9e0e0326d70ba9",
+      "analysis/server-monster-attack-policy/contract.md": "4d87dfd2227ed2385742a71b0e9df28ec688c0d3ce491fb71d669fba084026a1",
+      "analysis/local/fullpass32-policy-door-peer.json": "f910de70a1623c8bcb8964e1e58dd93b98d079e4354edb79f001acb5b2d0653e",
+      "analysis/server-player-multiplayer-death/capture.py": "2b4e3a7e97c13153e0f162d98c1372c2ea97109e3756c80759448958002c0e64",
+      "analysis/server-player-multiplayer-death/write_notes.py": "7b0524086ce58a57f53bb4ba052dd8af564f55dbcf046aab0038aa68b7baf6e4",
+      "analysis/server-player-multiplayer-death/verify.py": "ab898ee7e9862d6650cceab96a3f3f67c810b0b6381c6642905ddfb1ab3688df",
+      "analysis/server-player-multiplayer-death/notes.json": "8e65cc78ca9dc19ac7738ceec006b6949897a59d50bc17e4f6cb0bc1c43b8f6e",
+      "analysis/server-player-multiplayer-death/evidence.json": "d726d104104f5926b0d248da65c2e858cac10bffcf3d1f567c307148d2a29e8d",
+      "analysis/server-player-multiplayer-death/contract.md": "08919f3ac9134d06ca5ff3000314f1a70903abf874109049aba77c3cde63da65",
+      "analysis/local/fullpass32-mp-death-root-peer.json": "af34330e35596e68cb78079364214ed50129f1ff82e56f55df756d7458c75aae",
+      "analysis/local/pass32-flier-doc-cleanup.json": "316cd0713c573b9e09ca8746017c152a5106985fc7eddbe66ff1431d29a66370",
+      "analysis/local/pass32-policy-doc-cleanup.json": "0ff17b163674c7cdb1bddb9dcefbc2cd3cdde56d9059b446838ede96afbcbdc4",
+      "analysis/local/pass32-mp-death-doc-cleanup.json": "9e37664a734dd68263ffb5448379fe2d55c6f434d979ad421eac70adfb044884",
+      "analysis/local/pass32-flier-idempotence.json": "e109b9363bba7a129a4a6a7a5c81ffa752e3322d0b6542b640be231e45f9c11d",
+      "analysis/local/pass32-policy-idempotence.json": "c1b9b682692a4b6c62e5fd56d2a3b6715be59f4d46a5324c26f2cf84064935c4",
+      "analysis/local/pass32-mp-death-idempotence.json": "f6f53c2e446c4953f13e93d41a5d08de993726f6879c2a7f44269ce8f22a8b45"
+    }
+  }
+}

@@ -95,3 +95,7 @@ ABI: ECX=M, stack arguments нет, plain RET. Сохранить M, вызва�
 `capture.py → write_notes.py → verify.py` воспроизводят packet без ignored полного listing: static objdump .text для edge scan хранится только в памяти, bounded ASM и PE byte hashes сохранены. Десять новых REVIEW и один ASM-only gap учитываются отдельно; старые reviews не изменяются. Поддержки [route execution](../server-monster-route-execution/contract.md), [navigation](../server-monster-navigation/contract.md), [pathfinding](../server-monster-pathfinding/contract.md), [death](../server-derived-death/contract.md) сохраняют прежние границы.
 
 Открыты concrete owner/virtual slots, constructor и producer M37c, начальное значение и persistence M368..380, все indirect entry paths, содержимое engine world и runtime достижимость ветвей. Механическое совпадение offset со сторонним объектом не использовано как доказательство. Отсутствие static references не объявляется недостижимостью. Игровая/визуальная parity не проверялась.
+
+## Продолжение разбора: pass31
+
+Дополнительная concrete-ветка [CFlier / monster_nerd lifecycle](../server-flier-lifecycle/contract.md) закрывает factory/export, Spawn/Precache, Save/Restore и шесть scalar/activity/sound overrides (12 тел). CFlier имеет собственную RTTI101afb7c и не отождествляется по имени с неизвестными concrete owners этого flying-пакета; прежние вопросы об их полях и persistence остаются открытыми.

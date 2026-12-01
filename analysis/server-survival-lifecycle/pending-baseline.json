@@ -1,0 +1,41 @@
+{
+  "baseline_report": {
+    "path": "analysis/full-reverse-pass32-verification.json",
+    "sha256": "8f7efda6675692e6fd1015f13cb55a412650128e6169c21291f4ebf49c2cba42"
+  },
+  "accounting": {
+    "new_primary": [
+      "100aa5a0",
+      "1009d520",
+      "100991e0",
+      "100a58f0",
+      "100a03d0"
+    ],
+    "updated_existing": [],
+    "support_review_count": 0,
+    "baseline_reviewed": 2169,
+    "baseline_pending": 6486
+  },
+  "pending_checks": [
+    {
+      "entry": "0x100aa5a0",
+      "block": "\n  Символ тела: cof_survivalmode\n  Декларация Ghidra: void cof_survivalmode(int param_1)\n  Статус: шаблон\n  Экспорт: cof_survivalmode; evidence=ev_d4edd1dd254aef37e75f3bdfb0bc60500eefa5ad1fbfdde88f14ec4baf91ead0\n  Назначение/граница знания: Фабрика сущности: получает/проверяет private data, вызывает выделение через DAT_10223044, записывает vtable CCoFSurvivalMode и привязывает param_1. Это создание объекта; его игровое поведение здесь не реализовано.\n  Файл: decompiled/server/partial-pass/functions/0x100aa5a0.c\n    SHA-256: 92316169af0bf277331baa92f40913014e63b9672d94258c8f02c9db2a54ec42; селектор=0x100aa5a0; вход=0x100aa5a0; основание=индекс Ghidra\n    Provenance: decompiled/server/partial-pass/index.json\n  Классы vtable:\n    CCoFSurvivalMode\n  Глобальные метки (упоминания):\n    DAT_10222f9c\n    DAT_10223044\n  Машинные диапазоны из экспорта (псевдокод может разворачивать thunk):\n    0x100aa5a0-0x100aa5a4 inclusive\n  Есть косвенные указатели/вызовы: получатели не разрешены по одному тексту.\n  Форма эталонного тела: if=2, циклы=0, switch=0.\n  Выражения return (Ghidra): void\n"
+    },
+    {
+      "entry": "0x1009d520",
+      "block": "\n  Символ тела: FUN_1009d520\n  Декларация Ghidra: void FUN_1009d520(void)\n  Статус: не разобрана\n  Назначение/граница знания: Конкретное игровое назначение пока не установлено. Ниже сохранены наблюдаемые связи и данные для следующего разбора.\n  Файл: decompiled/server/partial-pass/functions/0x1009d520.c\n    SHA-256: 8cbe42d698cbee896f46fec1eda9946c3c13e738b21d04741ffca3e89a8a8440; селектор=0x1009d520; вход=0x1009d520; основание=индекс Ghidra\n    Provenance: decompiled/server/partial-pass/index.json\n  Именованные вызовы (лексически):\n    FUN_10119fe0\n  Глобальные метки (упоминания):\n    DAT_10222f34\n    DAT_10222f3c\n  Машинные диапазоны из экспорта (псевдокод может разворачивать thunk):\n    0x1009d520-0x1009d56b inclusive\n  Есть косвенные указатели/вызовы: получатели не разрешены по одному тексту.\n  Вызовы в каталоге: server:0x10119fe0\n  Форма эталонного тела: if=0, циклы=0, switch=0.\n  Выражения return (Ghidra): void\n"
+    },
+    {
+      "entry": "0x100991e0",
+      "block": "\n  Символ тела: FUN_100991e0\n  Декларация Ghidra: void FUN_100991e0(void)\n  Статус: шаблон\n  Назначение/граница знания: Короткая обёртка с вызовом FUN_10116a30; назначение наследуется только после разбора вызываемой функции.\n  Файл: decompiled/server/partial-pass/functions/0x100991e0.c\n    SHA-256: 1419a16c165170936c6e0859dc006402db9d68cd7b77ad38c5c575ff474cda1a; селектор=0x100991e0; вход=0x100991e0; основание=индекс Ghidra\n    Provenance: decompiled/server/partial-pass/index.json\n  Именованные вызовы (лексически):\n    FUN_10116a30\n  Строки/ресурсы:\n    \"common/survival_timeplus.wav\"\n  Машинные диапазоны из экспорта (псевдокод может разворачивать thunk):\n    0x100991e0-0x100991eb inclusive\n  Вызовы в каталоге: server:0x10116a30\n  Форма эталонного тела: if=0, циклы=0, switch=0.\n  Выражения return (Ghidra): void\n"
+    },
+    {
+      "entry": "0x100a58f0",
+      "block": "\n  Символ тела: FUN_100a58f0\n  Декларация Ghidra: void FUN_100a58f0(void)\n  Статус: не разобрана\n  Назначение/граница знания: Конкретное игровое назначение пока не установлено. Ниже сохранены наблюдаемые связи и данные для следующего разбора.\n  Файл: decompiled/server/partial-pass/functions/0x100a58f0.c\n    SHA-256: ccf35f6a116afb1a4bdcde7c7178a193bb9e76030047eb14e60cd531d9ae4dce; селектор=0x100a58f0; вход=0x100a58f0; основание=индекс Ghidra\n    Provenance: decompiled/server/partial-pass/index.json\n  Именованные вызовы (лексически):\n    FUN_10119680\n  Глобальные метки (упоминания):\n    DAT_10222f14\n    DAT_10223000\n    DAT_10223004\n    DAT_10223008\n    DAT_10223010\n    DAT_10223188\n    DAT_102266a4\n  Машинные диапазоны из экспорта (псевдокод может разворачивать thunk):\n    0x100a58f0-0x100a59fe inclusive\n  Есть косвенные указатели/вызовы: получатели не разрешены по одному тексту.\n  Вызовы в каталоге: server:0x10119680\n  Форма эталонного тела: if=3, циклы=1, switch=0.\n  Выражения return (Ghidra): void\n"
+    },
+    {
+      "entry": "0x100a03d0",
+      "block": "\n  Символ тела: CCoFSurvivalMode::SurvivalThink\n  Декларация Ghidra: void __thiscall CCoFSurvivalMode::SurvivalThink(CCoFSurvivalMode *this)\n  Статус: символ\n  Экспорт: public: void __thiscall CCoFSurvivalMode::SurvivalThink(void); evidence=ev_d4edd1dd254aef37e75f3bdfb0bc60500eefa5ad1fbfdde88f14ec4baf91ead0\n  Назначение/граница знания: Символ CCoFSurvivalMode::SurvivalThink задаёт точку поиска. Конкретное поведение ещё требует разбора тела; имя не считается доказательством семантики.\n  Файл: decompiled/server/partial-pass/functions/0x100a03d0.c\n    SHA-256: 70b1456cc13b8f6041ba83fe873e08edd99ab4fc48a623ac8196f5902b63d91d; селектор=0x100a03d0; вход=0x100a03d0; основание=индекс Ghidra\n    Provenance: decompiled/server/partial-pass/index.json\n  Именованные вызовы (лексически):\n    FUN_10118460\n    FUN_10118590\n    FUN_10119680\n    FUN_100ea600\n    FUN_10101ff0\n  Глобальные метки (упоминания):\n    DAT_10222f20\n    DAT_10223000\n    DAT_10223004\n    DAT_10223008\n    DAT_10223010\n    DAT_10223188\n    DAT_102266a4\n  Строки/ресурсы:\n    \"player\"\n  Машинные диапазоны из экспорта (псевдокод может разворачивать thunk):\n    0x100a03d0-0x100a0694 inclusive\n  Есть косвенные указатели/вызовы: получатели не разрешены по одному тексту.\n  Вызовы в каталоге: server:0x100ea600, server:0x10101ff0, server:0x10118460, server:0x10118590, server:0x10119680\n  Форма эталонного тела: if=14, циклы=1, switch=0.\n  Выражения return (Ghidra): void\n"
+    }
+  ]
+}

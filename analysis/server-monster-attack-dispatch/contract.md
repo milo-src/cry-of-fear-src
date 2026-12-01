@@ -61,3 +61,8 @@ ECX=M, без stack arguments, обычный RET, без стабильного
 ## Продолжение разбора: pass29
 
 [Координация отряда](../server-squad-coordination/contract.md) теперь отдельно закрывает полный caller10101910: базовый starter100c2450 вызывается до squad gates, затем при допуске выполняется recruitment10101590. Там же разобраны membership/slot/enemy/LKP helpers. Упоминание caller в исходной карточке100c2450 сохраняет границу прежнего прохода; полный новый контракт находится по ссылке. Остальные concrete overrides, engine effects и runtime lifetime остаются отдельными вопросами.
+
+
+## Продолжение разбора: pass32
+
+Полный ReadyMonster100c2650 теперь закрыт в [targeting policy](../server-monster-attack-policy/contract.md), вместе с base enemy selection, aim direction, integer-speed yaw и sound helpers. Прежний support paragraph сохраняет исторический scope; новый полный контракт поясняет NULL target, route failure continuation, state/handle cleanup и опасный NULL schedule. Другие concrete attack overrides остаются отдельными.

@@ -1,0 +1,1328 @@
+{
+  "scope": "Static reverse only; no target execution, game implementation, resource changes or commits",
+  "date": "2026-12-01",
+  "result": "PASS",
+  "new_reviewed": 13,
+  "updated_existing": [],
+  "prior_review_bodies_exactly_preserved": 2218,
+  "packages": [
+    {
+      "package": "analysis/server-wheelchair-driving",
+      "new_reviewed": 7,
+      "updated_existing": [],
+      "author": "door_finish29",
+      "reviewers": [
+        "squad_verify29"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "squad_verify29",
+        "package": "analysis/server-wheelchair-driving",
+        "primary": [
+          "100866d0",
+          "10086860",
+          "100869a0",
+          "100870b0",
+          "10087210",
+          "10086c10",
+          "10086bb0"
+        ],
+        "semantic_review": "All seven primary full saved C/native and all17 retained support bodies read; full contract/cards and four bounded ClientCommand dispatch blocks reviewed. No full review of ClientCommand or subordinate sentence/libm bodies claimed. Separate struct PE mapper validates every saved byte, nested raw record, descriptor, RTTI, pin; independently reran complete direct E8/E9 and exact LE32 data scans.",
+        "semantic_findings": [
+          {
+            "address": "0x100866d0",
+            "result": "PASS",
+            "checked": "Full C/native RET4; dead gate before event dereference; event682 positive80.5 and683 negative50.5 use direct MakeVectors and MULSS/ADDSS or SUBSS; fresh vectors/pev; velocity before RNG0..2; exact7 sound args and branch fallthrough, scaling wrapper1→.25 under mutable global and pointer inequality."
+          },
+          {
+            "address": "0x10086860",
+            "result": "PASS",
+            "checked": "Full C/native noargs; reject state1 before dead and optional active-item W1f0; full3D original velocity clamp, double sqrt of float32 sums, ordered L>cap, helper renormalization and cap reread, conditional back sequence, double0.2 deadline then state2; no impulse/scheduler."
+          },
+          {
+            "address": "0x100869a0",
+            "result": "PASS",
+            "checked": "Full C/native mirrors backward with rejected2 and assigned1, forward string and double0.5 deadline, all timing differences and fresh/cached pointer reads preserved; no input/presence requirement."
+          },
+          {
+            "address": "0x100870b0",
+            "result": "PASS",
+            "checked": "Full C/native dead/optional weapon, direct MakeVectors shared side effect; turnspeed+avelocity.y exact operand order, full3D angular clamp with ordered0 fallback+0,+0,1 then cap; double0.2 timer before state1 update preserving state5."
+          },
+          {
+            "address": "0x10087210",
+            "result": "PASS",
+            "checked": "Full C/native velocity.y-turnspeed SUBSS, same angular cap/timing; state2 or5 retained but angular increment still executes. Negative cap and NaN skip semantics retained."
+          },
+          {
+            "address": "0x10086c10",
+            "result": "PASS",
+            "checked": "Full C/native RET4; LookupSequence signednegative vs >=0, resetframe ifdifferent or !loops, ResetSequenceInfo always success; error Alert2 uses mismatched %f with DWORD namepointer, sets only sequence0. No box update."
+          },
+          {
+            "address": "0x10086bb0",
+            "result": "PASS",
+            "checked": "Full C/native noargs; GetModelPtr null Alert1, else unchecked32-bit IMUL sequence*b0 +seqindexa8, bbmin60/bbmax6c pointers toSetSize; no index/hulltrace correction. No direct or raw data ref does not establish dead code."
+          }
+        ],
+        "support_full_c_native_read": [
+          "10018440",
+          "10017e70",
+          "1000e9b0",
+          "1000e9e0",
+          "1000f530",
+          "1000f290",
+          "1000e8b0",
+          "1000f250",
+          "1011a030",
+          "100fc9f0",
+          "10119320",
+          "100b4aa0",
+          "10017780",
+          "100177a0",
+          "10017ba0",
+          "10018800",
+          "100125e0"
+        ],
+        "bounded_native_context": [
+          "1001bfc4..1001c14f four ClientCommand wheelchair branches"
+        ],
+        "independent_checks": {
+          "pins": 78,
+          "raw_records": 645,
+          "native_byte_rows": 1135,
+          "asm_ranges": 25,
+          "descriptor_rows": 390,
+          "vtables": 2
+        },
+        "open_findings": [],
+        "resolved_findings": [
+          {
+            "location": "Common inline angular normalization wording",
+            "issue": "Original wording implied original XY zero signs survive ordered-zero fallback, but XORPS generates +0,+0 before multiplying cap.",
+            "resolution": "Author replaced original-sign claim with explicit +0*cap origin and non-preservation of input signs before final replay."
+          }
+        ],
+        "author_verifier_stdout": "PASS 24 C 25 ASM 1135 byte rows 635 raw 390 descriptors 7 new cards",
+        "binary_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+        "package_hashes": {
+          "1000e8b0-0.asm": "faf488b3b9d0df463430c18bc8cf02a2e664536ebaf91ac06e5e1e991b76c952",
+          "1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+          "1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+          "1000f250-0.asm": "2f373fe2c220ad7f3f366aedc19a508c4089370155cda3c50339cba4c225ff09",
+          "1000f290-0.asm": "0420029746cb787f2cd281b3477995cf68b8eff9765e075405d1b7386b8a9f1f",
+          "1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+          "100125e0-0.asm": "84e01032997691d6b4443c1d2bc75fda715de5e63ab919e7d654b1f7abed890e",
+          "10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+          "100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+          "10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+          "10017e70-0.asm": "8c57391cf14ffaec03599e343fa3a09a042cfd8801b68c2ae3fe033444749fcc",
+          "10018440-0.asm": "34c0535f5fa9ab633c614850c7e628ad7e7b319d6e471ed66c9f6305dc286cc3",
+          "10018800-0.asm": "4bd438e5820440ed742e84c6babdec4063e8aa639ddccde162526bca47586672",
+          "100866d0-0.asm": "247d888fb5ebd003d0fba6b6851561ff9b0fcf133993b2820d9c224b658d6a70",
+          "10086860-0.asm": "a1ee771fe097d8873a88df881c6e6808ccd259e75ed53a17f72af558e8f39e20",
+          "100869a0-0.asm": "3a3f4f21215805843c227aa59cd5a3ac8d47527c4165bacf55e492408f1f869f",
+          "10086bb0-0.asm": "5ad12f914013d4e3556ad1bf20fa7437403167ab8b003ac5d1271a8b9d57fcd8",
+          "10086c10-0.asm": "46fa1cd168687d12b4c23367c0a1d7b65f1999fcfed14cf2cb7c8cf491a91286",
+          "100870b0-0.asm": "26db2f6fc14b04a3dbbcaa132105803f57f86a051dc45b099771965e60393e03",
+          "10087210-0.asm": "e146e6f2be46a2ad0ad9859c29ebd34cfa2c90a7ffc210e059ffaf0d762d8a9a",
+          "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+          "10119320-0.asm": "b4dfe2ced7dc4221b629198f9f13ae25352daadc65b6fc56e4c7609a41e4dc32",
+          "1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+          "capture.py": "3439e4387413342cb38d35e28399ace3d0861f5cc3a9034f77a3c7584938150c",
+          "ClientCommand-wheelchair-routes.asm": "b3907582cb93df20268ac856fedd472c2946a91709b414e90561686e8183b8d7",
+          "contract.md": "3705eafcfc435a65820d78512957870d8ef5cd6360fcc43f801ca7fd2d465f9f",
+          "evidence.json": "7cdabecbcdfaa65a3a0e43ca4a81037d4f56b1bd8cacd5521a065ba1cf09e0a0",
+          "notes.json": "20b7ab5d44696f625009162eaaa9c6fe9b32968124bd599f692b482988290c20",
+          "verify.py": "b5a27b5c91ad940af894c75a6be1e05c9556c204d6ea9f2b7018040f75b48b28",
+          "write_notes.py": "6c628f7fa142f7896ff6199412dfbee32738df3e59f759d98475fcd1e57a333a"
+        },
+        "limitations": [
+          "Static only; no target execution, engine/client delivery or runtime parity established.",
+          "W1f0 remains raw gate; no invented weapon state label.",
+          "Library sqrt/stricmp and subordinate sentence callbacks are retained boundaries; no extra REVIEW for support."
+        ]
+      },
+      "final_hashes": {
+        "capture.py": "3439e4387413342cb38d35e28399ace3d0861f5cc3a9034f77a3c7584938150c",
+        "verify.py": "b5a27b5c91ad940af894c75a6be1e05c9556c204d6ea9f2b7018040f75b48b28",
+        "contract.md": "3705eafcfc435a65820d78512957870d8ef5cd6360fcc43f801ca7fd2d465f9f",
+        "notes.json": "20b7ab5d44696f625009162eaaa9c6fe9b32968124bd599f692b482988290c20",
+        "evidence.json": "7cdabecbcdfaa65a3a0e43ca4a81037d4f56b1bd8cacd5521a065ba1cf09e0a0",
+        "write_notes.py": "6c628f7fa142f7896ff6199412dfbee32738df3e59f759d98475fcd1e57a333a"
+      }
+    },
+    {
+      "package": "analysis/server-wheelchair-exit",
+      "new_reviewed": 3,
+      "updated_existing": [],
+      "author": "squad_verify29",
+      "reviewers": [
+        "door_finish29"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "door_finish29",
+        "package": "analysis/server-wheelchair-exit",
+        "scope": "Independent full three primary savedC/native, all17 full C/native supports (GiveFnptrs shared with driving author), final contract/notes, struct PE byte/pin/descriptor/RTTI/export checks. Static only.",
+        "new_reviewed": 3,
+        "updated_existing": 0,
+        "semantic_findings": [
+          {
+            "address": "0x100865c0",
+            "result": "PASS",
+            "checked": "Full C/native: ECX object/noargs261bytes; initial occupant and raw exit-pointer gates only; radius300 and case-sensitive exact classname; zero RGB initialized only after equality; every match stores/fades/assigns Disembark/schedules relative1, then continues with current origin and previous pointer; no postcallback recheck/break/nearest order. Sphere helper private=NULL ends search; EntOffset slot70 independently validated. Fade concrete payload and conditional send do not gate scheduling. Disembark uses chair origin+36, never marker position. Native input reachability remains unproven."
+          },
+          {
+            "address": "0x10086e10",
+            "result": "PASS",
+            "checked": "Full C/native: ExitSpot slot2c71bytes; two real SetOrigin arguments omitted in C; concrete virtuald0 returns0 so M618 not written; fresh pev after calls, solid overwrite0/effects overwrite80, shared BSS raw vector copied to v_angle74 rather than angles/avelocity; no model/size/callback/base Spawn. Export843 and factorydc lifecycle kept support only."
+          },
+          {
+            "address": "0x10086e60",
+            "result": "PASS",
+            "checked": "Full C/native: HideSpot slot2c71bytes; distinct RTTI/export844/factory despite identical operations. Preserves SetOrigin ordering, shared-vector uncertainty, repeated pev reads and void return; marker does not itself relocate occupant. No claims of zero angles or exit sphere involvement."
+          }
+        ],
+        "resolved_findings": [],
+        "unresolved_findings": [],
+        "support_full_c_native_read": [
+          "0x100b4aa0",
+          "0x10119fe0",
+          "0x1000db80",
+          "0x101186b0",
+          "0x10119c00",
+          "0x10119cc0",
+          "0x10119d40",
+          "0x101166d0",
+          "0x1000e1f0",
+          "0x10017110",
+          "0x100171b0",
+          "0x1000d3b0",
+          "0x10086200",
+          "0x10086120",
+          "0x10086180",
+          "0x100876b0",
+          "0x100876c0"
+        ],
+        "independent_checks": {
+          "pins": 50,
+          "raw_records": 337,
+          "native_byte_rows": 568,
+          "asm_ranges": 20,
+          "descriptor_rows": 129,
+          "vtables": 3
+        },
+        "additional_independent_checks": [
+          "Both marker RTTI zero-adjustment hierarchy and full71-callable slot boundary",
+          "Exports843/844 and actual E9 factory thunks",
+          "Raw shared vector outside file-backed .data",
+          "Repeated independent aligned E8/E9 scan found no primary callers",
+          "EntOffsetOfPEntity binding not IndexOfEdict",
+          "Exact radius300 immediate and z-offset36",
+          "Fade truncation/clamp/SHORT and BYTE payload order"
+        ],
+        "author_verifier_stdout": "PASS 20 C 20 ASM 568 byte rows 337 raw 129 descriptors 3 cards",
+        "binary_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+        "package_hashes": {
+          "1000d3b0-0.asm": "58b990384125f4ebe9a862f9006fcc8dc68937dc801bc27fe70d594255974e7f",
+          "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+          "1000e1f0-0.asm": "f5c3d3caa5fe51029018790813af7344fb56f3a417efb2f6e4052f717dc81d13",
+          "10017110-0.asm": "80243a96a52e0ed40746dc22ecf057f73caa71fc959b9772804bd560b4451f27",
+          "100171b0-0.asm": "5ba341bfc09cde91908ec65283e2f4a51ab1b5ef234ba101ac558c1ecaf653c3",
+          "10086120-0.asm": "4fa2bbdaead3138685b2fa9d4408527f3fa723b75867829c166f35f9fa1549d6",
+          "10086180-0.asm": "dfec18dc38cd7ee12edc7be81e0b962827fc3b73c89476813d15bfd9246073c4",
+          "10086200-0.asm": "99a895aa88ac3e7d547ae633e2ebc2a8af5cb3ea785d668c6e96a7b1487dea32",
+          "100865c0-0.asm": "5106905a72a1040bea13c7c6e70424fa01316cf9e6ed71167ca47ca8a5909080",
+          "10086e10-0.asm": "da50fd398c3b3e95df44f8ec758effbd1fb875d58514549657dd7c543f082a94",
+          "10086e60-0.asm": "d7c766e6acdb97704a80928f67815f03731d51bb4e3c862b52af1193ba7aae0f",
+          "100876b0-0.asm": "04624c12e69f33b3f3e9b6b16e69ae4065430b8bcf5f1945776a05dbbf2c5590",
+          "100876c0-0.asm": "a9638d74fa1fb8c60c924d368bf49b43540f280138f478f4f5d645d750fd3443",
+          "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "101166d0-0.asm": "5edf99a44b4196863392cf810bee5f3d86d7544e8a708146dc0be300d0a993c4",
+          "101186b0-0.asm": "7ed9d1d71ccadb69271b32648c4e4e81d66a8378e3af4a8df976c28c5d53905a",
+          "10119c00-0.asm": "387b6827f3b7bbd9ee2dc0d3c4f4705c6e88c41e869575aed91984d8aa12feed",
+          "10119cc0-0.asm": "1d611a4c58edbd2552915cca4ac9d719e4d2d6325fbce08501fd77270f830055",
+          "10119d40-0.asm": "15ed624b9f1922de24d50c636a2a12e2183fd97e4c374d71e678aee0e0602dd9",
+          "10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+          "capture.py": "5b8a849bfadfe0e99c1dd758d12a24de40ceaf3ebe7592020e9bdb267617c944",
+          "contract.md": "1d0640a70ea928d07a8c41ef9ab65ff6724c29bdaad4bb7ebabb093f6d51418e",
+          "evidence.json": "c1323d18cf4d48e75ee21860be9df6b7e9bd01497009b80d08f66c35c4d76a5d",
+          "notes.json": "a09a0905571c0c33e7305cf5e3e0e92ef3212c383e2f9fe85f9e4eda117b3bcf",
+          "verify.py": "7a31b0c5dbe512232af91a2246fb11cb35cde8a3e530d140e0ab2a7293332c23",
+          "write_notes.py": "076b379bd5e93f1e96bf9e598b48ea0126932af4afdd03ee994f3e37c9e0f8c9"
+        },
+        "limitations": [
+          "No target execution or runtime visual/input parity; engine sphere order, allocator behavior, callback lifetime and actual invocation of exit search remain bounded external dependencies. No extra REVIEW from support evidence."
+        ]
+      },
+      "final_hashes": {
+        "capture.py": "5b8a849bfadfe0e99c1dd758d12a24de40ceaf3ebe7592020e9bdb267617c944",
+        "verify.py": "7a31b0c5dbe512232af91a2246fb11cb35cde8a3e530d140e0ab2a7293332c23",
+        "contract.md": "1d0640a70ea928d07a8c41ef9ab65ff6724c29bdaad4bb7ebabb093f6d51418e",
+        "notes.json": "a09a0905571c0c33e7305cf5e3e0e92ef3212c383e2f9fe85f9e4eda117b3bcf",
+        "evidence.json": "c1323d18cf4d48e75ee21860be9df6b7e9bd01497009b80d08f66c35c4d76a5d",
+        "write_notes.py": "076b379bd5e93f1e96bf9e598b48ea0126932af4afdd03ee994f3e37c9e0f8c9"
+      }
+    },
+    {
+      "package": "analysis/server-player-use-revive",
+      "new_reviewed": 3,
+      "updated_existing": [],
+      "author": "weapon_peer29",
+      "reviewers": [
+        "root"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "root",
+        "package": "analysis/server-player-use-revive",
+        "new_reviewed": 3,
+        "updated_existing": 0,
+        "target_executed": false,
+        "primary_full_c_and_native_read": [
+          "100ea630",
+          "100f88c0",
+          "100f2d40"
+        ],
+        "critical_support_native_read_this_pass": [
+          "10117df0",
+          "100f68a0",
+          "100f6a40",
+          "1000f390",
+          "1000e730",
+          "10012420",
+          "100e4ed0",
+          "10013f60",
+          "100135b0",
+          "10013ef0",
+          "1000e9b0",
+          "1000e9e0",
+          "101186b0",
+          "1011a800",
+          "10119320",
+          "1000eec0",
+          "1000f530"
+        ],
+        "critical_support_c_read_this_pass": [
+          "10117df0",
+          "100f68a0",
+          "100f6a40",
+          "100e4ed0"
+        ],
+        "observations": {
+          "status": "COMPLETE_STATIC_SEMANTIC_COMPARISON",
+          "primary_full_saved_c_and_native_read": [
+            "100ea630",
+            "100f88c0",
+            "100f2d40"
+          ],
+          "support_full_native_read_this_pass": [
+            "10117df0",
+            "100f68a0",
+            "100f6a40",
+            "1000f390",
+            "1000e730",
+            "10012420",
+            "100e4ed0",
+            "10013f60",
+            "100135b0",
+            "10013ef0",
+            "1000e9b0",
+            "1000e9e0",
+            "101186b0",
+            "1011a800",
+            "10119320",
+            "1000eec0",
+            "1000f530"
+          ],
+          "support_full_c_read_this_pass": [
+            "10117df0",
+            "100f68a0",
+            "100f6a40",
+            "100e4ed0"
+          ],
+          "observations": [
+            "Independent player RTTI101a4da8/COL101f8a7c establishes slotE8=100f88c0,BC=10013560,D0=100135b0,D4=100135a0,78=10013ef0 and40=10013f60. Last helper calls optional P14.virtual40 for effects then discards result and returnsEAX8. No general player caps-based rejection of dead players.",
+            "100ea630 noargs ECX=P plainRET. Early ordered gates: BYTE1ee8 inPhoneCall, DWORD1ea0, helper100e4ed0 (V.movetype108==5), currentbutton184 OR pressed22b0 OR released22b4 bit20; ordered P610>now only rejects, equality/NaN pass with masked exceptions; P2698 serial-valid handle blocks. No new health/rules/MP requirement locally.",
+            "Pressed20 branch: P24dc m_pTank valid handle resolves without extra privateNULL guard, invokes virtualE8(P,P,0,float0), clears handle AFTER callback,returns. Else raw P230c m_pSpecTank invokes same and clears after. Else physics22e4&2 clears bit and writes train24d4=C0,returns. Else groundentity or enginePEntityOfEntOffset(0), requireprivate,!button2,flags200,groundcaps40,OnControls virtualB4(P.pev); then setphysicsbit2, traincode100f6a40(CVTTSS2SI ground.speed1fc,ground.impulse188)|C0. Cvar or dt not involved.",
+            "Selection starts0.7f at101bef3c, MakeVectors(P.v_angle74), trace80 fromfresh origin+viewofs toorigin+viewofs+forward80. NonNULL hit/private with caps38 accepted immediately (before selfcheck later), no fallback exclusion100 here. Otherwise sphere radius80 around currentorigin, each candidate calls caps before candidate!=P check; requirecaps38 andnot100. Candidate virtual78 returns monster pointer orNULL. Nonmonster computes center=(absmin+absmax)*0.5 via10012420, vectorcenter-eye and extents size*f32(0.5). Monster path uses returned object's currentsequence→1000e730 bbox helper, midpoint=(mins+maxs)*0.5 as BOTH center and clamp extents, midpoint+monsterorigin-eye. Not half-size. Helper failure output retention must be checked through1000eec0.",
+            "10117df0 cdecl(out,delta,extents) allcomponentCOMISS: ifordered d>e then d-e; else ifordered -e>d then e+d; else +0 (unordered comparisons also reachzero). No extent positivity guard. Length float32 y²+x²+z²→double sqrt→float32; orderedzero gives(0,0,1), notzero. NaN length follows reciprocal branch. ScalarFloat reciprocal thencomponent multiply. Native signbitmask/literals needrawpins.",
+            "Caller dot=f32(f32(forwardY*resultY+forwardX*resultX)+forwardZ*resultZ) with freshG basis afterhelper. Ordered dot>best accepts; otherwise accepts iff all3result components ordered equal corresponding shared commonvector10222f34..3c. Exception can replace best withlowerdot; no nearest-distance or visibility trace per spherecandidate. Retainsengineenumeration order and currentorigin perlookup. Then ifno chosen candidate trace128 usingfreshGbasis, requires nonNULLhit/private caps200 (withoutcaps38 requirement). Finalself rejection and freshcaps.",
+            "Final dispatch saves cap10 fromfreshcaps. If held20 andcap10 =>physics22e4|10 andvalue1. Else pressed20 andcaps28 =>value1,setsphysicsbit10 iff savedcap10nonzero. Else released20 requires anotherfreshcaps20 andvalue0; otherwise return. Target.virtualE8(P,P,2,value). Afterwards if ORIGINAL savedcap10==0 sets P610=f32(double(freshnow)+0.5), regardless ofcallbackcapchanges. Native keepsfourargs missingfromC.",
+            "100f88c0 CPR is ECX=victimP with4Useargs RET16, onlyactivatorused. Gates BYTEP501==0,invalidP26a0,BYTEP4e8==0,nonNULLactivator,activatorD0nonzero,P.BCzero,activatorBCnonzero,playerfactory(activator.pev)Rnonnull,invalidR2698,P.flags200. No explicitMP/cprdistance/useType/value gate. Serial-invalid stalehandles pass. Pointer/lifetime not revalidated after virtualcallbacks.",
+            "CPR sets R.velocity to mutablecommonvector; copies P.origin directly toR.origin withnoSetOrigin/relink; R.angles.y=f32(P.y+90),R.pitch=0,R.v_angle.pitch=0,R.fixangle=1,otheranglesunchanged. Select cpr_down/crouch_cpr_down by P.flags4000. LookupSequence ECX=P (victim) but sequence later applied toR (rescuer); initialframe-reset condition also P.sequence vs chosen and Pfc, resetting P.frame! Preserve originalcross-object use. Lookup -1only normalized0,othernegativevalues notclamped.",
+            "First animation R.gaitsequence130=0; pre-pushedsequence persists across GetModelPtr(R.edict),then1000f390(model,sequence). Helper0 forNULLmodel or seq>=numseq or frames<=1, no lowerbound; otherwise float32(frames-1)/fps returnedST0, nofpszero guard. x87addfreshG.time thenFSTP→R4f4. IfR.sequence differs, storesequence/frame0 andResetSequenceInfo(R); ifsame noreset. Second lookup P taller_lie/crouch_taller_lie, P.frame condition andgait0, durationP4f4,sequence/resetP similarly.",
+            "CVarGetFloat sv_coopcprtime returnsST0→float32spill→CVTTSS2SI signed32; <=0 fallback5, positivefractionstruncate. Invalid/overflow SSE conversion masked returns80000000 hencefallback5. Set R2698=P, freshGtime plus float32convertedint→R26ac viaADDSS, then P26a0=R. Finally100f68a0(R) sendsThirdPerson byte1/shortpartnerIndex or255 and ONLYAFTERMessageEnd writesR2814=1. Completion/CPR healthrestore not here.",
+            "100f2d40 noargs ECX=P, plain tailjmp MessageEnd notjumptable. P2814==0 selects MessageBegin(1,id10226628,NULL,P.edict),BYTE0,SHORT255,End; nonzero BYTE1 thenfreshrulesnonnull andvirtual20!=0 andvalidP2698→resolveagain,dereferencewithoutnewNULLguard→IndexOfEdict→WriteShort; else255. No localstatewrite/clamp/index-width check. Later callbacks canchangehandles/rules after Begin/BYTE; do not snapshot early. Both branches share full4 MessageBegin args despite brokenC emptycall. Message registry stilltoverifyinthispass."
+          ],
+          "additional_observations": [
+            "101186b0 is single spherequery, not skip-loop: NULL engineedict or EntOffsetOfPEntity==0 =>0; otherwise returnededict.private (possiblyNULL). SuchNULL terminates caller scan even if laterengine entities wouldexist. Trace wrapper1011a800 converts arg3 to(arg3==1), here0;10119320 isdirecttailMakeVectors.",
+            "1000eec0 rawmodelNULL returnsEAX0 withoutwritingbounds; nonNULL copiessequence.bboxmin60/max6c via model.a8+sequence*B0 withNOindexboundscheck, returns1. PlayerUse ignoresstatus andbuffers initiallyholdtrace start/end; previousmonsteriterations mayhaveoverwrittenthem. Do not initialize failedbounds tozero duringreconstruction.",
+            "Lookup1000f530 modelNULL returns0, nonNULL linear sequence-label compare with1017bcbb, count<=0 ornonmatchreturns-1. Wrapper1000e9b0 callsGetModelPtr(this.edict),thenlookup. ResetSequenceInfo1000e9e0 usesmodelinfo helpers, loopsflagbit1, V.animtime=freshnow,framerate1,Mf8=0,Mf4=secondfreshnow.",
+            "ThirdPerson registry independently read: registeredsize-1,idglobal10226628. Raw signmask101a13e0=80000000, float1 confirmed; trainratio thresholds aredouble0.33 and0.66. Trainhelper result is fullEAX (notcharGhidra): speed<0→5,speed0→1, otherwisefloat32 speed/impulse then doublecompare; orderedratio<0.33→2; else ratio>=0.66 orunordered→4,otherwise3. Nozerodenominatorguard."
+          ],
+          "remaining_root_checks": [],
+          "final_checks": [
+            "Frozen full contract read and compared with prior full primary C/native observations; every notes detail matches contract verbatim after whitespace normalization.",
+            "Support read claims remain limited to the explicit lists; other supports reused or byte-verified, not claimed newly fully read.",
+            "Final independent package PE verifier and standalone verifier passed; all evidence paths exist.",
+            "API fallback PEntityOfEntOffset confirmed, ThirdPerson registry and raw constants independently checked."
+          ]
+        },
+        "full_contract_and_notes_compared": true,
+        "independent_pe_verification": {
+          "source_files": 29,
+          "assembly_ranges": 29,
+          "verified_assembly_byte_rows": 1261,
+          "raw_records": 409,
+          "decoded_save_fields": 331,
+          "pinned_paths": 71,
+          "standalone": "PASS 29 C 29 ASM 1261 byte rows 407 raw 331 descriptors 3 cards"
+        },
+        "independent_primary_raw": {
+          "target_executed": false,
+          "missing_support_c": [],
+          "player_vtable": {
+            "address": "0x101a4da8",
+            "col": "0x101f8a7c",
+            "rtti": ".?AVCBasePlayer@@",
+            "slots": {
+              "0x40": "0x10013f60",
+              "0x78": "0x10013ef0",
+              "0xbc": "0x10013560",
+              "0xd0": "0x100135b0",
+              "0xd4": "0x100135a0",
+              "0xe8": "0x100f88c0"
+            },
+            "bases": [
+              {
+                "name": ".?AVCBasePlayer@@",
+                "mdisp": 0,
+                "pdisp": 4294967295,
+                "vdisp": 0
+              },
+              {
+                "name": ".?AVCBaseMonster@@",
+                "mdisp": 0,
+                "pdisp": 4294967295,
+                "vdisp": 0
+              },
+              {
+                "name": ".?AVCBaseToggle@@",
+                "mdisp": 0,
+                "pdisp": 4294967295,
+                "vdisp": 0
+              },
+              {
+                "name": ".?AVCBaseAnimating@@",
+                "mdisp": 0,
+                "pdisp": 4294967295,
+                "vdisp": 0
+              },
+              {
+                "name": ".?AVCBaseDelay@@",
+                "mdisp": 0,
+                "pdisp": 4294967295,
+                "vdisp": 0
+              },
+              {
+                "name": ".?AVCBaseEntity@@",
+                "mdisp": 0,
+                "pdisp": 4294967295,
+                "vdisp": 0
+              }
+            ]
+          },
+          "literals": {
+            "0x101dcb44": "crouch_cpr_down",
+            "0x101dcb54": "cpr_down",
+            "0x101dcb60": "crouch_taller_lie",
+            "0x101db1f0": "taller_lie",
+            "0x101cb6a0": "sv_coopcprtime"
+          },
+          "floats": {
+            "0x101a13c0": 90.0,
+            "0x101bef3c": 0.699999988079071,
+            "0x101a1f14": 80.0,
+            "0x101a1dd8": 0.5,
+            "0x101afec4": 128.0,
+            "0x101a1390": 1.0
+          },
+          "doubles": {
+            "0x101a1e48": 0.5,
+            "0x101a9900": 0.33,
+            "0x101a9b50": 0.66
+          },
+          "sign_mask": {
+            "address": "0x101a13e0",
+            "bytes_hex": "00000080"
+          },
+          "api": {
+            "0x10223000": "pfnMessageBegin",
+            "0x10223004": "pfnMessageEnd",
+            "0x10223008": "pfnWriteByte",
+            "0x10223010": "pfnWriteShort",
+            "0x1022302c": "pfnCVarGetFloat",
+            "0x1022305c": "pfnPEntityOfEntOffset",
+            "0x10223064": "pfnIndexOfEdict",
+            "0x10223070": "pfnGetModelPtr"
+          },
+          "selected_descriptors": [
+            {
+              "table": "PLAYER",
+              "address": "0x10218018",
+              "bytes_hex": "0a00000030971d10b022000001000000",
+              "name": "m_afButtonPressed",
+              "offset": "0x22b0",
+              "type": 10,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "PLAYER",
+              "address": "0x10218028",
+              "bytes_hex": "0a00000044971d10b422000001000000",
+              "name": "m_afButtonReleased",
+              "offset": "0x22b4",
+              "type": 10,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "PLAYER",
+              "address": "0x10218048",
+              "bytes_hex": "0a00000064971d10e422000001000000",
+              "name": "m_afPhysicsFlags",
+              "offset": "0x22e4",
+              "type": 10,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "PLAYER",
+              "address": "0x102181a8",
+              "bytes_hex": "0a000000ec981d10d424000001000000",
+              "name": "m_iTrain",
+              "offset": "0x24d4",
+              "type": 10,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "PLAYER",
+              "address": "0x10218258",
+              "bytes_hex": "0400000094991d10dc24000001000000",
+              "name": "m_pTank",
+              "offset": "0x24dc",
+              "type": 4,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "PLAYER",
+              "address": "0x10218288",
+              "bytes_hex": "03000000b0991d100c23000001000000",
+              "name": "m_pSpecTank",
+              "offset": "0x230c",
+              "type": 3,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "PLAYER",
+              "address": "0x10218558",
+              "bytes_hex": "0a000000a89c1d101428000001000000",
+              "name": "m_iViewValue",
+              "offset": "0x2814",
+              "type": 10,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "PLAYER",
+              "address": "0x102185e8",
+              "bytes_hex": "0c000000389d1d10e81e000001000000",
+              "name": "m_bInPhoneCall",
+              "offset": "0x1ee8",
+              "type": 12,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "PLAYER",
+              "address": "0x10218818",
+              "bytes_hex": "0f000000cc9f1d101006000001000000",
+              "name": "m_fUseTime",
+              "offset": "0x610",
+              "type": 15,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "ENTVARS",
+              "address": "0x1021ae10",
+              "bytes_hex": "07000000f4521e107801000001000000",
+              "name": "view_ofs",
+              "offset": "0x178",
+              "type": 7,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "ENTVARS",
+              "address": "0x1021ae20",
+              "bytes_hex": "0a00000000531e108401000001000000",
+              "name": "button",
+              "offset": "0x184",
+              "type": 10,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "ENTVARS",
+              "address": "0x1021ae30",
+              "bytes_hex": "0a00000008531e108801000001000000",
+              "name": "impulse",
+              "offset": "0x188",
+              "type": 10,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "ENTVARS",
+              "address": "0x1021ae90",
+              "bytes_hex": "0600000040531e10a001000001000000",
+              "name": "groundentity",
+              "offset": "0x1a0",
+              "type": 6,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "ENTVARS",
+              "address": "0x1021aeb0",
+              "bytes_hex": "000000005c531e10a801000001000000",
+              "name": "flags",
+              "offset": "0x1a8",
+              "type": 0,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "table": "ENTVARS",
+              "address": "0x1021b000",
+              "bytes_hex": "00000000a4791d10fc01000001000000",
+              "name": "speed",
+              "offset": "0x1fc",
+              "type": 0,
+              "count": 1,
+              "flags": 0
+            }
+          ],
+          "raw_primary_ranges": {
+            "100ea630": {
+              "bytes": 1851,
+              "sha256": "e88444eb5db1eedbfd964c29be2a9e6d424698071a6476b07225e3ca1a35720f"
+            },
+            "100f88c0": {
+              "bytes": 703,
+              "sha256": "421981cb5dbf270d42bd912e7afc42fa08f27b0bf03655e641ae3241294225a4"
+            },
+            "100f2d40": {
+              "bytes": 176,
+              "sha256": "9a840d06abed24db4b96f29ee336b5188d379c803380d97cf0147652bc61585f"
+            }
+          },
+          "verified_assembly_rows": 1243
+        },
+        "open_findings": [],
+        "resolved_findings": [
+          {
+            "issue": "Early draft named ground-edict fallback PEntityOfEntIndex instead of PEntityOfEntOffset.",
+            "resolution": "Author corrected before freeze; independent engine table mapping confirms slot1022305c PEntityOfEntOffset, argument0."
+          }
+        ],
+        "package_hashes": {
+          "capture.py": "d800f8d483cc0528d753fc0b1a3a3383ef8eae53928a9fbbb84cd2b5838cdf3f",
+          "verify.py": "4b6a51b35aa55e8afe795e2494a75956bd44b2c1e4318738b38c2c9bb18a2ecf",
+          "write_notes.py": "38caddb9896a14ed81d8d48d77f80330819b977fd3f61907611899258b50fb18",
+          "contract.md": "8119ff4eba545542340faad1e72e89bd4e3980beff44f91fe23ac32eb7eeb9e2",
+          "notes.json": "251a9051a74e3ff74c2dd9e7493dc8a38c44133cdaa6fdeda5530deab217974a",
+          "evidence.json": "d4e98d2514e0c03dc993c8d9d69b4b4bb6ed2c7b95ab908b8c74e9542cf73236"
+        },
+        "limits": [
+          "Three static primary bodies; not runtime parity or complete multiplayer/CPR.",
+          "Handle/factory/alive and already-reviewed animation/message helpers reused with explicit boundaries; no extra REVIEW counted.",
+          "Engine spatial behavior, full dynamic overrides, animation selector and client camera consumers remain separate contracts."
+        ]
+      },
+      "final_hashes": {
+        "capture.py": "d800f8d483cc0528d753fc0b1a3a3383ef8eae53928a9fbbb84cd2b5838cdf3f",
+        "verify.py": "4b6a51b35aa55e8afe795e2494a75956bd44b2c1e4318738b38c2c9bb18a2ecf",
+        "contract.md": "8119ff4eba545542340faad1e72e89bd4e3980beff44f91fe23ac32eb7eeb9e2",
+        "notes.json": "251a9051a74e3ff74c2dd9e7493dc8a38c44133cdaa6fdeda5530deab217974a",
+        "evidence.json": "d4e98d2514e0c03dc993c8d9d69b4b4bb6ed2c7b95ab908b8c74e9542cf73236",
+        "write_notes.py": "38caddb9896a14ed81d8d48d77f80330819b977fd3f61907611899258b50fb18"
+      }
+    }
+  ],
+  "verification_report_sha256": "50d977a85aa88d80e35b8c3db181e074635942f59164174fb2ea750270d4c027",
+  "navigation_cleanup": "13 newly reviewed contracts removed from pending; all2218 previous REVIEW bodies preserved. Central workboard/routes/line navigation updated. Historical hash-pinned contracts unchanged. Saved corpus counts are not whole-game completeness.",
+  "note_sync": {
+    "updated_ids": [
+      "server:0x100865c0",
+      "server:0x100866d0",
+      "server:0x10086860",
+      "server:0x100869a0",
+      "server:0x10086bb0",
+      "server:0x10086c10",
+      "server:0x10086e10",
+      "server:0x10086e60",
+      "server:0x100870b0",
+      "server:0x10087210",
+      "server:0x100ea630",
+      "server:0x100f2d40",
+      "server:0x100f88c0"
+    ],
+    "changed_files": []
+  },
+  "historical_documents_unchanged": {
+    "pass36-driving-doc-cleanup.json": {
+      "status": "PASS",
+      "method": "Per root instruction no old hash-pinned contract/notes navigation edits. New package links possession/lifecycle and identifies remaining external callers/client delivery. All captured old support-document hashes remain unchanged through replay; this is not a claim that every repository document was surveyed.",
+      "changed_old_documents": [],
+      "support_documents_unchanged_through_replay": {
+        "analysis/server-wheelchair-possession/contract.md": "733254bf1c2807629c8e4864162eb09993ef64170ba577cc648bd4b7d0cf5f89",
+        "analysis/server-wheelchair-possession/notes.json": "7d58b6cab5078bc550f99f354965f74271ec67bdc5d1c6fcb9f5ecc94207d561",
+        "analysis/server-wheelchair-lifecycle/contract.md": "6dd3dce7ea88430410026c93f94fa6256d8f779ebbf2987ed872eefbc3330bba",
+        "analysis/server-wheelchair-lifecycle/notes.json": "d7d1e7afea070bb496b15dc7c84d1bbcbf214398e1524b01152f24ac6bdac6d7",
+        "external/hlsdk-portable/engine/progdefs.h": "0bd81e4cdea857c5dbeba32590613621916d87413d1acc4aab0a2e78f5af7cf8",
+        "external/hlsdk-portable/engine/studio.h": "0be814cb0c55b58c8aace47dfa7bcdd4c3175c404cc235e953165ec56434ee18"
+      },
+      "new_document": "analysis/server-wheelchair-driving/contract.md",
+      "primary_count": 7
+    },
+    "pass36-exit-doc-cleanup.json": {
+      "status": "PASS",
+      "policy": "No edits to old hash-pinned contracts/cards; root maintains central navigation. New exit packet links prior lifecycle and possession contracts.",
+      "before": {
+        "analysis/server-wheelchair-lifecycle/contract.md": "6dd3dce7ea88430410026c93f94fa6256d8f779ebbf2987ed872eefbc3330bba",
+        "analysis/server-wheelchair-lifecycle/notes.json": "d7d1e7afea070bb496b15dc7c84d1bbcbf214398e1524b01152f24ac6bdac6d7",
+        "analysis/server-wheelchair-possession/contract.md": "733254bf1c2807629c8e4864162eb09993ef64170ba577cc648bd4b7d0cf5f89",
+        "analysis/server-wheelchair-possession/notes.json": "7d58b6cab5078bc550f99f354965f74271ec67bdc5d1c6fcb9f5ecc94207d561"
+      },
+      "after": {
+        "analysis/server-wheelchair-lifecycle/contract.md": "6dd3dce7ea88430410026c93f94fa6256d8f779ebbf2987ed872eefbc3330bba",
+        "analysis/server-wheelchair-lifecycle/notes.json": "d7d1e7afea070bb496b15dc7c84d1bbcbf214398e1524b01152f24ac6bdac6d7",
+        "analysis/server-wheelchair-possession/contract.md": "733254bf1c2807629c8e4864162eb09993ef64170ba577cc648bd4b7d0cf5f89",
+        "analysis/server-wheelchair-possession/notes.json": "7d58b6cab5078bc550f99f354965f74271ec67bdc5d1c6fcb9f5ecc94207d561"
+      },
+      "unchanged": true
+    },
+    "pass36-use-revive-doc-cleanup.json": {
+      "status": "PASS",
+      "scope": "No old hash-pinned contract/notes edited. Root owns central routes; all captured historical contract pins verified unchanged.",
+      "path": "analysis/server-player-multiplayer-death/contract.md",
+      "before_raw_sha256": "bd7f8baff0aa8d093516726a6e89cfddc8ec77c3af0e3b893754ff3a9426afe9",
+      "after_sha256": "bd7f8baff0aa8d093516726a6e89cfddc8ec77c3af0e3b893754ff3a9426afe9",
+      "document_bytes_unchanged": true,
+      "notes_sha256": "8e65cc78ca9dc19ac7738ceec006b6949897a59d50bc17e4f6cb0bc1c43b8f6e",
+      "unchanged_support_contract_pins": {
+        "analysis/server-handles/contract.md": "0f32d49080f3fbf3bfafb6903b824aa43f3d35df3743d9cc268a3d9eab2d58a7",
+        "analysis/server-player-multiplayer-death/contract.md": "bd7f8baff0aa8d093516726a6e89cfddc8ec77c3af0e3b893754ff3a9426afe9",
+        "analysis/server-coop-disconnect/contract.md": "153c5704e3d6c2bb6c27755ac9b0b5e567d4e36f1104e5f94fa0040102b639f7",
+        "analysis/server-serializer/contract.md": "8b0321ff139e9ed5c4dcf5b8d2a39ea981efd4031dd3101a32b3640a47b25f81",
+        "analysis/server-animation-state/contract.md": "e512187603075bfb393545c6f58a13c4d93ace9d9de02c870f44d557cff03250"
+      }
+    }
+  },
+  "package_reproducibility": {
+    "pass36-driving-idempotence.json": {
+      "status": "PASS",
+      "files": 31,
+      "changed": [],
+      "before": {
+        "1000e8b0-0.asm": "faf488b3b9d0df463430c18bc8cf02a2e664536ebaf91ac06e5e1e991b76c952",
+        "1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+        "1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+        "1000f250-0.asm": "2f373fe2c220ad7f3f366aedc19a508c4089370155cda3c50339cba4c225ff09",
+        "1000f290-0.asm": "0420029746cb787f2cd281b3477995cf68b8eff9765e075405d1b7386b8a9f1f",
+        "1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+        "100125e0-0.asm": "84e01032997691d6b4443c1d2bc75fda715de5e63ab919e7d654b1f7abed890e",
+        "10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+        "100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+        "10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+        "10017e70-0.asm": "8c57391cf14ffaec03599e343fa3a09a042cfd8801b68c2ae3fe033444749fcc",
+        "10018440-0.asm": "34c0535f5fa9ab633c614850c7e628ad7e7b319d6e471ed66c9f6305dc286cc3",
+        "10018800-0.asm": "4bd438e5820440ed742e84c6babdec4063e8aa639ddccde162526bca47586672",
+        "100866d0-0.asm": "247d888fb5ebd003d0fba6b6851561ff9b0fcf133993b2820d9c224b658d6a70",
+        "10086860-0.asm": "a1ee771fe097d8873a88df881c6e6808ccd259e75ed53a17f72af558e8f39e20",
+        "100869a0-0.asm": "3a3f4f21215805843c227aa59cd5a3ac8d47527c4165bacf55e492408f1f869f",
+        "10086bb0-0.asm": "5ad12f914013d4e3556ad1bf20fa7437403167ab8b003ac5d1271a8b9d57fcd8",
+        "10086c10-0.asm": "46fa1cd168687d12b4c23367c0a1d7b65f1999fcfed14cf2cb7c8cf491a91286",
+        "100870b0-0.asm": "26db2f6fc14b04a3dbbcaa132105803f57f86a051dc45b099771965e60393e03",
+        "10087210-0.asm": "e146e6f2be46a2ad0ad9859c29ebd34cfa2c90a7ffc210e059ffaf0d762d8a9a",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+        "10119320-0.asm": "b4dfe2ced7dc4221b629198f9f13ae25352daadc65b6fc56e4c7609a41e4dc32",
+        "1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+        "capture.py": "3439e4387413342cb38d35e28399ace3d0861f5cc3a9034f77a3c7584938150c",
+        "ClientCommand-wheelchair-routes.asm": "b3907582cb93df20268ac856fedd472c2946a91709b414e90561686e8183b8d7",
+        "contract.md": "3705eafcfc435a65820d78512957870d8ef5cd6360fcc43f801ca7fd2d465f9f",
+        "evidence.json": "7cdabecbcdfaa65a3a0e43ca4a81037d4f56b1bd8cacd5521a065ba1cf09e0a0",
+        "notes.json": "20b7ab5d44696f625009162eaaa9c6fe9b32968124bd599f692b482988290c20",
+        "verify.py": "b5a27b5c91ad940af894c75a6be1e05c9556c204d6ea9f2b7018040f75b48b28",
+        "write_notes.py": "6c628f7fa142f7896ff6199412dfbee32738df3e59f759d98475fcd1e57a333a"
+      },
+      "after": {
+        "1000e8b0-0.asm": "faf488b3b9d0df463430c18bc8cf02a2e664536ebaf91ac06e5e1e991b76c952",
+        "1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+        "1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+        "1000f250-0.asm": "2f373fe2c220ad7f3f366aedc19a508c4089370155cda3c50339cba4c225ff09",
+        "1000f290-0.asm": "0420029746cb787f2cd281b3477995cf68b8eff9765e075405d1b7386b8a9f1f",
+        "1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+        "100125e0-0.asm": "84e01032997691d6b4443c1d2bc75fda715de5e63ab919e7d654b1f7abed890e",
+        "10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+        "100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+        "10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+        "10017e70-0.asm": "8c57391cf14ffaec03599e343fa3a09a042cfd8801b68c2ae3fe033444749fcc",
+        "10018440-0.asm": "34c0535f5fa9ab633c614850c7e628ad7e7b319d6e471ed66c9f6305dc286cc3",
+        "10018800-0.asm": "4bd438e5820440ed742e84c6babdec4063e8aa639ddccde162526bca47586672",
+        "100866d0-0.asm": "247d888fb5ebd003d0fba6b6851561ff9b0fcf133993b2820d9c224b658d6a70",
+        "10086860-0.asm": "a1ee771fe097d8873a88df881c6e6808ccd259e75ed53a17f72af558e8f39e20",
+        "100869a0-0.asm": "3a3f4f21215805843c227aa59cd5a3ac8d47527c4165bacf55e492408f1f869f",
+        "10086bb0-0.asm": "5ad12f914013d4e3556ad1bf20fa7437403167ab8b003ac5d1271a8b9d57fcd8",
+        "10086c10-0.asm": "46fa1cd168687d12b4c23367c0a1d7b65f1999fcfed14cf2cb7c8cf491a91286",
+        "100870b0-0.asm": "26db2f6fc14b04a3dbbcaa132105803f57f86a051dc45b099771965e60393e03",
+        "10087210-0.asm": "e146e6f2be46a2ad0ad9859c29ebd34cfa2c90a7ffc210e059ffaf0d762d8a9a",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+        "10119320-0.asm": "b4dfe2ced7dc4221b629198f9f13ae25352daadc65b6fc56e4c7609a41e4dc32",
+        "1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+        "capture.py": "3439e4387413342cb38d35e28399ace3d0861f5cc3a9034f77a3c7584938150c",
+        "ClientCommand-wheelchair-routes.asm": "b3907582cb93df20268ac856fedd472c2946a91709b414e90561686e8183b8d7",
+        "contract.md": "3705eafcfc435a65820d78512957870d8ef5cd6360fcc43f801ca7fd2d465f9f",
+        "evidence.json": "7cdabecbcdfaa65a3a0e43ca4a81037d4f56b1bd8cacd5521a065ba1cf09e0a0",
+        "notes.json": "20b7ab5d44696f625009162eaaa9c6fe9b32968124bd599f692b482988290c20",
+        "verify.py": "b5a27b5c91ad940af894c75a6be1e05c9556c204d6ea9f2b7018040f75b48b28",
+        "write_notes.py": "6c628f7fa142f7896ff6199412dfbee32738df3e59f759d98475fcd1e57a333a"
+      }
+    },
+    "pass36-exit-idempotence.json": {
+      "status": "PASS",
+      "package": "analysis/server-wheelchair-exit",
+      "stable_files": 26,
+      "before": {
+        "1000d3b0-0.asm": "58b990384125f4ebe9a862f9006fcc8dc68937dc801bc27fe70d594255974e7f",
+        "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+        "1000e1f0-0.asm": "f5c3d3caa5fe51029018790813af7344fb56f3a417efb2f6e4052f717dc81d13",
+        "10017110-0.asm": "80243a96a52e0ed40746dc22ecf057f73caa71fc959b9772804bd560b4451f27",
+        "100171b0-0.asm": "5ba341bfc09cde91908ec65283e2f4a51ab1b5ef234ba101ac558c1ecaf653c3",
+        "10086120-0.asm": "4fa2bbdaead3138685b2fa9d4408527f3fa723b75867829c166f35f9fa1549d6",
+        "10086180-0.asm": "dfec18dc38cd7ee12edc7be81e0b962827fc3b73c89476813d15bfd9246073c4",
+        "10086200-0.asm": "99a895aa88ac3e7d547ae633e2ebc2a8af5cb3ea785d668c6e96a7b1487dea32",
+        "100865c0-0.asm": "5106905a72a1040bea13c7c6e70424fa01316cf9e6ed71167ca47ca8a5909080",
+        "10086e10-0.asm": "da50fd398c3b3e95df44f8ec758effbd1fb875d58514549657dd7c543f082a94",
+        "10086e60-0.asm": "d7c766e6acdb97704a80928f67815f03731d51bb4e3c862b52af1193ba7aae0f",
+        "100876b0-0.asm": "04624c12e69f33b3f3e9b6b16e69ae4065430b8bcf5f1945776a05dbbf2c5590",
+        "100876c0-0.asm": "a9638d74fa1fb8c60c924d368bf49b43540f280138f478f4f5d645d750fd3443",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "101166d0-0.asm": "5edf99a44b4196863392cf810bee5f3d86d7544e8a708146dc0be300d0a993c4",
+        "101186b0-0.asm": "7ed9d1d71ccadb69271b32648c4e4e81d66a8378e3af4a8df976c28c5d53905a",
+        "10119c00-0.asm": "387b6827f3b7bbd9ee2dc0d3c4f4705c6e88c41e869575aed91984d8aa12feed",
+        "10119cc0-0.asm": "1d611a4c58edbd2552915cca4ac9d719e4d2d6325fbce08501fd77270f830055",
+        "10119d40-0.asm": "15ed624b9f1922de24d50c636a2a12e2183fd97e4c374d71e678aee0e0602dd9",
+        "10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+        "capture.py": "5b8a849bfadfe0e99c1dd758d12a24de40ceaf3ebe7592020e9bdb267617c944",
+        "contract.md": "1d0640a70ea928d07a8c41ef9ab65ff6724c29bdaad4bb7ebabb093f6d51418e",
+        "evidence.json": "c1323d18cf4d48e75ee21860be9df6b7e9bd01497009b80d08f66c35c4d76a5d",
+        "notes.json": "a09a0905571c0c33e7305cf5e3e0e92ef3212c383e2f9fe85f9e4eda117b3bcf",
+        "verify.py": "7a31b0c5dbe512232af91a2246fb11cb35cde8a3e530d140e0ab2a7293332c23",
+        "write_notes.py": "076b379bd5e93f1e96bf9e598b48ea0126932af4afdd03ee994f3e37c9e0f8c9"
+      },
+      "after": {
+        "1000d3b0-0.asm": "58b990384125f4ebe9a862f9006fcc8dc68937dc801bc27fe70d594255974e7f",
+        "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+        "1000e1f0-0.asm": "f5c3d3caa5fe51029018790813af7344fb56f3a417efb2f6e4052f717dc81d13",
+        "10017110-0.asm": "80243a96a52e0ed40746dc22ecf057f73caa71fc959b9772804bd560b4451f27",
+        "100171b0-0.asm": "5ba341bfc09cde91908ec65283e2f4a51ab1b5ef234ba101ac558c1ecaf653c3",
+        "10086120-0.asm": "4fa2bbdaead3138685b2fa9d4408527f3fa723b75867829c166f35f9fa1549d6",
+        "10086180-0.asm": "dfec18dc38cd7ee12edc7be81e0b962827fc3b73c89476813d15bfd9246073c4",
+        "10086200-0.asm": "99a895aa88ac3e7d547ae633e2ebc2a8af5cb3ea785d668c6e96a7b1487dea32",
+        "100865c0-0.asm": "5106905a72a1040bea13c7c6e70424fa01316cf9e6ed71167ca47ca8a5909080",
+        "10086e10-0.asm": "da50fd398c3b3e95df44f8ec758effbd1fb875d58514549657dd7c543f082a94",
+        "10086e60-0.asm": "d7c766e6acdb97704a80928f67815f03731d51bb4e3c862b52af1193ba7aae0f",
+        "100876b0-0.asm": "04624c12e69f33b3f3e9b6b16e69ae4065430b8bcf5f1945776a05dbbf2c5590",
+        "100876c0-0.asm": "a9638d74fa1fb8c60c924d368bf49b43540f280138f478f4f5d645d750fd3443",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "101166d0-0.asm": "5edf99a44b4196863392cf810bee5f3d86d7544e8a708146dc0be300d0a993c4",
+        "101186b0-0.asm": "7ed9d1d71ccadb69271b32648c4e4e81d66a8378e3af4a8df976c28c5d53905a",
+        "10119c00-0.asm": "387b6827f3b7bbd9ee2dc0d3c4f4705c6e88c41e869575aed91984d8aa12feed",
+        "10119cc0-0.asm": "1d611a4c58edbd2552915cca4ac9d719e4d2d6325fbce08501fd77270f830055",
+        "10119d40-0.asm": "15ed624b9f1922de24d50c636a2a12e2183fd97e4c374d71e678aee0e0602dd9",
+        "10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+        "capture.py": "5b8a849bfadfe0e99c1dd758d12a24de40ceaf3ebe7592020e9bdb267617c944",
+        "contract.md": "1d0640a70ea928d07a8c41ef9ab65ff6724c29bdaad4bb7ebabb093f6d51418e",
+        "evidence.json": "c1323d18cf4d48e75ee21860be9df6b7e9bd01497009b80d08f66c35c4d76a5d",
+        "notes.json": "a09a0905571c0c33e7305cf5e3e0e92ef3212c383e2f9fe85f9e4eda117b3bcf",
+        "verify.py": "7a31b0c5dbe512232af91a2246fb11cb35cde8a3e530d140e0ab2a7293332c23",
+        "write_notes.py": "076b379bd5e93f1e96bf9e598b48ea0126932af4afdd03ee994f3e37c9e0f8c9"
+      },
+      "commands": [
+        {
+          "command": "capture.py",
+          "stdout": "PASS 20 C 20 ASM 337 raw"
+        },
+        {
+          "command": "write_notes.py",
+          "stdout": ""
+        },
+        {
+          "command": "verify.py",
+          "stdout": "PASS 20 C 20 ASM 568 byte rows 337 raw 129 descriptors 3 cards"
+        }
+      ]
+    },
+    "pass36-use-revive-idempotence.json": {
+      "status": "PASS",
+      "file_count": 36,
+      "files": {
+        "1000e730-0.asm": "dc6ee0318764cf32db122521c9659c1f8751fb6362f6bfeb8eb003620199e22a",
+        "1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+        "1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+        "1000eec0-0.asm": "b720b2e92f72ea9b410dbf3a93a5c07e830339519cafa9534fcf5d96c4f1e1b5",
+        "1000f390-0.asm": "2cb0fe0acde87d87f920212ce3b8585ea2030db13bbfddd344f64a45f76c4246",
+        "1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+        "10012420-0.asm": "fbc33484802c8811e08989e5e70f01023020f0205739db0b23d8411cad0c789b",
+        "100125e0-0.asm": "84e01032997691d6b4443c1d2bc75fda715de5e63ab919e7d654b1f7abed890e",
+        "10013560-0.asm": "4876caae0c46f70b97de11f0a0b51aaf270201887d83e4b50cf5fc6a3f6430cc",
+        "100135a0-0.asm": "eb7f0b482def8ce897b4db5e351829a3ce5fcd6e9beefed54a3d9cd28a84abb5",
+        "100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+        "10013ef0-0.asm": "c3066df2ce81e3c2d78c425c03335c6c7bcdc2b39ee91e7b705492f39750e02f",
+        "10013f60-0.asm": "1d875a31cba2b5dae45d512375261147ffab34a5c4d1103bd38e52ded9aa13ca",
+        "10017740-0.asm": "e6ee7776918105965c76b785d2d5eea0c90316ec755d06b6e03802579c77b424",
+        "10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+        "100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+        "10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100c90b0-0.asm": "c8453eb9bb22f3b5e3b9188c4ecc02a7cbfd73e73acbada07f8dd28ebce9602e",
+        "100e4ed0-0.asm": "99d1c5b17ae1035f925cc41112870786de810f101236bbc9771da89a13045a84",
+        "100ea630-0.asm": "ba25e5f85ee13991aa9c56c5a55662953827843895165800294a5ffb84dc9d2a",
+        "100f2d40-0.asm": "ba583e3843c8469dfebe3955ccef097661de76d1e4b40698bcb8cde1674d7885",
+        "100f68a0-0.asm": "ddfcedc1243fa48f6595ef34a2ad797fc135d84d4bdca009aaf6daf7e1a0aa7a",
+        "100f6a40-0.asm": "6e94d46b57790b15761d166f30a4c4001a0d585426b01b35393ff47f92de34cb",
+        "100f88c0-0.asm": "925d3111d523c89ab659fd084123e5666380ff281835fb30b19b13968d593d9b",
+        "10117df0-0.asm": "9e9cc3bff7df604efa057fab6d93d06bfd16a12fccad8c7d32b277f9f777959a",
+        "101186b0-0.asm": "7ed9d1d71ccadb69271b32648c4e4e81d66a8378e3af4a8df976c28c5d53905a",
+        "10119320-0.asm": "b4dfe2ced7dc4221b629198f9f13ae25352daadc65b6fc56e4c7609a41e4dc32",
+        "1011a800-0.asm": "1d7c830060a91e3c3e3010f022dca5f7aaaf37a98e4a5ec732429fef8a99a05b",
+        "capture.py": "d800f8d483cc0528d753fc0b1a3a3383ef8eae53928a9fbbb84cd2b5838cdf3f",
+        "contract.md": "8119ff4eba545542340faad1e72e89bd4e3980beff44f91fe23ac32eb7eeb9e2",
+        "evidence.json": "d4e98d2514e0c03dc993c8d9d69b4b4bb6ed2c7b95ab908b8c74e9542cf73236",
+        "notes.json": "251a9051a74e3ff74c2dd9e7493dc8a38c44133cdaa6fdeda5530deab217974a",
+        "pending-baseline.json": "27422400a8b892231c283f1619b4262c0e0a924f0e5ea53b5e2e856e9ab999cf",
+        "verify.py": "4b6a51b35aa55e8afe795e2494a75956bd44b2c1e4318738b38c2c9bb18a2ecf",
+        "write_notes.py": "38caddb9896a14ed81d8d48d77f80330819b977fd3f61907611899258b50fb18"
+      },
+      "commands": [
+        {
+          "command": "capture.py",
+          "exit_code": 0,
+          "stdout": "PASS 29 C 29 ASM 407 raw"
+        },
+        {
+          "command": "write_notes.py",
+          "exit_code": 0,
+          "stdout": "PASS 3 cards"
+        },
+        {
+          "command": "verify.py",
+          "exit_code": 0,
+          "stdout": "PASS 29 C 29 ASM 1261 byte rows 407 raw 331 descriptors 3 cards"
+        }
+      ],
+      "byte_identical_after_replay": true,
+      "catalog_dependency": "Immutable pinned pending-baseline.json; live catalog not read"
+    }
+  },
+  "integration_script_audit": {
+    "status": "PASS",
+    "scope": "Read-only five-script and final-packet readiness audit; only --pe-only verifiers executed, not integration/merge/full verifier/finalizer/postintegration replay.",
+    "baseline": {
+      "reviewed": 2218,
+      "pending": 6437,
+      "catalog_equals_prior_snapshot": true
+    },
+    "delta": {
+      "new": 13,
+      "refinements": 0,
+      "expected_reviewed": 2231,
+      "expected_pending": 6424
+    },
+    "checks": [
+      "Five scripts read and parsed; exact7+3+3 primary sets disjoint from2218 prior; current driving/exit/CPR routes reviewed",
+      "Merge preserves evidence and synchronizes duplicates; actual canonical duplicate checks pass",
+      "Full verifier checks all canonical catalog bodies and all2218 prior REVIEW bodies",
+      "Full verifier checks totals, current evidence paths, PE/native/descriptors, standalone verifiers, catalog idempotence/tests, main and static-only scope",
+      "Historical documents remain unchanged; all old-doc proof hashes independently match",
+      "All3 actual idempotence reports PASS and every stored file pin matches current package",
+      "Finalizer checks actual peer PASS/current pins and final audit PASS; embeds cleanup and replay reports",
+      "Postintegration replay script requires2231, replays capture/writer/verify all3, checks allpackagefiles and catalog/oldfooters unchanged; actual replay intentionally deferred until integration"
+    ],
+    "findings": [],
+    "pending_readiness": [],
+    "pending_semantic_peers": [],
+    "integration_executed": false,
+    "postintegration_replay_executed": false,
+    "file_accounting_check": {
+      "total": 8767,
+      "before_reviewed": 2330,
+      "new": 13,
+      "expected_reviewed": 2343,
+      "expected_pending": 6424
+    },
+    "primary_sets": {
+      "server-wheelchair-driving": [
+        "server:0x100866d0",
+        "server:0x10086860",
+        "server:0x100869a0",
+        "server:0x10086bb0",
+        "server:0x10086c10",
+        "server:0x100870b0",
+        "server:0x10087210"
+      ],
+      "server-wheelchair-exit": [
+        "server:0x100865c0",
+        "server:0x10086e10",
+        "server:0x10086e60"
+      ],
+      "server-player-use-revive": [
+        "server:0x100ea630",
+        "server:0x100f2d40",
+        "server:0x100f88c0"
+      ]
+    },
+    "generic_pe_results": {
+      "server-wheelchair-driving": {
+        "source_files": 24,
+        "assembly_ranges": 25,
+        "verified_assembly_byte_rows": 1135,
+        "raw_records": 645,
+        "decoded_save_fields": 390,
+        "pinned_paths": 65,
+        "standalone": "PASS 24 C 25 ASM 1135 byte rows 635 raw 390 descriptors 7 new cards"
+      },
+      "server-wheelchair-exit": {
+        "source_files": 20,
+        "assembly_ranges": 20,
+        "verified_assembly_byte_rows": 568,
+        "raw_records": 337,
+        "decoded_save_fields": 129,
+        "pinned_paths": 50,
+        "standalone": "PASS 20 C 20 ASM 568 byte rows 337 raw 129 descriptors 3 cards"
+      },
+      "server-player-use-revive": {
+        "source_files": 29,
+        "assembly_ranges": 29,
+        "verified_assembly_byte_rows": 1261,
+        "raw_records": 409,
+        "decoded_save_fields": 331,
+        "pinned_paths": 71,
+        "standalone": "PASS 29 C 29 ASM 1261 byte rows 407 raw 331 descriptors 3 cards"
+      }
+    },
+    "actual_replay_checks": {
+      "server-wheelchair-driving": {
+        "path": "analysis/local/pass36-driving-idempotence.json",
+        "files": 31,
+        "current_pins_match": true
+      },
+      "server-wheelchair-exit": {
+        "path": "analysis/local/pass36-exit-idempotence.json",
+        "files": 26,
+        "current_pins_match": true
+      },
+      "server-player-use-revive": {
+        "path": "analysis/local/pass36-use-revive-idempotence.json",
+        "files": 36,
+        "current_pins_match": true
+      }
+    },
+    "actual_peer_checks": {
+      "server-wheelchair-driving": {
+        "path": "analysis/local/fullpass36-driving-squad-peer.json",
+        "current_pins_match": true
+      },
+      "server-wheelchair-exit": {
+        "path": "analysis/local/fullpass36-exit-door-peer.json",
+        "current_pins_match": true
+      },
+      "server-player-use-revive": {
+        "path": "analysis/local/fullpass36-use-revive-root-peer.json",
+        "current_pins_match": true
+      }
+    },
+    "pins": {
+      "analysis/local/integrate_fullpass36.py": "102ff7980f4a59d521280a818adca28924f16b509a36a76e653da159ad60afe2",
+      "analysis/local/merge_fullpass36_notes.py": "9e2266dacd2511e5cba0afec0e7fdbd38142c4c6944cf3af713b68d7c2b5eb4a",
+      "analysis/local/verify_fullpass36.py": "14fae5b5757a68901565a834eddb594370bdfad69dadb169c18bb6d94393e2c3",
+      "analysis/local/finalize_fullpass36.py": "96221b2ed6086cd0e83b2932096d3ae3df3d4885cc335d620a68d077596b0a96",
+      "analysis/local/replay_fullpass36_after_integration.py": "31fcc5bc3019547abbc9bcb8e50b1d65a9c8e966021419c87730abd78c4bacc8",
+      "analysis/server-wheelchair-driving/1000e8b0-0.asm": "faf488b3b9d0df463430c18bc8cf02a2e664536ebaf91ac06e5e1e991b76c952",
+      "analysis/server-wheelchair-driving/1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+      "analysis/server-wheelchair-driving/1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+      "analysis/server-wheelchair-driving/1000f250-0.asm": "2f373fe2c220ad7f3f366aedc19a508c4089370155cda3c50339cba4c225ff09",
+      "analysis/server-wheelchair-driving/1000f290-0.asm": "0420029746cb787f2cd281b3477995cf68b8eff9765e075405d1b7386b8a9f1f",
+      "analysis/server-wheelchair-driving/1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+      "analysis/server-wheelchair-driving/100125e0-0.asm": "84e01032997691d6b4443c1d2bc75fda715de5e63ab919e7d654b1f7abed890e",
+      "analysis/server-wheelchair-driving/10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+      "analysis/server-wheelchair-driving/100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+      "analysis/server-wheelchair-driving/10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+      "analysis/server-wheelchair-driving/10017e70-0.asm": "8c57391cf14ffaec03599e343fa3a09a042cfd8801b68c2ae3fe033444749fcc",
+      "analysis/server-wheelchair-driving/10018440-0.asm": "34c0535f5fa9ab633c614850c7e628ad7e7b319d6e471ed66c9f6305dc286cc3",
+      "analysis/server-wheelchair-driving/10018800-0.asm": "4bd438e5820440ed742e84c6babdec4063e8aa639ddccde162526bca47586672",
+      "analysis/server-wheelchair-driving/100866d0-0.asm": "247d888fb5ebd003d0fba6b6851561ff9b0fcf133993b2820d9c224b658d6a70",
+      "analysis/server-wheelchair-driving/10086860-0.asm": "a1ee771fe097d8873a88df881c6e6808ccd259e75ed53a17f72af558e8f39e20",
+      "analysis/server-wheelchair-driving/100869a0-0.asm": "3a3f4f21215805843c227aa59cd5a3ac8d47527c4165bacf55e492408f1f869f",
+      "analysis/server-wheelchair-driving/10086bb0-0.asm": "5ad12f914013d4e3556ad1bf20fa7437403167ab8b003ac5d1271a8b9d57fcd8",
+      "analysis/server-wheelchair-driving/10086c10-0.asm": "46fa1cd168687d12b4c23367c0a1d7b65f1999fcfed14cf2cb7c8cf491a91286",
+      "analysis/server-wheelchair-driving/100870b0-0.asm": "26db2f6fc14b04a3dbbcaa132105803f57f86a051dc45b099771965e60393e03",
+      "analysis/server-wheelchair-driving/10087210-0.asm": "e146e6f2be46a2ad0ad9859c29ebd34cfa2c90a7ffc210e059ffaf0d762d8a9a",
+      "analysis/server-wheelchair-driving/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+      "analysis/server-wheelchair-driving/100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+      "analysis/server-wheelchair-driving/10119320-0.asm": "b4dfe2ced7dc4221b629198f9f13ae25352daadc65b6fc56e4c7609a41e4dc32",
+      "analysis/server-wheelchair-driving/1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+      "analysis/server-wheelchair-driving/capture.py": "3439e4387413342cb38d35e28399ace3d0861f5cc3a9034f77a3c7584938150c",
+      "analysis/server-wheelchair-driving/ClientCommand-wheelchair-routes.asm": "b3907582cb93df20268ac856fedd472c2946a91709b414e90561686e8183b8d7",
+      "analysis/server-wheelchair-driving/contract.md": "3705eafcfc435a65820d78512957870d8ef5cd6360fcc43f801ca7fd2d465f9f",
+      "analysis/server-wheelchair-driving/evidence.json": "7cdabecbcdfaa65a3a0e43ca4a81037d4f56b1bd8cacd5521a065ba1cf09e0a0",
+      "analysis/server-wheelchair-driving/notes.json": "20b7ab5d44696f625009162eaaa9c6fe9b32968124bd599f692b482988290c20",
+      "analysis/server-wheelchair-driving/verify.py": "b5a27b5c91ad940af894c75a6be1e05c9556c204d6ea9f2b7018040f75b48b28",
+      "analysis/server-wheelchair-driving/write_notes.py": "6c628f7fa142f7896ff6199412dfbee32738df3e59f759d98475fcd1e57a333a",
+      "analysis/local/pass36-driving-idempotence.json": "efb83e9251d0b2fe2e913154d02ef5e907fcabedf094a389a957d3125efa788c",
+      "analysis/server-wheelchair-possession/contract.md": "733254bf1c2807629c8e4864162eb09993ef64170ba577cc648bd4b7d0cf5f89",
+      "analysis/server-wheelchair-possession/notes.json": "7d58b6cab5078bc550f99f354965f74271ec67bdc5d1c6fcb9f5ecc94207d561",
+      "analysis/server-wheelchair-lifecycle/contract.md": "6dd3dce7ea88430410026c93f94fa6256d8f779ebbf2987ed872eefbc3330bba",
+      "analysis/server-wheelchair-lifecycle/notes.json": "d7d1e7afea070bb496b15dc7c84d1bbcbf214398e1524b01152f24ac6bdac6d7",
+      "external/hlsdk-portable/engine/progdefs.h": "0bd81e4cdea857c5dbeba32590613621916d87413d1acc4aab0a2e78f5af7cf8",
+      "external/hlsdk-portable/engine/studio.h": "0be814cb0c55b58c8aace47dfa7bcdd4c3175c404cc235e953165ec56434ee18",
+      "analysis/local/pass36-driving-doc-cleanup.json": "61d89dd3262533f099da59ce36bab1be786a9c71f5470b2c5aed98fe68d93e5a",
+      "analysis/local/fullpass36-driving-squad-peer.json": "5a86bab2c9ea155c1d29923e5063d20ce4c7dc0b088e1fe30b03e31e4f53f10d",
+      "analysis/server-wheelchair-exit/1000d3b0-0.asm": "58b990384125f4ebe9a862f9006fcc8dc68937dc801bc27fe70d594255974e7f",
+      "analysis/server-wheelchair-exit/1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+      "analysis/server-wheelchair-exit/1000e1f0-0.asm": "f5c3d3caa5fe51029018790813af7344fb56f3a417efb2f6e4052f717dc81d13",
+      "analysis/server-wheelchair-exit/10017110-0.asm": "80243a96a52e0ed40746dc22ecf057f73caa71fc959b9772804bd560b4451f27",
+      "analysis/server-wheelchair-exit/100171b0-0.asm": "5ba341bfc09cde91908ec65283e2f4a51ab1b5ef234ba101ac558c1ecaf653c3",
+      "analysis/server-wheelchair-exit/10086120-0.asm": "4fa2bbdaead3138685b2fa9d4408527f3fa723b75867829c166f35f9fa1549d6",
+      "analysis/server-wheelchair-exit/10086180-0.asm": "dfec18dc38cd7ee12edc7be81e0b962827fc3b73c89476813d15bfd9246073c4",
+      "analysis/server-wheelchair-exit/10086200-0.asm": "99a895aa88ac3e7d547ae633e2ebc2a8af5cb3ea785d668c6e96a7b1487dea32",
+      "analysis/server-wheelchair-exit/100865c0-0.asm": "5106905a72a1040bea13c7c6e70424fa01316cf9e6ed71167ca47ca8a5909080",
+      "analysis/server-wheelchair-exit/10086e10-0.asm": "da50fd398c3b3e95df44f8ec758effbd1fb875d58514549657dd7c543f082a94",
+      "analysis/server-wheelchair-exit/10086e60-0.asm": "d7c766e6acdb97704a80928f67815f03731d51bb4e3c862b52af1193ba7aae0f",
+      "analysis/server-wheelchair-exit/100876b0-0.asm": "04624c12e69f33b3f3e9b6b16e69ae4065430b8bcf5f1945776a05dbbf2c5590",
+      "analysis/server-wheelchair-exit/100876c0-0.asm": "a9638d74fa1fb8c60c924d368bf49b43540f280138f478f4f5d645d750fd3443",
+      "analysis/server-wheelchair-exit/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+      "analysis/server-wheelchair-exit/101166d0-0.asm": "5edf99a44b4196863392cf810bee5f3d86d7544e8a708146dc0be300d0a993c4",
+      "analysis/server-wheelchair-exit/101186b0-0.asm": "7ed9d1d71ccadb69271b32648c4e4e81d66a8378e3af4a8df976c28c5d53905a",
+      "analysis/server-wheelchair-exit/10119c00-0.asm": "387b6827f3b7bbd9ee2dc0d3c4f4705c6e88c41e869575aed91984d8aa12feed",
+      "analysis/server-wheelchair-exit/10119cc0-0.asm": "1d611a4c58edbd2552915cca4ac9d719e4d2d6325fbce08501fd77270f830055",
+      "analysis/server-wheelchair-exit/10119d40-0.asm": "15ed624b9f1922de24d50c636a2a12e2183fd97e4c374d71e678aee0e0602dd9",
+      "analysis/server-wheelchair-exit/10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+      "analysis/server-wheelchair-exit/capture.py": "5b8a849bfadfe0e99c1dd758d12a24de40ceaf3ebe7592020e9bdb267617c944",
+      "analysis/server-wheelchair-exit/contract.md": "1d0640a70ea928d07a8c41ef9ab65ff6724c29bdaad4bb7ebabb093f6d51418e",
+      "analysis/server-wheelchair-exit/evidence.json": "c1323d18cf4d48e75ee21860be9df6b7e9bd01497009b80d08f66c35c4d76a5d",
+      "analysis/server-wheelchair-exit/notes.json": "a09a0905571c0c33e7305cf5e3e0e92ef3212c383e2f9fe85f9e4eda117b3bcf",
+      "analysis/server-wheelchair-exit/verify.py": "7a31b0c5dbe512232af91a2246fb11cb35cde8a3e530d140e0ab2a7293332c23",
+      "analysis/server-wheelchair-exit/write_notes.py": "076b379bd5e93f1e96bf9e598b48ea0126932af4afdd03ee994f3e37c9e0f8c9",
+      "analysis/local/pass36-exit-idempotence.json": "3f0d678bee459aed2e51f201a0d855ff6b889488f70e2afb67652ff68d11f2fd",
+      "analysis/local/pass36-exit-doc-cleanup.json": "7616d362b8a0cc6b42a848d8f1073d4a790341175f58e19cc5ee12d92692e8ea",
+      "analysis/local/fullpass36-exit-door-peer.json": "4b2f1b133656fd6a6110c3a46753dc3bea93ba52f535774ce2d898ef3a05b745",
+      "analysis/server-player-use-revive/1000e730-0.asm": "dc6ee0318764cf32db122521c9659c1f8751fb6362f6bfeb8eb003620199e22a",
+      "analysis/server-player-use-revive/1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+      "analysis/server-player-use-revive/1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+      "analysis/server-player-use-revive/1000eec0-0.asm": "b720b2e92f72ea9b410dbf3a93a5c07e830339519cafa9534fcf5d96c4f1e1b5",
+      "analysis/server-player-use-revive/1000f390-0.asm": "2cb0fe0acde87d87f920212ce3b8585ea2030db13bbfddd344f64a45f76c4246",
+      "analysis/server-player-use-revive/1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+      "analysis/server-player-use-revive/10012420-0.asm": "fbc33484802c8811e08989e5e70f01023020f0205739db0b23d8411cad0c789b",
+      "analysis/server-player-use-revive/100125e0-0.asm": "84e01032997691d6b4443c1d2bc75fda715de5e63ab919e7d654b1f7abed890e",
+      "analysis/server-player-use-revive/10013560-0.asm": "4876caae0c46f70b97de11f0a0b51aaf270201887d83e4b50cf5fc6a3f6430cc",
+      "analysis/server-player-use-revive/100135a0-0.asm": "eb7f0b482def8ce897b4db5e351829a3ce5fcd6e9beefed54a3d9cd28a84abb5",
+      "analysis/server-player-use-revive/100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+      "analysis/server-player-use-revive/10013ef0-0.asm": "c3066df2ce81e3c2d78c425c03335c6c7bcdc2b39ee91e7b705492f39750e02f",
+      "analysis/server-player-use-revive/10013f60-0.asm": "1d875a31cba2b5dae45d512375261147ffab34a5c4d1103bd38e52ded9aa13ca",
+      "analysis/server-player-use-revive/10017740-0.asm": "e6ee7776918105965c76b785d2d5eea0c90316ec755d06b6e03802579c77b424",
+      "analysis/server-player-use-revive/10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+      "analysis/server-player-use-revive/100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+      "analysis/server-player-use-revive/10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+      "analysis/server-player-use-revive/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+      "analysis/server-player-use-revive/100c90b0-0.asm": "c8453eb9bb22f3b5e3b9188c4ecc02a7cbfd73e73acbada07f8dd28ebce9602e",
+      "analysis/server-player-use-revive/100e4ed0-0.asm": "99d1c5b17ae1035f925cc41112870786de810f101236bbc9771da89a13045a84",
+      "analysis/server-player-use-revive/100ea630-0.asm": "ba25e5f85ee13991aa9c56c5a55662953827843895165800294a5ffb84dc9d2a",
+      "analysis/server-player-use-revive/100f2d40-0.asm": "ba583e3843c8469dfebe3955ccef097661de76d1e4b40698bcb8cde1674d7885",
+      "analysis/server-player-use-revive/100f68a0-0.asm": "ddfcedc1243fa48f6595ef34a2ad797fc135d84d4bdca009aaf6daf7e1a0aa7a",
+      "analysis/server-player-use-revive/100f6a40-0.asm": "6e94d46b57790b15761d166f30a4c4001a0d585426b01b35393ff47f92de34cb",
+      "analysis/server-player-use-revive/100f88c0-0.asm": "925d3111d523c89ab659fd084123e5666380ff281835fb30b19b13968d593d9b",
+      "analysis/server-player-use-revive/10117df0-0.asm": "9e9cc3bff7df604efa057fab6d93d06bfd16a12fccad8c7d32b277f9f777959a",
+      "analysis/server-player-use-revive/101186b0-0.asm": "7ed9d1d71ccadb69271b32648c4e4e81d66a8378e3af4a8df976c28c5d53905a",
+      "analysis/server-player-use-revive/10119320-0.asm": "b4dfe2ced7dc4221b629198f9f13ae25352daadc65b6fc56e4c7609a41e4dc32",
+      "analysis/server-player-use-revive/1011a800-0.asm": "1d7c830060a91e3c3e3010f022dca5f7aaaf37a98e4a5ec732429fef8a99a05b",
+      "analysis/server-player-use-revive/capture.py": "d800f8d483cc0528d753fc0b1a3a3383ef8eae53928a9fbbb84cd2b5838cdf3f",
+      "analysis/server-player-use-revive/contract.md": "8119ff4eba545542340faad1e72e89bd4e3980beff44f91fe23ac32eb7eeb9e2",
+      "analysis/server-player-use-revive/evidence.json": "d4e98d2514e0c03dc993c8d9d69b4b4bb6ed2c7b95ab908b8c74e9542cf73236",
+      "analysis/server-player-use-revive/notes.json": "251a9051a74e3ff74c2dd9e7493dc8a38c44133cdaa6fdeda5530deab217974a",
+      "analysis/server-player-use-revive/pending-baseline.json": "27422400a8b892231c283f1619b4262c0e0a924f0e5ea53b5e2e856e9ab999cf",
+      "analysis/server-player-use-revive/verify.py": "4b6a51b35aa55e8afe795e2494a75956bd44b2c1e4318738b38c2c9bb18a2ecf",
+      "analysis/server-player-use-revive/write_notes.py": "38caddb9896a14ed81d8d48d77f80330819b977fd3f61907611899258b50fb18",
+      "analysis/local/pass36-use-revive-idempotence.json": "5b1bb30a09e5957683a3cea9924f9dbacf25d3868a66bdf9997f69f1d0b9ec24",
+      "analysis/server-player-multiplayer-death/contract.md": "bd7f8baff0aa8d093516726a6e89cfddc8ec77c3af0e3b893754ff3a9426afe9",
+      "analysis\\server-player-multiplayer-death\\notes.json": "8e65cc78ca9dc19ac7738ceec006b6949897a59d50bc17e4f6cb0bc1c43b8f6e",
+      "analysis/local/pass36-use-revive-doc-cleanup.json": "c22150f54a074bdcdc60c85c40a9260e1aeab1e35ed942e9761706606c2cb4cd",
+      "analysis/local/fullpass36-use-revive-root-peer.json": "9e311c9ec34cf1ed069a754370c76bddd2da13f2a61622be3989dab25565828f"
+    }
+  },
+  "postintegration_replay": {
+    "status": "PASS",
+    "scope": "Replay after catalog integration; no target execution",
+    "reviewed_at_replay": 2231,
+    "packages": {
+      "server-wheelchair-driving": {
+        "files": 31,
+        "hashes": {
+          "analysis/server-wheelchair-driving/1000e8b0-0.asm": "faf488b3b9d0df463430c18bc8cf02a2e664536ebaf91ac06e5e1e991b76c952",
+          "analysis/server-wheelchair-driving/1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+          "analysis/server-wheelchair-driving/1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+          "analysis/server-wheelchair-driving/1000f250-0.asm": "2f373fe2c220ad7f3f366aedc19a508c4089370155cda3c50339cba4c225ff09",
+          "analysis/server-wheelchair-driving/1000f290-0.asm": "0420029746cb787f2cd281b3477995cf68b8eff9765e075405d1b7386b8a9f1f",
+          "analysis/server-wheelchair-driving/1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+          "analysis/server-wheelchair-driving/100125e0-0.asm": "84e01032997691d6b4443c1d2bc75fda715de5e63ab919e7d654b1f7abed890e",
+          "analysis/server-wheelchair-driving/10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+          "analysis/server-wheelchair-driving/100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+          "analysis/server-wheelchair-driving/10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+          "analysis/server-wheelchair-driving/10017e70-0.asm": "8c57391cf14ffaec03599e343fa3a09a042cfd8801b68c2ae3fe033444749fcc",
+          "analysis/server-wheelchair-driving/10018440-0.asm": "34c0535f5fa9ab633c614850c7e628ad7e7b319d6e471ed66c9f6305dc286cc3",
+          "analysis/server-wheelchair-driving/10018800-0.asm": "4bd438e5820440ed742e84c6babdec4063e8aa639ddccde162526bca47586672",
+          "analysis/server-wheelchair-driving/100866d0-0.asm": "247d888fb5ebd003d0fba6b6851561ff9b0fcf133993b2820d9c224b658d6a70",
+          "analysis/server-wheelchair-driving/10086860-0.asm": "a1ee771fe097d8873a88df881c6e6808ccd259e75ed53a17f72af558e8f39e20",
+          "analysis/server-wheelchair-driving/100869a0-0.asm": "3a3f4f21215805843c227aa59cd5a3ac8d47527c4165bacf55e492408f1f869f",
+          "analysis/server-wheelchair-driving/10086bb0-0.asm": "5ad12f914013d4e3556ad1bf20fa7437403167ab8b003ac5d1271a8b9d57fcd8",
+          "analysis/server-wheelchair-driving/10086c10-0.asm": "46fa1cd168687d12b4c23367c0a1d7b65f1999fcfed14cf2cb7c8cf491a91286",
+          "analysis/server-wheelchair-driving/100870b0-0.asm": "26db2f6fc14b04a3dbbcaa132105803f57f86a051dc45b099771965e60393e03",
+          "analysis/server-wheelchair-driving/10087210-0.asm": "e146e6f2be46a2ad0ad9859c29ebd34cfa2c90a7ffc210e059ffaf0d762d8a9a",
+          "analysis/server-wheelchair-driving/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "analysis/server-wheelchair-driving/100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+          "analysis/server-wheelchair-driving/10119320-0.asm": "b4dfe2ced7dc4221b629198f9f13ae25352daadc65b6fc56e4c7609a41e4dc32",
+          "analysis/server-wheelchair-driving/1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+          "analysis/server-wheelchair-driving/capture.py": "3439e4387413342cb38d35e28399ace3d0861f5cc3a9034f77a3c7584938150c",
+          "analysis/server-wheelchair-driving/ClientCommand-wheelchair-routes.asm": "b3907582cb93df20268ac856fedd472c2946a91709b414e90561686e8183b8d7",
+          "analysis/server-wheelchair-driving/contract.md": "3705eafcfc435a65820d78512957870d8ef5cd6360fcc43f801ca7fd2d465f9f",
+          "analysis/server-wheelchair-driving/evidence.json": "7cdabecbcdfaa65a3a0e43ca4a81037d4f56b1bd8cacd5521a065ba1cf09e0a0",
+          "analysis/server-wheelchair-driving/notes.json": "20b7ab5d44696f625009162eaaa9c6fe9b32968124bd599f692b482988290c20",
+          "analysis/server-wheelchair-driving/verify.py": "b5a27b5c91ad940af894c75a6be1e05c9556c204d6ea9f2b7018040f75b48b28",
+          "analysis/server-wheelchair-driving/write_notes.py": "6c628f7fa142f7896ff6199412dfbee32738df3e59f759d98475fcd1e57a333a"
+        },
+        "commands": {
+          "capture.py": "PASS 24 C 25 ASM 635 raw",
+          "write_notes.py": "PASS 7 full cards",
+          "verify.py": "PASS 24 C 25 ASM 1135 byte rows 635 raw 390 descriptors 7 new cards"
+        },
+        "byte_identical": true
+      },
+      "server-wheelchair-exit": {
+        "files": 26,
+        "hashes": {
+          "analysis/server-wheelchair-exit/1000d3b0-0.asm": "58b990384125f4ebe9a862f9006fcc8dc68937dc801bc27fe70d594255974e7f",
+          "analysis/server-wheelchair-exit/1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+          "analysis/server-wheelchair-exit/1000e1f0-0.asm": "f5c3d3caa5fe51029018790813af7344fb56f3a417efb2f6e4052f717dc81d13",
+          "analysis/server-wheelchair-exit/10017110-0.asm": "80243a96a52e0ed40746dc22ecf057f73caa71fc959b9772804bd560b4451f27",
+          "analysis/server-wheelchair-exit/100171b0-0.asm": "5ba341bfc09cde91908ec65283e2f4a51ab1b5ef234ba101ac558c1ecaf653c3",
+          "analysis/server-wheelchair-exit/10086120-0.asm": "4fa2bbdaead3138685b2fa9d4408527f3fa723b75867829c166f35f9fa1549d6",
+          "analysis/server-wheelchair-exit/10086180-0.asm": "dfec18dc38cd7ee12edc7be81e0b962827fc3b73c89476813d15bfd9246073c4",
+          "analysis/server-wheelchair-exit/10086200-0.asm": "99a895aa88ac3e7d547ae633e2ebc2a8af5cb3ea785d668c6e96a7b1487dea32",
+          "analysis/server-wheelchair-exit/100865c0-0.asm": "5106905a72a1040bea13c7c6e70424fa01316cf9e6ed71167ca47ca8a5909080",
+          "analysis/server-wheelchair-exit/10086e10-0.asm": "da50fd398c3b3e95df44f8ec758effbd1fb875d58514549657dd7c543f082a94",
+          "analysis/server-wheelchair-exit/10086e60-0.asm": "d7c766e6acdb97704a80928f67815f03731d51bb4e3c862b52af1193ba7aae0f",
+          "analysis/server-wheelchair-exit/100876b0-0.asm": "04624c12e69f33b3f3e9b6b16e69ae4065430b8bcf5f1945776a05dbbf2c5590",
+          "analysis/server-wheelchair-exit/100876c0-0.asm": "a9638d74fa1fb8c60c924d368bf49b43540f280138f478f4f5d645d750fd3443",
+          "analysis/server-wheelchair-exit/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "analysis/server-wheelchair-exit/101166d0-0.asm": "5edf99a44b4196863392cf810bee5f3d86d7544e8a708146dc0be300d0a993c4",
+          "analysis/server-wheelchair-exit/101186b0-0.asm": "7ed9d1d71ccadb69271b32648c4e4e81d66a8378e3af4a8df976c28c5d53905a",
+          "analysis/server-wheelchair-exit/10119c00-0.asm": "387b6827f3b7bbd9ee2dc0d3c4f4705c6e88c41e869575aed91984d8aa12feed",
+          "analysis/server-wheelchair-exit/10119cc0-0.asm": "1d611a4c58edbd2552915cca4ac9d719e4d2d6325fbce08501fd77270f830055",
+          "analysis/server-wheelchair-exit/10119d40-0.asm": "15ed624b9f1922de24d50c636a2a12e2183fd97e4c374d71e678aee0e0602dd9",
+          "analysis/server-wheelchair-exit/10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+          "analysis/server-wheelchair-exit/capture.py": "5b8a849bfadfe0e99c1dd758d12a24de40ceaf3ebe7592020e9bdb267617c944",
+          "analysis/server-wheelchair-exit/contract.md": "1d0640a70ea928d07a8c41ef9ab65ff6724c29bdaad4bb7ebabb093f6d51418e",
+          "analysis/server-wheelchair-exit/evidence.json": "c1323d18cf4d48e75ee21860be9df6b7e9bd01497009b80d08f66c35c4d76a5d",
+          "analysis/server-wheelchair-exit/notes.json": "a09a0905571c0c33e7305cf5e3e0e92ef3212c383e2f9fe85f9e4eda117b3bcf",
+          "analysis/server-wheelchair-exit/verify.py": "7a31b0c5dbe512232af91a2246fb11cb35cde8a3e530d140e0ab2a7293332c23",
+          "analysis/server-wheelchair-exit/write_notes.py": "076b379bd5e93f1e96bf9e598b48ea0126932af4afdd03ee994f3e37c9e0f8c9"
+        },
+        "commands": {
+          "capture.py": "PASS 20 C 20 ASM 337 raw",
+          "write_notes.py": "",
+          "verify.py": "PASS 20 C 20 ASM 568 byte rows 337 raw 129 descriptors 3 cards"
+        },
+        "byte_identical": true
+      },
+      "server-player-use-revive": {
+        "files": 36,
+        "hashes": {
+          "analysis/server-player-use-revive/1000e730-0.asm": "dc6ee0318764cf32db122521c9659c1f8751fb6362f6bfeb8eb003620199e22a",
+          "analysis/server-player-use-revive/1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+          "analysis/server-player-use-revive/1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+          "analysis/server-player-use-revive/1000eec0-0.asm": "b720b2e92f72ea9b410dbf3a93a5c07e830339519cafa9534fcf5d96c4f1e1b5",
+          "analysis/server-player-use-revive/1000f390-0.asm": "2cb0fe0acde87d87f920212ce3b8585ea2030db13bbfddd344f64a45f76c4246",
+          "analysis/server-player-use-revive/1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+          "analysis/server-player-use-revive/10012420-0.asm": "fbc33484802c8811e08989e5e70f01023020f0205739db0b23d8411cad0c789b",
+          "analysis/server-player-use-revive/100125e0-0.asm": "84e01032997691d6b4443c1d2bc75fda715de5e63ab919e7d654b1f7abed890e",
+          "analysis/server-player-use-revive/10013560-0.asm": "4876caae0c46f70b97de11f0a0b51aaf270201887d83e4b50cf5fc6a3f6430cc",
+          "analysis/server-player-use-revive/100135a0-0.asm": "eb7f0b482def8ce897b4db5e351829a3ce5fcd6e9beefed54a3d9cd28a84abb5",
+          "analysis/server-player-use-revive/100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+          "analysis/server-player-use-revive/10013ef0-0.asm": "c3066df2ce81e3c2d78c425c03335c6c7bcdc2b39ee91e7b705492f39750e02f",
+          "analysis/server-player-use-revive/10013f60-0.asm": "1d875a31cba2b5dae45d512375261147ffab34a5c4d1103bd38e52ded9aa13ca",
+          "analysis/server-player-use-revive/10017740-0.asm": "e6ee7776918105965c76b785d2d5eea0c90316ec755d06b6e03802579c77b424",
+          "analysis/server-player-use-revive/10017780-0.asm": "579e9bc0f56536d42a85f8a6688a68c61f6877942cbac0905f7e0847198cf251",
+          "analysis/server-player-use-revive/100177a0-0.asm": "e461098a455d95c688a0747ef422de56d5cc2395ba43d0121633a69236262576",
+          "analysis/server-player-use-revive/10017ba0-0.asm": "b8472504c39ca98ede01563439448259756c0d83c5b4021889255d91813f37ab",
+          "analysis/server-player-use-revive/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "analysis/server-player-use-revive/100c90b0-0.asm": "c8453eb9bb22f3b5e3b9188c4ecc02a7cbfd73e73acbada07f8dd28ebce9602e",
+          "analysis/server-player-use-revive/100e4ed0-0.asm": "99d1c5b17ae1035f925cc41112870786de810f101236bbc9771da89a13045a84",
+          "analysis/server-player-use-revive/100ea630-0.asm": "ba25e5f85ee13991aa9c56c5a55662953827843895165800294a5ffb84dc9d2a",
+          "analysis/server-player-use-revive/100f2d40-0.asm": "ba583e3843c8469dfebe3955ccef097661de76d1e4b40698bcb8cde1674d7885",
+          "analysis/server-player-use-revive/100f68a0-0.asm": "ddfcedc1243fa48f6595ef34a2ad797fc135d84d4bdca009aaf6daf7e1a0aa7a",
+          "analysis/server-player-use-revive/100f6a40-0.asm": "6e94d46b57790b15761d166f30a4c4001a0d585426b01b35393ff47f92de34cb",
+          "analysis/server-player-use-revive/100f88c0-0.asm": "925d3111d523c89ab659fd084123e5666380ff281835fb30b19b13968d593d9b",
+          "analysis/server-player-use-revive/10117df0-0.asm": "9e9cc3bff7df604efa057fab6d93d06bfd16a12fccad8c7d32b277f9f777959a",
+          "analysis/server-player-use-revive/101186b0-0.asm": "7ed9d1d71ccadb69271b32648c4e4e81d66a8378e3af4a8df976c28c5d53905a",
+          "analysis/server-player-use-revive/10119320-0.asm": "b4dfe2ced7dc4221b629198f9f13ae25352daadc65b6fc56e4c7609a41e4dc32",
+          "analysis/server-player-use-revive/1011a800-0.asm": "1d7c830060a91e3c3e3010f022dca5f7aaaf37a98e4a5ec732429fef8a99a05b",
+          "analysis/server-player-use-revive/capture.py": "d800f8d483cc0528d753fc0b1a3a3383ef8eae53928a9fbbb84cd2b5838cdf3f",
+          "analysis/server-player-use-revive/contract.md": "8119ff4eba545542340faad1e72e89bd4e3980beff44f91fe23ac32eb7eeb9e2",
+          "analysis/server-player-use-revive/evidence.json": "d4e98d2514e0c03dc993c8d9d69b4b4bb6ed2c7b95ab908b8c74e9542cf73236",
+          "analysis/server-player-use-revive/notes.json": "251a9051a74e3ff74c2dd9e7493dc8a38c44133cdaa6fdeda5530deab217974a",
+          "analysis/server-player-use-revive/pending-baseline.json": "27422400a8b892231c283f1619b4262c0e0a924f0e5ea53b5e2e856e9ab999cf",
+          "analysis/server-player-use-revive/verify.py": "4b6a51b35aa55e8afe795e2494a75956bd44b2c1e4318738b38c2c9bb18a2ecf",
+          "analysis/server-player-use-revive/write_notes.py": "38caddb9896a14ed81d8d48d77f80330819b977fd3f61907611899258b50fb18"
+        },
+        "commands": {
+          "capture.py": "PASS 29 C 29 ASM 407 raw",
+          "write_notes.py": "PASS 3 cards",
+          "verify.py": "PASS 29 C 29 ASM 1261 byte rows 407 raw 331 descriptors 3 cards"
+        },
+        "byte_identical": true
+      }
+    },
+    "central_and_old_footer_hashes_unchanged": {
+      "decompiled/FUNCTION_CATALOG.txt": "9114cc872b8731860e6fc326214bb6b2bc586924cbb2cc40f344d2a4bc6886cc",
+      "decompiled/PROGRESS.json": "b32fb9fba7ae91696db1e24c649e445d40ee51cf35af85535af6b524ff1b9e4d",
+      "analysis/server-wheelchair-possession/contract.md": "733254bf1c2807629c8e4864162eb09993ef64170ba577cc648bd4b7d0cf5f89",
+      "analysis/server-wheelchair-lifecycle/contract.md": "6dd3dce7ea88430410026c93f94fa6256d8f779ebbf2987ed872eefbc3330bba",
+      "analysis/server-coop-disconnect/contract.md": "153c5704e3d6c2bb6c27755ac9b0b5e567d4e36f1104e5f94fa0040102b639f7"
+    }
+  }
+}

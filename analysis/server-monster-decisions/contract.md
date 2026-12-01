@@ -122,3 +122,8 @@ Thiscall(unused DWORD,recipient*), RET8. Первый stack argument не чит
 Безусловно recipient+638 += reward (DWORD wrap), затем recipient.virtuald0. Приfalse заканчивает, уже создав drop и изменив поле. Приtrue ищет ПЕРВУЮ cof_survivalmode, разрешает private object через10090400; если есть и pev+24c DWORD!=0 и object+dd BYTE==1: +ec +=reward, +f4 +=reward. При signed newF4>=59 ставит f4=max(newF4-60,0), increments f8 ОДИН раз. Порог59 реальный; не while и не division, так что120 может оставить ещё>=60 после единственного increment. Называть эти offsets минутами/секундами без readers нельзя.
 
 Далее для indices1..свежий maxClients через10119680 каждый valid private recipient получает MSG_ONE TimerPlus(global102266a8,size3 из отдельного MP registration contract): BYTE reward, BYTE(pointer==recipient), BYTE0. Pointer equality вычисляется перед MessageBegin; оба пути передают edict адресата. Нет health/spectator/distance filter. Счётчики и сообщения не откатываются и не dedup: повторный caller может повторно начислить. Full killer/death lifecycle, field638 readers, survival manager counters и client TimerPlus handling — отдельные зависимости.
+
+
+## Продолжение разбора: pass32
+
+Базовый selector virtual14c100bc7e0, aim virtual224100c2150 и связанные yaw/target-route helpers теперь полностью разобраны в [targeting policy](../server-monster-attack-policy/contract.md). Прежняя граница derived callbacks относится к другим overrides; базовый selector больше не pending. Исходные REVIEW выше сохранены.

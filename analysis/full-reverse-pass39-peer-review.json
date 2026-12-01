@@ -1,0 +1,1610 @@
+{
+  "scope": "Static reverse only; no target execution, game implementation, resource changes or commits",
+  "date": "2026-12-01",
+  "result": "PASS",
+  "new_reviewed": 25,
+  "updated_existing": [],
+  "prior_review_bodies_exactly_preserved": 2261,
+  "packages": [
+    {
+      "package": "analysis/server-puzzle-bars-lifecycle",
+      "new_reviewed": 20,
+      "updated_existing": [],
+      "author": "door_finish29",
+      "reviewers": [
+        "squad_verify29"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "squad_verify29",
+        "package": "analysis/server-puzzle-bars-lifecycle",
+        "primary": [
+          "10061c00",
+          "10061c60",
+          "10061cc0",
+          "10061d20",
+          "10061d80",
+          "10062ba0",
+          "10062bb0",
+          "10062bc0",
+          "10062bd0",
+          "10062be0",
+          "10062bf0",
+          "10062ce0",
+          "10062dd0",
+          "10062ec0",
+          "10062fb0",
+          "100632d0",
+          "100632e0",
+          "100632f0",
+          "10063300",
+          "10063310"
+        ],
+        "semantic_review": "All20 full primary saved C/native bodies read individually, all9 full retained support bodies, final entire contract and exact notes paragraphs reviewed. Independent struct PE map verifies all native rows/raw/descriptors/pins/RTTI/exports/API and repeated direct/data reference scans.",
+        "semantic_findings": [
+          {
+            "address": "0x10061c00",
+            "result": "PASS",
+            "checked": "Full92-byte cdecl factory read individually: create/get vars, existing private unchecked, allocation0x368 then only vptr/pev stores; native null-failure dereference retained."
+          },
+          {
+            "address": "0x10062ba0",
+            "result": "PASS",
+            "checked": "Full12-byte precache read individually: literal model, helper10116990, EAX incidental; helper NULL/empty/star/load failure branches and LoadFile-FreeFile-PrecacheModel order checked."
+          },
+          {
+            "address": "0x10062bf0",
+            "result": "PASS",
+            "checked": "Full234-byte Spawn read individually: virtual Precache, SetModel then local bounds SetSize, fresh pev stores exact order, bloodColor/state, iuser3 DWORD test; closed sets latch before helper and does not restore; opened resets latch via fresh pev after helper. No MonsterInit or callback assignment."
+          },
+          {
+            "address": "0x100632d0",
+            "result": "PASS",
+            "checked": "Full5-byte export tail JMP; raw PE name/ordinal/RVA and signed relative destination checked independently, order base/2/3/4/5 differs factory ordering."
+          },
+          {
+            "address": "0x10061c60",
+            "result": "PASS",
+            "checked": "Full92-byte cdecl factory read individually: create/get vars, existing private unchecked, allocation0x368 then only vptr/pev stores; native null-failure dereference retained."
+          },
+          {
+            "address": "0x10062bb0",
+            "result": "PASS",
+            "checked": "Full12-byte precache read individually: literal model, helper10116990, EAX incidental; helper NULL/empty/star/load failure branches and LoadFile-FreeFile-PrecacheModel order checked."
+          },
+          {
+            "address": "0x10062ce0",
+            "result": "PASS",
+            "checked": "Full234-byte Spawn read individually: virtual Precache, SetModel then local bounds SetSize, fresh pev stores exact order, bloodColor/state, iuser3 DWORD test; closed sets latch before helper and does not restore; opened resets latch via fresh pev after helper. No MonsterInit or callback assignment."
+          },
+          {
+            "address": "0x100632e0",
+            "result": "PASS",
+            "checked": "Full5-byte export tail JMP; raw PE name/ordinal/RVA and signed relative destination checked independently, order base/2/3/4/5 differs factory ordering."
+          },
+          {
+            "address": "0x10061cc0",
+            "result": "PASS",
+            "checked": "Full92-byte cdecl factory read individually: create/get vars, existing private unchecked, allocation0x368 then only vptr/pev stores; native null-failure dereference retained."
+          },
+          {
+            "address": "0x10062bc0",
+            "result": "PASS",
+            "checked": "Full12-byte precache read individually: literal model, helper10116990, EAX incidental; helper NULL/empty/star/load failure branches and LoadFile-FreeFile-PrecacheModel order checked."
+          },
+          {
+            "address": "0x10062dd0",
+            "result": "PASS",
+            "checked": "Full234-byte Spawn read individually: virtual Precache, SetModel then local bounds SetSize, fresh pev stores exact order, bloodColor/state, iuser3 DWORD test; closed sets latch before helper and does not restore; opened resets latch via fresh pev after helper. No MonsterInit or callback assignment."
+          },
+          {
+            "address": "0x100632f0",
+            "result": "PASS",
+            "checked": "Full5-byte export tail JMP; raw PE name/ordinal/RVA and signed relative destination checked independently, order base/2/3/4/5 differs factory ordering."
+          },
+          {
+            "address": "0x10061d20",
+            "result": "PASS",
+            "checked": "Full92-byte cdecl factory read individually: create/get vars, existing private unchecked, allocation0x368 then only vptr/pev stores; native null-failure dereference retained."
+          },
+          {
+            "address": "0x10062bd0",
+            "result": "PASS",
+            "checked": "Full12-byte precache read individually: literal model, helper10116990, EAX incidental; helper NULL/empty/star/load failure branches and LoadFile-FreeFile-PrecacheModel order checked."
+          },
+          {
+            "address": "0x10062ec0",
+            "result": "PASS",
+            "checked": "Full234-byte Spawn read individually: virtual Precache, SetModel then local bounds SetSize, fresh pev stores exact order, bloodColor/state, iuser3 DWORD test; closed sets latch before helper and does not restore; opened resets latch via fresh pev after helper. No MonsterInit or callback assignment."
+          },
+          {
+            "address": "0x10063300",
+            "result": "PASS",
+            "checked": "Full5-byte export tail JMP; raw PE name/ordinal/RVA and signed relative destination checked independently, order base/2/3/4/5 differs factory ordering."
+          },
+          {
+            "address": "0x10061d80",
+            "result": "PASS",
+            "checked": "Full92-byte cdecl factory read individually: create/get vars, existing private unchecked, allocation0x368 then only vptr/pev stores; native null-failure dereference retained."
+          },
+          {
+            "address": "0x10062be0",
+            "result": "PASS",
+            "checked": "Full12-byte precache read individually: literal model, helper10116990, EAX incidental; helper NULL/empty/star/load failure branches and LoadFile-FreeFile-PrecacheModel order checked."
+          },
+          {
+            "address": "0x10062fb0",
+            "result": "PASS",
+            "checked": "Full234-byte Spawn read individually: virtual Precache, SetModel then local bounds SetSize, fresh pev stores exact order, bloodColor/state, iuser3 DWORD test; closed sets latch before helper and does not restore; opened resets latch via fresh pev after helper. No MonsterInit or callback assignment."
+          },
+          {
+            "address": "0x10063310",
+            "result": "PASS",
+            "checked": "Full5-byte export tail JMP; raw PE name/ordinal/RVA and signed relative destination checked independently, order base/2/3/4/5 differs factory ordering."
+          }
+        ],
+        "support_full_c_native_read": [
+          "10116990",
+          "100c20c0",
+          "1000e9b0",
+          "1000e9e0",
+          "1011a030",
+          "10014b30",
+          "100b4aa0",
+          "100c19a0",
+          "100c1ec0"
+        ],
+        "bounded_native_context": [],
+        "independent_checks": {
+          "pins": 85,
+          "raw_records": 1098,
+          "native_byte_rows": 724,
+          "asm_ranges": 29,
+          "descriptor_rows": 178,
+          "vtables": 5
+        },
+        "open_findings": [],
+        "resolved_findings": [
+          {
+            "location": "All five Spawn contract/cards",
+            "issue": "Draft sentence reversed callback relationship, claiming BarCheck assigned Use.",
+            "resolution": "Author corrected all five to subsequent Use assigning common BarCheck as Think M78; regenerated notes and actual stable replay. Prior Use native establishes this direction."
+          }
+        ],
+        "author_verifier_stdout": "PASS 29 C 29 ASM 724 rows 1093 raw 178 fields 20 cards",
+        "binary_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+        "package_hashes": {
+          "1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+          "1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+          "10014b30-0.asm": "d711745f8b01c35d044930a5477b8d2b22a51a7705c9dfa0ebabb191c203f5ae",
+          "10061c00-0.asm": "26fe0da30f224d5ad4829f715c2e1907b2ae696c7d29f0b08bd598e0454bbb16",
+          "10061c60-0.asm": "469f00c71aa4546e7c292fbe422182e3948e896a0f538672061a40637c4ac01a",
+          "10061cc0-0.asm": "ce0c7ac49a76fa07ecfb0428a869956f25d5c7568d3bdc8eb7bf5d23357dfc3b",
+          "10061d20-0.asm": "b0f954ff8951523492d1ee7ba13b82775be8837bc01efc4399ed5b82b5b9728f",
+          "10061d80-0.asm": "793f1a79c9b1c3c89b51cb07ed90def0e54271d3564d1005069695f0c2ba26a6",
+          "10062ba0-0.asm": "abe1c7c2becd0924ae3dc9f33433e0f59537e9a359a89d74faa0c46670a51988",
+          "10062bb0-0.asm": "53cfee584cb2442c90254bd3b186636c2084e6da5fd5dec3301d958bd343c907",
+          "10062bc0-0.asm": "6d0c560bda441ecf3e5cac8b8a129cadc53791f1d8013726b468c92c1d7a372c",
+          "10062bd0-0.asm": "818d649f85a019e1c9b06b03f3a479959b8ae9e97ccdde9d8fd4177119e29a46",
+          "10062be0-0.asm": "49a08378a44dde2d5470679740499123d19577a2b34f0efa23acf808660cf46b",
+          "10062bf0-0.asm": "09501bd61e1b5cef22ae793fe2f8bca859f94d2065897c4becf17231ef86f65b",
+          "10062ce0-0.asm": "29b5ca6e4ee0ca912a1de61a4ada6085203fcdc3433494866a2665d6e536831c",
+          "10062dd0-0.asm": "0e5d98b0db8b9a0c1c108ea34852cf07c48dba6eca1909679d633b502c955c69",
+          "10062ec0-0.asm": "80fbe8fa43bd8b6e388dd41bc71e5c6c5a14df9dab377d937ddc0d7af1bec20d",
+          "10062fb0-0.asm": "58d4b6815b3d3f183dfdcd7a60273f086a17561b5d5a304d849ad211889b0d2e",
+          "100632d0-0.asm": "e40423398911a80bfe58cb6d7db1f5261314a4ca15c4df7d589203f5c62cbe51",
+          "100632e0-0.asm": "f472a4fd8354e52e28fbd2b085d48b341d973cc9cb475392e3a3e8ccf9589908",
+          "100632f0-0.asm": "3e20005e88ad8b70147684e29231685e8df9d79db9f5e27454a6543d8629e2fc",
+          "10063300-0.asm": "4f4980af6f75f7568adb98854736d57cfcb5771c9001278f9223e56f9335d727",
+          "10063310-0.asm": "bc83925480d46b642228896e703a30f712536834b3d230ccb05e807306d2b21c",
+          "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "100c19a0-0.asm": "8975e2452a238c5fa678c499bde3120bb4be45ee51929151fb01ba56df9d52b4",
+          "100c1ec0-0.asm": "45d81779c989d58afa1fd9935c519cb0d4b478c5d17f7951141c1ceb73f2aab5",
+          "100c20c0-0.asm": "951942920770a1ea7114822bf24f2566a0d070ec8663281672d54271b0258992",
+          "10116990-0.asm": "25c9ea9668039e42da502bd0bc1baaf4931578c90949a7419d5d9e38dc428ce8",
+          "1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+          "capture.py": "262c1c78e84b139af67d7cd4719ccec82340e1a3cb694fe67d57617fdb993ef0",
+          "contract.md": "8105027cd4ab758fac6779471bc9cfa5f2345fa7a6b51827687a901a2eecb79c",
+          "evidence.json": "660177ff42be25d650398880d8a8ab57f71d06b9ae43e987752d1c9ee378c4ea",
+          "notes.json": "41c0956bcb2871eefb06fa2523ded256dbd1bf51c3b2e30a09c80e1274a76c80",
+          "verify.py": "9b17a5fc93a861e9e9aaade897b42dfb88ddc306e92eb1b63988ca3cce271f8f",
+          "write_notes.py": "10e39995e0e425167b6e4f7491f54d61992e06259e09feb9296059fb62157cd7"
+        },
+        "limitations": [
+          "Static only; no target/game execution or visual/audio testing.",
+          "Model availability, engine physics/frame stepping, map instantiation and client puzzle UI remain external; closes only20 local lifecycle entries.",
+          "Inherited persistence and sequence helpers are supporting contracts; subordinate serializer/model implementation not newly reviewed. No old pinned documents edited."
+        ]
+      },
+      "final_hashes": {
+        "capture.py": "262c1c78e84b139af67d7cd4719ccec82340e1a3cb694fe67d57617fdb993ef0",
+        "verify.py": "9b17a5fc93a861e9e9aaade897b42dfb88ddc306e92eb1b63988ca3cce271f8f",
+        "contract.md": "8105027cd4ab758fac6779471bc9cfa5f2345fa7a6b51827687a901a2eecb79c",
+        "notes.json": "41c0956bcb2871eefb06fa2523ded256dbd1bf51c3b2e30a09c80e1274a76c80",
+        "evidence.json": "660177ff42be25d650398880d8a8ab57f71d06b9ae43e987752d1c9ee378c4ea",
+        "write_notes.py": "10e39995e0e425167b6e4f7491f54d61992e06259e09feb9296059fb62157cd7"
+      }
+    },
+    {
+      "package": "analysis/server-monster-melee-geometry",
+      "new_reviewed": 2,
+      "updated_existing": [],
+      "author": "squad_verify29",
+      "reviewers": [
+        "door_finish29"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "door_finish29",
+        "package": "analysis/server-monster-melee-geometry",
+        "scope": "Full2 primary C/native, all14 retained support C/native, full final contract/notes, bounded two CFlier caller blocks. Independent struct PE byte mapping, RTTI, descriptors, pins, direct and LE32 data scans. Static only.",
+        "new_reviewed": 2,
+        "updated_existing": 0,
+        "semantic_findings": [
+          {
+            "address": "0x10087950",
+            "result": "PASS",
+            "checked": "Full native: five stack DWORD/RET20 despite four-argument decompile; fifth unread; pitch sign XOR chosen by virtuald0 before fresh angles; double halfheight and product-first scalar end; TraceHull3 and optional rule20 gate; ascending live maxClients loop and helper private validation; slotbc then TraceModel; only pHit overwritten by last nonNULL hit, no nearest/self exclusion; low-byte player gate; unguarded final private; signed integer damage>0 with CVTDQ2PS; same cached ownV inflictor/attacker; saved private returned after virtual64 regardless result."
+          },
+          {
+            "address": "0x10088180",
+            "result": "PASS",
+            "checked": "Full native: pointer XY only, MakeVectors before fresh deltas; scalar X-square+Y-square then double sqrt/negative fallback; ordered-zero length only gives +0,+0, NaN follows reciprocal; fresh unnormalized forwardXY dot; strict ordered COMISS/SETA, fullEAX; coincident negativeFOV behavior preserved; no LOS/range/alive predicate."
+          }
+        ],
+        "resolved_findings": [],
+        "unresolved_findings": [],
+        "support_full_c_native_read": [
+          "0x100b4aa0",
+          "0x10087940",
+          "0x100880a0",
+          "0x10119240",
+          "0x10119320",
+          "0x10119680",
+          "0x1011a7e0",
+          "0x1011a860",
+          "0x10013560",
+          "0x10013550",
+          "0x100135b0",
+          "0x1000db80",
+          "0x100c90b0",
+          "0x1008ac70"
+        ],
+        "bounded_callers_read": [
+          "10040bba..10040bd7",
+          "10040cd2..10040cef"
+        ],
+        "independent_checks": {
+          "pins": 48,
+          "raw_records": 651,
+          "native_byte_rows": 373,
+          "asm_ranges": 18,
+          "descriptor_rows": 385,
+          "vtables": 3
+        },
+        "additional_independent_checks": [
+          "58 aligned direct call sites to melee; no aligned direct site to point overload; not a universal call graph",
+          "Generic/player/rules RTTI concrete dispatch and API ordinal bindings",
+          "Descriptor angles50 versus v_angle74 and native M208 FOV; TraceResult pHit stack displacement",
+          "Exact ABI returns, signed damage conversion, low-byte gate, and unused fifth DWORD",
+          "FP halfheight double rounding and scalar end/dot ordering; orderedzero versus NaN path",
+          "Complete final contract and corresponding two cards match"
+        ],
+        "author_verifier_stdout": "PASS 16 C 18 ASM 373 rows 593 raw 385 fields 2 cards",
+        "binary_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+        "package_hashes": {
+          "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+          "10013550-0.asm": "9cf65cba2a52234299c4f82c0259bcf4e8ca6c73ab912bc0a49c653051ab138c",
+          "10013560-0.asm": "4876caae0c46f70b97de11f0a0b51aaf270201887d83e4b50cf5fc6a3f6430cc",
+          "100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+          "10087940-0.asm": "c56852b68acd1ca336e191a0834eb9ccd5a2d3d0865976100963e7a41d1f530f",
+          "10087950-0.asm": "0b8ae09202f352af1138ee2ca706723e6407295f88c014e78f46ba46d9edadd2",
+          "100880a0-0.asm": "660d4c3963a990c42af90b84bbe16bca96f07b64c94a32c38b80d217576bbb35",
+          "10088180-0.asm": "d515e67e5a96aab6c9e6171b935c8a699d1d17f529277c23a3b471b9ad198c90",
+          "1008ac70-0.asm": "38d42a4bb4da2b5e4e14ebc66b3bdf092fbae31ac51221d5e72f1ccbf5e19be4",
+          "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "100c90b0-0.asm": "c8453eb9bb22f3b5e3b9188c4ecc02a7cbfd73e73acbada07f8dd28ebce9602e",
+          "10119240-0.asm": "cc5946f32f1013259734acef1c9c0bac874f1694de328f4070d7af605d1a4559",
+          "10119320-0.asm": "b4dfe2ced7dc4221b629198f9f13ae25352daadc65b6fc56e4c7609a41e4dc32",
+          "10119680-0.asm": "0ec74a53a6699a9e0e0efcffa29368d8326a3d8f3f807aeac4c4c592b82b0e87",
+          "1011a7e0-0.asm": "abcb92ab329a8df6e1aa81bbdc079f57a29f135c531f6e86352e5a58312f2525",
+          "1011a860-0.asm": "9e88c67bdbc0643089273aede0c674d9302c738624b13896011fc745417436fd",
+          "caller-10040bba.asm": "fc083c946b817f98b8673e2f1bc576903731b5d00b3d6b92802ec0bfd003712a",
+          "caller-10040cd2.asm": "a56b142ab2d1fd89f2774fcfb80fec61e23accaa93e541209ab4b834c49a17f0",
+          "capture.py": "2fa263e09f1198ca24f488234fa1334fa92468c13cb5f4c9070df5e13cc72dc6",
+          "contract.md": "e9bbb2d618bb5d96c7a6f63c92e7210a9a148345cb84046cf9b72bcf60b66681",
+          "evidence.json": "71427c0c63aa69c05761afcee6f6db399d9ff5a70cbfc8b047a5239a67c84aaa",
+          "notes.json": "410a6346bfb1a109bf0b771b5b0170b885c70e5cb28396f192a5cd0e74efc61d",
+          "verify.py": "0da43ea7ee17db4ef9195aba9413bf58eafc416995afe854a35ae6e9fd1e427e",
+          "write_notes.py": "c693b91847ae2f1d28ca6c30f6ad4015600bb055a6af1ac83fde45e7bc82d8bd"
+        },
+        "limitations": [
+          "No execution/runtime parity claim. Engine collision output, arbitrary virtual callbacks and full libm fallback implementation remain external. Two retained caller blocks only, no claim of full58 callers semantic review. Supports not new REVIEW. Reviewer did not edit package."
+        ]
+      },
+      "final_hashes": {
+        "capture.py": "2fa263e09f1198ca24f488234fa1334fa92468c13cb5f4c9070df5e13cc72dc6",
+        "verify.py": "0da43ea7ee17db4ef9195aba9413bf58eafc416995afe854a35ae6e9fd1e427e",
+        "contract.md": "e9bbb2d618bb5d96c7a6f63c92e7210a9a148345cb84046cf9b72bcf60b66681",
+        "notes.json": "410a6346bfb1a109bf0b771b5b0170b885c70e5cb28396f192a5cd0e74efc61d",
+        "evidence.json": "71427c0c63aa69c05761afcee6f6db399d9ff5a70cbfc8b047a5239a67c84aaa",
+        "write_notes.py": "c693b91847ae2f1d28ca6c30f6ad4015600bb055a6af1ac83fde45e7bc82d8bd"
+      }
+    },
+    {
+      "package": "analysis/server-monster-named-sequence",
+      "new_reviewed": 3,
+      "updated_existing": [],
+      "author": "weapon_peer29",
+      "reviewers": [
+        "root"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "root",
+        "package": "analysis/server-monster-named-sequence",
+        "new_reviewed": 3,
+        "updated_existing": 0,
+        "target_executed": false,
+        "primary_full_c_and_native_read": [
+          "100c20c0",
+          "100b0a40",
+          "10014b30"
+        ],
+        "observations": {
+          "status": "COMPLETE_STATIC_SEMANTIC_COMPARISON",
+          "target_executed": false,
+          "primary_full_saved_c_and_native_read": [
+            "100c20c0",
+            "100b0a40",
+            "10014b30"
+          ],
+          "support_full_native_read": [
+            "1000e9b0",
+            "1000f530",
+            "1000e9e0",
+            "1000f290",
+            "1000e8b0",
+            "1000f250",
+            "10041cb0",
+            "100b4aa0"
+          ],
+          "support_scope": "First six support native bodies read in preceding pass38; CFlier yaw and GiveFnptrs read during pass39. Independent PE evidence retained. No support counted as new REVIEW.",
+          "observations": [
+            "100c20c0 thiscall RET4; LookupSequence EAX compared signed against -1, JLE failure. Differs from player request exact-1 guard.",
+            "Success current pev sequence differs OR loops==0 resets frame before sequence assignment. Frame reset branch reloads pev; unchanged looping skips frame write but still assigns sequence.",
+            "Always ResetSequenceInfo on success, then reload vtable and call virtual1c0 with same this, no stack args. No deadlines4f4/504 here.",
+            "Failure reads fresh G.stringBase plus current pev.classname, AlertMessage2 with raw format %s has no sequence named:%f newline. Actual argument for %f is one DWORD label pointer, not variadic promoted double. Preserve malformed format; runtime printed value not determined by static call alone.",
+            "After Alert callback reload pev before addESP16, write only sequence0, no frame/reset/yaw callback. Null model lookup can produce sequence0 success instead of failure.",
+            "100b0a40 exact14bytes: load pev, store 0x42b40000 (float90) at+b0, RET. Native descriptor identifies yaw_speed. No guard or meaningful numerical return.",
+            "10014b30 exactC20000 RET0, no data reads/writes. Concrete player1c0 binding known;48 LE32 data refs show shared body, no exclusive player name or original PDB identity claimed.",
+            "Independent RTTI/COL and slot1c0: Generic→100b0a40, Player→10014b30, Flier→10041cb0 (already reviewed support). Other virtual dispatch dynamic.",
+            "Independent .text scan:53 aligned direct edges to100c20c0,0 to either concrete helper. Exact .rdata/.data LE32 refs0/1/48. No named exports. Scans are bounded evidence, not proof of absent indirect callers.",
+            "Concrete CFlier yaw helper full native/C reread: virtual9c return nonzero produces60, zero180 via NEG/SBB/AND/ADD/CVTDQ2PS; reloads current pev after callback. GiveFnptrs full native reread confirms144DWORD copy and globalvars assignment."
+          ],
+          "remaining": [],
+          "support_full_c_read_this_pass": [
+            "10041cb0"
+          ],
+          "final_checks": [
+            "Frozen complete contract compared with full primary C/native, supporting native observations, and independent RTTI/descriptors/format/edge captures.",
+            "All three notes match frozen contract paragraphs; paths exist.",
+            "All 53 direct edges and 49 data references match independent scans; named exports absent within stated scope.",
+            "Malformed variadic argument, signed failure guard, unconditional success reset, callback timing, unchanged EAX of no-op and shared ownership limits retained.",
+            "Generic PE and standalone verification passed; byte equality is corroboration, not a substitute for semantic reading."
+          ]
+        },
+        "full_contract_and_notes_compared": true,
+        "independent_pe_verification": {
+          "source_files": 11,
+          "assembly_ranges": 11,
+          "verified_assembly_byte_rows": 256,
+          "raw_records": 349,
+          "decoded_save_fields": 129,
+          "pinned_paths": 36,
+          "standalone": "PASS 11 C 11 ASM 256 byte rows 296 raw 129 descriptors 3 cards"
+        },
+        "independent_raw": {
+          "status": "RECONNAISSANCE_NOT_REVIEW",
+          "original_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+          "target_executed": false,
+          "vtables": [
+            {
+              "vtable": "0x101ce36c",
+              "rtti": ".?AVCGenericMonster@@",
+              "col": "0x101fef88",
+              "slot": "0x1c0",
+              "target": "0x100b0a40",
+              "slot_bytes": "400a0b10"
+            },
+            {
+              "vtable": "0x101a4da8",
+              "rtti": ".?AVCBasePlayer@@",
+              "col": "0x101f8a7c",
+              "slot": "0x1c0",
+              "target": "0x10014b30",
+              "slot_bytes": "304b0110"
+            },
+            {
+              "vtable": "0x101afb7c",
+              "rtti": ".?AVCFlier@@",
+              "col": "0x101fa5b8",
+              "slot": "0x1c0",
+              "target": "0x10041cb0",
+              "slot_bytes": "b01c0410"
+            }
+          ],
+          "direct_edges": {
+            "100c20c0": [
+              {
+                "address": "0x10020f40",
+                "bytes_hex": "e87b110a00",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x1004bd34",
+                "bytes_hex": "e887630700",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x1004f697",
+                "bytes_hex": "e8242a0700",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x1004f907",
+                "bytes_hex": "e8b4270700",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x1004fa95",
+                "bytes_hex": "e826260700",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10058bf7",
+                "bytes_hex": "e8c4940600",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x1005927c",
+                "bytes_hex": "e83f8e0600",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10062cb4",
+                "bytes_hex": "e807f40500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10062cc3",
+                "bytes_hex": "e8f8f30500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10062da4",
+                "bytes_hex": "e817f30500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10062db3",
+                "bytes_hex": "e808f30500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10062e94",
+                "bytes_hex": "e827f20500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10062ea3",
+                "bytes_hex": "e818f20500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10062f84",
+                "bytes_hex": "e837f10500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10062f93",
+                "bytes_hex": "e828f10500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10063074",
+                "bytes_hex": "e847f00500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10063083",
+                "bytes_hex": "e838f00500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x100630b4",
+                "bytes_hex": "e807f00500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x100630da",
+                "bytes_hex": "e8e1ef0500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10063124",
+                "bytes_hex": "e897ef0500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x1006314a",
+                "bytes_hex": "e871ef0500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10063194",
+                "bytes_hex": "e827ef0500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x100631ba",
+                "bytes_hex": "e801ef0500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10063204",
+                "bytes_hex": "e8b7ee0500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x1006322a",
+                "bytes_hex": "e891ee0500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10063274",
+                "bytes_hex": "e847ee0500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x1006329a",
+                "bytes_hex": "e821ee0500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10069120",
+                "bytes_hex": "e89b8f0500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x1006929f",
+                "bytes_hex": "e81c8e0500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x1006f5d9",
+                "bytes_hex": "e8e22a0500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x1006f738",
+                "bytes_hex": "e883290500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10070441",
+                "bytes_hex": "e87a1c0500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10070498",
+                "bytes_hex": "e8231c0500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x100704eb",
+                "bytes_hex": "e8d01b0500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x1007108a",
+                "bytes_hex": "e831100500",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x100733b7",
+                "bytes_hex": "e804ed0400",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x1007381f",
+                "bytes_hex": "e89ce80400",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10073bef",
+                "bytes_hex": "e8cce40400",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x100768c8",
+                "bytes_hex": "e8f3b70400",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x100769ea",
+                "bytes_hex": "e8d1b60400",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10076a75",
+                "bytes_hex": "e846b60400",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10076afc",
+                "bytes_hex": "e8bfb50400",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10076b83",
+                "bytes_hex": "e838b50400",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10076c62",
+                "bytes_hex": "e859b40400",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10076e96",
+                "bytes_hex": "e825b20400",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10085a21",
+                "bytes_hex": "e89ac60300",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10085bee",
+                "bytes_hex": "e8cdc40300",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10085c8a",
+                "bytes_hex": "e831c40300",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x10085d54",
+                "bytes_hex": "e867c30300",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x1008603e",
+                "bytes_hex": "e87dc00300",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x1009f8eb",
+                "bytes_hex": "e8d0270200",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x1009fa11",
+                "bytes_hex": "e8aa260200",
+                "mnemonic": "call"
+              },
+              {
+                "address": "0x100a4485",
+                "bytes_hex": "e836dc0100",
+                "mnemonic": "call"
+              }
+            ],
+            "100b0a40": [],
+            "10014b30": []
+          },
+          "data_refs": {
+            "100c20c0": [],
+            "100b0a40": [
+              "0x101ce52c"
+            ],
+            "10014b30": [
+              "0x101a4bfc",
+              "0x101a4f68",
+              "0x101a819c",
+              "0x101a9d5c",
+              "0x101a9fc4",
+              "0x101abe7c",
+              "0x101ad304",
+              "0x101ad66c",
+              "0x101afaa4",
+              "0x101b6344",
+              "0x101b65f8",
+              "0x101b6840",
+              "0x101b6a88",
+              "0x101b6cd0",
+              "0x101b7c9c",
+              "0x101bc998",
+              "0x101c3858",
+              "0x101c3e90",
+              "0x101c47fc",
+              "0x101c4ca4",
+              "0x101c4f68",
+              "0x101c51b8",
+              "0x101c5400",
+              "0x101c5888",
+              "0x101c7e3c",
+              "0x101cab48",
+              "0x101ce810",
+              "0x101ceaa0",
+              "0x101cef0c",
+              "0x101cf154",
+              "0x101cf3b8",
+              "0x101cf61c",
+              "0x101cf87c",
+              "0x101cfadc",
+              "0x101cfd40",
+              "0x101cffa0",
+              "0x101d0204",
+              "0x101d05b4",
+              "0x101d0804",
+              "0x101d0a4c",
+              "0x101d1010",
+              "0x101d49dc",
+              "0x101d5c48",
+              "0x101d6d3c",
+              "0x101d94b8",
+              "0x101dbf28",
+              "0x101ddd28",
+              "0x101de328"
+            ]
+          },
+          "exports": [],
+          "descriptors": [
+            {
+              "address": "0x1021aae0",
+              "bytes_hex": "01000000fc721a100000000001000000",
+              "name": "classname",
+              "offset": "0x0",
+              "type": 1,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "address": "0x1021abd0",
+              "bytes_hex": "00000000a8511e10b000000001000000",
+              "name": "yaw_speed",
+              "offset": "0xb0",
+              "type": 0,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "address": "0x1021ad10",
+              "bytes_hex": "0000000048521e103401000001000000",
+              "name": "frame",
+              "offset": "0x134",
+              "type": 0,
+              "count": 1,
+              "flags": 0
+            },
+            {
+              "address": "0x1021ad30",
+              "bytes_hex": "0a00000058521e102c01000001000000",
+              "name": "sequence",
+              "offset": "0x12c",
+              "type": 10,
+              "count": 1,
+              "flags": 0
+            }
+          ],
+          "alert_format": {
+            "address": "0x101a988c",
+            "text": "%s has no sequence named:%f\n"
+          }
+        },
+        "open_findings": [],
+        "package_hashes": {
+          "capture.py": "8622e56bcf05ba7259b737bf0185d7496a8a04e02bfe417b2c2e4fbabd278a97",
+          "verify.py": "d0b844aebe84ba2216fb09fd2b3b4587eaf3cdf3e96ee58e4d021861b4760829",
+          "write_notes.py": "3b1ab080f1e4bca241f26cdc83d427601ed84f6d5e8ba16d29d35f3dcedce221",
+          "contract.md": "9e07614752ed5972e66e1d4dd09c9064274ce8f8b00904f52480bdbb56bc9581",
+          "notes.json": "9b28ff09f057f121992e5db234cd87bef3370b061c512b927a2ebfe45072d55c",
+          "evidence.json": "f518a31e7a9c8ddffdc135051f354658fde3263f4e7c183b3e906ad37631a8de"
+        },
+        "limits": [
+          "Static three-primary contracts, not compilable original sources or runtime equivalence.",
+          "53 call sites and 49 pointer references do not imply fully reviewed callers or all indirect edges.",
+          "Engine callbacks, model lifetime and CRT locale/formatting retain explicitly documented boundaries."
+        ]
+      },
+      "final_hashes": {
+        "capture.py": "8622e56bcf05ba7259b737bf0185d7496a8a04e02bfe417b2c2e4fbabd278a97",
+        "verify.py": "d0b844aebe84ba2216fb09fd2b3b4587eaf3cdf3e96ee58e4d021861b4760829",
+        "contract.md": "9e07614752ed5972e66e1d4dd09c9064274ce8f8b00904f52480bdbb56bc9581",
+        "notes.json": "9b28ff09f057f121992e5db234cd87bef3370b061c512b927a2ebfe45072d55c",
+        "evidence.json": "f518a31e7a9c8ddffdc135051f354658fde3263f4e7c183b3e906ad37631a8de",
+        "write_notes.py": "3b1ab080f1e4bca241f26cdc83d427601ed84f6d5e8ba16d29d35f3dcedce221"
+      }
+    }
+  ],
+  "verification_report_sha256": "6d7fd8a840ef696ddc33143a361f681040ef2e62e7716686b71c6f4b357086df",
+  "navigation_cleanup": "25 newly reviewed contracts removed from pending; all2261 previous REVIEW bodies preserved. Central workboard/routes/line navigation updated. Historical hash-pinned contracts unchanged. Saved corpus counts are not whole-game completeness.",
+  "note_sync": {
+    "updated_ids": [
+      "server:0x10014b30",
+      "server:0x10061c00",
+      "server:0x10061c60",
+      "server:0x10061cc0",
+      "server:0x10061d20",
+      "server:0x10061d80",
+      "server:0x10062ba0",
+      "server:0x10062bb0",
+      "server:0x10062bc0",
+      "server:0x10062bd0",
+      "server:0x10062be0",
+      "server:0x10062bf0",
+      "server:0x10062ce0",
+      "server:0x10062dd0",
+      "server:0x10062ec0",
+      "server:0x10062fb0",
+      "server:0x100632d0",
+      "server:0x100632e0",
+      "server:0x100632f0",
+      "server:0x10063300",
+      "server:0x10063310",
+      "server:0x10087950",
+      "server:0x10088180",
+      "server:0x100b0a40",
+      "server:0x100c20c0"
+    ],
+    "changed_files": []
+  },
+  "historical_documents_unchanged": {
+    "pass39-puzzle-bars-lifecycle-doc-cleanup.json": {
+      "status": "PASS",
+      "method": "Old hash-pinned contracts and sibling notes preserved byte-for-byte; new lifecycle contract links prior bars/button and inherited serialization/animation contracts. Historical support classification is explicitly superseded only for exact20 new primaries. No central or old documentation edits.",
+      "changed_old_documents": [],
+      "before": {
+        "analysis/server-puzzle-bars/contract.md": "a5490fc960016e628ba18fbb9677d6b51e9224e584c2abfcfb5a93a20c88fca4",
+        "analysis/server-puzzle-bar-button/contract.md": "12bafaa112bac3a9b8ebef511b0755c3018406e3a0aa4ae1771368844bf58339",
+        "analysis/server-monster-state/contract.md": "9855c907d4d6fb3d6b1ed62af7796a23b5b0bed954cce3efe7e01583dc2be968",
+        "analysis/server-serializer/contract.md": "8b0321ff139e9ed5c4dcf5b8d2a39ea981efd4031dd3101a32b3640a47b25f81",
+        "analysis/server-animation-state/contract.md": "e512187603075bfb393545c6f58a13c4d93ace9d9de02c870f44d557cff03250",
+        "external/hlsdk-portable/engine/progdefs.h": "0bd81e4cdea857c5dbeba32590613621916d87413d1acc4aab0a2e78f5af7cf8",
+        "external/hlsdk-portable/engine/studio.h": "0be814cb0c55b58c8aace47dfa7bcdd4c3175c404cc235e953165ec56434ee18",
+        "analysis/server-puzzle-bars/notes.json": "975d8b423f2dcf2a089bbb48ea13ac8ba2f77c6eb840b6625168c5b5fc2c8248",
+        "analysis/server-puzzle-bar-button/notes.json": "3ccef2a231b2317d52ea617c89676814ee6eafb1f4d7638b5b773981668923a7",
+        "analysis/server-monster-state/notes.json": "5cadd4ae044b2acbae18ead281b36c72e2eacff3760a0110f8f939c4864074c3",
+        "analysis/server-serializer/notes.json": "42e9d3b27f7465c16f18973b15dbf5f30ff8e3d27df79884f3cfd9ca4af176a9",
+        "analysis/server-animation-state/notes.json": "49c72d48ff356e099d9ac9be8373134fd649ab9ed2424dcb6dcb491dd22f8ab1"
+      },
+      "after": {
+        "analysis/server-puzzle-bars/contract.md": "a5490fc960016e628ba18fbb9677d6b51e9224e584c2abfcfb5a93a20c88fca4",
+        "analysis/server-puzzle-bar-button/contract.md": "12bafaa112bac3a9b8ebef511b0755c3018406e3a0aa4ae1771368844bf58339",
+        "analysis/server-monster-state/contract.md": "9855c907d4d6fb3d6b1ed62af7796a23b5b0bed954cce3efe7e01583dc2be968",
+        "analysis/server-serializer/contract.md": "8b0321ff139e9ed5c4dcf5b8d2a39ea981efd4031dd3101a32b3640a47b25f81",
+        "analysis/server-animation-state/contract.md": "e512187603075bfb393545c6f58a13c4d93ace9d9de02c870f44d557cff03250",
+        "external/hlsdk-portable/engine/progdefs.h": "0bd81e4cdea857c5dbeba32590613621916d87413d1acc4aab0a2e78f5af7cf8",
+        "external/hlsdk-portable/engine/studio.h": "0be814cb0c55b58c8aace47dfa7bcdd4c3175c404cc235e953165ec56434ee18",
+        "analysis/server-puzzle-bars/notes.json": "975d8b423f2dcf2a089bbb48ea13ac8ba2f77c6eb840b6625168c5b5fc2c8248",
+        "analysis/server-puzzle-bar-button/notes.json": "3ccef2a231b2317d52ea617c89676814ee6eafb1f4d7638b5b773981668923a7",
+        "analysis/server-monster-state/notes.json": "5cadd4ae044b2acbae18ead281b36c72e2eacff3760a0110f8f939c4864074c3",
+        "analysis/server-serializer/notes.json": "42e9d3b27f7465c16f18973b15dbf5f30ff8e3d27df79884f3cfd9ca4af176a9",
+        "analysis/server-animation-state/notes.json": "49c72d48ff356e099d9ac9be8373134fd649ab9ed2424dcb6dcb491dd22f8ab1"
+      },
+      "new_document": "analysis/server-puzzle-bars-lifecycle/contract.md",
+      "primary_count": 20
+    },
+    "pass39-melee-geometry-doc-cleanup.json": {
+      "status": "PASS",
+      "policy": "No old hash-pinned contracts/cards edited. Central navigation integration owned by root. Notes before hashes sampled immediately before replay; contracts additionally match capture pins.",
+      "files": [
+        {
+          "path": "analysis/server-monster-damage/contract.md",
+          "before": "ecd1854f87ba46d7cd2496403f23d3660e9c8c0a0cf2cbfe01756399d7ae2bd4",
+          "after": "ecd1854f87ba46d7cd2496403f23d3660e9c8c0a0cf2cbfe01756399d7ae2bd4",
+          "unchanged": true
+        },
+        {
+          "path": "analysis/server-monster-damage/notes.json",
+          "before": "d4036f409f4bee8752cc670c80e3b025b0b0b910ee6318eb7a198958ebbd9e53",
+          "after": "d4036f409f4bee8752cc670c80e3b025b0b0b910ee6318eb7a198958ebbd9e53",
+          "unchanged": true
+        },
+        {
+          "path": "analysis/server-monster-death/contract.md",
+          "before": "362756c566c2b38f1da06a5982a86999daf8568a8c1314ec51e78886d11f0e9d",
+          "after": "362756c566c2b38f1da06a5982a86999daf8568a8c1314ec51e78886d11f0e9d",
+          "unchanged": true
+        },
+        {
+          "path": "analysis/server-monster-death/notes.json",
+          "before": "2302b1b44ddd8dc514b02e8d9db3eddc1c544ada801c8066307deff1fccc0fe1",
+          "after": "2302b1b44ddd8dc514b02e8d9db3eddc1c544ada801c8066307deff1fccc0fe1",
+          "unchanged": true
+        },
+        {
+          "path": "analysis/server-flier-projectile/contract.md",
+          "before": "6daa75f19f91415e5d12004e5d481c0999792ae5dc5f22a862b6f9f1da10a0a9",
+          "after": "6daa75f19f91415e5d12004e5d481c0999792ae5dc5f22a862b6f9f1da10a0a9",
+          "unchanged": true
+        },
+        {
+          "path": "analysis/server-flier-projectile/notes.json",
+          "before": "4a3973a15792e17360b9c956e28da8c9af65a668518ebcc7a9757c1f9a80a3df",
+          "after": "4a3973a15792e17360b9c956e28da8c9af65a668518ebcc7a9757c1f9a80a3df",
+          "unchanged": true
+        },
+        {
+          "path": "analysis/server-monster-death-activity/contract.md",
+          "before": "7f0f805d2868bae9d013da413bb13f2251eb2cc9a100090b217629141a947cad",
+          "after": "7f0f805d2868bae9d013da413bb13f2251eb2cc9a100090b217629141a947cad",
+          "unchanged": true
+        },
+        {
+          "path": "analysis/server-monster-death-activity/notes.json",
+          "before": "242f7de0cd2629db2a581d235579d26eb666552c51102bdf3fd1797e6027d6b5",
+          "after": "242f7de0cd2629db2a581d235579d26eb666552c51102bdf3fd1797e6027d6b5",
+          "unchanged": true
+        }
+      ]
+    },
+    "pass39-named-sequence-doc-cleanup.json": {
+      "status": "PASS",
+      "method": "Historical pinned contracts/notes preserved byte-for-byte across actual replay; navigation delegated to central integration. No old primary bodies or notes edited.",
+      "before": {
+        "analysis/server-animation-state/contract.md": "e512187603075bfb393545c6f58a13c4d93ace9d9de02c870f44d557cff03250",
+        "analysis/server-animation-state/notes.json": "49c72d48ff356e099d9ac9be8373134fd649ab9ed2424dcb6dcb491dd22f8ab1",
+        "analysis/server-flier-combat/contract.md": "fe5ebfdc841054c6e509ed46fa03a066282fbfd8ddaee2bfc3764331605136f5",
+        "analysis/server-flier-combat/notes.json": "4b4f25b14f1c5d5a6ac761c5f598b9cccf567fede1e91f35a4132d1c202d61a4",
+        "analysis/server-player-animation-request/contract.md": "f6024a2765d14bc0b1f8b36959d22485404bb760c61e9791a0b603286c8776d3",
+        "analysis/server-player-animation-request/notes.json": "7ced39ba40e91efdb395f9942f3548bbd573c3b48bde0d006ec34fcd795f887d",
+        "analysis/server-player-animation-selector/contract.md": "327c939758b9460dcc5f13d5b2acc66e96b4375f4e7902a7ce549e224b13c507",
+        "analysis/server-player-animation-selector/notes.json": "73575dee9504c7efa2ffa657db2b05e1ac8c6c7c657259263ddbe8e5a53cd8fb",
+        "analysis/server-serializer/contract.md": "8b0321ff139e9ed5c4dcf5b8d2a39ea981efd4031dd3101a32b3640a47b25f81",
+        "analysis/server-serializer/notes.json": "42e9d3b27f7465c16f18973b15dbf5f30ff8e3d27df79884f3cfd9ca4af176a9",
+        "analysis/server-studio-controls/contract.md": "03199f975abd98881f51965676e00f111ad13e8e4cf9099a70e130747cf3325d",
+        "analysis/server-studio-controls/notes.json": "bb36a24842d73d24c6bbc15eb9442db3ff955a9588101ea841e18c821d64053a"
+      },
+      "after": {
+        "analysis/server-animation-state/contract.md": "e512187603075bfb393545c6f58a13c4d93ace9d9de02c870f44d557cff03250",
+        "analysis/server-animation-state/notes.json": "49c72d48ff356e099d9ac9be8373134fd649ab9ed2424dcb6dcb491dd22f8ab1",
+        "analysis/server-flier-combat/contract.md": "fe5ebfdc841054c6e509ed46fa03a066282fbfd8ddaee2bfc3764331605136f5",
+        "analysis/server-flier-combat/notes.json": "4b4f25b14f1c5d5a6ac761c5f598b9cccf567fede1e91f35a4132d1c202d61a4",
+        "analysis/server-player-animation-request/contract.md": "f6024a2765d14bc0b1f8b36959d22485404bb760c61e9791a0b603286c8776d3",
+        "analysis/server-player-animation-request/notes.json": "7ced39ba40e91efdb395f9942f3548bbd573c3b48bde0d006ec34fcd795f887d",
+        "analysis/server-player-animation-selector/contract.md": "327c939758b9460dcc5f13d5b2acc66e96b4375f4e7902a7ce549e224b13c507",
+        "analysis/server-player-animation-selector/notes.json": "73575dee9504c7efa2ffa657db2b05e1ac8c6c7c657259263ddbe8e5a53cd8fb",
+        "analysis/server-serializer/contract.md": "8b0321ff139e9ed5c4dcf5b8d2a39ea981efd4031dd3101a32b3640a47b25f81",
+        "analysis/server-serializer/notes.json": "42e9d3b27f7465c16f18973b15dbf5f30ff8e3d27df79884f3cfd9ca4af176a9",
+        "analysis/server-studio-controls/contract.md": "03199f975abd98881f51965676e00f111ad13e8e4cf9099a70e130747cf3325d",
+        "analysis/server-studio-controls/notes.json": "bb36a24842d73d24c6bbc15eb9442db3ff955a9588101ea841e18c821d64053a"
+      }
+    }
+  },
+  "package_reproducibility": {
+    "pass39-puzzle-bars-lifecycle-idempotence.json": {
+      "status": "PASS",
+      "files": 35,
+      "changed": [],
+      "before": {
+        "1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+        "1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+        "10014b30-0.asm": "d711745f8b01c35d044930a5477b8d2b22a51a7705c9dfa0ebabb191c203f5ae",
+        "10061c00-0.asm": "26fe0da30f224d5ad4829f715c2e1907b2ae696c7d29f0b08bd598e0454bbb16",
+        "10061c60-0.asm": "469f00c71aa4546e7c292fbe422182e3948e896a0f538672061a40637c4ac01a",
+        "10061cc0-0.asm": "ce0c7ac49a76fa07ecfb0428a869956f25d5c7568d3bdc8eb7bf5d23357dfc3b",
+        "10061d20-0.asm": "b0f954ff8951523492d1ee7ba13b82775be8837bc01efc4399ed5b82b5b9728f",
+        "10061d80-0.asm": "793f1a79c9b1c3c89b51cb07ed90def0e54271d3564d1005069695f0c2ba26a6",
+        "10062ba0-0.asm": "abe1c7c2becd0924ae3dc9f33433e0f59537e9a359a89d74faa0c46670a51988",
+        "10062bb0-0.asm": "53cfee584cb2442c90254bd3b186636c2084e6da5fd5dec3301d958bd343c907",
+        "10062bc0-0.asm": "6d0c560bda441ecf3e5cac8b8a129cadc53791f1d8013726b468c92c1d7a372c",
+        "10062bd0-0.asm": "818d649f85a019e1c9b06b03f3a479959b8ae9e97ccdde9d8fd4177119e29a46",
+        "10062be0-0.asm": "49a08378a44dde2d5470679740499123d19577a2b34f0efa23acf808660cf46b",
+        "10062bf0-0.asm": "09501bd61e1b5cef22ae793fe2f8bca859f94d2065897c4becf17231ef86f65b",
+        "10062ce0-0.asm": "29b5ca6e4ee0ca912a1de61a4ada6085203fcdc3433494866a2665d6e536831c",
+        "10062dd0-0.asm": "0e5d98b0db8b9a0c1c108ea34852cf07c48dba6eca1909679d633b502c955c69",
+        "10062ec0-0.asm": "80fbe8fa43bd8b6e388dd41bc71e5c6c5a14df9dab377d937ddc0d7af1bec20d",
+        "10062fb0-0.asm": "58d4b6815b3d3f183dfdcd7a60273f086a17561b5d5a304d849ad211889b0d2e",
+        "100632d0-0.asm": "e40423398911a80bfe58cb6d7db1f5261314a4ca15c4df7d589203f5c62cbe51",
+        "100632e0-0.asm": "f472a4fd8354e52e28fbd2b085d48b341d973cc9cb475392e3a3e8ccf9589908",
+        "100632f0-0.asm": "3e20005e88ad8b70147684e29231685e8df9d79db9f5e27454a6543d8629e2fc",
+        "10063300-0.asm": "4f4980af6f75f7568adb98854736d57cfcb5771c9001278f9223e56f9335d727",
+        "10063310-0.asm": "bc83925480d46b642228896e703a30f712536834b3d230ccb05e807306d2b21c",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100c19a0-0.asm": "8975e2452a238c5fa678c499bde3120bb4be45ee51929151fb01ba56df9d52b4",
+        "100c1ec0-0.asm": "45d81779c989d58afa1fd9935c519cb0d4b478c5d17f7951141c1ceb73f2aab5",
+        "100c20c0-0.asm": "951942920770a1ea7114822bf24f2566a0d070ec8663281672d54271b0258992",
+        "10116990-0.asm": "25c9ea9668039e42da502bd0bc1baaf4931578c90949a7419d5d9e38dc428ce8",
+        "1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+        "capture.py": "262c1c78e84b139af67d7cd4719ccec82340e1a3cb694fe67d57617fdb993ef0",
+        "contract.md": "8105027cd4ab758fac6779471bc9cfa5f2345fa7a6b51827687a901a2eecb79c",
+        "evidence.json": "660177ff42be25d650398880d8a8ab57f71d06b9ae43e987752d1c9ee378c4ea",
+        "notes.json": "41c0956bcb2871eefb06fa2523ded256dbd1bf51c3b2e30a09c80e1274a76c80",
+        "verify.py": "9b17a5fc93a861e9e9aaade897b42dfb88ddc306e92eb1b63988ca3cce271f8f",
+        "write_notes.py": "10e39995e0e425167b6e4f7491f54d61992e06259e09feb9296059fb62157cd7"
+      },
+      "after": {
+        "1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+        "1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+        "10014b30-0.asm": "d711745f8b01c35d044930a5477b8d2b22a51a7705c9dfa0ebabb191c203f5ae",
+        "10061c00-0.asm": "26fe0da30f224d5ad4829f715c2e1907b2ae696c7d29f0b08bd598e0454bbb16",
+        "10061c60-0.asm": "469f00c71aa4546e7c292fbe422182e3948e896a0f538672061a40637c4ac01a",
+        "10061cc0-0.asm": "ce0c7ac49a76fa07ecfb0428a869956f25d5c7568d3bdc8eb7bf5d23357dfc3b",
+        "10061d20-0.asm": "b0f954ff8951523492d1ee7ba13b82775be8837bc01efc4399ed5b82b5b9728f",
+        "10061d80-0.asm": "793f1a79c9b1c3c89b51cb07ed90def0e54271d3564d1005069695f0c2ba26a6",
+        "10062ba0-0.asm": "abe1c7c2becd0924ae3dc9f33433e0f59537e9a359a89d74faa0c46670a51988",
+        "10062bb0-0.asm": "53cfee584cb2442c90254bd3b186636c2084e6da5fd5dec3301d958bd343c907",
+        "10062bc0-0.asm": "6d0c560bda441ecf3e5cac8b8a129cadc53791f1d8013726b468c92c1d7a372c",
+        "10062bd0-0.asm": "818d649f85a019e1c9b06b03f3a479959b8ae9e97ccdde9d8fd4177119e29a46",
+        "10062be0-0.asm": "49a08378a44dde2d5470679740499123d19577a2b34f0efa23acf808660cf46b",
+        "10062bf0-0.asm": "09501bd61e1b5cef22ae793fe2f8bca859f94d2065897c4becf17231ef86f65b",
+        "10062ce0-0.asm": "29b5ca6e4ee0ca912a1de61a4ada6085203fcdc3433494866a2665d6e536831c",
+        "10062dd0-0.asm": "0e5d98b0db8b9a0c1c108ea34852cf07c48dba6eca1909679d633b502c955c69",
+        "10062ec0-0.asm": "80fbe8fa43bd8b6e388dd41bc71e5c6c5a14df9dab377d937ddc0d7af1bec20d",
+        "10062fb0-0.asm": "58d4b6815b3d3f183dfdcd7a60273f086a17561b5d5a304d849ad211889b0d2e",
+        "100632d0-0.asm": "e40423398911a80bfe58cb6d7db1f5261314a4ca15c4df7d589203f5c62cbe51",
+        "100632e0-0.asm": "f472a4fd8354e52e28fbd2b085d48b341d973cc9cb475392e3a3e8ccf9589908",
+        "100632f0-0.asm": "3e20005e88ad8b70147684e29231685e8df9d79db9f5e27454a6543d8629e2fc",
+        "10063300-0.asm": "4f4980af6f75f7568adb98854736d57cfcb5771c9001278f9223e56f9335d727",
+        "10063310-0.asm": "bc83925480d46b642228896e703a30f712536834b3d230ccb05e807306d2b21c",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100c19a0-0.asm": "8975e2452a238c5fa678c499bde3120bb4be45ee51929151fb01ba56df9d52b4",
+        "100c1ec0-0.asm": "45d81779c989d58afa1fd9935c519cb0d4b478c5d17f7951141c1ceb73f2aab5",
+        "100c20c0-0.asm": "951942920770a1ea7114822bf24f2566a0d070ec8663281672d54271b0258992",
+        "10116990-0.asm": "25c9ea9668039e42da502bd0bc1baaf4931578c90949a7419d5d9e38dc428ce8",
+        "1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+        "capture.py": "262c1c78e84b139af67d7cd4719ccec82340e1a3cb694fe67d57617fdb993ef0",
+        "contract.md": "8105027cd4ab758fac6779471bc9cfa5f2345fa7a6b51827687a901a2eecb79c",
+        "evidence.json": "660177ff42be25d650398880d8a8ab57f71d06b9ae43e987752d1c9ee378c4ea",
+        "notes.json": "41c0956bcb2871eefb06fa2523ded256dbd1bf51c3b2e30a09c80e1274a76c80",
+        "verify.py": "9b17a5fc93a861e9e9aaade897b42dfb88ddc306e92eb1b63988ca3cce271f8f",
+        "write_notes.py": "10e39995e0e425167b6e4f7491f54d61992e06259e09feb9296059fb62157cd7"
+      }
+    },
+    "pass39-melee-geometry-idempotence.json": {
+      "status": "PASS",
+      "files": {
+        "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+        "10013550-0.asm": "9cf65cba2a52234299c4f82c0259bcf4e8ca6c73ab912bc0a49c653051ab138c",
+        "10013560-0.asm": "4876caae0c46f70b97de11f0a0b51aaf270201887d83e4b50cf5fc6a3f6430cc",
+        "100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+        "10087940-0.asm": "c56852b68acd1ca336e191a0834eb9ccd5a2d3d0865976100963e7a41d1f530f",
+        "10087950-0.asm": "0b8ae09202f352af1138ee2ca706723e6407295f88c014e78f46ba46d9edadd2",
+        "100880a0-0.asm": "660d4c3963a990c42af90b84bbe16bca96f07b64c94a32c38b80d217576bbb35",
+        "10088180-0.asm": "d515e67e5a96aab6c9e6171b935c8a699d1d17f529277c23a3b471b9ad198c90",
+        "1008ac70-0.asm": "38d42a4bb4da2b5e4e14ebc66b3bdf092fbae31ac51221d5e72f1ccbf5e19be4",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100c90b0-0.asm": "c8453eb9bb22f3b5e3b9188c4ecc02a7cbfd73e73acbada07f8dd28ebce9602e",
+        "10119240-0.asm": "cc5946f32f1013259734acef1c9c0bac874f1694de328f4070d7af605d1a4559",
+        "10119320-0.asm": "b4dfe2ced7dc4221b629198f9f13ae25352daadc65b6fc56e4c7609a41e4dc32",
+        "10119680-0.asm": "0ec74a53a6699a9e0e0efcffa29368d8326a3d8f3f807aeac4c4c592b82b0e87",
+        "1011a7e0-0.asm": "abcb92ab329a8df6e1aa81bbdc079f57a29f135c531f6e86352e5a58312f2525",
+        "1011a860-0.asm": "9e88c67bdbc0643089273aede0c674d9302c738624b13896011fc745417436fd",
+        "caller-10040bba.asm": "fc083c946b817f98b8673e2f1bc576903731b5d00b3d6b92802ec0bfd003712a",
+        "caller-10040cd2.asm": "a56b142ab2d1fd89f2774fcfb80fec61e23accaa93e541209ab4b834c49a17f0",
+        "capture.py": "2fa263e09f1198ca24f488234fa1334fa92468c13cb5f4c9070df5e13cc72dc6",
+        "contract.md": "e9bbb2d618bb5d96c7a6f63c92e7210a9a148345cb84046cf9b72bcf60b66681",
+        "evidence.json": "71427c0c63aa69c05761afcee6f6db399d9ff5a70cbfc8b047a5239a67c84aaa",
+        "notes.json": "410a6346bfb1a109bf0b771b5b0170b885c70e5cb28396f192a5cd0e74efc61d",
+        "verify.py": "0da43ea7ee17db4ef9195aba9413bf58eafc416995afe854a35ae6e9fd1e427e",
+        "write_notes.py": "c693b91847ae2f1d28ca6c30f6ad4015600bb055a6af1ac83fde45e7bc82d8bd"
+      },
+      "file_count": 24,
+      "before": {
+        "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+        "10013550-0.asm": "9cf65cba2a52234299c4f82c0259bcf4e8ca6c73ab912bc0a49c653051ab138c",
+        "10013560-0.asm": "4876caae0c46f70b97de11f0a0b51aaf270201887d83e4b50cf5fc6a3f6430cc",
+        "100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+        "10087940-0.asm": "c56852b68acd1ca336e191a0834eb9ccd5a2d3d0865976100963e7a41d1f530f",
+        "10087950-0.asm": "0b8ae09202f352af1138ee2ca706723e6407295f88c014e78f46ba46d9edadd2",
+        "100880a0-0.asm": "660d4c3963a990c42af90b84bbe16bca96f07b64c94a32c38b80d217576bbb35",
+        "10088180-0.asm": "d515e67e5a96aab6c9e6171b935c8a699d1d17f529277c23a3b471b9ad198c90",
+        "1008ac70-0.asm": "38d42a4bb4da2b5e4e14ebc66b3bdf092fbae31ac51221d5e72f1ccbf5e19be4",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100c90b0-0.asm": "c8453eb9bb22f3b5e3b9188c4ecc02a7cbfd73e73acbada07f8dd28ebce9602e",
+        "10119240-0.asm": "cc5946f32f1013259734acef1c9c0bac874f1694de328f4070d7af605d1a4559",
+        "10119320-0.asm": "b4dfe2ced7dc4221b629198f9f13ae25352daadc65b6fc56e4c7609a41e4dc32",
+        "10119680-0.asm": "0ec74a53a6699a9e0e0efcffa29368d8326a3d8f3f807aeac4c4c592b82b0e87",
+        "1011a7e0-0.asm": "abcb92ab329a8df6e1aa81bbdc079f57a29f135c531f6e86352e5a58312f2525",
+        "1011a860-0.asm": "9e88c67bdbc0643089273aede0c674d9302c738624b13896011fc745417436fd",
+        "caller-10040bba.asm": "fc083c946b817f98b8673e2f1bc576903731b5d00b3d6b92802ec0bfd003712a",
+        "caller-10040cd2.asm": "a56b142ab2d1fd89f2774fcfb80fec61e23accaa93e541209ab4b834c49a17f0",
+        "capture.py": "2fa263e09f1198ca24f488234fa1334fa92468c13cb5f4c9070df5e13cc72dc6",
+        "contract.md": "e9bbb2d618bb5d96c7a6f63c92e7210a9a148345cb84046cf9b72bcf60b66681",
+        "evidence.json": "71427c0c63aa69c05761afcee6f6db399d9ff5a70cbfc8b047a5239a67c84aaa",
+        "notes.json": "410a6346bfb1a109bf0b771b5b0170b885c70e5cb28396f192a5cd0e74efc61d",
+        "verify.py": "0da43ea7ee17db4ef9195aba9413bf58eafc416995afe854a35ae6e9fd1e427e",
+        "write_notes.py": "c693b91847ae2f1d28ca6c30f6ad4015600bb055a6af1ac83fde45e7bc82d8bd"
+      },
+      "after": {
+        "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+        "10013550-0.asm": "9cf65cba2a52234299c4f82c0259bcf4e8ca6c73ab912bc0a49c653051ab138c",
+        "10013560-0.asm": "4876caae0c46f70b97de11f0a0b51aaf270201887d83e4b50cf5fc6a3f6430cc",
+        "100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+        "10087940-0.asm": "c56852b68acd1ca336e191a0834eb9ccd5a2d3d0865976100963e7a41d1f530f",
+        "10087950-0.asm": "0b8ae09202f352af1138ee2ca706723e6407295f88c014e78f46ba46d9edadd2",
+        "100880a0-0.asm": "660d4c3963a990c42af90b84bbe16bca96f07b64c94a32c38b80d217576bbb35",
+        "10088180-0.asm": "d515e67e5a96aab6c9e6171b935c8a699d1d17f529277c23a3b471b9ad198c90",
+        "1008ac70-0.asm": "38d42a4bb4da2b5e4e14ebc66b3bdf092fbae31ac51221d5e72f1ccbf5e19be4",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100c90b0-0.asm": "c8453eb9bb22f3b5e3b9188c4ecc02a7cbfd73e73acbada07f8dd28ebce9602e",
+        "10119240-0.asm": "cc5946f32f1013259734acef1c9c0bac874f1694de328f4070d7af605d1a4559",
+        "10119320-0.asm": "b4dfe2ced7dc4221b629198f9f13ae25352daadc65b6fc56e4c7609a41e4dc32",
+        "10119680-0.asm": "0ec74a53a6699a9e0e0efcffa29368d8326a3d8f3f807aeac4c4c592b82b0e87",
+        "1011a7e0-0.asm": "abcb92ab329a8df6e1aa81bbdc079f57a29f135c531f6e86352e5a58312f2525",
+        "1011a860-0.asm": "9e88c67bdbc0643089273aede0c674d9302c738624b13896011fc745417436fd",
+        "caller-10040bba.asm": "fc083c946b817f98b8673e2f1bc576903731b5d00b3d6b92802ec0bfd003712a",
+        "caller-10040cd2.asm": "a56b142ab2d1fd89f2774fcfb80fec61e23accaa93e541209ab4b834c49a17f0",
+        "capture.py": "2fa263e09f1198ca24f488234fa1334fa92468c13cb5f4c9070df5e13cc72dc6",
+        "contract.md": "e9bbb2d618bb5d96c7a6f63c92e7210a9a148345cb84046cf9b72bcf60b66681",
+        "evidence.json": "71427c0c63aa69c05761afcee6f6db399d9ff5a70cbfc8b047a5239a67c84aaa",
+        "notes.json": "410a6346bfb1a109bf0b771b5b0170b885c70e5cb28396f192a5cd0e74efc61d",
+        "verify.py": "0da43ea7ee17db4ef9195aba9413bf58eafc416995afe854a35ae6e9fd1e427e",
+        "write_notes.py": "c693b91847ae2f1d28ca6c30f6ad4015600bb055a6af1ac83fde45e7bc82d8bd"
+      },
+      "byte_identical_after_replay": true,
+      "steps": [
+        {
+          "script": "capture.py",
+          "stdout": "PASS 16 C 18 ASM 593 raw"
+        },
+        {
+          "script": "write_notes.py",
+          "stdout": ""
+        },
+        {
+          "script": "verify.py",
+          "stdout": "PASS 16 C 18 ASM 373 rows 593 raw 385 fields 2 cards"
+        }
+      ]
+    },
+    "pass39-named-sequence-idempotence.json": {
+      "status": "PASS",
+      "method": "Actual capture.py -> write_notes.py -> verify.py replay, files pinned before and after.",
+      "byte_identical_after_replay": true,
+      "before": {
+        "1000e8b0-0.asm": "faf488b3b9d0df463430c18bc8cf02a2e664536ebaf91ac06e5e1e991b76c952",
+        "1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+        "1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+        "1000f250-0.asm": "2f373fe2c220ad7f3f366aedc19a508c4089370155cda3c50339cba4c225ff09",
+        "1000f290-0.asm": "0420029746cb787f2cd281b3477995cf68b8eff9765e075405d1b7386b8a9f1f",
+        "1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+        "10014b30-0.asm": "d711745f8b01c35d044930a5477b8d2b22a51a7705c9dfa0ebabb191c203f5ae",
+        "10041cb0-0.asm": "3424e8f1dd1e68490af7dbc3d902624838009c81fcc2bbe1f1eb3f96e485c4ca",
+        "100b0a40-0.asm": "f112fb356da5de14976213f2fcfa2a1a2b626fda0f7d94b8519fd7a3e37ccc72",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100c20c0-0.asm": "951942920770a1ea7114822bf24f2566a0d070ec8663281672d54271b0258992",
+        "capture.py": "8622e56bcf05ba7259b737bf0185d7496a8a04e02bfe417b2c2e4fbabd278a97",
+        "contract.md": "9e07614752ed5972e66e1d4dd09c9064274ce8f8b00904f52480bdbb56bc9581",
+        "evidence.json": "f518a31e7a9c8ddffdc135051f354658fde3263f4e7c183b3e906ad37631a8de",
+        "notes.json": "9b28ff09f057f121992e5db234cd87bef3370b061c512b927a2ebfe45072d55c",
+        "pending-baseline.json": "2222b301b900dea1625d7a9f48337bd668ae7ddb1635392f1914ff69f69f8fa1",
+        "verify.py": "d0b844aebe84ba2216fb09fd2b3b4587eaf3cdf3e96ee58e4d021861b4760829",
+        "write_notes.py": "3b1ab080f1e4bca241f26cdc83d427601ed84f6d5e8ba16d29d35f3dcedce221"
+      },
+      "after": {
+        "1000e8b0-0.asm": "faf488b3b9d0df463430c18bc8cf02a2e664536ebaf91ac06e5e1e991b76c952",
+        "1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+        "1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+        "1000f250-0.asm": "2f373fe2c220ad7f3f366aedc19a508c4089370155cda3c50339cba4c225ff09",
+        "1000f290-0.asm": "0420029746cb787f2cd281b3477995cf68b8eff9765e075405d1b7386b8a9f1f",
+        "1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+        "10014b30-0.asm": "d711745f8b01c35d044930a5477b8d2b22a51a7705c9dfa0ebabb191c203f5ae",
+        "10041cb0-0.asm": "3424e8f1dd1e68490af7dbc3d902624838009c81fcc2bbe1f1eb3f96e485c4ca",
+        "100b0a40-0.asm": "f112fb356da5de14976213f2fcfa2a1a2b626fda0f7d94b8519fd7a3e37ccc72",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100c20c0-0.asm": "951942920770a1ea7114822bf24f2566a0d070ec8663281672d54271b0258992",
+        "capture.py": "8622e56bcf05ba7259b737bf0185d7496a8a04e02bfe417b2c2e4fbabd278a97",
+        "contract.md": "9e07614752ed5972e66e1d4dd09c9064274ce8f8b00904f52480bdbb56bc9581",
+        "evidence.json": "f518a31e7a9c8ddffdc135051f354658fde3263f4e7c183b3e906ad37631a8de",
+        "notes.json": "9b28ff09f057f121992e5db234cd87bef3370b061c512b927a2ebfe45072d55c",
+        "pending-baseline.json": "2222b301b900dea1625d7a9f48337bd668ae7ddb1635392f1914ff69f69f8fa1",
+        "verify.py": "d0b844aebe84ba2216fb09fd2b3b4587eaf3cdf3e96ee58e4d021861b4760829",
+        "write_notes.py": "3b1ab080f1e4bca241f26cdc83d427601ed84f6d5e8ba16d29d35f3dcedce221"
+      },
+      "files": {
+        "1000e8b0-0.asm": "faf488b3b9d0df463430c18bc8cf02a2e664536ebaf91ac06e5e1e991b76c952",
+        "1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+        "1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+        "1000f250-0.asm": "2f373fe2c220ad7f3f366aedc19a508c4089370155cda3c50339cba4c225ff09",
+        "1000f290-0.asm": "0420029746cb787f2cd281b3477995cf68b8eff9765e075405d1b7386b8a9f1f",
+        "1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+        "10014b30-0.asm": "d711745f8b01c35d044930a5477b8d2b22a51a7705c9dfa0ebabb191c203f5ae",
+        "10041cb0-0.asm": "3424e8f1dd1e68490af7dbc3d902624838009c81fcc2bbe1f1eb3f96e485c4ca",
+        "100b0a40-0.asm": "f112fb356da5de14976213f2fcfa2a1a2b626fda0f7d94b8519fd7a3e37ccc72",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100c20c0-0.asm": "951942920770a1ea7114822bf24f2566a0d070ec8663281672d54271b0258992",
+        "capture.py": "8622e56bcf05ba7259b737bf0185d7496a8a04e02bfe417b2c2e4fbabd278a97",
+        "contract.md": "9e07614752ed5972e66e1d4dd09c9064274ce8f8b00904f52480bdbb56bc9581",
+        "evidence.json": "f518a31e7a9c8ddffdc135051f354658fde3263f4e7c183b3e906ad37631a8de",
+        "notes.json": "9b28ff09f057f121992e5db234cd87bef3370b061c512b927a2ebfe45072d55c",
+        "pending-baseline.json": "2222b301b900dea1625d7a9f48337bd668ae7ddb1635392f1914ff69f69f8fa1",
+        "verify.py": "d0b844aebe84ba2216fb09fd2b3b4587eaf3cdf3e96ee58e4d021861b4760829",
+        "write_notes.py": "3b1ab080f1e4bca241f26cdc83d427601ed84f6d5e8ba16d29d35f3dcedce221"
+      }
+    }
+  },
+  "integration_script_audit": {
+    "status": "PASS",
+    "scope": "Read-only five-script and packet readiness audit; only --pe-only verifiers executed, not integration/merge/full verifier/finalizer/postintegration replay.",
+    "baseline": {
+      "reviewed": 2261,
+      "pending": 6394,
+      "catalog_equals_prior_snapshot": true
+    },
+    "delta": {
+      "new": 25,
+      "refinements": 0,
+      "expected_reviewed": 2286,
+      "expected_pending": 6369
+    },
+    "checks": [
+      "Five scripts read and parsed; expected20+2+3 primary sets and current route replacements reviewed",
+      "Merge preserves evidence and synchronizes duplicate notes; actual available canonical duplicate checks pass",
+      "Full verifier checks all canonical catalog bodies and all2261 prior REVIEW bodies",
+      "Full verifier checks totals, current evidence paths, PE/native/descriptors, standalone verifiers, catalog idempotence/tests, main and static-only scope",
+      "Historical documents remain unchanged; all available old-doc proof hashes independently match",
+      "Actual available idempotence reports PASS and every stored file pin matches current package",
+      "Finalizer checks actual peer PASS/current pins and final audit PASS; embeds cleanup and replay reports",
+      "Postintegration replay script requires2286, replays capture/writer/verify all3, checks allpackagefiles and catalog/oldfooters unchanged; actual replay intentionally deferred until integration"
+    ],
+    "findings": [],
+    "pending_readiness": [],
+    "integration_executed": false,
+    "postintegration_replay_executed": false,
+    "file_accounting_check": {
+      "total": 8767,
+      "before_reviewed": 2373,
+      "available_new": 25,
+      "expected_new": 25,
+      "expected_reviewed": 2398,
+      "expected_pending": 6369
+    },
+    "primary_sets": {
+      "server-puzzle-bars-lifecycle": [
+        "server:0x10061c00",
+        "server:0x10061c60",
+        "server:0x10061cc0",
+        "server:0x10061d20",
+        "server:0x10061d80",
+        "server:0x10062ba0",
+        "server:0x10062bb0",
+        "server:0x10062bc0",
+        "server:0x10062bd0",
+        "server:0x10062be0",
+        "server:0x10062bf0",
+        "server:0x10062ce0",
+        "server:0x10062dd0",
+        "server:0x10062ec0",
+        "server:0x10062fb0",
+        "server:0x100632d0",
+        "server:0x100632e0",
+        "server:0x100632f0",
+        "server:0x10063300",
+        "server:0x10063310"
+      ],
+      "server-monster-melee-geometry": [
+        "server:0x10087950",
+        "server:0x10088180"
+      ],
+      "server-monster-named-sequence": [
+        "server:0x10014b30",
+        "server:0x100b0a40",
+        "server:0x100c20c0"
+      ]
+    },
+    "generic_pe_results": {
+      "server-puzzle-bars-lifecycle": {
+        "source_files": 29,
+        "assembly_ranges": 29,
+        "verified_assembly_byte_rows": 724,
+        "raw_records": 1098,
+        "decoded_save_fields": 178,
+        "pinned_paths": 70,
+        "standalone": "PASS 29 C 29 ASM 724 rows 1093 raw 178 fields 20 cards"
+      },
+      "server-monster-melee-geometry": {
+        "source_files": 16,
+        "assembly_ranges": 18,
+        "verified_assembly_byte_rows": 373,
+        "raw_records": 651,
+        "decoded_save_fields": 385,
+        "pinned_paths": 48,
+        "standalone": "PASS 16 C 18 ASM 373 rows 593 raw 385 fields 2 cards"
+      },
+      "server-monster-named-sequence": {
+        "source_files": 11,
+        "assembly_ranges": 11,
+        "verified_assembly_byte_rows": 256,
+        "raw_records": 349,
+        "decoded_save_fields": 129,
+        "pinned_paths": 36,
+        "standalone": "PASS 11 C 11 ASM 256 byte rows 296 raw 129 descriptors 3 cards"
+      }
+    },
+    "actual_replay_checks": {
+      "server-puzzle-bars-lifecycle": {
+        "path": "analysis/local/pass39-puzzle-bars-lifecycle-idempotence.json",
+        "files": 35,
+        "current_pins_match": true
+      },
+      "server-monster-melee-geometry": {
+        "path": "analysis/local/pass39-melee-geometry-idempotence.json",
+        "files": 24,
+        "current_pins_match": true
+      },
+      "server-monster-named-sequence": {
+        "path": "analysis/local/pass39-named-sequence-idempotence.json",
+        "files": 18,
+        "current_pins_match": true
+      }
+    },
+    "actual_peer_checks": {
+      "server-puzzle-bars-lifecycle": {
+        "path": "analysis/local/fullpass39-puzzle-bars-lifecycle-squad-peer.json",
+        "current_pins_match": true
+      },
+      "server-monster-melee-geometry": {
+        "path": "analysis/local/fullpass39-melee-geometry-door-peer.json",
+        "current_pins_match": true
+      },
+      "server-monster-named-sequence": {
+        "path": "analysis/local/fullpass39-named-sequence-root-peer.json",
+        "current_pins_match": true
+      }
+    },
+    "pins": {
+      "analysis/local/integrate_fullpass39.py": "cea2569fd55d2349a5e7c7aaf1a566cb0b903284d939106c6dbbf2b007cca5c9",
+      "analysis/local/merge_fullpass39_notes.py": "66a7bb72c7eb8c595c0c3f857afe9be93506dbb5429faaa87d17aac72d629142",
+      "analysis/local/verify_fullpass39.py": "de52807d274ccc7c2f8dce2b1279e2f9e381e0a2993901b248ab88129980bc85",
+      "analysis/local/finalize_fullpass39.py": "bad8cc58f75bce6419bc7a0f31afc0d5eab0dcb42c84877040ae3d88a2630044",
+      "analysis/local/replay_fullpass39_after_integration.py": "e9945593fadc3927357ca1daa17061f129216e6ba9127febf934861e6af4c1e0",
+      "analysis/server-puzzle-bars-lifecycle/1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+      "analysis/server-puzzle-bars-lifecycle/1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+      "analysis/server-puzzle-bars-lifecycle/10014b30-0.asm": "d711745f8b01c35d044930a5477b8d2b22a51a7705c9dfa0ebabb191c203f5ae",
+      "analysis/server-puzzle-bars-lifecycle/10061c00-0.asm": "26fe0da30f224d5ad4829f715c2e1907b2ae696c7d29f0b08bd598e0454bbb16",
+      "analysis/server-puzzle-bars-lifecycle/10061c60-0.asm": "469f00c71aa4546e7c292fbe422182e3948e896a0f538672061a40637c4ac01a",
+      "analysis/server-puzzle-bars-lifecycle/10061cc0-0.asm": "ce0c7ac49a76fa07ecfb0428a869956f25d5c7568d3bdc8eb7bf5d23357dfc3b",
+      "analysis/server-puzzle-bars-lifecycle/10061d20-0.asm": "b0f954ff8951523492d1ee7ba13b82775be8837bc01efc4399ed5b82b5b9728f",
+      "analysis/server-puzzle-bars-lifecycle/10061d80-0.asm": "793f1a79c9b1c3c89b51cb07ed90def0e54271d3564d1005069695f0c2ba26a6",
+      "analysis/server-puzzle-bars-lifecycle/10062ba0-0.asm": "abe1c7c2becd0924ae3dc9f33433e0f59537e9a359a89d74faa0c46670a51988",
+      "analysis/server-puzzle-bars-lifecycle/10062bb0-0.asm": "53cfee584cb2442c90254bd3b186636c2084e6da5fd5dec3301d958bd343c907",
+      "analysis/server-puzzle-bars-lifecycle/10062bc0-0.asm": "6d0c560bda441ecf3e5cac8b8a129cadc53791f1d8013726b468c92c1d7a372c",
+      "analysis/server-puzzle-bars-lifecycle/10062bd0-0.asm": "818d649f85a019e1c9b06b03f3a479959b8ae9e97ccdde9d8fd4177119e29a46",
+      "analysis/server-puzzle-bars-lifecycle/10062be0-0.asm": "49a08378a44dde2d5470679740499123d19577a2b34f0efa23acf808660cf46b",
+      "analysis/server-puzzle-bars-lifecycle/10062bf0-0.asm": "09501bd61e1b5cef22ae793fe2f8bca859f94d2065897c4becf17231ef86f65b",
+      "analysis/server-puzzle-bars-lifecycle/10062ce0-0.asm": "29b5ca6e4ee0ca912a1de61a4ada6085203fcdc3433494866a2665d6e536831c",
+      "analysis/server-puzzle-bars-lifecycle/10062dd0-0.asm": "0e5d98b0db8b9a0c1c108ea34852cf07c48dba6eca1909679d633b502c955c69",
+      "analysis/server-puzzle-bars-lifecycle/10062ec0-0.asm": "80fbe8fa43bd8b6e388dd41bc71e5c6c5a14df9dab377d937ddc0d7af1bec20d",
+      "analysis/server-puzzle-bars-lifecycle/10062fb0-0.asm": "58d4b6815b3d3f183dfdcd7a60273f086a17561b5d5a304d849ad211889b0d2e",
+      "analysis/server-puzzle-bars-lifecycle/100632d0-0.asm": "e40423398911a80bfe58cb6d7db1f5261314a4ca15c4df7d589203f5c62cbe51",
+      "analysis/server-puzzle-bars-lifecycle/100632e0-0.asm": "f472a4fd8354e52e28fbd2b085d48b341d973cc9cb475392e3a3e8ccf9589908",
+      "analysis/server-puzzle-bars-lifecycle/100632f0-0.asm": "3e20005e88ad8b70147684e29231685e8df9d79db9f5e27454a6543d8629e2fc",
+      "analysis/server-puzzle-bars-lifecycle/10063300-0.asm": "4f4980af6f75f7568adb98854736d57cfcb5771c9001278f9223e56f9335d727",
+      "analysis/server-puzzle-bars-lifecycle/10063310-0.asm": "bc83925480d46b642228896e703a30f712536834b3d230ccb05e807306d2b21c",
+      "analysis/server-puzzle-bars-lifecycle/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+      "analysis/server-puzzle-bars-lifecycle/100c19a0-0.asm": "8975e2452a238c5fa678c499bde3120bb4be45ee51929151fb01ba56df9d52b4",
+      "analysis/server-puzzle-bars-lifecycle/100c1ec0-0.asm": "45d81779c989d58afa1fd9935c519cb0d4b478c5d17f7951141c1ceb73f2aab5",
+      "analysis/server-puzzle-bars-lifecycle/100c20c0-0.asm": "951942920770a1ea7114822bf24f2566a0d070ec8663281672d54271b0258992",
+      "analysis/server-puzzle-bars-lifecycle/10116990-0.asm": "25c9ea9668039e42da502bd0bc1baaf4931578c90949a7419d5d9e38dc428ce8",
+      "analysis/server-puzzle-bars-lifecycle/1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+      "analysis/server-puzzle-bars-lifecycle/capture.py": "262c1c78e84b139af67d7cd4719ccec82340e1a3cb694fe67d57617fdb993ef0",
+      "analysis/server-puzzle-bars-lifecycle/contract.md": "8105027cd4ab758fac6779471bc9cfa5f2345fa7a6b51827687a901a2eecb79c",
+      "analysis/server-puzzle-bars-lifecycle/evidence.json": "660177ff42be25d650398880d8a8ab57f71d06b9ae43e987752d1c9ee378c4ea",
+      "analysis/server-puzzle-bars-lifecycle/notes.json": "41c0956bcb2871eefb06fa2523ded256dbd1bf51c3b2e30a09c80e1274a76c80",
+      "analysis/server-puzzle-bars-lifecycle/verify.py": "9b17a5fc93a861e9e9aaade897b42dfb88ddc306e92eb1b63988ca3cce271f8f",
+      "analysis/server-puzzle-bars-lifecycle/write_notes.py": "10e39995e0e425167b6e4f7491f54d61992e06259e09feb9296059fb62157cd7",
+      "analysis/local/pass39-puzzle-bars-lifecycle-idempotence.json": "4f5ca9fa3a4ca2fa2b40cc6621672e9df77602d1ad6bd1b3ef876a49134d8404",
+      "analysis/server-puzzle-bars/contract.md": "a5490fc960016e628ba18fbb9677d6b51e9224e584c2abfcfb5a93a20c88fca4",
+      "analysis/server-puzzle-bar-button/contract.md": "12bafaa112bac3a9b8ebef511b0755c3018406e3a0aa4ae1771368844bf58339",
+      "analysis/server-monster-state/contract.md": "9855c907d4d6fb3d6b1ed62af7796a23b5b0bed954cce3efe7e01583dc2be968",
+      "analysis/server-serializer/contract.md": "8b0321ff139e9ed5c4dcf5b8d2a39ea981efd4031dd3101a32b3640a47b25f81",
+      "analysis/server-animation-state/contract.md": "e512187603075bfb393545c6f58a13c4d93ace9d9de02c870f44d557cff03250",
+      "external/hlsdk-portable/engine/progdefs.h": "0bd81e4cdea857c5dbeba32590613621916d87413d1acc4aab0a2e78f5af7cf8",
+      "external/hlsdk-portable/engine/studio.h": "0be814cb0c55b58c8aace47dfa7bcdd4c3175c404cc235e953165ec56434ee18",
+      "analysis/server-puzzle-bars/notes.json": "975d8b423f2dcf2a089bbb48ea13ac8ba2f77c6eb840b6625168c5b5fc2c8248",
+      "analysis/server-puzzle-bar-button/notes.json": "3ccef2a231b2317d52ea617c89676814ee6eafb1f4d7638b5b773981668923a7",
+      "analysis/server-monster-state/notes.json": "5cadd4ae044b2acbae18ead281b36c72e2eacff3760a0110f8f939c4864074c3",
+      "analysis/server-serializer/notes.json": "42e9d3b27f7465c16f18973b15dbf5f30ff8e3d27df79884f3cfd9ca4af176a9",
+      "analysis/server-animation-state/notes.json": "49c72d48ff356e099d9ac9be8373134fd649ab9ed2424dcb6dcb491dd22f8ab1",
+      "analysis/local/pass39-puzzle-bars-lifecycle-doc-cleanup.json": "0c1a7822d6106a2d5fb9020b6d9be7ee566f1789e03f2fe73b6cf0b06b047f59",
+      "analysis/local/fullpass39-puzzle-bars-lifecycle-squad-peer.json": "29d43d06fcfbef3ebbcbc84399a549cc43814363683bb9d45d38f5e9eb55ad9a",
+      "analysis/server-monster-melee-geometry/1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+      "analysis/server-monster-melee-geometry/10013550-0.asm": "9cf65cba2a52234299c4f82c0259bcf4e8ca6c73ab912bc0a49c653051ab138c",
+      "analysis/server-monster-melee-geometry/10013560-0.asm": "4876caae0c46f70b97de11f0a0b51aaf270201887d83e4b50cf5fc6a3f6430cc",
+      "analysis/server-monster-melee-geometry/100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+      "analysis/server-monster-melee-geometry/10087940-0.asm": "c56852b68acd1ca336e191a0834eb9ccd5a2d3d0865976100963e7a41d1f530f",
+      "analysis/server-monster-melee-geometry/10087950-0.asm": "0b8ae09202f352af1138ee2ca706723e6407295f88c014e78f46ba46d9edadd2",
+      "analysis/server-monster-melee-geometry/100880a0-0.asm": "660d4c3963a990c42af90b84bbe16bca96f07b64c94a32c38b80d217576bbb35",
+      "analysis/server-monster-melee-geometry/10088180-0.asm": "d515e67e5a96aab6c9e6171b935c8a699d1d17f529277c23a3b471b9ad198c90",
+      "analysis/server-monster-melee-geometry/1008ac70-0.asm": "38d42a4bb4da2b5e4e14ebc66b3bdf092fbae31ac51221d5e72f1ccbf5e19be4",
+      "analysis/server-monster-melee-geometry/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+      "analysis/server-monster-melee-geometry/100c90b0-0.asm": "c8453eb9bb22f3b5e3b9188c4ecc02a7cbfd73e73acbada07f8dd28ebce9602e",
+      "analysis/server-monster-melee-geometry/10119240-0.asm": "cc5946f32f1013259734acef1c9c0bac874f1694de328f4070d7af605d1a4559",
+      "analysis/server-monster-melee-geometry/10119320-0.asm": "b4dfe2ced7dc4221b629198f9f13ae25352daadc65b6fc56e4c7609a41e4dc32",
+      "analysis/server-monster-melee-geometry/10119680-0.asm": "0ec74a53a6699a9e0e0efcffa29368d8326a3d8f3f807aeac4c4c592b82b0e87",
+      "analysis/server-monster-melee-geometry/1011a7e0-0.asm": "abcb92ab329a8df6e1aa81bbdc079f57a29f135c531f6e86352e5a58312f2525",
+      "analysis/server-monster-melee-geometry/1011a860-0.asm": "9e88c67bdbc0643089273aede0c674d9302c738624b13896011fc745417436fd",
+      "analysis/server-monster-melee-geometry/caller-10040bba.asm": "fc083c946b817f98b8673e2f1bc576903731b5d00b3d6b92802ec0bfd003712a",
+      "analysis/server-monster-melee-geometry/caller-10040cd2.asm": "a56b142ab2d1fd89f2774fcfb80fec61e23accaa93e541209ab4b834c49a17f0",
+      "analysis/server-monster-melee-geometry/capture.py": "2fa263e09f1198ca24f488234fa1334fa92468c13cb5f4c9070df5e13cc72dc6",
+      "analysis/server-monster-melee-geometry/contract.md": "e9bbb2d618bb5d96c7a6f63c92e7210a9a148345cb84046cf9b72bcf60b66681",
+      "analysis/server-monster-melee-geometry/evidence.json": "71427c0c63aa69c05761afcee6f6db399d9ff5a70cbfc8b047a5239a67c84aaa",
+      "analysis/server-monster-melee-geometry/notes.json": "410a6346bfb1a109bf0b771b5b0170b885c70e5cb28396f192a5cd0e74efc61d",
+      "analysis/server-monster-melee-geometry/verify.py": "0da43ea7ee17db4ef9195aba9413bf58eafc416995afe854a35ae6e9fd1e427e",
+      "analysis/server-monster-melee-geometry/write_notes.py": "c693b91847ae2f1d28ca6c30f6ad4015600bb055a6af1ac83fde45e7bc82d8bd",
+      "analysis/local/pass39-melee-geometry-idempotence.json": "d58f88c1cbd86c801465012b865bc86d1304fffe40ee4f394040daba73cfabc2",
+      "analysis/server-monster-damage/contract.md": "ecd1854f87ba46d7cd2496403f23d3660e9c8c0a0cf2cbfe01756399d7ae2bd4",
+      "analysis/server-monster-damage/notes.json": "d4036f409f4bee8752cc670c80e3b025b0b0b910ee6318eb7a198958ebbd9e53",
+      "analysis/server-monster-death/contract.md": "362756c566c2b38f1da06a5982a86999daf8568a8c1314ec51e78886d11f0e9d",
+      "analysis/server-monster-death/notes.json": "2302b1b44ddd8dc514b02e8d9db3eddc1c544ada801c8066307deff1fccc0fe1",
+      "analysis/server-flier-projectile/contract.md": "6daa75f19f91415e5d12004e5d481c0999792ae5dc5f22a862b6f9f1da10a0a9",
+      "analysis/server-flier-projectile/notes.json": "4a3973a15792e17360b9c956e28da8c9af65a668518ebcc7a9757c1f9a80a3df",
+      "analysis/server-monster-death-activity/contract.md": "7f0f805d2868bae9d013da413bb13f2251eb2cc9a100090b217629141a947cad",
+      "analysis/server-monster-death-activity/notes.json": "242f7de0cd2629db2a581d235579d26eb666552c51102bdf3fd1797e6027d6b5",
+      "analysis/local/pass39-melee-geometry-doc-cleanup.json": "5cc65be8b9ce6da417c430d567cb6cd9d72b71bcbb1a3c2c686cbe0782b0a71c",
+      "analysis/local/fullpass39-melee-geometry-door-peer.json": "ceee00b4ae56fd020784946a57b6fcd77476421d71d5a1590e96e10d44accbde",
+      "analysis/server-monster-named-sequence/1000e8b0-0.asm": "faf488b3b9d0df463430c18bc8cf02a2e664536ebaf91ac06e5e1e991b76c952",
+      "analysis/server-monster-named-sequence/1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+      "analysis/server-monster-named-sequence/1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+      "analysis/server-monster-named-sequence/1000f250-0.asm": "2f373fe2c220ad7f3f366aedc19a508c4089370155cda3c50339cba4c225ff09",
+      "analysis/server-monster-named-sequence/1000f290-0.asm": "0420029746cb787f2cd281b3477995cf68b8eff9765e075405d1b7386b8a9f1f",
+      "analysis/server-monster-named-sequence/1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+      "analysis/server-monster-named-sequence/10014b30-0.asm": "d711745f8b01c35d044930a5477b8d2b22a51a7705c9dfa0ebabb191c203f5ae",
+      "analysis/server-monster-named-sequence/10041cb0-0.asm": "3424e8f1dd1e68490af7dbc3d902624838009c81fcc2bbe1f1eb3f96e485c4ca",
+      "analysis/server-monster-named-sequence/100b0a40-0.asm": "f112fb356da5de14976213f2fcfa2a1a2b626fda0f7d94b8519fd7a3e37ccc72",
+      "analysis/server-monster-named-sequence/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+      "analysis/server-monster-named-sequence/100c20c0-0.asm": "951942920770a1ea7114822bf24f2566a0d070ec8663281672d54271b0258992",
+      "analysis/server-monster-named-sequence/capture.py": "8622e56bcf05ba7259b737bf0185d7496a8a04e02bfe417b2c2e4fbabd278a97",
+      "analysis/server-monster-named-sequence/contract.md": "9e07614752ed5972e66e1d4dd09c9064274ce8f8b00904f52480bdbb56bc9581",
+      "analysis/server-monster-named-sequence/evidence.json": "f518a31e7a9c8ddffdc135051f354658fde3263f4e7c183b3e906ad37631a8de",
+      "analysis/server-monster-named-sequence/notes.json": "9b28ff09f057f121992e5db234cd87bef3370b061c512b927a2ebfe45072d55c",
+      "analysis/server-monster-named-sequence/pending-baseline.json": "2222b301b900dea1625d7a9f48337bd668ae7ddb1635392f1914ff69f69f8fa1",
+      "analysis/server-monster-named-sequence/verify.py": "d0b844aebe84ba2216fb09fd2b3b4587eaf3cdf3e96ee58e4d021861b4760829",
+      "analysis/server-monster-named-sequence/write_notes.py": "3b1ab080f1e4bca241f26cdc83d427601ed84f6d5e8ba16d29d35f3dcedce221",
+      "analysis/local/pass39-named-sequence-idempotence.json": "087c76e60b7bb614207111b3386afbc14a687449888479d407340efcb82bf80f",
+      "analysis/server-flier-combat/contract.md": "fe5ebfdc841054c6e509ed46fa03a066282fbfd8ddaee2bfc3764331605136f5",
+      "analysis/server-flier-combat/notes.json": "4b4f25b14f1c5d5a6ac761c5f598b9cccf567fede1e91f35a4132d1c202d61a4",
+      "analysis/server-player-animation-request/contract.md": "f6024a2765d14bc0b1f8b36959d22485404bb760c61e9791a0b603286c8776d3",
+      "analysis/server-player-animation-request/notes.json": "7ced39ba40e91efdb395f9942f3548bbd573c3b48bde0d006ec34fcd795f887d",
+      "analysis/server-player-animation-selector/contract.md": "327c939758b9460dcc5f13d5b2acc66e96b4375f4e7902a7ce549e224b13c507",
+      "analysis/server-player-animation-selector/notes.json": "73575dee9504c7efa2ffa657db2b05e1ac8c6c7c657259263ddbe8e5a53cd8fb",
+      "analysis/server-studio-controls/contract.md": "03199f975abd98881f51965676e00f111ad13e8e4cf9099a70e130747cf3325d",
+      "analysis/server-studio-controls/notes.json": "bb36a24842d73d24c6bbc15eb9442db3ff955a9588101ea841e18c821d64053a",
+      "analysis/local/pass39-named-sequence-doc-cleanup.json": "63b66c00cf3e82fae2d128e50d02a207ddff9be2c8c37d26a9352534283f29ab",
+      "analysis/local/fullpass39-named-sequence-root-peer.json": "34058eb995fef3e3a48f72736334e39b1f9c9b125c17af1a9a5d922ead2ba0c2"
+    }
+  },
+  "postintegration_replay": {
+    "status": "PASS",
+    "scope": "Replay after catalog integration; no target execution",
+    "reviewed_at_replay": 2286,
+    "packages": {
+      "server-puzzle-bars-lifecycle": {
+        "files": 35,
+        "hashes": {
+          "analysis/server-puzzle-bars-lifecycle/1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+          "analysis/server-puzzle-bars-lifecycle/1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+          "analysis/server-puzzle-bars-lifecycle/10014b30-0.asm": "d711745f8b01c35d044930a5477b8d2b22a51a7705c9dfa0ebabb191c203f5ae",
+          "analysis/server-puzzle-bars-lifecycle/10061c00-0.asm": "26fe0da30f224d5ad4829f715c2e1907b2ae696c7d29f0b08bd598e0454bbb16",
+          "analysis/server-puzzle-bars-lifecycle/10061c60-0.asm": "469f00c71aa4546e7c292fbe422182e3948e896a0f538672061a40637c4ac01a",
+          "analysis/server-puzzle-bars-lifecycle/10061cc0-0.asm": "ce0c7ac49a76fa07ecfb0428a869956f25d5c7568d3bdc8eb7bf5d23357dfc3b",
+          "analysis/server-puzzle-bars-lifecycle/10061d20-0.asm": "b0f954ff8951523492d1ee7ba13b82775be8837bc01efc4399ed5b82b5b9728f",
+          "analysis/server-puzzle-bars-lifecycle/10061d80-0.asm": "793f1a79c9b1c3c89b51cb07ed90def0e54271d3564d1005069695f0c2ba26a6",
+          "analysis/server-puzzle-bars-lifecycle/10062ba0-0.asm": "abe1c7c2becd0924ae3dc9f33433e0f59537e9a359a89d74faa0c46670a51988",
+          "analysis/server-puzzle-bars-lifecycle/10062bb0-0.asm": "53cfee584cb2442c90254bd3b186636c2084e6da5fd5dec3301d958bd343c907",
+          "analysis/server-puzzle-bars-lifecycle/10062bc0-0.asm": "6d0c560bda441ecf3e5cac8b8a129cadc53791f1d8013726b468c92c1d7a372c",
+          "analysis/server-puzzle-bars-lifecycle/10062bd0-0.asm": "818d649f85a019e1c9b06b03f3a479959b8ae9e97ccdde9d8fd4177119e29a46",
+          "analysis/server-puzzle-bars-lifecycle/10062be0-0.asm": "49a08378a44dde2d5470679740499123d19577a2b34f0efa23acf808660cf46b",
+          "analysis/server-puzzle-bars-lifecycle/10062bf0-0.asm": "09501bd61e1b5cef22ae793fe2f8bca859f94d2065897c4becf17231ef86f65b",
+          "analysis/server-puzzle-bars-lifecycle/10062ce0-0.asm": "29b5ca6e4ee0ca912a1de61a4ada6085203fcdc3433494866a2665d6e536831c",
+          "analysis/server-puzzle-bars-lifecycle/10062dd0-0.asm": "0e5d98b0db8b9a0c1c108ea34852cf07c48dba6eca1909679d633b502c955c69",
+          "analysis/server-puzzle-bars-lifecycle/10062ec0-0.asm": "80fbe8fa43bd8b6e388dd41bc71e5c6c5a14df9dab377d937ddc0d7af1bec20d",
+          "analysis/server-puzzle-bars-lifecycle/10062fb0-0.asm": "58d4b6815b3d3f183dfdcd7a60273f086a17561b5d5a304d849ad211889b0d2e",
+          "analysis/server-puzzle-bars-lifecycle/100632d0-0.asm": "e40423398911a80bfe58cb6d7db1f5261314a4ca15c4df7d589203f5c62cbe51",
+          "analysis/server-puzzle-bars-lifecycle/100632e0-0.asm": "f472a4fd8354e52e28fbd2b085d48b341d973cc9cb475392e3a3e8ccf9589908",
+          "analysis/server-puzzle-bars-lifecycle/100632f0-0.asm": "3e20005e88ad8b70147684e29231685e8df9d79db9f5e27454a6543d8629e2fc",
+          "analysis/server-puzzle-bars-lifecycle/10063300-0.asm": "4f4980af6f75f7568adb98854736d57cfcb5771c9001278f9223e56f9335d727",
+          "analysis/server-puzzle-bars-lifecycle/10063310-0.asm": "bc83925480d46b642228896e703a30f712536834b3d230ccb05e807306d2b21c",
+          "analysis/server-puzzle-bars-lifecycle/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "analysis/server-puzzle-bars-lifecycle/100c19a0-0.asm": "8975e2452a238c5fa678c499bde3120bb4be45ee51929151fb01ba56df9d52b4",
+          "analysis/server-puzzle-bars-lifecycle/100c1ec0-0.asm": "45d81779c989d58afa1fd9935c519cb0d4b478c5d17f7951141c1ceb73f2aab5",
+          "analysis/server-puzzle-bars-lifecycle/100c20c0-0.asm": "951942920770a1ea7114822bf24f2566a0d070ec8663281672d54271b0258992",
+          "analysis/server-puzzle-bars-lifecycle/10116990-0.asm": "25c9ea9668039e42da502bd0bc1baaf4931578c90949a7419d5d9e38dc428ce8",
+          "analysis/server-puzzle-bars-lifecycle/1011a030-0.asm": "dfded14695e50a61d34fe9cdab8e37b453630aa01313ab5aef0661ce629af08f",
+          "analysis/server-puzzle-bars-lifecycle/capture.py": "262c1c78e84b139af67d7cd4719ccec82340e1a3cb694fe67d57617fdb993ef0",
+          "analysis/server-puzzle-bars-lifecycle/contract.md": "8105027cd4ab758fac6779471bc9cfa5f2345fa7a6b51827687a901a2eecb79c",
+          "analysis/server-puzzle-bars-lifecycle/evidence.json": "660177ff42be25d650398880d8a8ab57f71d06b9ae43e987752d1c9ee378c4ea",
+          "analysis/server-puzzle-bars-lifecycle/notes.json": "41c0956bcb2871eefb06fa2523ded256dbd1bf51c3b2e30a09c80e1274a76c80",
+          "analysis/server-puzzle-bars-lifecycle/verify.py": "9b17a5fc93a861e9e9aaade897b42dfb88ddc306e92eb1b63988ca3cce271f8f",
+          "analysis/server-puzzle-bars-lifecycle/write_notes.py": "10e39995e0e425167b6e4f7491f54d61992e06259e09feb9296059fb62157cd7"
+        },
+        "commands": {
+          "capture.py": "PASS 29 C 29 ASM 1093 raw",
+          "write_notes.py": "PASS 20 full cards",
+          "verify.py": "PASS 29 C 29 ASM 724 rows 1093 raw 178 fields 20 cards"
+        },
+        "byte_identical": true
+      },
+      "server-monster-melee-geometry": {
+        "files": 24,
+        "hashes": {
+          "analysis/server-monster-melee-geometry/1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+          "analysis/server-monster-melee-geometry/10013550-0.asm": "9cf65cba2a52234299c4f82c0259bcf4e8ca6c73ab912bc0a49c653051ab138c",
+          "analysis/server-monster-melee-geometry/10013560-0.asm": "4876caae0c46f70b97de11f0a0b51aaf270201887d83e4b50cf5fc6a3f6430cc",
+          "analysis/server-monster-melee-geometry/100135b0-0.asm": "d7fca7ac6833507fbe0b3d179b700d826295cc0cca948868a63084263e1b94f5",
+          "analysis/server-monster-melee-geometry/10087940-0.asm": "c56852b68acd1ca336e191a0834eb9ccd5a2d3d0865976100963e7a41d1f530f",
+          "analysis/server-monster-melee-geometry/10087950-0.asm": "0b8ae09202f352af1138ee2ca706723e6407295f88c014e78f46ba46d9edadd2",
+          "analysis/server-monster-melee-geometry/100880a0-0.asm": "660d4c3963a990c42af90b84bbe16bca96f07b64c94a32c38b80d217576bbb35",
+          "analysis/server-monster-melee-geometry/10088180-0.asm": "d515e67e5a96aab6c9e6171b935c8a699d1d17f529277c23a3b471b9ad198c90",
+          "analysis/server-monster-melee-geometry/1008ac70-0.asm": "38d42a4bb4da2b5e4e14ebc66b3bdf092fbae31ac51221d5e72f1ccbf5e19be4",
+          "analysis/server-monster-melee-geometry/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "analysis/server-monster-melee-geometry/100c90b0-0.asm": "c8453eb9bb22f3b5e3b9188c4ecc02a7cbfd73e73acbada07f8dd28ebce9602e",
+          "analysis/server-monster-melee-geometry/10119240-0.asm": "cc5946f32f1013259734acef1c9c0bac874f1694de328f4070d7af605d1a4559",
+          "analysis/server-monster-melee-geometry/10119320-0.asm": "b4dfe2ced7dc4221b629198f9f13ae25352daadc65b6fc56e4c7609a41e4dc32",
+          "analysis/server-monster-melee-geometry/10119680-0.asm": "0ec74a53a6699a9e0e0efcffa29368d8326a3d8f3f807aeac4c4c592b82b0e87",
+          "analysis/server-monster-melee-geometry/1011a7e0-0.asm": "abcb92ab329a8df6e1aa81bbdc079f57a29f135c531f6e86352e5a58312f2525",
+          "analysis/server-monster-melee-geometry/1011a860-0.asm": "9e88c67bdbc0643089273aede0c674d9302c738624b13896011fc745417436fd",
+          "analysis/server-monster-melee-geometry/caller-10040bba.asm": "fc083c946b817f98b8673e2f1bc576903731b5d00b3d6b92802ec0bfd003712a",
+          "analysis/server-monster-melee-geometry/caller-10040cd2.asm": "a56b142ab2d1fd89f2774fcfb80fec61e23accaa93e541209ab4b834c49a17f0",
+          "analysis/server-monster-melee-geometry/capture.py": "2fa263e09f1198ca24f488234fa1334fa92468c13cb5f4c9070df5e13cc72dc6",
+          "analysis/server-monster-melee-geometry/contract.md": "e9bbb2d618bb5d96c7a6f63c92e7210a9a148345cb84046cf9b72bcf60b66681",
+          "analysis/server-monster-melee-geometry/evidence.json": "71427c0c63aa69c05761afcee6f6db399d9ff5a70cbfc8b047a5239a67c84aaa",
+          "analysis/server-monster-melee-geometry/notes.json": "410a6346bfb1a109bf0b771b5b0170b885c70e5cb28396f192a5cd0e74efc61d",
+          "analysis/server-monster-melee-geometry/verify.py": "0da43ea7ee17db4ef9195aba9413bf58eafc416995afe854a35ae6e9fd1e427e",
+          "analysis/server-monster-melee-geometry/write_notes.py": "c693b91847ae2f1d28ca6c30f6ad4015600bb055a6af1ac83fde45e7bc82d8bd"
+        },
+        "commands": {
+          "capture.py": "PASS 16 C 18 ASM 593 raw",
+          "write_notes.py": "",
+          "verify.py": "PASS 16 C 18 ASM 373 rows 593 raw 385 fields 2 cards"
+        },
+        "byte_identical": true
+      },
+      "server-monster-named-sequence": {
+        "files": 18,
+        "hashes": {
+          "analysis/server-monster-named-sequence/1000e8b0-0.asm": "faf488b3b9d0df463430c18bc8cf02a2e664536ebaf91ac06e5e1e991b76c952",
+          "analysis/server-monster-named-sequence/1000e9b0-0.asm": "2f046d978c677946435319060b708e75a4c7063b5f076e4c1a115bd99aac713c",
+          "analysis/server-monster-named-sequence/1000e9e0-0.asm": "2b2a6464a183617316c7c1e5927dafef42d5731bd95718320336e13cc3c27a4f",
+          "analysis/server-monster-named-sequence/1000f250-0.asm": "2f373fe2c220ad7f3f366aedc19a508c4089370155cda3c50339cba4c225ff09",
+          "analysis/server-monster-named-sequence/1000f290-0.asm": "0420029746cb787f2cd281b3477995cf68b8eff9765e075405d1b7386b8a9f1f",
+          "analysis/server-monster-named-sequence/1000f530-0.asm": "0b2776c83a8c1b36b9e4aa99fad64105eeebe59e64baa455668c569c51209841",
+          "analysis/server-monster-named-sequence/10014b30-0.asm": "d711745f8b01c35d044930a5477b8d2b22a51a7705c9dfa0ebabb191c203f5ae",
+          "analysis/server-monster-named-sequence/10041cb0-0.asm": "3424e8f1dd1e68490af7dbc3d902624838009c81fcc2bbe1f1eb3f96e485c4ca",
+          "analysis/server-monster-named-sequence/100b0a40-0.asm": "f112fb356da5de14976213f2fcfa2a1a2b626fda0f7d94b8519fd7a3e37ccc72",
+          "analysis/server-monster-named-sequence/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "analysis/server-monster-named-sequence/100c20c0-0.asm": "951942920770a1ea7114822bf24f2566a0d070ec8663281672d54271b0258992",
+          "analysis/server-monster-named-sequence/capture.py": "8622e56bcf05ba7259b737bf0185d7496a8a04e02bfe417b2c2e4fbabd278a97",
+          "analysis/server-monster-named-sequence/contract.md": "9e07614752ed5972e66e1d4dd09c9064274ce8f8b00904f52480bdbb56bc9581",
+          "analysis/server-monster-named-sequence/evidence.json": "f518a31e7a9c8ddffdc135051f354658fde3263f4e7c183b3e906ad37631a8de",
+          "analysis/server-monster-named-sequence/notes.json": "9b28ff09f057f121992e5db234cd87bef3370b061c512b927a2ebfe45072d55c",
+          "analysis/server-monster-named-sequence/pending-baseline.json": "2222b301b900dea1625d7a9f48337bd668ae7ddb1635392f1914ff69f69f8fa1",
+          "analysis/server-monster-named-sequence/verify.py": "d0b844aebe84ba2216fb09fd2b3b4587eaf3cdf3e96ee58e4d021861b4760829",
+          "analysis/server-monster-named-sequence/write_notes.py": "3b1ab080f1e4bca241f26cdc83d427601ed84f6d5e8ba16d29d35f3dcedce221"
+        },
+        "commands": {
+          "capture.py": "PASS 11 C 11 ASM 296 raw",
+          "write_notes.py": "PASS 3 cards",
+          "verify.py": "PASS 11 C 11 ASM 256 byte rows 296 raw 129 descriptors 3 cards"
+        },
+        "byte_identical": true
+      }
+    },
+    "central_and_old_footer_hashes_unchanged": {
+      "decompiled/FUNCTION_CATALOG.txt": "b0a6eb27376d193c8faeb8c7ce15a2826ad870a404c287e36e1c1ccbb588a8f6",
+      "decompiled/PROGRESS.json": "bb72b4eeb9592504861a495ceee0fcda36ef09f5f39eb4e4e32ff8128dd9323f",
+      "analysis/server-puzzle-bars/contract.md": "a5490fc960016e628ba18fbb9677d6b51e9224e584c2abfcfb5a93a20c88fca4",
+      "analysis/server-puzzle-bar-button/contract.md": "12bafaa112bac3a9b8ebef511b0755c3018406e3a0aa4ae1771368844bf58339",
+      "analysis/server-monster-route-execution/contract.md": "8625d639c7c57363a0cdeb835ee2393c6b89c0ceb2af0c9b23eeefc71f499ba2",
+      "analysis/server-player-animation-request/contract.md": "f6024a2765d14bc0b1f8b36959d22485404bb760c61e9791a0b603286c8776d3"
+    }
+  }
+}

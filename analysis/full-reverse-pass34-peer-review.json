@@ -1,0 +1,989 @@
+{
+  "scope": "Static reverse only; no target execution, game implementation, resource changes or commits",
+  "date": "2026-12-01",
+  "result": "PASS",
+  "new_reviewed": 13,
+  "updated_existing": [],
+  "prior_review_bodies_exactly_preserved": 2189,
+  "packages": [
+    {
+      "package": "analysis/server-flier-death-damage",
+      "new_reviewed": 6,
+      "updated_existing": [],
+      "author": "door_finish29",
+      "reviewers": [
+        "squad_verify29"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "squad_verify29",
+        "package": "analysis/server-flier-death-damage",
+        "primary": [
+          "100424c0",
+          "10042340",
+          "10040ed0",
+          "10041890",
+          "10041a80",
+          "10040a30"
+        ],
+        "semantic_review": "Read complete saved C/native for all six primary, complete contract/cards and 19 critical supports. Independent struct PE mapper validates every saved ASM byte, raw record, descriptor, vtable RTTI and file pin; separately decoded exact thunks, identity bytes, six primary and critical support bindings, sound dispatch/table and byte/entvars descriptors. Static only.",
+        "semantic_findings": [
+          {
+            "address": "0x100424c0",
+            "result": "PASS",
+            "checked": "Full C/native seven-DWORD ABI RET28; initial hitgroup8 sparks then head-hit RNG sound before base, saved TR survives slot repurposing, +0 damage vs unchanged MOVSS; base fresh hitgroup9 multiplier replacement means callback-mutated trace cannot promise absolute immunity. Endpos components fresh after callbacks."
+          },
+          {
+            "address": "0x10042340",
+            "result": "PASS",
+            "checked": "Full C/native alive virtualbc and BYTE1fc gate then fresh virtual238, all original four args forwarded and exact EAX preserved. Concrete alive is deadflag!=2. Base can invoke second pain independently; native RNG stack has two-argument calls, no fabricated dedup or damage threshold."
+          },
+          {
+            "address": "0x10040ed0",
+            "result": "PASS",
+            "checked": "Full C/native direct squad death before attacker resolution, unguarded A then edict fallback/private/virtuald0 gates; last-damage snapshot M200 bit04000000 selects wrapping INC player670 or674 before reward. No derived once latch; base return does not prevent repeat tail. Reward ignores first stack arg, retains gates and RET8."
+          },
+          {
+            "address": "0x10041890",
+            "result": "PASS",
+            "checked": "Full C/native three bytes MOV EAX,ECX; RET, exact identity with flags preserved, not void no-op. Independent CSquadMonster and CFlier slot7c bindings."
+          },
+          {
+            "address": "0x10041a80",
+            "result": "PASS",
+            "checked": "Full expanded saved C/native5byte E9 and entire target100c2970 support: state gates, float-to-int viewDistance, Listen/Ignore/GetEnemy, re-resolved handle callback, trigger/scheduler, condition clearing. Concrete vptr remains active."
+          },
+          {
+            "address": "0x10040a30",
+            "result": "PASS",
+            "checked": "Full expanded C/native5byte E9 and shared target10089d40: concrete nonplayer/blood predicates; ordered-zero cvar suppresses producers but still marks removal path, NaN passes; marker0 fade sets avelocity5c, not v_angle74. Generic normal death has separate no-op path, no invented automatic producer execution."
+          }
+        ],
+        "support_full_c_native_read": [
+          "100410a0",
+          "1011a290",
+          "10100d50",
+          "100befc0",
+          "100c2970",
+          "10089d40",
+          "1008c4d0",
+          "1008bc50",
+          "100418a0",
+          "10013550",
+          "10013520",
+          "1008a280",
+          "1008a2b0",
+          "10040770",
+          "1000db80",
+          "10088470",
+          "1000e1f0",
+          "100b4aa0",
+          "100fc9f0"
+        ],
+        "independent_checks": {
+          "pins": 70,
+          "raw_records": 591,
+          "native_byte_rows": 1651,
+          "asm_ranges": 25,
+          "descriptor_rows": 184,
+          "vtables": 2
+        },
+        "open_findings": [],
+        "resolved_findings": [],
+        "author_verifier_stdout": "PASS 25 C 25 ASM 1651 byte rows 591 raw 184 descriptors 6 new cards",
+        "binary_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+        "package_hashes": {
+          "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+          "1000e1f0-0.asm": "f5c3d3caa5fe51029018790813af7344fb56f3a417efb2f6e4052f717dc81d13",
+          "10013520-0.asm": "45f9e65ba0518a63ae49d154e68350119bbe37ce8ed644c465b8683ffb88aeab",
+          "10013550-0.asm": "9cf65cba2a52234299c4f82c0259bcf4e8ca6c73ab912bc0a49c653051ab138c",
+          "10040770-0.asm": "a1dbbc9b9088323442fa3b8e723fbea40ed339e2df5bac9bda8dbba04e324abd",
+          "10040a30-0.asm": "29162102713ba443b7600ca58c77a490b6153f871a9c04edbca6aa82dcfe371f",
+          "10040ed0-0.asm": "859de0b583c99f149294f460c3e8376ceb84f452d0dbd0d3fb2eb93ea3459c0c",
+          "100410a0-0.asm": "2e1bb6c183498e2f4ba3953f0c45f1db0b6a05b48f47a412cf24bd26355d11ff",
+          "10041890-0.asm": "0e9c61064620fd2c5f455a2825a101bd016336622932e086f3ba42575c558895",
+          "100418a0-0.asm": "8f056b93a136392d13a16de75350ef7f07c024e45ba55702649d796c83b49fd9",
+          "10041a80-0.asm": "627be45590a895c79f57c2b91a61db319d49545372d0affae47b2fa842e59054",
+          "10042340-0.asm": "0b1559b1633bd766430ba21cbf818249592ab69542a3d7bb1bebfdec84301e86",
+          "100424c0-0.asm": "f78cb7d385b4defce62f8780e4135437805a3ee43b1990fe9d4b16de0870a078",
+          "10088470-0.asm": "834b8c561b30600dab2dbba60e3aa22cd3b213ccffc5775bf0b900bcf7f9c238",
+          "10089d40-0.asm": "9d665b55e3ecea9939864525360a598b81cec9f9cda929f4e9d0ee4f5cdd873b",
+          "1008a280-0.asm": "e8e679faa7e353268f7bd6f588ceb202c3a84c2d8d3c8edcd501764beea0b890",
+          "1008a2b0-0.asm": "4c97eedecfff42fc79c66733f6dd2f40553498869ab230571e2d3da4221d7e5a",
+          "1008bc50-0.asm": "5ef53b094cda49cce52146e72b73059b9db88eb1f3ff1cd0c5c18f4d0a25225a",
+          "1008c4d0-0.asm": "5f72ea78def5fde55eccbda7c2bec256562000b1b2c24b8e4a25de1c64039a99",
+          "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "100befc0-0.asm": "df69a49435a125eceebd379b56b369c0a62a1f3dbd2ed69c1cd339b7377bc9da",
+          "100c2970-0.asm": "769d9b34a19fe8762b657ba3b3d5f142a62120b7535cc5ea37e90e0fe3ebf15b",
+          "100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+          "10100d50-0.asm": "b2f2c90917e1ea5c66a31d5e280dcf89d1e89cae93178315470707a615edb464",
+          "1011a290-0.asm": "186bde02d3b76ae34ab0b108bf29e7986070ecb495e8ba63a65db084cb23d65e",
+          "capture.py": "f2bc5b56a249d2b57a55c95a579c90811781d591bd85a4d5a4c65cac0b0b16e8",
+          "contract.md": "9c07276a5823658939425ede10bf9e8d3479f82df47262da1398437af9f778aa",
+          "evidence.json": "5f67c2ffa414b8f95bb59ff79a92dc088e9ee4da3d782e95a17a7e1eeb81c5a4",
+          "notes.json": "d4c9d42a19d86c844c772d40aed89eb2225a57741bde8bb6a730877ca3145f8a",
+          "verify.py": "6c843eecdefcf3abca372f06d2f320f98d46b2337ca0394d9c75d25348865c14",
+          "write_notes.py": "a9d4e330c3c3626c6e21ef204399ff2ad83882d5fe361e7dba85eed571830cb8"
+        },
+        "limitations": [
+          "No target execution, runtime visual/audio parity, external engine behavior or callback lifetime safety established.",
+          "Generic damage/death/reward remain existing canonical contracts; subordinate gib producers are external boundaries and not new REVIEW.",
+          "Raw and lexical references are bounded evidence, not a complete runtime callgraph."
+        ]
+      },
+      "final_hashes": {
+        "capture.py": "f2bc5b56a249d2b57a55c95a579c90811781d591bd85a4d5a4c65cac0b0b16e8",
+        "verify.py": "6c843eecdefcf3abca372f06d2f320f98d46b2337ca0394d9c75d25348865c14",
+        "contract.md": "9c07276a5823658939425ede10bf9e8d3479f82df47262da1398437af9f778aa",
+        "notes.json": "d4c9d42a19d86c844c772d40aed89eb2225a57741bde8bb6a730877ca3145f8a",
+        "evidence.json": "5f67c2ffa414b8f95bb59ff79a92dc088e9ee4da3d782e95a17a7e1eeb81c5a4",
+        "write_notes.py": "a9d4e330c3c3626c6e21ef204399ff2ad83882d5fe361e7dba85eed571830cb8"
+      }
+    },
+    {
+      "package": "analysis/server-coop-stats-lifecycle",
+      "new_reviewed": 3,
+      "updated_existing": [],
+      "author": "squad_verify29",
+      "reviewers": [
+        "door_finish29"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "door_finish29",
+        "package": "analysis/server-coop-stats-lifecycle",
+        "scope": "Independent full three primary C/native, final contract/notes, seven critical full C/native supports and struct PE bytes/pins/descriptors/RTTI/export/BSS mapping. Static only.",
+        "new_reviewed": 3,
+        "updated_existing": 0,
+        "semantic_findings": [
+          {
+            "address": "0x1008f980",
+            "result": "PASS",
+            "checked": "Full C/native: cdecl entvars input and full EAX private result, CreateEntity NULL dereference, existing-private reuse without RTTI/pev writes, exact allocation220 bytes/vptr, no constructor or Spawn, allocation NULL writes address4."
+          },
+          {
+            "address": "0x100aa210",
+            "result": "PASS",
+            "checked": "Full C/native: actual five-byte E9 tail thunk instead of expanded factory pseudocode; independently decoded export name/ordinal427/address, no extra lifecycle effects."
+          },
+          {
+            "address": "0x1009cad0",
+            "result": "PASS",
+            "checked": "Full C/native: two-argument SetOrigin preserving original V.origin pointer through helper callback, concrete d0=0 skips M618 copy, fresh V per writes, solid0 then full effects assignment80, shared BSS XY MOVQ/Z DWORD to v_angle74 rather than avelocity5c, EAX raw shared Z, no scheduling/stats reset."
+          }
+        ],
+        "resolved_findings": [
+          {
+            "address": "0x1009cad0",
+            "finding": "Root/author flagged initial field74 label avelocity and unsupported helper player-only shorthand before final freeze.",
+            "resolution": "Independently confirmed final contract/notes describe v_angle74, distinguish avelocity5c, and describe conditional virtuald0 copy with concrete result0; raw native descriptor and instructions verified."
+          }
+        ],
+        "unresolved_findings": [],
+        "support_full_c_native_read": [
+          "10119fe0",
+          "1000db80",
+          "1000e1f0",
+          "10017110",
+          "1009a390",
+          "100a24b0",
+          "100b4aa0"
+        ],
+        "independent_checks": {
+          "pins": 34,
+          "raw_records": 214,
+          "native_byte_rows": 447,
+          "asm_ranges": 12,
+          "descriptor_rows": 124,
+          "vtables": 1
+        },
+        "author_verifier_stdout": "PASS 12 C 12 ASM 447 byte rows 213 raw 124 descriptors 3 cards",
+        "binary_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+        "package_hashes": {
+          "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+          "1000e1f0-0.asm": "f5c3d3caa5fe51029018790813af7344fb56f3a417efb2f6e4052f717dc81d13",
+          "10017110-0.asm": "80243a96a52e0ed40746dc22ecf057f73caa71fc959b9772804bd560b4451f27",
+          "10017f30-0.asm": "700d478d84f46f8cad865cccc919e35d13dece73e6a76b2b353e7f9619824e1a",
+          "10018000-0.asm": "4f57a3011f39eb16171a795426a130c40ac0b8c79c784ea04004e4bf43a891f5",
+          "1008f980-0.asm": "febc3d189eacb506f32e5449e2fcfc6f56ca01bfd236abb6e04177c8bbc1c7c8",
+          "1009a390-0.asm": "5790312fd72993c104cecda6174be45f333f0788f98f2bd96674c876abc011ee",
+          "1009cad0-0.asm": "5afebd7c0be66c42527daa879d4731612d08547c12c9666394502daa65f7d892",
+          "100a24b0-0.asm": "a8e1528c991673fc389fbf09b0c53c3dcbfb6556dd1e3bde670a86485557b9de",
+          "100aa210-0.asm": "1cba57d9d384735154bd97b3997ebdfd36d45dd4fef374d3082802612a6acf11",
+          "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+          "capture.py": "64fa9cb8c0bc501c110f741cb1b9e7f2694be340ad15490bd8498a262bf16f0f",
+          "contract.md": "2ccd8bd52cc9c98d8f9cf90bbec21a1916a179ba0a8a2aa352b41bc1f5a487fd",
+          "evidence.json": "7b1f0f825ede30972a028812e3ccb96865daaaff16466bd9295b16feb5b23737",
+          "notes.json": "af6e1b43b965ed02b82d2c7ad97e236a9010d14c84ac138cbcf095e6684b3300",
+          "verify.py": "04b16f1e5b48ac8d43eaf5768c22ff46ab77c013d4b159397bfbb83e495fed91",
+          "write_notes.py": "b9291024243778cc7dc8464a905fa3bf6cdb394c7a23a92c496645a87d4fd896"
+        },
+        "limitations": [
+          "No target execution, engine allocator/relink/mapper lifetime or runtime parity established. Inherited serialization bodies retained/pinned but not newly semantically closed."
+        ]
+      },
+      "final_hashes": {
+        "capture.py": "64fa9cb8c0bc501c110f741cb1b9e7f2694be340ad15490bd8498a262bf16f0f",
+        "verify.py": "04b16f1e5b48ac8d43eaf5768c22ff46ab77c013d4b159397bfbb83e495fed91",
+        "contract.md": "2ccd8bd52cc9c98d8f9cf90bbec21a1916a179ba0a8a2aa352b41bc1f5a487fd",
+        "notes.json": "af6e1b43b965ed02b82d2c7ad97e236a9010d14c84ac138cbcf095e6684b3300",
+        "evidence.json": "7b1f0f825ede30972a028812e3ccb96865daaaff16466bd9295b16feb5b23737",
+        "write_notes.py": "b9291024243778cc7dc8464a905fa3bf6cdb394c7a23a92c496645a87d4fd896"
+      }
+    },
+    {
+      "package": "analysis/server-coop-gameover",
+      "new_reviewed": 4,
+      "updated_existing": [],
+      "author": "weapon_peer29",
+      "reviewers": [
+        "root"
+      ],
+      "result": "PASS",
+      "peer_review": {
+        "status": "PASS",
+        "reviewer": "root",
+        "package": "analysis/server-coop-gameover",
+        "new_reviewed": 4,
+        "updated_existing": 0,
+        "target_executed": false,
+        "primary_full_c_and_native_read": [
+          "1008f8c0",
+          "100aa220",
+          "1009ca30",
+          "100a2320"
+        ],
+        "critical_support_native_read_this_pass": [
+          "10118460",
+          "10118480",
+          "10119680",
+          "10119fe0",
+          "100deff0"
+        ],
+        "observations": [
+          "Independent raw PE mapping proves RTTI CCoFCoopGameOver at vtable101ca2f8 with CPointEntity/CBaseEntity mdisp0; slots2c=1009ca30,e8=100a2320,d0=1000db80.",
+          "Export100aa220 is exactly5 E9 bytes to1008f8c0; Ghidra expands factory pseudocode, not additional native body. Factory cdecl one stack pointer and plainRET, EAX existing/new object on normalreturn.",
+          "Factory NULLinput calls CreateEntity. NULLresult leavesESI0 then reads20c, no safe failure return. Existingprivate branches1008f8f0→1008f919 without changing vtable/pev. Allocation220bytes(0xdc), onlyobject0/4stores, no fullconstructor orSpawn. AllocationNULL at1008f914 XOR EAX thenstore[EAX+4], actualNULLwrite not merely pseudocode artefact.",
+          "Spawn71bytes calls10119fe0(M,&V.origin); concrete d0 returns0 established priorpass, therefore no monster-origin-copy. Then freshV.solid=0,effects=0x80 replacement, commonvector→v_angle74/78/7c (notangles50). NoPrecache or local gameover timer reset.",
+          "Use398bytes ignoresECX andallfour incomingstackarguments, RET16. Enumerates all returned classname cof_survivalmode objects andsets private think78=0 beforeclients. Doesnotwrite entitynextthink or survivalDC/DD/globals. Enumeration relies onengine order andhas no local bound.",
+          "Clientloop signed1..fresh G.maxClients90.10119680 checksindexrange,edictnonNULL/free0 andreturnsprivate. Noadditional player alive/dead/exclusiontest. UCOMISS/LAHF/TEST44/JP at100a2385 accepts ordered +/-0 fuser4 only; NaN andnonzero skip.",
+          "AcceptedQ writes byte1f28=0,byte4e8=1,float32ADDSS(now,10)→1f24,fresh rawnow→4ec,DWORD4f0=10. Fields not named by selected descriptors remainoffsets; two time reads cannot collapse to one snapshot.",
+          "Call EnableControl100deff0(Q,0) beforefresh V.flagsOR0x80. Helper setsflags0x1000, copies mutable commonvector→velocity20..28, conditionally clears1ed0/1ecc; no guarantee commonvector alwayszero from static image alone.",
+          "Three sequential dest1 messages per acceptedQ withfresh recipientedict: GreyFade BYTE0,BYTE2; Chapter STRING CP1251 Вы погибли then actualNULLpointer0; PlayMP3 BYTE1,BYTE1,COORDfloat0,STRING game_over.mp3. Registry confirms2/-1/-1 lengths andnativeengine slots establish types. NULLWriteString behavior belongs toengine; do not substitute emptystring.",
+          "No checks for multiplayer, alreadydead, useType/value, no health/deadflagset, no RemoveEntity, no localrespawn/ChangeLevel andno Timer message. RepeatedUse repeats effects for eligibleplayers. Selected engine callbacks and downstream playerthink are separate contracts."
+        ],
+        "full_contract_and_notes_compared": true,
+        "independent_pe_verification": {
+          "source_files": 11,
+          "assembly_ranges": 11,
+          "verified_assembly_byte_rows": 291,
+          "raw_records": 366,
+          "decoded_save_fields": 331,
+          "pinned_paths": 31,
+          "standalone": "PASS 11 C 11 ASM 291 byte rows 364 raw 331 descriptors 4 cards"
+        },
+        "independent_primary_raw": {
+          "rtti": ".?AVCCoFCoopGameOver@@",
+          "slots": {
+            "0x0": "0x1000d590",
+            "0x4": "0x10017110",
+            "0x8": "0x1000e1f0",
+            "0xc": "0x100171b0",
+            "0x10": "0x1000d3b0",
+            "0x14": "0x10017210",
+            "0x18": "0x1000d450",
+            "0x1c": "0x1000d480",
+            "0x20": "0x1000d470",
+            "0x24": "0x1000dac0",
+            "0x28": "0x1000d870",
+            "0x2c": "0x1009ca30",
+            "0x30": "0x1000df90",
+            "0x34": "0x1000dba0",
+            "0x38": "0x10018000",
+            "0x3c": "0x10017f30",
+            "0x40": "0x1000df40",
+            "0x44": "0x10017250",
+            "0x48": "0x1000df80",
+            "0x4c": "0x100172a0",
+            "0x50": "0x1000d570",
+            "0x54": "0x1000d580",
+            "0x58": "0x1000d9d0",
+            "0x5c": "0x1000d9e0",
+            "0x60": "0x1008c390",
+            "0x64": "0x100172b0",
+            "0x68": "0x10017590",
+            "0x6c": "0x10017600",
+            "0x70": "0x1000d420",
+            "0x74": "0x1008c7e0",
+            "0x78": "0x1000df00",
+            "0x7c": "0x1000df10",
+            "0x80": "0x1000da10",
+            "0x84": "0x1000d3e0",
+            "0x88": "0x1000d3f0",
+            "0x8c": "0x1000d3d0",
+            "0x90": "0x1000dfe0",
+            "0x94": "0x1000da20",
+            "0x98": "0x1000d880",
+            "0x9c": "0x1000db20",
+            "0xa0": "0x1000df70",
+            "0xa4": "0x10017630",
+            "0xa8": "0x1000e210",
+            "0xac": "0x1000e270",
+            "0xb0": "0x1000e280",
+            "0xb4": "0x1000df60",
+            "0xb8": "0x1000db90",
+            "0xbc": "0x1000dad0",
+            "0xc0": "0x1000db00",
+            "0xc4": "0x1000dfa0",
+            "0xc8": "0x1000da30",
+            "0xcc": "0x10017660",
+            "0xd0": "0x1000db80",
+            "0xd4": "0x1000db70",
+            "0xd8": "0x1000e290",
+            "0xdc": "0x100176f0",
+            "0xe0": "0x1000e2a0",
+            "0xe4": "0x1000e2b0",
+            "0xe8": "0x100a2320"
+          },
+          "bases": [
+            {
+              "name": ".?AVCCoFCoopGameOver@@",
+              "mdisp": 0,
+              "pdisp": 4294967295,
+              "vdisp": 0
+            },
+            {
+              "name": ".?AVCPointEntity@@",
+              "mdisp": 0,
+              "pdisp": 4294967295,
+              "vdisp": 0
+            },
+            {
+              "name": ".?AVCBaseEntity@@",
+              "mdisp": 0,
+              "pdisp": 4294967295,
+              "vdisp": 0
+            }
+          ],
+          "literals": {
+            "0x101ca414": "cof_survivalmode",
+            "0x101ca428": "Вы погибли",
+            "0x101ca434": "game_over.mp3"
+          },
+          "ten_seconds": 10.0,
+          "raw_primary_ranges": {
+            "100a2320": {
+              "bytes": 398,
+              "sha256": "f4ebf1f3e0603a759b633803abf905f864c42cf94adac503d0d2b33d6f3954d1"
+            },
+            "1009ca30": {
+              "bytes": 71,
+              "sha256": "ef25df51389a0c014f33f2e78ffb7878829a468382d11b721fd8333b2e5a7d76"
+            },
+            "1008f8c0": {
+              "bytes": 92,
+              "sha256": "953959e95581c1785e2e979302140b0cfa37f176a76324ac4c5049eb3e96847b"
+            },
+            "100aa220": {
+              "bytes": 5,
+              "sha256": "8bcda90ad1eca326fbd81df5ac62b97824e18d60a759e303c10029343322e192"
+            }
+          }
+        },
+        "open_findings": [],
+        "resolved_findings": [
+          "Clarified V=[S+4] pointer load and separate RestartCampaign full-contract link.",
+          "Remaining downstream scope is not automatically pending; existing REVIEW records must be consulted."
+        ],
+        "package_hashes": {
+          "capture.py": "fef10870f765b16c3433064ba5505f4e9403a8065f96c358dffed2b92eedb1c0",
+          "verify.py": "cc5fbf785f97a05cbbce1dbcd139cd5bf7a118e4af5a0625cbe41e1faa51b32c",
+          "write_notes.py": "5e57aa9ae6761f63be1ba9979443076aa08bdbba64b306f38f6f1e963aeffb1c",
+          "contract.md": "c58a3fef195c9ee79f9743f9df045e1c167db8d153843dd4c72f80c4030fdb65",
+          "notes.json": "5b26107362f01aee970d6a27310a61e3894dcf31c86e429dd2b2fe0254fb5ed9",
+          "evidence.json": "92eca7547d00bb5f55677d327ca40bae5db941957624c90b83d37a18207625b8"
+        },
+        "limits": [
+          "Static four local primary bodies, not runtime equivalence or complete multiplayer.",
+          "Engine callbacks/NULL-string behavior, dynamic lifetime and downstream player/client state have separate contracts."
+        ]
+      },
+      "final_hashes": {
+        "capture.py": "fef10870f765b16c3433064ba5505f4e9403a8065f96c358dffed2b92eedb1c0",
+        "verify.py": "cc5fbf785f97a05cbbce1dbcd139cd5bf7a118e4af5a0625cbe41e1faa51b32c",
+        "contract.md": "c58a3fef195c9ee79f9743f9df045e1c167db8d153843dd4c72f80c4030fdb65",
+        "notes.json": "5b26107362f01aee970d6a27310a61e3894dcf31c86e429dd2b2fe0254fb5ed9",
+        "evidence.json": "92eca7547d00bb5f55677d327ca40bae5db941957624c90b83d37a18207625b8",
+        "write_notes.py": "5e57aa9ae6761f63be1ba9979443076aa08bdbba64b306f38f6f1e963aeffb1c"
+      }
+    }
+  ],
+  "verification_report_sha256": "758c8040c182082ad937dbafc7dd6d529a02529d0704a1b863781de856fc73e6",
+  "navigation_cleanup": "13 newly reviewed contracts removed from pending; all2189 previous REVIEW bodies preserved. Central workboard/routes/line navigation updated. Historical hash-pinned contracts unchanged. Saved corpus counts are not whole-game completeness.",
+  "note_sync": {
+    "updated_ids": [
+      "server:0x10040a30",
+      "server:0x10040ed0",
+      "server:0x10041890",
+      "server:0x10041a80",
+      "server:0x10042340",
+      "server:0x100424c0",
+      "server:0x1008f8c0",
+      "server:0x1008f980",
+      "server:0x1009ca30",
+      "server:0x1009cad0",
+      "server:0x100a2320",
+      "server:0x100aa210",
+      "server:0x100aa220"
+    ],
+    "changed_files": []
+  },
+  "historical_documents_unchanged": {
+    "pass34-flier-old-docs-unchanged.json": {
+      "status": "PASS",
+      "method": "Compare current old docs with frozen pass33 projectile evidence and pass33 tasks peer; no old footer edits per root instruction.",
+      "pins": {
+        "analysis/server-flier-combat/contract.md": "fe5ebfdc841054c6e509ed46fa03a066282fbfd8ddaee2bfc3764331605136f5",
+        "analysis/server-flier-lifecycle/contract.md": "ed330a5b2867235620a59decc2897275e1625fdbc2b7e03b03c9b4730486385f",
+        "analysis/server-flier-tasks-movement/contract.md": "94eb5fc3ed2700a6f444f53ac3e82100ba423b11f9b9e8a4697da69298de60c7",
+        "analysis/server-flier-tasks-movement/notes.json": "677822019f2f9129f5045064f60ad59ce25e3d3a632af4fe44d1403841cf09e4"
+      }
+    },
+    "pass34-stats-doc-cleanup.json": {
+      "status": "PASS",
+      "scope": "No old document mutation: own navigation append reverted on parent instruction to preserve downstream package pins. Central routes/workboard owned by root.",
+      "path": "analysis/server-unlock-callers/contract.md",
+      "before_sha256": "aa225064d03e76806dd591d2e0bf484edd94b3a485d3d2d3e664d7372d64cd48",
+      "before_size": 26336,
+      "after_sha256": "aa225064d03e76806dd591d2e0bf484edd94b3a485d3d2d3e664d7372d64cd48",
+      "notes_sha256": "f67359db490e43643f3ecf69d99170291a736363b5ee7a9660c96bb763f543c9",
+      "preserved_primary_count": 4,
+      "old_contract_unchanged": true
+    },
+    "pass34-gameover-doc-cleanup.json": {
+      "status": "PASS",
+      "scope": "Historical MP death/survival documents unchanged. Own temporary footer addition was removed exactly because pass33 survival evidence pins old MP death contract. Root central navigation handles current continuation.",
+      "path": "analysis/server-player-multiplayer-death/contract.md",
+      "before_raw_sha256": "bd7f8baff0aa8d093516726a6e89cfddc8ec77c3af0e3b893754ff3a9426afe9",
+      "after_sha256": "bd7f8baff0aa8d093516726a6e89cfddc8ec77c3af0e3b893754ff3a9426afe9",
+      "document_bytes_unchanged": true,
+      "notes_sha256": "8e65cc78ca9dc19ac7738ceec006b6949897a59d50bc17e4f6cb0bc1c43b8f6e",
+      "pending_navigation": "Central catalog/workboard owned by root; no historical package pins invalidated."
+    }
+  },
+  "package_reproducibility": {
+    "pass34-flier-idempotence.json": {
+      "status": "PASS",
+      "files": 31,
+      "changed": [],
+      "before": {
+        "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+        "1000e1f0-0.asm": "f5c3d3caa5fe51029018790813af7344fb56f3a417efb2f6e4052f717dc81d13",
+        "10013520-0.asm": "45f9e65ba0518a63ae49d154e68350119bbe37ce8ed644c465b8683ffb88aeab",
+        "10013550-0.asm": "9cf65cba2a52234299c4f82c0259bcf4e8ca6c73ab912bc0a49c653051ab138c",
+        "10040770-0.asm": "a1dbbc9b9088323442fa3b8e723fbea40ed339e2df5bac9bda8dbba04e324abd",
+        "10040a30-0.asm": "29162102713ba443b7600ca58c77a490b6153f871a9c04edbca6aa82dcfe371f",
+        "10040ed0-0.asm": "859de0b583c99f149294f460c3e8376ceb84f452d0dbd0d3fb2eb93ea3459c0c",
+        "100410a0-0.asm": "2e1bb6c183498e2f4ba3953f0c45f1db0b6a05b48f47a412cf24bd26355d11ff",
+        "10041890-0.asm": "0e9c61064620fd2c5f455a2825a101bd016336622932e086f3ba42575c558895",
+        "100418a0-0.asm": "8f056b93a136392d13a16de75350ef7f07c024e45ba55702649d796c83b49fd9",
+        "10041a80-0.asm": "627be45590a895c79f57c2b91a61db319d49545372d0affae47b2fa842e59054",
+        "10042340-0.asm": "0b1559b1633bd766430ba21cbf818249592ab69542a3d7bb1bebfdec84301e86",
+        "100424c0-0.asm": "f78cb7d385b4defce62f8780e4135437805a3ee43b1990fe9d4b16de0870a078",
+        "10088470-0.asm": "834b8c561b30600dab2dbba60e3aa22cd3b213ccffc5775bf0b900bcf7f9c238",
+        "10089d40-0.asm": "9d665b55e3ecea9939864525360a598b81cec9f9cda929f4e9d0ee4f5cdd873b",
+        "1008a280-0.asm": "e8e679faa7e353268f7bd6f588ceb202c3a84c2d8d3c8edcd501764beea0b890",
+        "1008a2b0-0.asm": "4c97eedecfff42fc79c66733f6dd2f40553498869ab230571e2d3da4221d7e5a",
+        "1008bc50-0.asm": "5ef53b094cda49cce52146e72b73059b9db88eb1f3ff1cd0c5c18f4d0a25225a",
+        "1008c4d0-0.asm": "5f72ea78def5fde55eccbda7c2bec256562000b1b2c24b8e4a25de1c64039a99",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100befc0-0.asm": "df69a49435a125eceebd379b56b369c0a62a1f3dbd2ed69c1cd339b7377bc9da",
+        "100c2970-0.asm": "769d9b34a19fe8762b657ba3b3d5f142a62120b7535cc5ea37e90e0fe3ebf15b",
+        "100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+        "10100d50-0.asm": "b2f2c90917e1ea5c66a31d5e280dcf89d1e89cae93178315470707a615edb464",
+        "1011a290-0.asm": "186bde02d3b76ae34ab0b108bf29e7986070ecb495e8ba63a65db084cb23d65e",
+        "capture.py": "f2bc5b56a249d2b57a55c95a579c90811781d591bd85a4d5a4c65cac0b0b16e8",
+        "contract.md": "9c07276a5823658939425ede10bf9e8d3479f82df47262da1398437af9f778aa",
+        "evidence.json": "5f67c2ffa414b8f95bb59ff79a92dc088e9ee4da3d782e95a17a7e1eeb81c5a4",
+        "notes.json": "d4c9d42a19d86c844c772d40aed89eb2225a57741bde8bb6a730877ca3145f8a",
+        "verify.py": "6c843eecdefcf3abca372f06d2f320f98d46b2337ca0394d9c75d25348865c14",
+        "write_notes.py": "a9d4e330c3c3626c6e21ef204399ff2ad83882d5fe361e7dba85eed571830cb8"
+      },
+      "after": {
+        "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+        "1000e1f0-0.asm": "f5c3d3caa5fe51029018790813af7344fb56f3a417efb2f6e4052f717dc81d13",
+        "10013520-0.asm": "45f9e65ba0518a63ae49d154e68350119bbe37ce8ed644c465b8683ffb88aeab",
+        "10013550-0.asm": "9cf65cba2a52234299c4f82c0259bcf4e8ca6c73ab912bc0a49c653051ab138c",
+        "10040770-0.asm": "a1dbbc9b9088323442fa3b8e723fbea40ed339e2df5bac9bda8dbba04e324abd",
+        "10040a30-0.asm": "29162102713ba443b7600ca58c77a490b6153f871a9c04edbca6aa82dcfe371f",
+        "10040ed0-0.asm": "859de0b583c99f149294f460c3e8376ceb84f452d0dbd0d3fb2eb93ea3459c0c",
+        "100410a0-0.asm": "2e1bb6c183498e2f4ba3953f0c45f1db0b6a05b48f47a412cf24bd26355d11ff",
+        "10041890-0.asm": "0e9c61064620fd2c5f455a2825a101bd016336622932e086f3ba42575c558895",
+        "100418a0-0.asm": "8f056b93a136392d13a16de75350ef7f07c024e45ba55702649d796c83b49fd9",
+        "10041a80-0.asm": "627be45590a895c79f57c2b91a61db319d49545372d0affae47b2fa842e59054",
+        "10042340-0.asm": "0b1559b1633bd766430ba21cbf818249592ab69542a3d7bb1bebfdec84301e86",
+        "100424c0-0.asm": "f78cb7d385b4defce62f8780e4135437805a3ee43b1990fe9d4b16de0870a078",
+        "10088470-0.asm": "834b8c561b30600dab2dbba60e3aa22cd3b213ccffc5775bf0b900bcf7f9c238",
+        "10089d40-0.asm": "9d665b55e3ecea9939864525360a598b81cec9f9cda929f4e9d0ee4f5cdd873b",
+        "1008a280-0.asm": "e8e679faa7e353268f7bd6f588ceb202c3a84c2d8d3c8edcd501764beea0b890",
+        "1008a2b0-0.asm": "4c97eedecfff42fc79c66733f6dd2f40553498869ab230571e2d3da4221d7e5a",
+        "1008bc50-0.asm": "5ef53b094cda49cce52146e72b73059b9db88eb1f3ff1cd0c5c18f4d0a25225a",
+        "1008c4d0-0.asm": "5f72ea78def5fde55eccbda7c2bec256562000b1b2c24b8e4a25de1c64039a99",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100befc0-0.asm": "df69a49435a125eceebd379b56b369c0a62a1f3dbd2ed69c1cd339b7377bc9da",
+        "100c2970-0.asm": "769d9b34a19fe8762b657ba3b3d5f142a62120b7535cc5ea37e90e0fe3ebf15b",
+        "100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+        "10100d50-0.asm": "b2f2c90917e1ea5c66a31d5e280dcf89d1e89cae93178315470707a615edb464",
+        "1011a290-0.asm": "186bde02d3b76ae34ab0b108bf29e7986070ecb495e8ba63a65db084cb23d65e",
+        "capture.py": "f2bc5b56a249d2b57a55c95a579c90811781d591bd85a4d5a4c65cac0b0b16e8",
+        "contract.md": "9c07276a5823658939425ede10bf9e8d3479f82df47262da1398437af9f778aa",
+        "evidence.json": "5f67c2ffa414b8f95bb59ff79a92dc088e9ee4da3d782e95a17a7e1eeb81c5a4",
+        "notes.json": "d4c9d42a19d86c844c772d40aed89eb2225a57741bde8bb6a730877ca3145f8a",
+        "verify.py": "6c843eecdefcf3abca372f06d2f320f98d46b2337ca0394d9c75d25348865c14",
+        "write_notes.py": "a9d4e330c3c3626c6e21ef204399ff2ad83882d5fe361e7dba85eed571830cb8"
+      }
+    },
+    "pass34-stats-idempotence.json": {
+      "status": "PASS",
+      "package": "analysis/server-coop-stats-lifecycle",
+      "files": 18,
+      "hashes_before": {
+        "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+        "1000e1f0-0.asm": "f5c3d3caa5fe51029018790813af7344fb56f3a417efb2f6e4052f717dc81d13",
+        "10017110-0.asm": "80243a96a52e0ed40746dc22ecf057f73caa71fc959b9772804bd560b4451f27",
+        "10017f30-0.asm": "700d478d84f46f8cad865cccc919e35d13dece73e6a76b2b353e7f9619824e1a",
+        "10018000-0.asm": "4f57a3011f39eb16171a795426a130c40ac0b8c79c784ea04004e4bf43a891f5",
+        "1008f980-0.asm": "febc3d189eacb506f32e5449e2fcfc6f56ca01bfd236abb6e04177c8bbc1c7c8",
+        "1009a390-0.asm": "5790312fd72993c104cecda6174be45f333f0788f98f2bd96674c876abc011ee",
+        "1009cad0-0.asm": "5afebd7c0be66c42527daa879d4731612d08547c12c9666394502daa65f7d892",
+        "100a24b0-0.asm": "a8e1528c991673fc389fbf09b0c53c3dcbfb6556dd1e3bde670a86485557b9de",
+        "100aa210-0.asm": "1cba57d9d384735154bd97b3997ebdfd36d45dd4fef374d3082802612a6acf11",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+        "capture.py": "64fa9cb8c0bc501c110f741cb1b9e7f2694be340ad15490bd8498a262bf16f0f",
+        "contract.md": "2ccd8bd52cc9c98d8f9cf90bbec21a1916a179ba0a8a2aa352b41bc1f5a487fd",
+        "evidence.json": "7b1f0f825ede30972a028812e3ccb96865daaaff16466bd9295b16feb5b23737",
+        "notes.json": "af6e1b43b965ed02b82d2c7ad97e236a9010d14c84ac138cbcf095e6684b3300",
+        "verify.py": "04b16f1e5b48ac8d43eaf5768c22ff46ab77c013d4b159397bfbb83e495fed91",
+        "write_notes.py": "b9291024243778cc7dc8464a905fa3bf6cdb394c7a23a92c496645a87d4fd896"
+      },
+      "hashes_after": {
+        "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+        "1000e1f0-0.asm": "f5c3d3caa5fe51029018790813af7344fb56f3a417efb2f6e4052f717dc81d13",
+        "10017110-0.asm": "80243a96a52e0ed40746dc22ecf057f73caa71fc959b9772804bd560b4451f27",
+        "10017f30-0.asm": "700d478d84f46f8cad865cccc919e35d13dece73e6a76b2b353e7f9619824e1a",
+        "10018000-0.asm": "4f57a3011f39eb16171a795426a130c40ac0b8c79c784ea04004e4bf43a891f5",
+        "1008f980-0.asm": "febc3d189eacb506f32e5449e2fcfc6f56ca01bfd236abb6e04177c8bbc1c7c8",
+        "1009a390-0.asm": "5790312fd72993c104cecda6174be45f333f0788f98f2bd96674c876abc011ee",
+        "1009cad0-0.asm": "5afebd7c0be66c42527daa879d4731612d08547c12c9666394502daa65f7d892",
+        "100a24b0-0.asm": "a8e1528c991673fc389fbf09b0c53c3dcbfb6556dd1e3bde670a86485557b9de",
+        "100aa210-0.asm": "1cba57d9d384735154bd97b3997ebdfd36d45dd4fef374d3082802612a6acf11",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+        "capture.py": "64fa9cb8c0bc501c110f741cb1b9e7f2694be340ad15490bd8498a262bf16f0f",
+        "contract.md": "2ccd8bd52cc9c98d8f9cf90bbec21a1916a179ba0a8a2aa352b41bc1f5a487fd",
+        "evidence.json": "7b1f0f825ede30972a028812e3ccb96865daaaff16466bd9295b16feb5b23737",
+        "notes.json": "af6e1b43b965ed02b82d2c7ad97e236a9010d14c84ac138cbcf095e6684b3300",
+        "verify.py": "04b16f1e5b48ac8d43eaf5768c22ff46ab77c013d4b159397bfbb83e495fed91",
+        "write_notes.py": "b9291024243778cc7dc8464a905fa3bf6cdb394c7a23a92c496645a87d4fd896"
+      },
+      "replay": [
+        {
+          "command": "capture.py",
+          "stdout": "PASS 12 C 12 ASM 213 raw\n",
+          "stderr": ""
+        },
+        {
+          "command": "write_notes.py",
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": "verify.py",
+          "stdout": "PASS 12 C 12 ASM 447 byte rows 213 raw 124 descriptors 3 cards\n",
+          "stderr": ""
+        }
+      ],
+      "independent_pe": {
+        "server-coop-stats-lifecycle": {
+          "source_files": 12,
+          "assembly_ranges": 12,
+          "verified_assembly_byte_rows": 447,
+          "raw_records": 214,
+          "decoded_save_fields": 124,
+          "pinned_paths": 34,
+          "standalone": "PASS 12 C 12 ASM 447 byte rows 213 raw 124 descriptors 3 cards"
+        }
+      }
+    },
+    "pass34-gameover-idempotence.json": {
+      "status": "PASS",
+      "file_count": 18,
+      "files": {
+        "1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+        "1008f8c0-0.asm": "ea4ec334167b76d13389c319504b4f2aaac4b662133f10cb3725683d2b923165",
+        "1009ca30-0.asm": "498eef93c5c3bc775e576f960968b1250f8356c485fbf558f5547c86ec176d7e",
+        "100a2320-0.asm": "8485488f57602b4e5ee2ab7d35d40b4a2e628d197c9e928caa761b34371f054c",
+        "100aa220-0.asm": "dc222dfefc3627bae4aa5b945500b514fc5b4ad7907f3a64607efdefbc113e1f",
+        "100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+        "100deff0-0.asm": "6312d0b5d917fff431ef976d6651a11e0de45ea82c19cb944693de42d7ddf5ab",
+        "10118460-0.asm": "ead4010a25b33cdeaf44c8f28634eb5dd1adec663d2852909b01e9ab7aaf9276",
+        "10118480-0.asm": "681d126797903f50ab566c83ae4b7aa0ce51c2e9605bb5100338998b0163838c",
+        "10119680-0.asm": "0ec74a53a6699a9e0e0efcffa29368d8326a3d8f3f807aeac4c4c592b82b0e87",
+        "10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+        "capture.py": "fef10870f765b16c3433064ba5505f4e9403a8065f96c358dffed2b92eedb1c0",
+        "contract.md": "c58a3fef195c9ee79f9743f9df045e1c167db8d153843dd4c72f80c4030fdb65",
+        "evidence.json": "92eca7547d00bb5f55677d327ca40bae5db941957624c90b83d37a18207625b8",
+        "notes.json": "5b26107362f01aee970d6a27310a61e3894dcf31c86e429dd2b2fe0254fb5ed9",
+        "pending-baseline.json": "4450b9b5f052c80d28a77fa005c65e559a8929795aa0737992cde538de9c1cd9",
+        "verify.py": "cc5fbf785f97a05cbbce1dbcd139cd5bf7a118e4af5a0625cbe41e1faa51b32c",
+        "write_notes.py": "5e57aa9ae6761f63be1ba9979443076aa08bdbba64b306f38f6f1e963aeffb1c"
+      },
+      "commands": [
+        {
+          "command": "capture.py",
+          "exit_code": 0,
+          "stdout": "PASS 11 C 11 ASM 364 raw"
+        },
+        {
+          "command": "write_notes.py",
+          "exit_code": 0,
+          "stdout": "PASS 4 cards"
+        },
+        {
+          "command": "verify.py",
+          "exit_code": 0,
+          "stdout": "PASS 11 C 11 ASM 291 byte rows 364 raw 331 descriptors 4 cards"
+        }
+      ],
+      "byte_identical_after_replay": true,
+      "catalog_dependency": "Immutable pinned pending-baseline.json; live catalog not read"
+    }
+  },
+  "integration_script_audit": {
+    "status": "PASS",
+    "scope": "Read-only five-script and final-packet readiness audit; only --pe-only verifiers executed, not integration/merge/full verifier/finalizer/postintegration replay.",
+    "baseline": {
+      "reviewed": 2189,
+      "pending": 6466,
+      "catalog_equals_prior_snapshot": true
+    },
+    "delta": {
+      "new": 13,
+      "refinements": 0,
+      "expected_reviewed": 2202,
+      "expected_pending": 6453
+    },
+    "checks": [
+      "Five scripts read and parsed; exact6+3+4 primary sets disjoint from2189 prior",
+      "Merge preserves evidence and synchronizes duplicates; actual canonical duplicate checks pass",
+      "Full verifier checks all canonical catalog bodies and all2189 prior REVIEW bodies",
+      "Full verifier checks totals, current evidence paths, PE/native/descriptors, standalone verifiers, catalog idempotence/tests, main and static-only scope",
+      "Historical documents remain unchanged; all old-doc proof hashes independently match",
+      "All3 actual idempotence reports PASS and every stored file pin matches current package",
+      "Finalizer checks actual peer PASS/current pins and final audit PASS; embeds cleanup and replay reports",
+      "Postintegration replay script requires2202, replays capture/writer/verify all3, checks allpackagefiles and catalog/oldfooters unchanged; actual replay intentionally deferred until integration"
+    ],
+    "findings": [],
+    "pending_readiness": [],
+    "pending_semantic_peers": [],
+    "integration_executed": false,
+    "postintegration_replay_executed": false,
+    "file_accounting_check": {
+      "total": 8767,
+      "before_reviewed": 2301,
+      "new": 13,
+      "expected_reviewed": 2314,
+      "expected_pending": 6453
+    },
+    "primary_sets": {
+      "server-flier-death-damage": [
+        "server:0x10040a30",
+        "server:0x10040ed0",
+        "server:0x10041890",
+        "server:0x10041a80",
+        "server:0x10042340",
+        "server:0x100424c0"
+      ],
+      "server-coop-stats-lifecycle": [
+        "server:0x1008f980",
+        "server:0x1009cad0",
+        "server:0x100aa210"
+      ],
+      "server-coop-gameover": [
+        "server:0x1008f8c0",
+        "server:0x1009ca30",
+        "server:0x100a2320",
+        "server:0x100aa220"
+      ]
+    },
+    "generic_pe_results": {
+      "server-flier-death-damage": {
+        "source_files": 25,
+        "assembly_ranges": 25,
+        "verified_assembly_byte_rows": 1651,
+        "raw_records": 591,
+        "decoded_save_fields": 184,
+        "pinned_paths": 66,
+        "standalone": "PASS 25 C 25 ASM 1651 byte rows 591 raw 184 descriptors 6 new cards"
+      },
+      "server-coop-stats-lifecycle": {
+        "source_files": 12,
+        "assembly_ranges": 12,
+        "verified_assembly_byte_rows": 447,
+        "raw_records": 214,
+        "decoded_save_fields": 124,
+        "pinned_paths": 34,
+        "standalone": "PASS 12 C 12 ASM 447 byte rows 213 raw 124 descriptors 3 cards"
+      },
+      "server-coop-gameover": {
+        "source_files": 11,
+        "assembly_ranges": 11,
+        "verified_assembly_byte_rows": 291,
+        "raw_records": 366,
+        "decoded_save_fields": 331,
+        "pinned_paths": 31,
+        "standalone": "PASS 11 C 11 ASM 291 byte rows 364 raw 331 descriptors 4 cards"
+      }
+    },
+    "actual_replay_checks": {
+      "server-flier-death-damage": {
+        "path": "analysis/local/pass34-flier-idempotence.json",
+        "files": 31,
+        "current_pins_match": true
+      },
+      "server-coop-stats-lifecycle": {
+        "path": "analysis/local/pass34-stats-idempotence.json",
+        "files": 18,
+        "current_pins_match": true
+      },
+      "server-coop-gameover": {
+        "path": "analysis/local/pass34-gameover-idempotence.json",
+        "files": 18,
+        "current_pins_match": true
+      }
+    },
+    "actual_peer_checks": {
+      "server-flier-death-damage": {
+        "path": "analysis/local/fullpass34-flier-squad-peer.json",
+        "current_pins_match": true
+      },
+      "server-coop-stats-lifecycle": {
+        "path": "analysis/local/fullpass34-stats-door-peer.json",
+        "current_pins_match": true
+      },
+      "server-coop-gameover": {
+        "path": "analysis/local/fullpass34-gameover-root-peer.json",
+        "current_pins_match": true
+      }
+    },
+    "pins": {
+      "analysis/local/integrate_fullpass34.py": "4d7570dd1658ec5e3fb669c68f3f6554f51b382931932e37f8369dbc6bb05a97",
+      "analysis/local/merge_fullpass34_notes.py": "dd9c6034b5268a5149dd75a82f19fbdb0d0cd0eb1578e8ab377ef47db384d965",
+      "analysis/local/verify_fullpass34.py": "9076a03a402e5362c26bfe60ad48af52a5dcba2549b2c265924c7870e7b58c57",
+      "analysis/local/finalize_fullpass34.py": "e30c96c4da352b83735e19fd412cb74c977961bf7be8f1bff263888da77decf3",
+      "analysis/local/replay_fullpass34_after_integration.py": "9d21162557df35c38b43c4a1d3b5c2bba5a3fe7e16434bcd0e9888c9d7bf02aa",
+      "analysis/server-flier-death-damage/1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+      "analysis/server-flier-death-damage/1000e1f0-0.asm": "f5c3d3caa5fe51029018790813af7344fb56f3a417efb2f6e4052f717dc81d13",
+      "analysis/server-flier-death-damage/10013520-0.asm": "45f9e65ba0518a63ae49d154e68350119bbe37ce8ed644c465b8683ffb88aeab",
+      "analysis/server-flier-death-damage/10013550-0.asm": "9cf65cba2a52234299c4f82c0259bcf4e8ca6c73ab912bc0a49c653051ab138c",
+      "analysis/server-flier-death-damage/10040770-0.asm": "a1dbbc9b9088323442fa3b8e723fbea40ed339e2df5bac9bda8dbba04e324abd",
+      "analysis/server-flier-death-damage/10040a30-0.asm": "29162102713ba443b7600ca58c77a490b6153f871a9c04edbca6aa82dcfe371f",
+      "analysis/server-flier-death-damage/10040ed0-0.asm": "859de0b583c99f149294f460c3e8376ceb84f452d0dbd0d3fb2eb93ea3459c0c",
+      "analysis/server-flier-death-damage/100410a0-0.asm": "2e1bb6c183498e2f4ba3953f0c45f1db0b6a05b48f47a412cf24bd26355d11ff",
+      "analysis/server-flier-death-damage/10041890-0.asm": "0e9c61064620fd2c5f455a2825a101bd016336622932e086f3ba42575c558895",
+      "analysis/server-flier-death-damage/100418a0-0.asm": "8f056b93a136392d13a16de75350ef7f07c024e45ba55702649d796c83b49fd9",
+      "analysis/server-flier-death-damage/10041a80-0.asm": "627be45590a895c79f57c2b91a61db319d49545372d0affae47b2fa842e59054",
+      "analysis/server-flier-death-damage/10042340-0.asm": "0b1559b1633bd766430ba21cbf818249592ab69542a3d7bb1bebfdec84301e86",
+      "analysis/server-flier-death-damage/100424c0-0.asm": "f78cb7d385b4defce62f8780e4135437805a3ee43b1990fe9d4b16de0870a078",
+      "analysis/server-flier-death-damage/10088470-0.asm": "834b8c561b30600dab2dbba60e3aa22cd3b213ccffc5775bf0b900bcf7f9c238",
+      "analysis/server-flier-death-damage/10089d40-0.asm": "9d665b55e3ecea9939864525360a598b81cec9f9cda929f4e9d0ee4f5cdd873b",
+      "analysis/server-flier-death-damage/1008a280-0.asm": "e8e679faa7e353268f7bd6f588ceb202c3a84c2d8d3c8edcd501764beea0b890",
+      "analysis/server-flier-death-damage/1008a2b0-0.asm": "4c97eedecfff42fc79c66733f6dd2f40553498869ab230571e2d3da4221d7e5a",
+      "analysis/server-flier-death-damage/1008bc50-0.asm": "5ef53b094cda49cce52146e72b73059b9db88eb1f3ff1cd0c5c18f4d0a25225a",
+      "analysis/server-flier-death-damage/1008c4d0-0.asm": "5f72ea78def5fde55eccbda7c2bec256562000b1b2c24b8e4a25de1c64039a99",
+      "analysis/server-flier-death-damage/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+      "analysis/server-flier-death-damage/100befc0-0.asm": "df69a49435a125eceebd379b56b369c0a62a1f3dbd2ed69c1cd339b7377bc9da",
+      "analysis/server-flier-death-damage/100c2970-0.asm": "769d9b34a19fe8762b657ba3b3d5f142a62120b7535cc5ea37e90e0fe3ebf15b",
+      "analysis/server-flier-death-damage/100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+      "analysis/server-flier-death-damage/10100d50-0.asm": "b2f2c90917e1ea5c66a31d5e280dcf89d1e89cae93178315470707a615edb464",
+      "analysis/server-flier-death-damage/1011a290-0.asm": "186bde02d3b76ae34ab0b108bf29e7986070ecb495e8ba63a65db084cb23d65e",
+      "analysis/server-flier-death-damage/capture.py": "f2bc5b56a249d2b57a55c95a579c90811781d591bd85a4d5a4c65cac0b0b16e8",
+      "analysis/server-flier-death-damage/contract.md": "9c07276a5823658939425ede10bf9e8d3479f82df47262da1398437af9f778aa",
+      "analysis/server-flier-death-damage/evidence.json": "5f67c2ffa414b8f95bb59ff79a92dc088e9ee4da3d782e95a17a7e1eeb81c5a4",
+      "analysis/server-flier-death-damage/notes.json": "d4c9d42a19d86c844c772d40aed89eb2225a57741bde8bb6a730877ca3145f8a",
+      "analysis/server-flier-death-damage/verify.py": "6c843eecdefcf3abca372f06d2f320f98d46b2337ca0394d9c75d25348865c14",
+      "analysis/server-flier-death-damage/write_notes.py": "a9d4e330c3c3626c6e21ef204399ff2ad83882d5fe361e7dba85eed571830cb8",
+      "analysis/local/pass34-flier-idempotence.json": "21325333db9bad5e3c1d53f2f79c39b8ae1d2e63e192a68b26880ee867793582",
+      "analysis/server-flier-combat/contract.md": "fe5ebfdc841054c6e509ed46fa03a066282fbfd8ddaee2bfc3764331605136f5",
+      "analysis/server-flier-lifecycle/contract.md": "ed330a5b2867235620a59decc2897275e1625fdbc2b7e03b03c9b4730486385f",
+      "analysis/server-flier-tasks-movement/contract.md": "94eb5fc3ed2700a6f444f53ac3e82100ba423b11f9b9e8a4697da69298de60c7",
+      "analysis/server-flier-tasks-movement/notes.json": "677822019f2f9129f5045064f60ad59ce25e3d3a632af4fe44d1403841cf09e4",
+      "analysis/local/pass34-flier-old-docs-unchanged.json": "50e21391a9caaa57dad970d955c301486e759589508663bbe63edc9093b8afa6",
+      "analysis/local/fullpass34-flier-squad-peer.json": "1dd74f0c2da78db7ee8864a580f4313f2c2b3c8f15293bfbf45ceffe78422fb6",
+      "analysis/server-coop-stats-lifecycle/1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+      "analysis/server-coop-stats-lifecycle/1000e1f0-0.asm": "f5c3d3caa5fe51029018790813af7344fb56f3a417efb2f6e4052f717dc81d13",
+      "analysis/server-coop-stats-lifecycle/10017110-0.asm": "80243a96a52e0ed40746dc22ecf057f73caa71fc959b9772804bd560b4451f27",
+      "analysis/server-coop-stats-lifecycle/10017f30-0.asm": "700d478d84f46f8cad865cccc919e35d13dece73e6a76b2b353e7f9619824e1a",
+      "analysis/server-coop-stats-lifecycle/10018000-0.asm": "4f57a3011f39eb16171a795426a130c40ac0b8c79c784ea04004e4bf43a891f5",
+      "analysis/server-coop-stats-lifecycle/1008f980-0.asm": "febc3d189eacb506f32e5449e2fcfc6f56ca01bfd236abb6e04177c8bbc1c7c8",
+      "analysis/server-coop-stats-lifecycle/1009a390-0.asm": "5790312fd72993c104cecda6174be45f333f0788f98f2bd96674c876abc011ee",
+      "analysis/server-coop-stats-lifecycle/1009cad0-0.asm": "5afebd7c0be66c42527daa879d4731612d08547c12c9666394502daa65f7d892",
+      "analysis/server-coop-stats-lifecycle/100a24b0-0.asm": "a8e1528c991673fc389fbf09b0c53c3dcbfb6556dd1e3bde670a86485557b9de",
+      "analysis/server-coop-stats-lifecycle/100aa210-0.asm": "1cba57d9d384735154bd97b3997ebdfd36d45dd4fef374d3082802612a6acf11",
+      "analysis/server-coop-stats-lifecycle/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+      "analysis/server-coop-stats-lifecycle/10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+      "analysis/server-coop-stats-lifecycle/capture.py": "64fa9cb8c0bc501c110f741cb1b9e7f2694be340ad15490bd8498a262bf16f0f",
+      "analysis/server-coop-stats-lifecycle/contract.md": "2ccd8bd52cc9c98d8f9cf90bbec21a1916a179ba0a8a2aa352b41bc1f5a487fd",
+      "analysis/server-coop-stats-lifecycle/evidence.json": "7b1f0f825ede30972a028812e3ccb96865daaaff16466bd9295b16feb5b23737",
+      "analysis/server-coop-stats-lifecycle/notes.json": "af6e1b43b965ed02b82d2c7ad97e236a9010d14c84ac138cbcf095e6684b3300",
+      "analysis/server-coop-stats-lifecycle/verify.py": "04b16f1e5b48ac8d43eaf5768c22ff46ab77c013d4b159397bfbb83e495fed91",
+      "analysis/server-coop-stats-lifecycle/write_notes.py": "b9291024243778cc7dc8464a905fa3bf6cdb394c7a23a92c496645a87d4fd896",
+      "analysis/local/pass34-stats-idempotence.json": "b4fb5e9257a7c900eacb8f45964683de5c739127a027fc971b58d884d972e4a4",
+      "analysis/server-unlock-callers/contract.md": "aa225064d03e76806dd591d2e0bf484edd94b3a485d3d2d3e664d7372d64cd48",
+      "analysis\\server-unlock-callers\\notes.json": "f67359db490e43643f3ecf69d99170291a736363b5ee7a9660c96bb763f543c9",
+      "analysis/local/pass34-stats-doc-cleanup.json": "1ee25c99600047d088f7f5e2543c923580b46eb734472f8a6388a3997de90a74",
+      "analysis/local/fullpass34-stats-door-peer.json": "bf0dd7f0e3dfacc0a5d15c9126664fb5b250b21da2d1c4df35acdbdfbd9f6595",
+      "analysis/server-coop-gameover/1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+      "analysis/server-coop-gameover/1008f8c0-0.asm": "ea4ec334167b76d13389c319504b4f2aaac4b662133f10cb3725683d2b923165",
+      "analysis/server-coop-gameover/1009ca30-0.asm": "498eef93c5c3bc775e576f960968b1250f8356c485fbf558f5547c86ec176d7e",
+      "analysis/server-coop-gameover/100a2320-0.asm": "8485488f57602b4e5ee2ab7d35d40b4a2e628d197c9e928caa761b34371f054c",
+      "analysis/server-coop-gameover/100aa220-0.asm": "dc222dfefc3627bae4aa5b945500b514fc5b4ad7907f3a64607efdefbc113e1f",
+      "analysis/server-coop-gameover/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+      "analysis/server-coop-gameover/100deff0-0.asm": "6312d0b5d917fff431ef976d6651a11e0de45ea82c19cb944693de42d7ddf5ab",
+      "analysis/server-coop-gameover/10118460-0.asm": "ead4010a25b33cdeaf44c8f28634eb5dd1adec663d2852909b01e9ab7aaf9276",
+      "analysis/server-coop-gameover/10118480-0.asm": "681d126797903f50ab566c83ae4b7aa0ce51c2e9605bb5100338998b0163838c",
+      "analysis/server-coop-gameover/10119680-0.asm": "0ec74a53a6699a9e0e0efcffa29368d8326a3d8f3f807aeac4c4c592b82b0e87",
+      "analysis/server-coop-gameover/10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+      "analysis/server-coop-gameover/capture.py": "fef10870f765b16c3433064ba5505f4e9403a8065f96c358dffed2b92eedb1c0",
+      "analysis/server-coop-gameover/contract.md": "c58a3fef195c9ee79f9743f9df045e1c167db8d153843dd4c72f80c4030fdb65",
+      "analysis/server-coop-gameover/evidence.json": "92eca7547d00bb5f55677d327ca40bae5db941957624c90b83d37a18207625b8",
+      "analysis/server-coop-gameover/notes.json": "5b26107362f01aee970d6a27310a61e3894dcf31c86e429dd2b2fe0254fb5ed9",
+      "analysis/server-coop-gameover/pending-baseline.json": "4450b9b5f052c80d28a77fa005c65e559a8929795aa0737992cde538de9c1cd9",
+      "analysis/server-coop-gameover/verify.py": "cc5fbf785f97a05cbbce1dbcd139cd5bf7a118e4af5a0625cbe41e1faa51b32c",
+      "analysis/server-coop-gameover/write_notes.py": "5e57aa9ae6761f63be1ba9979443076aa08bdbba64b306f38f6f1e963aeffb1c",
+      "analysis/local/pass34-gameover-idempotence.json": "99d936f957a52049a5749fe27d2af83b8c0c309363fdb727ca8d811104419b3a",
+      "analysis/server-player-multiplayer-death/contract.md": "bd7f8baff0aa8d093516726a6e89cfddc8ec77c3af0e3b893754ff3a9426afe9",
+      "analysis\\server-player-multiplayer-death\\notes.json": "8e65cc78ca9dc19ac7738ceec006b6949897a59d50bc17e4f6cb0bc1c43b8f6e",
+      "analysis/local/pass34-gameover-doc-cleanup.json": "7a9a54f9b36f447e1925945b5376375a7bd7f5e99adbab865771a13ee024189f",
+      "analysis/local/fullpass34-gameover-root-peer.json": "c12e1922e79d72201e456a4b941faabf94b3af875a4d640764056fd755ed1319"
+    }
+  },
+  "postintegration_replay": {
+    "status": "PASS",
+    "scope": "Replay after catalog integration; no target execution",
+    "reviewed_at_replay": 2202,
+    "packages": {
+      "server-flier-death-damage": {
+        "files": 31,
+        "hashes": {
+          "analysis/server-flier-death-damage/1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+          "analysis/server-flier-death-damage/1000e1f0-0.asm": "f5c3d3caa5fe51029018790813af7344fb56f3a417efb2f6e4052f717dc81d13",
+          "analysis/server-flier-death-damage/10013520-0.asm": "45f9e65ba0518a63ae49d154e68350119bbe37ce8ed644c465b8683ffb88aeab",
+          "analysis/server-flier-death-damage/10013550-0.asm": "9cf65cba2a52234299c4f82c0259bcf4e8ca6c73ab912bc0a49c653051ab138c",
+          "analysis/server-flier-death-damage/10040770-0.asm": "a1dbbc9b9088323442fa3b8e723fbea40ed339e2df5bac9bda8dbba04e324abd",
+          "analysis/server-flier-death-damage/10040a30-0.asm": "29162102713ba443b7600ca58c77a490b6153f871a9c04edbca6aa82dcfe371f",
+          "analysis/server-flier-death-damage/10040ed0-0.asm": "859de0b583c99f149294f460c3e8376ceb84f452d0dbd0d3fb2eb93ea3459c0c",
+          "analysis/server-flier-death-damage/100410a0-0.asm": "2e1bb6c183498e2f4ba3953f0c45f1db0b6a05b48f47a412cf24bd26355d11ff",
+          "analysis/server-flier-death-damage/10041890-0.asm": "0e9c61064620fd2c5f455a2825a101bd016336622932e086f3ba42575c558895",
+          "analysis/server-flier-death-damage/100418a0-0.asm": "8f056b93a136392d13a16de75350ef7f07c024e45ba55702649d796c83b49fd9",
+          "analysis/server-flier-death-damage/10041a80-0.asm": "627be45590a895c79f57c2b91a61db319d49545372d0affae47b2fa842e59054",
+          "analysis/server-flier-death-damage/10042340-0.asm": "0b1559b1633bd766430ba21cbf818249592ab69542a3d7bb1bebfdec84301e86",
+          "analysis/server-flier-death-damage/100424c0-0.asm": "f78cb7d385b4defce62f8780e4135437805a3ee43b1990fe9d4b16de0870a078",
+          "analysis/server-flier-death-damage/10088470-0.asm": "834b8c561b30600dab2dbba60e3aa22cd3b213ccffc5775bf0b900bcf7f9c238",
+          "analysis/server-flier-death-damage/10089d40-0.asm": "9d665b55e3ecea9939864525360a598b81cec9f9cda929f4e9d0ee4f5cdd873b",
+          "analysis/server-flier-death-damage/1008a280-0.asm": "e8e679faa7e353268f7bd6f588ceb202c3a84c2d8d3c8edcd501764beea0b890",
+          "analysis/server-flier-death-damage/1008a2b0-0.asm": "4c97eedecfff42fc79c66733f6dd2f40553498869ab230571e2d3da4221d7e5a",
+          "analysis/server-flier-death-damage/1008bc50-0.asm": "5ef53b094cda49cce52146e72b73059b9db88eb1f3ff1cd0c5c18f4d0a25225a",
+          "analysis/server-flier-death-damage/1008c4d0-0.asm": "5f72ea78def5fde55eccbda7c2bec256562000b1b2c24b8e4a25de1c64039a99",
+          "analysis/server-flier-death-damage/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "analysis/server-flier-death-damage/100befc0-0.asm": "df69a49435a125eceebd379b56b369c0a62a1f3dbd2ed69c1cd339b7377bc9da",
+          "analysis/server-flier-death-damage/100c2970-0.asm": "769d9b34a19fe8762b657ba3b3d5f142a62120b7535cc5ea37e90e0fe3ebf15b",
+          "analysis/server-flier-death-damage/100fc9f0-0.asm": "60276d9a7239203628e5658184b1559633e00db9c0a90e0811b0cb12cdb0b6ed",
+          "analysis/server-flier-death-damage/10100d50-0.asm": "b2f2c90917e1ea5c66a31d5e280dcf89d1e89cae93178315470707a615edb464",
+          "analysis/server-flier-death-damage/1011a290-0.asm": "186bde02d3b76ae34ab0b108bf29e7986070ecb495e8ba63a65db084cb23d65e",
+          "analysis/server-flier-death-damage/capture.py": "f2bc5b56a249d2b57a55c95a579c90811781d591bd85a4d5a4c65cac0b0b16e8",
+          "analysis/server-flier-death-damage/contract.md": "9c07276a5823658939425ede10bf9e8d3479f82df47262da1398437af9f778aa",
+          "analysis/server-flier-death-damage/evidence.json": "5f67c2ffa414b8f95bb59ff79a92dc088e9ee4da3d782e95a17a7e1eeb81c5a4",
+          "analysis/server-flier-death-damage/notes.json": "d4c9d42a19d86c844c772d40aed89eb2225a57741bde8bb6a730877ca3145f8a",
+          "analysis/server-flier-death-damage/verify.py": "6c843eecdefcf3abca372f06d2f320f98d46b2337ca0394d9c75d25348865c14",
+          "analysis/server-flier-death-damage/write_notes.py": "a9d4e330c3c3626c6e21ef204399ff2ad83882d5fe361e7dba85eed571830cb8"
+        },
+        "commands": {
+          "capture.py": "PASS 25 C 25 ASM 591 raw",
+          "write_notes.py": "",
+          "verify.py": "PASS 25 C 25 ASM 1651 byte rows 591 raw 184 descriptors 6 new cards"
+        },
+        "byte_identical": true
+      },
+      "server-coop-stats-lifecycle": {
+        "files": 18,
+        "hashes": {
+          "analysis/server-coop-stats-lifecycle/1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+          "analysis/server-coop-stats-lifecycle/1000e1f0-0.asm": "f5c3d3caa5fe51029018790813af7344fb56f3a417efb2f6e4052f717dc81d13",
+          "analysis/server-coop-stats-lifecycle/10017110-0.asm": "80243a96a52e0ed40746dc22ecf057f73caa71fc959b9772804bd560b4451f27",
+          "analysis/server-coop-stats-lifecycle/10017f30-0.asm": "700d478d84f46f8cad865cccc919e35d13dece73e6a76b2b353e7f9619824e1a",
+          "analysis/server-coop-stats-lifecycle/10018000-0.asm": "4f57a3011f39eb16171a795426a130c40ac0b8c79c784ea04004e4bf43a891f5",
+          "analysis/server-coop-stats-lifecycle/1008f980-0.asm": "febc3d189eacb506f32e5449e2fcfc6f56ca01bfd236abb6e04177c8bbc1c7c8",
+          "analysis/server-coop-stats-lifecycle/1009a390-0.asm": "5790312fd72993c104cecda6174be45f333f0788f98f2bd96674c876abc011ee",
+          "analysis/server-coop-stats-lifecycle/1009cad0-0.asm": "5afebd7c0be66c42527daa879d4731612d08547c12c9666394502daa65f7d892",
+          "analysis/server-coop-stats-lifecycle/100a24b0-0.asm": "a8e1528c991673fc389fbf09b0c53c3dcbfb6556dd1e3bde670a86485557b9de",
+          "analysis/server-coop-stats-lifecycle/100aa210-0.asm": "1cba57d9d384735154bd97b3997ebdfd36d45dd4fef374d3082802612a6acf11",
+          "analysis/server-coop-stats-lifecycle/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "analysis/server-coop-stats-lifecycle/10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+          "analysis/server-coop-stats-lifecycle/capture.py": "64fa9cb8c0bc501c110f741cb1b9e7f2694be340ad15490bd8498a262bf16f0f",
+          "analysis/server-coop-stats-lifecycle/contract.md": "2ccd8bd52cc9c98d8f9cf90bbec21a1916a179ba0a8a2aa352b41bc1f5a487fd",
+          "analysis/server-coop-stats-lifecycle/evidence.json": "7b1f0f825ede30972a028812e3ccb96865daaaff16466bd9295b16feb5b23737",
+          "analysis/server-coop-stats-lifecycle/notes.json": "af6e1b43b965ed02b82d2c7ad97e236a9010d14c84ac138cbcf095e6684b3300",
+          "analysis/server-coop-stats-lifecycle/verify.py": "04b16f1e5b48ac8d43eaf5768c22ff46ab77c013d4b159397bfbb83e495fed91",
+          "analysis/server-coop-stats-lifecycle/write_notes.py": "b9291024243778cc7dc8464a905fa3bf6cdb394c7a23a92c496645a87d4fd896"
+        },
+        "commands": {
+          "capture.py": "PASS 12 C 12 ASM 213 raw",
+          "write_notes.py": "",
+          "verify.py": "PASS 12 C 12 ASM 447 byte rows 213 raw 124 descriptors 3 cards"
+        },
+        "byte_identical": true
+      },
+      "server-coop-gameover": {
+        "files": 18,
+        "hashes": {
+          "analysis/server-coop-gameover/1000db80-0.asm": "3a8019f7d126982cdf87d17e4bcd575ec1813568a18bd29d83a76885a2779e6c",
+          "analysis/server-coop-gameover/1008f8c0-0.asm": "ea4ec334167b76d13389c319504b4f2aaac4b662133f10cb3725683d2b923165",
+          "analysis/server-coop-gameover/1009ca30-0.asm": "498eef93c5c3bc775e576f960968b1250f8356c485fbf558f5547c86ec176d7e",
+          "analysis/server-coop-gameover/100a2320-0.asm": "8485488f57602b4e5ee2ab7d35d40b4a2e628d197c9e928caa761b34371f054c",
+          "analysis/server-coop-gameover/100aa220-0.asm": "dc222dfefc3627bae4aa5b945500b514fc5b4ad7907f3a64607efdefbc113e1f",
+          "analysis/server-coop-gameover/100b4aa0-0.asm": "18657330e2408616d1895ed34953a7595720fb7cf7df79c0df9eb45a4e005c93",
+          "analysis/server-coop-gameover/100deff0-0.asm": "6312d0b5d917fff431ef976d6651a11e0de45ea82c19cb944693de42d7ddf5ab",
+          "analysis/server-coop-gameover/10118460-0.asm": "ead4010a25b33cdeaf44c8f28634eb5dd1adec663d2852909b01e9ab7aaf9276",
+          "analysis/server-coop-gameover/10118480-0.asm": "681d126797903f50ab566c83ae4b7aa0ce51c2e9605bb5100338998b0163838c",
+          "analysis/server-coop-gameover/10119680-0.asm": "0ec74a53a6699a9e0e0efcffa29368d8326a3d8f3f807aeac4c4c592b82b0e87",
+          "analysis/server-coop-gameover/10119fe0-0.asm": "9d740ee0ef1c56c1e2c15da6fb07423e2f4e253d1aa2a6bd3213f69a7a562b53",
+          "analysis/server-coop-gameover/capture.py": "fef10870f765b16c3433064ba5505f4e9403a8065f96c358dffed2b92eedb1c0",
+          "analysis/server-coop-gameover/contract.md": "c58a3fef195c9ee79f9743f9df045e1c167db8d153843dd4c72f80c4030fdb65",
+          "analysis/server-coop-gameover/evidence.json": "92eca7547d00bb5f55677d327ca40bae5db941957624c90b83d37a18207625b8",
+          "analysis/server-coop-gameover/notes.json": "5b26107362f01aee970d6a27310a61e3894dcf31c86e429dd2b2fe0254fb5ed9",
+          "analysis/server-coop-gameover/pending-baseline.json": "4450b9b5f052c80d28a77fa005c65e559a8929795aa0737992cde538de9c1cd9",
+          "analysis/server-coop-gameover/verify.py": "cc5fbf785f97a05cbbce1dbcd139cd5bf7a118e4af5a0625cbe41e1faa51b32c",
+          "analysis/server-coop-gameover/write_notes.py": "5e57aa9ae6761f63be1ba9979443076aa08bdbba64b306f38f6f1e963aeffb1c"
+        },
+        "commands": {
+          "capture.py": "PASS 11 C 11 ASM 364 raw",
+          "write_notes.py": "PASS 4 cards",
+          "verify.py": "PASS 11 C 11 ASM 291 byte rows 364 raw 331 descriptors 4 cards"
+        },
+        "byte_identical": true
+      }
+    },
+    "central_and_old_footer_hashes_unchanged": {
+      "decompiled/FUNCTION_CATALOG.txt": "22dd70a7385975926216e27440760efa65197a0e162b523d739bda493675ae62",
+      "decompiled/PROGRESS.json": "82854d2452cda994c46bd6dd4917c300d78a68da9de56258055b6c8f17107581",
+      "analysis/server-flier-tasks-movement/contract.md": "94eb5fc3ed2700a6f444f53ac3e82100ba423b11f9b9e8a4697da69298de60c7",
+      "analysis/server-unlock-callers/contract.md": "aa225064d03e76806dd591d2e0bf484edd94b3a485d3d2d3e664d7372d64cd48",
+      "analysis/server-player-multiplayer-death/contract.md": "bd7f8baff0aa8d093516726a6e89cfddc8ec77c3af0e3b893754ff3a9426afe9"
+    }
+  }
+}
