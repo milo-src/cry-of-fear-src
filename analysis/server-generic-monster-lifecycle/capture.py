@@ -123,6 +123,7 @@ e['initial_size_comparison_global']=zero_fill(0x10222f34,12)
 e['generic_bindings']=[dict(slot=hex(off),target=hex(struct.unpack('<I',raw(0x101ce36c+off,4)[0])[0])) for off in [0x2c,0x30,0x34,0x38,0x3c,0x50,0xe8,0x13c,0x1c0]]
 e['stdio_option_address']='0x10220aa8'
 keep(0x10220aa8,8,'initial image of mutable CRT formatting option words')
+e['support_literals']=[dict(address=hex(a),text=st(a))for a in [0x101a72fc,0x101e573c,0x101d4dfc,0x101d522c,0x101d523c,0x101cb1fc,0x101d4b0c,0x101d5250]]
 
 OUT.joinpath('evidence.json').write_text(json.dumps(e,ensure_ascii=False,indent=2)+'\n',encoding='utf8');assert h(B.read_bytes())==SHA
 print('PASS',len(e['source_c']),'C',len(e['ranges']),'ASM',len(e['raw']),'raw')

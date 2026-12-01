@@ -381,6 +381,24 @@
       "start": "0x10017110",
       "end_exclusive": "0x100171ad",
       "binary_range_sha256": "4a86725b7983a0fa928767cbeb62fc421282a6a2bc505e95d0c4b4b0681f70da"
+    },
+    {
+      "path": "analysis/server-monster-gore-creation/particle-registration.asm",
+      "sha256": "b9fe3e8c08c329bd68b16e4ea9503570753476926958ab2fc0e98f79eebfc8c7",
+      "command": [
+        "C:\\Users\\xModea\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\objdump.EXE",
+        "-d",
+        "-M",
+        "intel",
+        "--start-address=0x100e6136",
+        "--stop-address=0x100e6154",
+        "D:\\Steam\\steamapps\\common\\Cry of Fear\\cryoffear\\cl_dlls\\hl.dll"
+      ],
+      "entry": "0x100e5fc0",
+      "start": "0x100e6136",
+      "end_exclusive": "0x100e6154",
+      "binary_range_sha256": "7c9ca6783cfa071199e9c132d79a48f48ee37d614eb0c9f163123cdfe7c43fda",
+      "scope": "bounded Particle registration only"
     }
   ],
   "raw": [
@@ -3689,6 +3707,20 @@
       "label": "native literal operand"
     },
     {
+      "address": "0x101dab88",
+      "bytes_hex": "5061727469636c6500",
+      "file_offset": "0x1d9f88",
+      "sha256": "ce1fc3249aae39c156a27a853eaf3c778e818984fc3180d4ebf2d158f4fc245b",
+      "label": "native literal"
+    },
+    {
+      "address": "0x101dab94",
+      "bytes_hex": "44656c5061727400",
+      "file_offset": "0x1d9f94",
+      "sha256": "adc1a88e22d891bbacfd0a35fa71a7596dc4c20bd3a14455daba683a4463c1da",
+      "label": "native literal"
+    },
+    {
       "address": "0x101a90dc",
       "bytes_hex": "636f6d6d6f6e2f626f647973706c61742e77617600",
       "file_offset": "0x1a84dc",
@@ -3714,6 +3746,13 @@
       "bytes_hex": "6d6f64656c732f737469636b796769622e6d646c00",
       "file_offset": "0x1be040",
       "sha256": "3562e55b4cab822f7abcb6503d05b3eb6350b8d895bd2c448438e4cd1777b12d",
+      "label": "native literal"
+    },
+    {
+      "address": "0x101dab88",
+      "bytes_hex": "5061727469636c6500",
+      "file_offset": "0x1d9f88",
+      "sha256": "ce1fc3249aae39c156a27a853eaf3c778e818984fc3180d4ebf2d158f4fc245b",
       "label": "native literal"
     },
     {
@@ -3813,6 +3852,12 @@
       "file_offset": "0x93277",
       "sha256": "6b226218611b5a3e49fe2b71a9aedece09489cf418f3d18c16aaf0fe9cb9ddaa",
       "label": "instruction-aligned direct call/jump to gib policy family"
+    }
+  ],
+  "bounded_source_c": [
+    {
+      "path": "decompiled/server/partial-pass/functions/0x100e5fc0.c",
+      "sha256": "9dee1dd77571fe01b42451837b3a9d0c3624cef77289ad83c177af0c66ed3a7b"
     }
   ],
   "vtables": [
@@ -7383,6 +7428,10 @@
     {
       "address": "0x101bec40",
       "text_latin1": "models/stickygib.mdl"
+    },
+    {
+      "address": "0x101dab88",
+      "text_latin1": "Particle"
     }
   ],
   "exports": [],

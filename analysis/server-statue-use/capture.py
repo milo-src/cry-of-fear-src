@@ -139,6 +139,23 @@ else:
   block=cat.split('[FUNCTION server:0x'+a+']',1)[1].split('[/FUNCTION]',1)[0];assert '[REVIEW server:' not in block
   e['pending_checks'].append(dict(entry='0x'+a,block=block,catalog_sha256=h(cat.encode('utf8'))))
 for nm,p in [('const_header','external/hlsdk-portable/common/const.h'),('usermessage_registry','analysis/network/usermessage-registry.json')]:e[nm]=ref(ROOT/p)
+# Client receiver evidence remains support only and uses its own PE address map.
+CB=B.with_name('client.dll');cb=CB.read_bytes();csha=h(cb);assert csha=='e0d0ef0eac981bda321c834e7d73ad7a905cc66bcbed13706bc8e24eac284360'
+cp=pe_metadata(cb);cbase=int(cp['image_base'],16)
+def craw(a,n):
+ for s in cp['sections']:
+  d=a-cbase-int(s['rva'],16)
+  if 0<=d and d+n<=s['raw_size']:return cb[s['raw_offset']+d:s['raw_offset']+d+n]
+ raise ValueError(hex(a))
+ce=dict(binary=CB.as_posix(),sha256=csha,scope='Two full existing client receiver supports and their bounded hook registrations; no new client REVIEW or full UI reconstruction.',sources=[],ranges=[],raw=[])
+for n,a,z in [(10,0x1003d9e0,0x1003db94),(11,0x1003e0b0,0x1003e1d1)]:
+ ce['sources'].append(dict(**ref(ROOT/f'decompiled/client/captures/vgui-menu-messages/{n:03d}-pseudocode.c'),entry=hex(a)))
+for a,z in [(0x1003d9e0,0x1003db94),(0x1003e0b0,0x1003e1d1),(0x1003dba0,0x1003dbb4),(0x1003e1e0,0x1003e1f4)]:
+ cmd=[shutil.which('objdump'),'-d','-M','intel',f'--start-address={a:#x}',f'--stop-address={z:#x}',str(CB)];p=OUT/f'client-{a:08x}.asm';p.write_text(subprocess.check_output(cmd,text=True),encoding='utf8',newline='\n')
+ ce['ranges'].append(dict(**ref(p),command=cmd,start=hex(a),end_exclusive=hex(z),binary_range_sha256=h(craw(a,z-a))))
+for a in [0x10146b04,0x10146b30,0x10146e20]:
+ q=craw(a,128).split(b'\0')[0]+b'\0';ce['raw'].append(dict(address=hex(a),bytes_hex=q.hex(),sha256=h(q)))
+e['client_support']=ce
 (OUT/'evidence.json').write_text(json.dumps(e,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 assert h(B.read_bytes())==SHA
 print('PASS',len(e['source_c']),'C',len(e['ranges']),'ASM',len(e['raw']),'raw')
