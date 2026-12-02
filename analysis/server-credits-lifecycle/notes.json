@@ -1,0 +1,115 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x1008f9e0",
+      "proposed_name": "GetClassPtr_CCoFCredits",
+      "subsystem": "credits-lifecycle",
+      "summary_ru": "Полное92-byte cdecl(pev) тело. При NULL pev вызывает CreateEntity10222f9c, при успехе использует edict+80. Если edict.private7c уже ненулевой, возвращает его в EAX без проверки класса, перезаписи vptr или Spawn. Иначе PvAllocEntPrivateData10223044(edict,0xdc), затем object.vptr=101c8a70, object+4=pev; native возвращает object в EAX, хотя C показывает void. Отказ CreateEntity оставляет NULL для dereference; отказ allocation приводит к store[NULL+4]. Безопасный fallback здесь отсутствует.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1008f9e0.c",
+        "decompiled/server/partial-pass/functions/0x1009cb20.c",
+        "decompiled/server/partial-pass/functions/0x100aa240.c",
+        "decompiled/server/partial-pass/functions/0x100125e0.c",
+        "decompiled/server/partial-pass/functions/0x10119fe0.c",
+        "decompiled/server/partial-pass/functions/0x1000df40.c",
+        "analysis/server-credits-lifecycle/1008f9e0-0.asm",
+        "analysis/server-credits-lifecycle/1009cb20-0.asm",
+        "analysis/server-credits-lifecycle/100aa240-0.asm",
+        "analysis/server-credits-lifecycle/100125e0-0.asm",
+        "analysis/server-credits-lifecycle/10119fe0-0.asm",
+        "analysis/server-credits-lifecycle/1000df40-0.asm",
+        "analysis/full-reverse-pass227-verification.json",
+        "analysis/server-trigger-on-controller/contract.md",
+        "analysis/server-trigger-on-controller/evidence.json",
+        "analysis/server-unlock-callers/contract.md",
+        "analysis/server-unlock-callers/evidence.json",
+        "analysis/server-unlock-callers/100a2710-0.asm",
+        "decompiled/server/partial-pass/functions/0x100a2710.c",
+        "external/hlsdk-portable/engine/eiface.h",
+        "external/hlsdk-portable/engine/progdefs.h",
+        "external/hlsdk-portable/common/const.h",
+        "analysis/server-credits-lifecycle/contract.md",
+        "analysis/server-credits-lifecycle/evidence.json"
+      ],
+      "details_ru": [
+        "RTTI COL101fe750, TypeDescriptor1021e940, name `.?AVCCoFCredits@@`. Slots2c→1009cb20 Spawn,30→1000df90 inherited empty Precache,34→1000dba0 inherited KeyValue,38/3c→10018000/10017f30 base Save/Restore,40→1000df40, e0/e4→1000e2a0/1000e2b0, **e8→100a2710 direct Use**. Factory не вызывает Spawn/Use и не записывает собственные callbacks или данные титров. Inherited ObjectCaps1000df40 при T14!=NULL сначала вызывает parent.virtual40 ради side effect, затем всегда возвращает0. Это не FCAP_IMPULSE_USE entity для взаимодействия кнопкой игрока; внешний dispatch virtualUse остаётся возможным."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1009cb20",
+      "proposed_name": "CCoFCredits_Spawn",
+      "subsystem": "credits-lifecycle",
+      "summary_ru": "Полное101-byte thiscall тело: SetOrigin helper10119fe0(T,&V.origin8); freshV.solid10c=0/SOLID_NOT; freshV.effects118=80h/EF_NODRAW полным присваиванием; V.v_angle74..7c копируется из runtime vector10222f34..3c. Затем читает float V.fuser1(+258): если ordered value>700.0, записывает700.0. Native COMISS/JBE оставляет equal, меньшие значения и unordered NaN неизменными при обычной маскированной FP exception; +infinity ограничивается700, -infinity сохраняется. Локального lower clamp нет. Float700 имеет bits442f0000; константа по101a1f3c подтверждена raw bytes.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1008f9e0.c",
+        "decompiled/server/partial-pass/functions/0x1009cb20.c",
+        "decompiled/server/partial-pass/functions/0x100aa240.c",
+        "decompiled/server/partial-pass/functions/0x100125e0.c",
+        "decompiled/server/partial-pass/functions/0x10119fe0.c",
+        "decompiled/server/partial-pass/functions/0x1000df40.c",
+        "analysis/server-credits-lifecycle/1008f9e0-0.asm",
+        "analysis/server-credits-lifecycle/1009cb20-0.asm",
+        "analysis/server-credits-lifecycle/100aa240-0.asm",
+        "analysis/server-credits-lifecycle/100125e0-0.asm",
+        "analysis/server-credits-lifecycle/10119fe0-0.asm",
+        "analysis/server-credits-lifecycle/1000df40-0.asm",
+        "analysis/full-reverse-pass227-verification.json",
+        "analysis/server-trigger-on-controller/contract.md",
+        "analysis/server-trigger-on-controller/evidence.json",
+        "analysis/server-unlock-callers/contract.md",
+        "analysis/server-unlock-callers/evidence.json",
+        "analysis/server-unlock-callers/100a2710-0.asm",
+        "decompiled/server/partial-pass/functions/0x100a2710.c",
+        "external/hlsdk-portable/engine/eiface.h",
+        "external/hlsdk-portable/engine/progdefs.h",
+        "external/hlsdk-portable/common/const.h",
+        "analysis/server-credits-lifecycle/contract.md",
+        "analysis/server-credits-lifecycle/evidence.json"
+      ],
+      "details_ru": [
+        "Порядок включает перечитывание V после SetOrigin и между stores; effects присваивается, а не OR. Shared vector в BSS не объявляется прочитанным runtime нулём. Support SetOrigin сначала вызывает T.virtuald0; при ненулевом результате копирует origin в T618..620, затем вызывает engine SetOrigin10222fb8(V.edict,origin). Сам Spawn не вызывает virtual Precache, не меняет movetype/model/message/iuser1/spawnflags и не назначает Think/Touch/Use callbacks, не планирует титры и не отправляет Credits. Число700 ограничивает fuser1, а не iuser1 и не доказанный здесь таймер длительности титров; последующий consumer fuser1 ещё требует отдельного поиска."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100aa240",
+      "proposed_name": "cof_credits_ExportThunk",
+      "subsystem": "credits-lifecycle",
+      "summary_ru": "Полный5-byte E9 tail jump→1008f9e0, export ordinal430. Развёрнутое C описывает фабрику, но машинное тело только передаёт управление и исходный stack argument. Не считать его вторым отдельным созданием объекта или запуском титров. Цепь export→factory→RTTI/vtable→Spawn/directUse установлена по оригинальным bytes.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1008f9e0.c",
+        "decompiled/server/partial-pass/functions/0x1009cb20.c",
+        "decompiled/server/partial-pass/functions/0x100aa240.c",
+        "decompiled/server/partial-pass/functions/0x100125e0.c",
+        "decompiled/server/partial-pass/functions/0x10119fe0.c",
+        "decompiled/server/partial-pass/functions/0x1000df40.c",
+        "analysis/server-credits-lifecycle/1008f9e0-0.asm",
+        "analysis/server-credits-lifecycle/1009cb20-0.asm",
+        "analysis/server-credits-lifecycle/100aa240-0.asm",
+        "analysis/server-credits-lifecycle/100125e0-0.asm",
+        "analysis/server-credits-lifecycle/10119fe0-0.asm",
+        "analysis/server-credits-lifecycle/1000df40-0.asm",
+        "analysis/full-reverse-pass227-verification.json",
+        "analysis/server-trigger-on-controller/contract.md",
+        "analysis/server-trigger-on-controller/evidence.json",
+        "analysis/server-unlock-callers/contract.md",
+        "analysis/server-unlock-callers/evidence.json",
+        "analysis/server-unlock-callers/100a2710-0.asm",
+        "decompiled/server/partial-pass/functions/0x100a2710.c",
+        "external/hlsdk-portable/engine/eiface.h",
+        "external/hlsdk-portable/engine/progdefs.h",
+        "external/hlsdk-portable/common/const.h",
+        "analysis/server-credits-lifecycle/contract.md",
+        "analysis/server-credits-lifecycle/evidence.json"
+      ],
+      "details_ru": [
+        "Use100a2710 проверяет ненулевой activator, но не требует, чтобы он был игроком, и не разыменовывает этот аргумент; caller/type/value игнорирует. Затем обходит клиентские player slots и посылает каждому найденному объекту Credits. Его полный reward/write/protocol контракт закреплён в прежнем пакете и сюда не дублируется. Spawn сам Use не запускает; наличие объекта на карте не доказывает отправленное сообщение."
+      ]
+    }
+  ]
+}

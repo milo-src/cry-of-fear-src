@@ -1,0 +1,49 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x10018440",
+      "proposed_name": "CBasePlayerWeapon_CreateOrReusePrivateEntity",
+      "subsystem": "wheelchair-browning-control",
+      "summary_ru": "cdecl(pev), plain RET, полный92-байтный диапазон10018440..1001849b. При pev==NULL engine CreateEntity; при успехе V=edict+80. Если V.edict20c существует и edict.private7c ненулевой, вернуть private в EAX без смены vtable, проверки класса/размера, Spawn или инициализации. Иначе PvAllocEntPrivateData(V.edict,1f8), затем vptr101a7804 и private+4=V. RTTI .?AVCBasePlayerWeapon@@, COL101f8eb0,type1021c98c. CreateEntity failure оставляет NULL V с дальнейшим чтением20c; allocation NULL ведёт к [0+4]=V. Это ensure-private factory, не проверяемое приведение указателя к оружию.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10018440.c",
+        "decompiled/server/partial-pass/functions/0x10018500.c",
+        "decompiled/server/partial-pass/functions/0x10026880.c",
+        "decompiled/server/partial-pass/functions/0x10026000.c",
+        "decompiled/server/partial-pass/functions/0x1011bfc0.c",
+        "decompiled/server/partial-pass/functions/0x1011c560.c",
+        "decompiled/server/partial-pass/functions/0x1000aba0.c",
+        "decompiled/server/partial-pass/functions/0x10018d60.c",
+        "decompiled/server/partial-pass/functions/0x10026180.c",
+        "analysis/server-wheelchair-browning-control/10018440-0.asm",
+        "analysis/server-wheelchair-browning-control/10018500-0.asm",
+        "analysis/server-wheelchair-browning-control/10026880-0.asm",
+        "analysis/server-wheelchair-browning-control/10026000-0.asm",
+        "analysis/server-wheelchair-browning-control/1011bfc0-0.asm",
+        "analysis/server-wheelchair-browning-control/1011c560-0.asm",
+        "analysis/server-wheelchair-browning-control/1000aba0-0.asm",
+        "analysis/server-wheelchair-browning-control/commands-bounded.asm",
+        "analysis/server-wheelchair-browning-control/shot-origin-bounded.asm",
+        "analysis/full-reverse-pass219-verification.json",
+        "analysis/server-wheelchair-browning/contract.md",
+        "analysis/server-wheelchair-browning/evidence.json",
+        "analysis/server-glock-frame/contract.md",
+        "analysis/server-bullet-traces/contract.md",
+        "analysis/server-bullet-traces/evidence.json",
+        "analysis/server-wheelchair-driving/contract.md",
+        "analysis/server-spread-callers/contract.md",
+        "analysis/server-serializer/contract.md",
+        "analysis/weapons/ranged.json",
+        "external/hlsdk-portable/engine/eiface.h",
+        "analysis/server-glock-deploy/contract.md",
+        "analysis/server-wheelchair-browning-control/contract.md",
+        "analysis/server-wheelchair-browning-control/evidence.json"
+      ],
+      "details_ru": [
+        "Связь с Browning: три client command ветки сначала проверяют activeItem.id168==20, вызывают эту base factory и требуют ненулевой результат. Затем повторно берут activeItem.pev и вызывают10018500, у которого allocation size218/vptrCBrowningWheelchair, но reuse также не проверяет runtime type. Следовательно, исходная логика полагается на согласованность activeItem/id/private. Успешный10018440 сам по себе не доказывает, что указатель имеет дополнительный Browning range1f8..217. Не исправлять эти условия в описании под безопасный dynamic_cast. Статический producer/consumer bridge в следующих разделах уточняет значение200/20c и порядок1f8/1f0, не доказывая полноту всех алиасных writers во всём бинарнике."
+      ]
+    }
+  ]
+}

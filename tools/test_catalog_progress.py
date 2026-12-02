@@ -92,6 +92,43 @@ class ProgressTest(unittest.TestCase):
         self.assertIn("не процент восстановления всей игры", text)
         self.assertIn("не число отсутствующих сегодня функций", text)
 
+    def test_percentages_weight_files_and_addresses_not_modules(self):
+        result = catalog.corpus_progress(*self.fixture())
+        totals = result["totals"]
+        # Two captures belong to the single reviewed server address. The
+        # client has four records with template/library/symbol/unknown labels,
+        # none of which should be promoted to REVIEW or restored source.
+        self.assertEqual(totals["c_files_in_reviewed_records"], 2)
+        self.assertEqual(totals["c_files_in_unreviewed_records"], 4)
+        self.assertEqual(totals["reviewed_c_files_percent"], 33.33)
+        self.assertEqual(totals["reviewed_address_records_percent"], 20.0)
+        self.assertEqual(result["modules"]["server"]["reviewed_c_files_percent"], 100.0)
+        self.assertEqual(result["modules"]["client"]["reviewed_c_files_percent"], 0.0)
+        self.assertIsNone(result["source_reconstruction"]["percent"])
+        self.assertEqual(result["source_reconstruction"]["status"], "not_assessed")
+        text = "\n".join(catalog.progress_lines(result))
+        self.assertIn("33.33% = 2 / 6", text)
+        self.assertIn("20.00% = 1 / 5", text)
+        self.assertIn("процент пока не оценён", text)
+
+    def test_empty_corpus_has_no_percentage_and_full_review_is_not_restoration(self):
+        partial = dict(selected_function_count=0, exported_function_count=0,
+                       target_sha256="a" * 64)
+        empty = catalog.corpus_progress([], {}, {}, {}, {"server": {"a" * 64}}, partial)
+        for row in (empty["totals"], empty["modules"]["server"]):
+            self.assertIsNone(row["reviewed_c_files_percent"])
+            self.assertIsNone(row["reviewed_address_records_percent"])
+        self.assertIn("пустой корпус", "\n".join(catalog.progress_lines(empty)))
+        sources, groups, classification, blocks, identities, partial = self.fixture()
+        review_status = next(status for status, key in catalog.STATUS_KEYS.items() if key == "reviewed")
+        for module, address in groups:
+            classification[module, address] = (review_status, "")
+            blocks[module + ":" + address] = "partial review"
+        full = catalog.corpus_progress(sources, groups, classification, blocks, identities, partial)
+        self.assertEqual(full["totals"]["reviewed_c_files_percent"], 100.0)
+        self.assertEqual(full["totals"]["reviewed_address_records_percent"], 100.0)
+        self.assertIsNone(full["source_reconstruction"]["percent"])
+
     def test_conflicting_pass_metadata_or_review_status_fails(self):
         args = self.fixture()
         args[-1]["exported_function_count"] = 2
