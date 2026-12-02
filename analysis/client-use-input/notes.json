@@ -1,0 +1,52 @@
+{
+  "functions": [
+    {
+      "module": "client",
+      "address": "0x1007a7f0",
+      "proposed_name": "IN_KeyUp_TwoKeySlots",
+      "subsystem": "movement-input",
+      "summary_ru": "Полный helper отпускания двух физических клавиш одной логической кнопки. Cmd_Argv(1); непустой текст передаётся100f9a9c (_atoi по provider), снимается только совпавший слот. Held снимается и release-bit ставится только когда оба слота пусты и прежний held-bit был1. Пустой аргумент безусловно очищает оба слота и присваивает state=4, стирая остальные bits. Теперь сохранён C с полным native подтверждением, прежнее asm-only описание не выдаётся за новую механику.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/client/captures/use-input-native/000-pseudocode.c",
+        "decompiled/client/captures/movement-client-pass3/003-pseudocode.c",
+        "decompiled/client/captures/graphics-client-first/007-pseudocode.c",
+        "decompiled/client/captures/movement-client-pass3/001-pseudocode.c",
+        "decompiled/client/captures/graphics-studio-draw-routing/003-pseudocode.c",
+        "analysis/client-use-input/1007a7f0-0.asm",
+        "analysis/client-use-input/use-down-native-only.asm",
+        "analysis/client-use-input/use-up-native-only.asm",
+        "analysis/client-use-input/keydown.asm",
+        "analysis/client-use-input/use-registrations.asm",
+        "analysis/client-use-input/use-button-bit.asm",
+        "analysis/client-use-input/use-press-clear.asm",
+        "analysis/client-use-input/engine-binding.asm",
+        "analysis/full-reverse-pass209-verification.json",
+        "analysis/client-use-input/rea-evidence.json",
+        "analysis/client-use-input/rea-verification.json",
+        "analysis/client-use-input/rea-request.json",
+        "analysis/client-use-input/rea-close.json",
+        "analysis/client-use-input/use-down-decompile-error.json",
+        "analysis/client-use-input/use-down-info-error.json",
+        "analysis/client-use-input/use-up-decompile-error.json",
+        "analysis/client-use-input/use-up-info-error.json",
+        "decompiled/client/captures/use-input-native/capture.json",
+        "analysis/client-boat-bridge/contract.md",
+        "analysis/server-boat-steering/contract.md",
+        "analysis/server-boat-boarding/contract.md",
+        "analysis/telescope-client-bridge/contract.md",
+        "analysis/scene-attack-input/contract.md",
+        "analysis/movement/client.md",
+        "external/hlsdk-portable/common/const.h",
+        "external/hlsdk-portable/engine/cdll_int.h",
+        "analysis/client-use-input/contract.md",
+        "analysis/client-use-input/evidence.json"
+      ],
+      "details_ru": [
+        "ABI cdecl button*[ebp+8], layout DWORD slot0,+4 slot1,+8 state. Пустой string: slot1=0,slot0=0,state=4,return; engine string/button pointer NULL guard отсутствует. Непустой: parsedKey через100f9a9c. Если slot0==key, сохраняет slot1,очищаетslot0; иначе slot1!=key→return, либо очищаетslot1 и при slot0!=0→return. После удачного match остающийся slot!=0→return. Если оба0, state&1==0→return без синтеза новогоrelease; иначе state=(state&fffffffe)|4. Press-bit2 и прочие bits сохраняются в последней ветке. Parser overflow/locale/invalid-string backend здесь не объявлен полностью разобранным.",
+        "Примеры при уже разобранном integer key: slots[10,20],state1,release10→[0,20],state1; затемrelease20→[0,0],state4. slots[10,0],state3,release10→state6 (press+release). Unmatched key ничего не меняет. Пустой аргумент переводит state3/5/любые bits в4 даже если held уже отсутствует. После освобождения одного из двух физических bindings logical button остаётся нажатой. Не заменять на unconditional state4 для любого release.",
+        "Native-only -use10079a50 всегда вызывает этот helper для10543480; он не проверяет FallOver,UI/input gate,boat/telescope pointers. Это позволяет отпускать ранее нажатую кнопку даже после изменения блокирующего состояния. +use отправляет text-команды до KeyDown, поэтому KeyDown duplicate suppression не подавляет эти команды. Детальный порядок ниже."
+      ]
+    }
+  ]
+}

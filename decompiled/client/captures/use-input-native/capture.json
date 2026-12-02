@@ -1,0 +1,26 @@
+{
+  "source_capture": "analysis/local/use210-native",
+  "binary": "client.dll",
+  "binary_sha256": "e0d0ef0eac981bda321c834e7d73ad7a905cc66bcbed13706bc8e24eac284360",
+  "functions": [
+    {
+      "file": "000-pseudocode.c",
+      "sha256": "692515e767807417762fecec03e6e3671008de16aeebe2a8562c531ec7e3834e",
+      "procedure": "ram:0x1007a7f0",
+      "evidence_id": "ev_0cd6c4d59ee828a1d7d648462667ce0c4a858cb4e7b5b28582c485ae4495250e",
+      "info_evidence_id": "ev_2ad0448115e2d71ef91c50802e5213d5a87edb2737f5aea5f471d40591c85f72",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "portable_evidence": "analysis/client-use-input/rea-evidence.json",
+      "normalization": "REA normalized_result with CRLF normalized to LF; native ABI independently checked"
+    }
+  ],
+  "native_only": [
+    "0x10079970",
+    "0x10079a50"
+  ],
+  "failure_disposition": "Four retained invalid_request responses: callbacks absent from provider function inventory; full native bodies and registration evidence retained; no fabricated C"
+}

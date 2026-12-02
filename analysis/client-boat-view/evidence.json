@@ -1,0 +1,340 @@
+{
+  "module": "client",
+  "binary": "D:/Steam/steamapps/common/Cry of Fear/cryoffear/cl_dlls/client.dll",
+  "sha256": "e0d0ef0eac981bda321c834e7d73ad7a905cc66bcbed13706bc8e24eac284360",
+  "target_executed": false,
+  "primary": [
+    "1008cee0",
+    "100af790",
+    "10065ef0"
+  ],
+  "source_c": [
+    {
+      "entry": "0x1008cee0",
+      "primary": true,
+      "scope": "bounded owner entry and boat attachment cache",
+      "path": "decompiled/client/captures/menu-sky-render/002-pseudocode.c",
+      "sha256": "cc3eb5f65bbd631284afa28b72b02ccc1a282ad6d4eaf30ca6956c8ef1845ba7"
+    },
+    {
+      "entry": "0x100af790",
+      "primary": true,
+      "scope": "bounded boat view replacement and later camera override",
+      "path": "decompiled/client/captures/graphics-client-fog-waterlevel/000-pseudocode.c",
+      "sha256": "1af04e5e0a1cb4d695fd5dfdd836eaec4bdcdabc7303e386ff66d229768d125d"
+    },
+    {
+      "entry": "0x10065ef0",
+      "primary": true,
+      "scope": "bounded entry and renderfx92 distance culling",
+      "path": "decompiled/client/captures/graphics-studio-mesh-materials/000-pseudocode.c",
+      "sha256": "6b7f0fd4f05846c8d0ae854ea18ed09572ac3656b63569f0d3442134b44531d9"
+    },
+    {
+      "entry": "0x1006fa50",
+      "primary": false,
+      "scope": "full previously reviewed Boat decoder",
+      "path": "decompiled/client/captures/boat-bridge-native/001-pseudocode.c",
+      "sha256": "605605aac8372ed070abbe33c2f44b27c183f95f04d0b1abbb806192678df738"
+    },
+    {
+      "entry": "0x1006d9e0",
+      "primary": false,
+      "scope": "bounded pointer reset",
+      "path": "decompiled/client/captures/graphics-studio-flow-routing/004-pseudocode.c",
+      "sha256": "27d547052b689c1dc0bc10781a834a86f1e5a940316e563225d24ab39b97bf82"
+    },
+    {
+      "entry": "0x10094510",
+      "primary": false,
+      "scope": "full previously reviewed vector length",
+      "path": "decompiled/client/captures/graphics-studio-draw-routing/008-pseudocode.c",
+      "sha256": "b7bbc8e7dfafc581813c15f1560028b062aa31aa2f1e215afeb099fd42437bcf"
+    },
+    {
+      "entry": "0x10079a60",
+      "primary": false,
+      "scope": "bounded distance cvar registration",
+      "path": "decompiled/client/captures/graphics-client-first/007-pseudocode.c",
+      "sha256": "1b0d2b3de022b4bc482d9ed6dbd939a4341665efc42531dd31a57be72643ddb8"
+    }
+  ],
+  "ranges": [
+    {
+      "entry": "0x1008cee0",
+      "start": "0x1008cee0",
+      "end_exclusive": "0x1008cf0e",
+      "path": "analysis/client-boat-view/studio-owner-entry.asm",
+      "sha256": "913b92817a647bfa323d61c9ae9f6ba451ee79b2a0b1cbcb6fc60352dbd7b13b",
+      "binary_range_sha256": "d20715a48db10c3c7de6bca42dd2a11636e0d5f7f851cfd7eb9db9b454c4dfeb"
+    },
+    {
+      "entry": "0x1008cee0",
+      "start": "0x1008d8cc",
+      "end_exclusive": "0x1008d912",
+      "path": "analysis/client-boat-view/boat-attachment-cache.asm",
+      "sha256": "e9aba61cc0b45626623d172fa78cd6ea3072e3ba81f0a0519a2078775880f8d2",
+      "binary_range_sha256": "6c6b20dd13f70727084ff70b2ddb3e0f6cd90115cd5bdc93e074ef439aa82f61"
+    },
+    {
+      "entry": "0x100af790",
+      "start": "0x100af790",
+      "end_exclusive": "0x100af7b0",
+      "path": "analysis/client-boat-view/view-owner-entry.asm",
+      "sha256": "357a2c734439536c5485c1e811518ebfc3d4f3af0862e7bb5e4d29c7c5045f44",
+      "binary_range_sha256": "fb10a3c2187c136680f6df1ce03e732837c2cc29748440b8b962c31f828a1fa1"
+    },
+    {
+      "entry": "0x100af790",
+      "start": "0x100afd93",
+      "end_exclusive": "0x100afefc",
+      "path": "analysis/client-boat-view/boat-view-and-camera-order.asm",
+      "sha256": "fd5cc7c7fea396166985dea41c2e60bbd94bf091e593fb451afc8e09be42750f",
+      "binary_range_sha256": "be480995f199ba7f07e3956927bb0e813945d45e7cad6d20a1c69843b59c8cac"
+    },
+    {
+      "entry": "0x10065ef0",
+      "start": "0x10065ef0",
+      "end_exclusive": "0x100661eb",
+      "path": "analysis/client-boat-view/mesh-entry-and-renderfx92.asm",
+      "sha256": "82e24a0fc3b8d225aa3ac841b9c4cfb75d2c2e63d6754e2cb5a33bdee32f25d5",
+      "binary_range_sha256": "e85fa425f48d2a5b9700e92184e5fabea7be766bbeb4960f80ae70763ecc45aa"
+    },
+    {
+      "entry": "0x10065ef0",
+      "start": "0x1006783a",
+      "end_exclusive": "0x10067841",
+      "path": "analysis/client-boat-view/mesh-return.asm",
+      "sha256": "0cb4f2ca2b6de7315c947e735403b46deec2bdc576a803e755c6ba531349a62c",
+      "binary_range_sha256": "15cf1576fae099cdbc1a91c00426228e9e6f68cdff1ada152c3abca04a02f15f"
+    },
+    {
+      "entry": "0x10072710",
+      "start": "0x10072710",
+      "end_exclusive": "0x10072739",
+      "path": "analysis/client-boat-view/remote-index-predicate-native-only.asm",
+      "sha256": "52d80e7051795a6c802cc07b1bab5c954e737aeb1974935fe61ca4e781831fc8",
+      "binary_range_sha256": "8d700d7a8bdcbd430e4206ff974c840f2257c2bae1278ac969a41cfc55376def"
+    },
+    {
+      "entry": "0x1006d9e0",
+      "start": "0x1006dc20",
+      "end_exclusive": "0x1006dc2a",
+      "path": "analysis/client-boat-view/boat-pointer-reset.asm",
+      "sha256": "41ecf28f0652f8197adfaf93c34cc017e06eee2305df6b8ab70f8d806a391b84",
+      "binary_range_sha256": "30ff79d3058c1f170fdedc374a6f20bbc37bf2651e43c51cb45d209837773e64"
+    },
+    {
+      "entry": "0x10094510",
+      "start": "0x10094510",
+      "end_exclusive": "0x1009457f",
+      "path": "analysis/client-boat-view/vector-length.asm",
+      "sha256": "95d086fc24307a6be96a5b57ca16d0f847019fa1f2fb7f6c585a516820b50ae8",
+      "binary_range_sha256": "90d0f5cc2a84ba523c10fb9d7e962f07aaeca1cacd98663bcbf647eb6568a0df"
+    },
+    {
+      "entry": "0x10079a60",
+      "start": "0x1007a211",
+      "end_exclusive": "0x1007a239",
+      "path": "analysis/client-boat-view/distance-cvar-registration.asm",
+      "sha256": "e4c8ae945c3c43dcf4eff7e04bace5163f54abe896be8cecf0777e5c060e97df",
+      "binary_range_sha256": "1e85b0b60cba07168a63e42ba8455646c0e5b4fb672a496a549b56a49c7055dd"
+    },
+    {
+      "entry": "0x1001d5a0",
+      "start": "0x1001d5a0",
+      "end_exclusive": "0x1001d5de",
+      "path": "analysis/client-boat-view/engine-binding.asm",
+      "sha256": "61a263ffcdc9e499e540124967997d33cc467da626bc4f3b05fa411988274ea2",
+      "binary_range_sha256": "ee25cff3635682a0fc25a01445ad8fe7b36fb3cb454daadc9cd2c59b12d71786"
+    }
+  ],
+  "raw": [
+    {
+      "address": "0x1014dc14",
+      "bytes_hex": "636f6c6c656765316461726b00",
+      "label": "literal"
+    },
+    {
+      "address": "0x1014dc24",
+      "bytes_hex": "666f726573743100",
+      "label": "literal"
+    },
+    {
+      "address": "0x1014dc2c",
+      "bytes_hex": "666f726573743200",
+      "label": "literal"
+    },
+    {
+      "address": "0x1014dc34",
+      "bytes_hex": "666f726573743300",
+      "label": "literal"
+    },
+    {
+      "address": "0x1014dc3c",
+      "bytes_hex": "666f726573743400",
+      "label": "literal"
+    },
+    {
+      "address": "0x1014dc44",
+      "bytes_hex": "666f726573743500",
+      "label": "literal"
+    },
+    {
+      "address": "0x1014dc4c",
+      "bytes_hex": "666f726573743600",
+      "label": "literal"
+    },
+    {
+      "address": "0x1014fd80",
+      "bytes_hex": "636c5f70726f7064697374616e636500",
+      "label": "literal"
+    },
+    {
+      "address": "0x1013c8d8",
+      "bytes_hex": "3000",
+      "label": "literal"
+    },
+    {
+      "address": "0x1014de98",
+      "bytes_hex": "00004844",
+      "label": "numeric constant"
+    },
+    {
+      "address": "0x1014de9c",
+      "bytes_hex": "00007a44",
+      "label": "numeric constant"
+    },
+    {
+      "address": "0x1013ccec",
+      "bytes_hex": "00000000",
+      "label": "numeric constant"
+    }
+  ],
+  "support_documents": [
+    {
+      "path": "analysis/full-reverse-pass210-verification.json",
+      "sha256": "6f07f52b60489198ec7eae5b16c2297f38929b8486a0c1e4bebf37573efd762d"
+    },
+    {
+      "path": "analysis/client-boat-view/previous-reviews.json",
+      "sha256": "04ead521734d5a6f85be1288aa0f9b3e1b3cac1a2a3448a8cb07566613d8a50d"
+    },
+    {
+      "path": "analysis/client-boat-bridge/contract.md",
+      "sha256": "20e8e9d0a09911f5168a69458f57d7d20de1b65eab2d8c0b0843dc15b940a0d4"
+    },
+    {
+      "path": "analysis/client-boat-bridge/evidence.json",
+      "sha256": "1490718c7ef1ebeb012d39a362a6e15fee0a7c6f772e548ba8eba1d8f5805130"
+    },
+    {
+      "path": "analysis/client-camera-view/contract.md",
+      "sha256": "fcb9d5ea36cca082c3e8a16ff7367eb7b79aa2d3347173b446bafece17f6e686"
+    },
+    {
+      "path": "analysis/client-camera-view/evidence.json",
+      "sha256": "8fc8228428888213d1217550ccc3eb9261497c961ac15434c84b0741badedc50"
+    },
+    {
+      "path": "analysis/client-wet-state/contract.md",
+      "sha256": "0f60fba18ada37d0f56f1d993e716fdb187615196497c2c2f068abb76bb08ab7"
+    },
+    {
+      "path": "analysis/client-wet-state/notes.json",
+      "sha256": "ec87ec2b0023c2e643b7bcb05ac5166ab1d01664e65b4134942da6a2ecc28611"
+    },
+    {
+      "path": "analysis/graphics/gl-catalog-cleanup-notes.json",
+      "sha256": "f8660da79601bf741b850cd226699a6a5db1ccef8eef709b7eed92248f2e41d8"
+    },
+    {
+      "path": "analysis/graphics/studio-material-catalog-notes.json",
+      "sha256": "44d8cc4350063b19e879888a588ce09b712db4105978261a4108b842a82c28e5"
+    },
+    {
+      "path": "analysis/graphics/client-renderer.md",
+      "sha256": "ea6ed937dd08dd40a45ca2129108e95fae5d3918a44efa28ac1da5440887f765"
+    },
+    {
+      "path": "analysis/graphics/studio-material-contract.md",
+      "sha256": "f871caa890cd11902388e1d499ac7d406cb8b2b5bb0d13c502de89d157cbb6d0"
+    },
+    {
+      "path": "analysis/graphics/studio-existing-audit.md",
+      "sha256": "de692f55efe26be4ca941830bf88f3ea71c1b9ca34b342bd44f2af65f25f0774"
+    },
+    {
+      "path": "external/hlsdk-portable/common/ref_params.h",
+      "sha256": "5d5d7abb87a1f82da9c1e35262902d889ebf5c9e1a49ba3ebe9380d01da0c2e9"
+    },
+    {
+      "path": "external/hlsdk-portable/common/cl_entity.h",
+      "sha256": "d69b1345fdb09d7181d47bd5b5e049dea5c4f7b710440dfb8d795f3f99d0a782"
+    },
+    {
+      "path": "external/hlsdk-portable/common/entity_state.h",
+      "sha256": "d676e7b96b0196d2e2e95e328229fd6102289e877ad53b21434e0c6c34529d89"
+    },
+    {
+      "path": "external/hlsdk-portable/engine/cdll_int.h",
+      "sha256": "c5a5bc977a6a9ce21f4451a2286998dc10d9ab300c026f65051a06526b1c030d"
+    }
+  ],
+  "literals": [
+    {
+      "address": "0x1014dc14",
+      "value": "college1dark"
+    },
+    {
+      "address": "0x1014dc24",
+      "value": "forest1"
+    },
+    {
+      "address": "0x1014dc2c",
+      "value": "forest2"
+    },
+    {
+      "address": "0x1014dc34",
+      "value": "forest3"
+    },
+    {
+      "address": "0x1014dc3c",
+      "value": "forest4"
+    },
+    {
+      "address": "0x1014dc44",
+      "value": "forest5"
+    },
+    {
+      "address": "0x1014dc4c",
+      "value": "forest6"
+    },
+    {
+      "address": "0x1014fd80",
+      "value": "cl_propdistance"
+    },
+    {
+      "address": "0x1013c8d8",
+      "value": "0"
+    }
+  ],
+  "constants": [
+    {
+      "address": "0x1014de98",
+      "format": "f",
+      "value": 800.0
+    },
+    {
+      "address": "0x1014de9c",
+      "format": "f",
+      "value": 1000.0
+    },
+    {
+      "address": "0x1013ccec",
+      "format": "f",
+      "value": 0.0
+    }
+  ],
+  "scope": "Three existing large functions refined in bounded ranges only; native-only predicate support; zero new C/REVIEW, no full renderer closure"
+}
