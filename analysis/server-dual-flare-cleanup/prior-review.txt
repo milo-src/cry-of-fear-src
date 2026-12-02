@@ -1,0 +1,20 @@
+[REVIEW server:0x10036100]
+  Предлагаемое имя: CDualWeapon_ThrowRemove
+  Подсистема: weapons
+  Назначение: Завершает бросок ракеты, обновляет оружие и остаток запаса.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Находит id13, KillWpnPart(0), очищает iuser1. При пустом ammo выбирает телефон/резервное оружие, очищает quick slots и удаляет weapon/inventory references; при остатке и !flag+0x1fa планирует FlareRedeploy через0.5с и next actions time+1.5. Сам полёт броска в другой функции.
+  Основание: decompiled/server/partial-pass/functions/0x10036100.c
+  Основание: decompiled/server/partial-pass/functions/0x100e0310.c
+  Основание: decompiled/server/partial-pass/functions/0x100e5fc0.c
+[/REVIEW]
+[REVIEW server:0x10031bb0]
+  Предлагаемое имя: CDualWeapon_FlareRedeploy
+  Подсистема: weapons
+  Назначение: Сбрасывает визуальное состояние ракеты и повторно показывает её.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Находит id13, отправляет KillWpnPart(1), очищает flash bit0x10, flare fields/renderfx/iuser1/timers; animation0, delays time+0.86. Это не создание новой мировой ракеты.
+  Основание: decompiled/server/partial-pass/functions/0x10031bb0.c
+  Основание: decompiled/server/partial-pass/functions/0x100e0310.c
+  Основание: decompiled/server/partial-pass/functions/0x100e5fc0.c
+[/REVIEW]

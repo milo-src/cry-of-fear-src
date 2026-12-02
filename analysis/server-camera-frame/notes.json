@@ -1,0 +1,55 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x10026db0",
+      "proposed_name": "CCamera_ItemPostFrameJumpMotionAndBaseDispatch",
+      "subsystem": "combat",
+      "summary_ru": "ECX=W, no stack args, plain RET, без стабильного return status. Сохранить stateW128 в EDI; если state==2 и W1f0==0, записать W128=0 и EDI=0. Затем сохранить P в EBX и вычислить начальный speedXY по его V.velocity.x/y. Порядок: float32(x*x),float32(y*y),float32(sum), расширение double, SQRTSD, округление float32. При ordered 0>double(sum) вместо SQRTSD вызвать CRT1016be90; unordered идёт SQRTSD. Полученный speed хранится в stack snapshot до конца motion-блоков, не заменяется более поздними velocity.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10026db0.c",
+        "decompiled/server/partial-pass/functions/0x100f5da0.c",
+        "decompiled/server/partial-pass/functions/0x1011d560.c",
+        "decompiled/server/partial-pass/functions/0x1000f390.c",
+        "decompiled/server/partial-pass/functions/0x1011f5d0.c",
+        "decompiled/server/partial-pass/functions/0x100277c0.c",
+        "decompiled/server/partial-pass/functions/0x10026c50.c",
+        "decompiled/server/partial-pass/functions/0x10027900.c",
+        "decompiled/server/partial-pass/functions/0x100b4aa0.c",
+        "analysis/server-camera-frame/10026db0-0.asm",
+        "analysis/server-camera-frame/100f5da0-0.asm",
+        "analysis/server-camera-frame/1011d560-0.asm",
+        "analysis/server-camera-frame/1000f390-0.asm",
+        "analysis/server-camera-frame/1011f5d0-0.asm",
+        "analysis/server-camera-frame/100277c0-0.asm",
+        "analysis/server-camera-frame/10026c50-0.asm",
+        "analysis/server-camera-frame/10027900-0.asm",
+        "analysis/server-camera-frame/100b4aa0-0.asm",
+        "analysis/server-camera-lifecycle/contract.md",
+        "analysis/server-camera-photo/contract.md",
+        "analysis/server-glock-frame/contract.md",
+        "analysis/server-glock-deploy/contract.md",
+        "analysis/server-player-animation-selector/contract.md",
+        "analysis/full-reverse-pass80-verification.json",
+        "external/hlsdk-portable/engine/eiface.h",
+        "external/hlsdk-portable/engine/progdefs.h",
+        "external/hlsdk-portable/common/const.h",
+        "analysis/server-camera-frame/contract.md",
+        "analysis/server-camera-frame/evidence.json"
+      ],
+      "details_ru": [
+        "Motion-часть пропускается, если текущий W1f0!=0, сохранённый EDI state==2 или нет ordered now>W1cc. Последний gate COMISS(now,deadline)/JBE отвергает equality и unordered при masked FP exceptions; он строже JA-guards PrimaryAttack и idle. Пропуск не означает возврат: общий1011d560 всё равно вызывается. Нет собственного whole-frame NULL/alive/HP/ammo guard, и нет W140 suicide gate в этой функции. Снимок скорости вычисляется даже если motion позднее отсеется.",
+        "Jump-ветвь вызывает100f5da0(сохранённый P): XOR EAX,EAX; CMP BYTE[P+3aa],0; SETNE AL;RET. Getter не очищает latch и не проверяет ground/velocity. После вызова перечитывается W128. При getter!=0 и state==0 сначала W128=5, затем virtual198(5,1,0). После animation два отдельных duration lookup: первый назначает W1cc=float32(x87 duration+fresh now), второй W12c=float32(x87 duration+ещё fresh now). Они не объединены в одну duration/clock величину. При getter!=0 и state!=0 нет start и нет exit state5, выполнение идёт дальше.",
+        "Если getter==0, только state==5 включает exit: virtual198(6,1,0), первый lookup→W1cc=duration+now через x87/FSTPfloat32; второй lookup→x87 duration+fresh now, затем W128=0, затем FSTPfloat32→W1d8. W12c здесь не обновляется. После exit можно в ТОМ ЖЕ вызове попасть в start motion state1; ветви не являются общим else-if chain. State5 обозначает jump-animation в этом consumer, несмотря на общее имя m_iSprintState.",
+        "Во всех семи duration lookup общий точный ABI одинаков: свежий P.V.weaponanim21c PUSH до GetModelPtr(WP.edict), после engine call ADD ESP,4 оставляет sequence на стеке; PUSH returned model; cdecl1000f390(model,savedSequence). Это не GetModelPtr с двумя arguments. Sender callback и engine могут менять owner/sequence; каждый lookup заново их читает. Helper возвращает ST0,0 при NULL model/signed sequence>=numseq/frames<=1, иначе float32((frames-1)/fps). Negative sequence и fps0/NaN здесь не исправляются. Model берётся по weapon edict, не player edict; сохранённый sequence может отличаться от первоначального requested animation.",
+        "Start motion: исходный speed ordered>0, текущий P.V.flags&40000h!=0, текущий W128 ни5,ни1. Установить W128=1 ДО virtual198(10,1,0). Один duration lookup округлить ST0→float32 d; W1cc=float32(double(d)*double0.5+double(fresh now)); затем W12c=float32(d+ещё fresh now) через ADDSS. Порядок записей и точность различаются; x87 addition из jump-ветви нельзя механически подставить сюда. W1d0 и W1d8 этот start не пишет. После start проверки следующих motion-ветвей продолжаются; необычная отрицательная duration не ограничена.",
+        "Repeat motion: заново сохранить P в EDI, V в EDX; нужны текущий flags40000h, исходный speed ordered>0, state==1 (отдельно проверяется !=5), ordered fresh now>W12c. Пересчитать speedXY по V из этого snapshot тем же float/double sqrt путём. UCOMISS(newSpeed,0)/LAHF/TEST AH,44h/JNP пропускает repeat только при ordered exact0; nonzero И unordered допускают virtual198(11,1,0). Поэтому initial NaN не допускает вход, но новый NaN после предшествующих callbacks может допустить animation. После lookup ST0→float32 d, перечитать current P в EDI, W12c=float32(d+fresh now) через ADDSS. W1cc и W1d8 не меняются. Если repeat не выполнялся, EDI остаётся предыдущим P; downstream exit читает именно EDI, а не безусловно новый W160.",
+        "Exit motion: из V сохранённого EDI проверить flags40000h. Если mask снят, проверка speed пропускается; если установлен, COMISS(0,saved initial speed)/JB отсекает положительное и unordered. Далее нужны ordered fresh now>W12c и state==1 (не5). Animation(12,1,0), затем GetModelPtr/duration lookup всё равно выполняется, но его ST0 явно выбрасывается FSTP ST(0). W1cc=float32(double(now)+double0.33); отдельно прочитать fresh now, W128=0, W1d8=float32(double(now)+double0.35). Constants101a9900/101a1e28 проверены по raw bytes. Нет обновления W12c и нет зависимости этих двух задержек от вычисленной duration. Отсутствие использования результата не разрешает удалить вызовы, которые уже присутствуют в оригинале.",
+        "После всех нормальных путей прямой CALL1011d560(W) и восстановление регистров/RET. Это не tail jump и не виртуальный вызов; callback mutations/timers передаются общему обработчику без повторной проверки initial gates. Shared frame уже полностью разобран в server-glock-frame; здесь подтверждена concrete camera связь: его безусловный slot1d4 в1011d589 вызывает CCamera random idle10026c50 после initial empty-click rearm, до остальной input policy. Значит этот callback вызывается при каждом нормальном достижении shared frame, но RNG/animation ещё ограничены собственными guards.",
+        "Уточнение ранее открытого slot1cc: shared action tail1011da74 вызывает virtual1cc, а при nonzero EAX затем сравнивает W168 с11h; только при id17(decimal) вызывает virtual1c4. CCamera1cc=100277c0 возвращает1, но штатный id5 не проходит следующую проверку. Neutral tail тоже приходит к id11h-check. Таким образом одного true predicate недостаточно, чтобы camera WeaponIdle10027900 исполнялся из ЭТОГО tail. Это доказанная роль predicate в данном caller, не восстановленное исходное имя метода и не доказательство отсутствия всех иных callers WeaponIdle. Камера всё равно имеет random idle1d4, и player body/gait idle selector — отдельная система, не этот weapon callback.",
+        "Ограничения: CRT sqrt fallback1016be90 — только установленная внешняя библиотечная граница; его полный backend не закрыт. Реальный источник/lifetime P3aa и значение mask40000h, произвольные callback mutations, реальные animation names/durations и frame cadence не восстановлены этим packet. Это motion АНИМАЦИЯ камеры; функция не изменяет player velocity/stamina/HP/jump physics. Нельзя приписывать ей исправление movement или завершение всей CCamera по одному body. Дополнительные fields/другие callers остаются в центральной очереди."
+      ]
+    }
+  ]
+}

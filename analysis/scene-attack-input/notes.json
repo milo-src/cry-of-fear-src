@@ -1,0 +1,55 @@
+{
+  "functions": [
+    {
+      "module": "client",
+      "address": "0x10078ae0",
+      "proposed_name": "IN_AttackDown_SceneAndInteractionDispatch",
+      "subsystem": "input",
+      "summary_ru": "Клиентский обработчик `+attack`: сначала прицельный zoom и ready-lobby, затем UI-переход и команда attached-camera `attack1pressed`; позднее gate состояния, wheelchair-команды, отмена телескопа и обычный KeyDown. Порядок ветвей важен: отправка scene-команды возможна без обновления обычной кнопки атаки.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/client/captures/scene-attack-native/000-pseudocode.c",
+        "analysis/scene-attack-input/attack1-down.asm",
+        "analysis/scene-attack-input/attack1-up.asm",
+        "analysis/scene-attack-input/attack2-down.asm",
+        "analysis/scene-attack-input/attack2-up.asm",
+        "analysis/scene-attack-input/attack-registration.asm",
+        "analysis/full-reverse-pass161-verification.json",
+        "analysis/server-strangle-scene/contract.md",
+        "analysis/server-strangle-scene/evidence.json",
+        "analysis/client-camera-attach/contract.md",
+        "analysis/client-camera-attach/1001d5a0.asm",
+        "analysis/movement/health-stamina.md",
+        "external/hlsdk-portable/engine/cdll_int.h",
+        "external/hlsdk-portable/engine/eiface.h",
+        "decompiled/client/captures/scene-attack-native/capture.json",
+        "analysis/movement/client.md",
+        "analysis/scene-attack-input/rea-evidence.json",
+        "analysis/scene-attack-input/rea-verification.json",
+        "analysis/scene-attack-input/rea-request.json",
+        "analysis/scene-attack-input/rea-missing-10078d00.json",
+        "analysis/scene-attack-input/rea-missing-10078920.json",
+        "analysis/scene-attack-input/rea-missing-10078a10.json",
+        "decompiled/server/partial-pass/functions/0x10018d60.c",
+        "decompiled/server/partial-pass/functions/0x100dca10.c",
+        "decompiled/server/partial-pass/functions/0x100ef2d0.c",
+        "analysis/scene-attack-input/command-entry.asm",
+        "analysis/scene-attack-input/command-player-pev.asm",
+        "analysis/scene-attack-input/command-attack-bits.asm",
+        "analysis/scene-attack-input/heal-queue.asm",
+        "analysis/scene-attack-input/low-health-enter.asm",
+        "analysis/scene-attack-input/low-health-clear.asm",
+        "analysis/scene-attack-input/contract.md",
+        "analysis/scene-attack-input/evidence.json"
+      ],
+      "details_ru": [
+        "Полное тело `10078ae0..10078cff` (exclusive) сопоставлено с единственным успешным REA C-export. Registry `10079bd3` передаёт адрес10078ae0 и строку `+attack` в клиентский pfnAddCommand. Header-derived slots при base101b2608: 17=AddCommand/101b264c, 19=ServerCmd/101b2654, 24=AngleVectors/101b2668. Нельзя путать текстовый ServerCmd с локальным ClientCmd или обычным usercmd.buttons.",
+        "Если BYTE10543340 ненулевой, отправляется `ironsightzoomin` и выполняется return до camera/UI/KeyDown. Иначе при наличии root101b2600, child=root+142c и BYTEchild+39c отправляется `readylobby` и также return. Значения этих UI-полей вне данного consumer остаются неименованными.",
+        "Если root+1488 существует, BYTEchild+bc!=0 и BYTEchild+bd==0: BYTE101b27b8=0, заново читаемый child+be=1, child+cc=0; объект по child+2b4 получает virtual+120 с четырьмя DWORD255. Это не early return. Класс UI-объекта и полная семантика virtual+120 здесь не установлены.",
+        "Если camera10542bc0!=NULL, отправляется `attack1pressed`. После этого signed global101b2f10 в диапазоне1..5 завершает обработчик без KeyDown, wheelchair/telescope и вызова10076a20. В остальных значениях обработка продолжается. Нельзя переносить этот gate перед camera-send.",
+        "При nonnull10542bb8: перед AngleVectors сохраняются CVTTSS2SI координат105458dc/e0/e4. AngleVectors(105595c0,forward,right,NULL); затем float32 multiply/add `currentOrigin + forward*4096`, CVTTSS2SI XYZ, формат `wheelchairendvec %i %i %i` в локальный64-byte буфер и ServerCmd. Второй локальный64-byte буфер форматирует `wheelchairfire1 %i %i %i` из сохранённых до callback целых XYZ, затем ServerCmd. Native1000c900 получает buffer,format,XYZ; явного аргумента размера64 в этих вызовах нет. Контракт formatter и серверные consumers отдельно. Разные моменты чтения origin и усечение к нулю нужно сохранять; это не передача float coordinates.",
+        "После wheelchair, если telescope105436d8!=NULL, отправляется `telescopecancel`. Затем KeyDown1007a780(&10543498), вызов10076a20 с ECX1018da88 и аргументом1; cookie-check и return. Отмена телескопа не отменяет последующий KeyDown. В полном теле нет проверки HP/stamina или EnableControl: такие ограничения нельзя добавлять сюда на основании сцены."
+      ]
+    }
+  ]
+}

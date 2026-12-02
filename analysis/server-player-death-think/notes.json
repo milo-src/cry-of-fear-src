@@ -1,0 +1,51 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x100ea310",
+      "proposed_name": "CBasePlayer_PlayerDeathThink",
+      "subsystem": "player-lifecycle",
+      "summary_ru": "Продвигает отдельную модель pDeathScene, по сроку однократно отправляет сообщения экрана смерти, затем обрабатывает скорость и состояние тела игрока; отменяет запланированный think, сохраняя callback pointer.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100ea310.c",
+        "decompiled/server/partial-pass/functions/0x10017ad0.c",
+        "decompiled/server/partial-pass/functions/0x100ef2d0.c",
+        "decompiled/server/partial-pass/functions/0x100e59f0.c",
+        "decompiled/server/partial-pass/functions/0x100e5fc0.c",
+        "analysis/server-player-death-think/100ea310-0.asm",
+        "analysis/server-player-death-think/10017ad0-0.asm",
+        "analysis/server-player-death-think/prethink-death-dispatch.asm",
+        "analysis/server-player-death-think/death-deadline.asm",
+        "analysis/server-player-death-think/death-think-schedule.asm",
+        "analysis/server-player-death-think/register-vguimenu.asm",
+        "analysis/server-player-death-think/register-customdoc.asm",
+        "analysis/full-reverse-pass155-verification.json",
+        "analysis/server-player-death-think/prior-review.txt",
+        "analysis/server-player-death-entry/contract.md",
+        "analysis/server-studio-events/contract.md",
+        "analysis/server-studio-controls/contract.md",
+        "analysis/server-queue-b/contract-parent.md",
+        "analysis/server-taller-combat/contract.md",
+        "analysis/server-inventory-drop/evidence.json",
+        "analysis/network/usermessage-registry.json",
+        "analysis/server-player-multiplayer-death/contract.md",
+        "analysis/server-visibility-policy/contract.md",
+        "external/hlsdk-portable/engine/eiface.h",
+        "analysis/server-player-death-think/contract.md",
+        "analysis/server-player-death-think/evidence.json"
+      ],
+      "details_ru": [
+        "Thiscall ECX=P,noargs RET. PE export `?PlayerDeathThink@CBasePlayer@@QAEXXZ`,ordinal223 указывает прямо сюда. Нет входного alive/deadflag guard: прямой вызов выполняет тело и при неожиданном состоянии игрока. Связанный PreThink проверяет signed deadflag>=1, но это отдельный caller gate.",
+        "Если P.pDeathScene5ac!=NULL: ECX=ЭТОТ scene object,1000eda0(scene,0.0) AdvanceFrame; returned ST0 округлить FSTP float32. Затем ЗАНОВО прочитать P5ac и вызвать1000e5f0(freshScene,returnedInterval). Второй helper принимает один DWORD с RET4, однако реально игнорирует interval и использует fixed0.1 в своём event window. Поэтому переданный dt не определяет окно событий. Анимируется scene, не P; между вызовами нет повторного NULL guard или EHANDLE-проверки. Native PLAYER descriptor — class pointer, не EHANDLE. Создание/удаление scene и её virtual event handler не доказываются этим callback.",
+        "UI gate: fresh G.time строго ordered>float P1f24 (COMISS/JBE, equality и masked NaN пропускаются); BYTE P1f28==0; rules10222ee4!=NULL; rules.virtual20()==0. После rules callback условия не проверяются заново. При проходе BYTE P1f28=1 ставится ДО message callbacks, но после rules callback. Это one-shot latch для обычных последовательных вызовов, не универсальная защита от reentrancy. NULL rules здесь запрещают UI, хотя внешний PreThink при NULL rules выбирает данный callback.",
+        "Если global10223190!=NULL и его DWORD+dc!=0: сохранить этот string_t в EDI; MessageBegin(dest1,id=DWORD102266e0,originNULL,current P.edict), WriteString(fresh G.stringBase98+сохранённый string_t), MessageEnd. Native registration100e6a66..84 связывает id-slot с RegUserMsg(\"CustomDoc\",−1); это runtime ID, не адрес. Строка не копируется и не проверяется на пустоту/валидность, owner-global не перечитывается после MessageBegin; stringBase перечитывается. Пропуск CustomDoc не отменяет следующий VGUIMenu.",
+        "Затем MessageBegin(dest1,id=DWORD10226580,originNULL,fresh P.edict); WriteByte(35); ПОСЛЕ этого callback прочитать BYTE P5b4&10h и WriteByte(0 либо1); MessageEnd. Native registration100e6427..45 подтверждает RegUserMsg(\"VGUIMenu\",2). Payload строго два байта: menu35,deathBit10 boolean. Не передаются полный death mask,HP или номер оружия. Ни смерть от Taller(bits6), ни Sawer ORbits27h не включают bit10 сами по себе; сохранённое ранее значение bit10 может влиять. Реальное открытие GUI/загрузка документа на клиенте здесь не наблюдались.",
+        "После UI всегда fresh V. Если V.flags1a8&200h: вычислить float32 sq=f32(f32(vx*vx+vy*vy)+vz*vz), в порядке X²+Y²+Z². Расширить в double; ordered sq<0 вызывает libm1016be90, иначе SQRTSD, включая unordered. Result length округлить float32; remaining=f32(length−20.0). Это вычитание20 за вызов, без умножения на frametime. COMISS(+0,remaining);JB выбирает нормализацию при remaining>0 ИЛИ unordered. При masked NaN ветвь не равна буквальному C `0<remaining`: NaN проходит дальнейшую арифметику.",
+        "В normalizing branch ordered length==±0 даёт направление(0,0,1); nonzero/NaN length даёт reciprocal=f32(1.0/length) и покомпонентное f32(oldVelocity*reciprocal). Затем все три компонента умножаются на remaining с float32 rounding и записываются обратно. В обычной конечной арифметике length0 не достигает этой ветви из-за remaining−20, но native fallback сохранён. При remaining<=0 ordered копируются 12 bytes runtime vector10222f34..3c, а не записываются literal нули. Эта область не raw-backed в PE; live значение не измерялось, поэтому нельзя гарантировать zero velocity по одному DLL image. Unmasked FP exceptions не перехватываются. При flags&200==0 этот блок скорость не меняет.",
+        "Далее перечитать V. Если movetype108!=0 И flags&200h, записать movetype0 и снова загрузить V. Если deadflag174==1, записать2 и снова загрузить V; другие deadflag не нормализуются. Независимо от этих gates: V.framerate13c=0; fresh V.effects118 OR20h; fresh V.framerate13c=0 повторно; fresh V.button184=0; P2654=DWORD0. Не сбрасываются frame134, pDeathScene, m_iDeathBits, P3a8/4f4/500/m_bWaitingToFall, HP или inventory; прежнее описание «frame/weapon fields» заменено точными полями. Здесь нет respawn или загрузки сохранения.",
+        "Финал10017ad0(P) CancelThink: P58=0 всегда; только когда parent14==0 и child1c==0 также V.nextthink104=0 и P5c=0. P.callback78 не очищается. Сам PlayerDeathThink не назначает новый deadline. Возвращаемый EAX не определён как bool. Нельзя описывать это как безусловное удаление think function или прекращение всех будущих обработок смерти."
+      ]
+    }
+  ]
+}

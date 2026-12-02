@@ -1,0 +1,44 @@
+[REVIEW server:0x1003ee20]
+  Предлагаемое имя: CFlare_Spawn
+  Подсистема: weapons
+  Назначение: Инициализирует мировой weapon_flare, падающий предмет и ветку эффектов по iuser1; горящий state1 заменяет FallThink на FlareThink и отправляет пять Particle packets.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Native thiscall ECX=W, no args, plain RET. V.classname0 = literal "weapon_flare"101a8ab8 минус G.stringBase98; затем virtual30 Precache. W.weaponID168=13; SetModel [10222f50](V.edict, W170 ? stringBase+W170 : "models/weapons/flare/w_flare.mdl"). После этого FallInit1011d150(W) — V.movetype108=6, solid10c=2, SetOrigin, нулевые bounds, DefaultUse/условный DefaultTouch, currCaps, Think78=FallThink1011d220 и scheduler float32 .1. FallInit не очищает owner/expiry/effects. Повторный Spawn повторяет эти операции и precache, даже если объект уже был инициализирован.
+  Разбор: Далее W158=10 и W15c=13 (точные stores; смысл полей не выводится только по этим значениям). W.defaultAmmo1f4 выбирается из V.health168: COMISS health,0; CVTTSS2SI; только JA сохраняет результат conversion, иначе выбирается1. При конечном положительном health применяется truncation к нулю, поэтому 0<health<1 даёт0; health<=0 и unordered дают1 при masked FP. CVTTSS2SI выполняется даже на fallback-пути; положительные overflow/+Inf дают integer-indefinite 0x80000000 при masked invalid, не clamp. Не заменять на ceil, max(1,health) или простой C if(health<=0), который иначе ведёт себя для NaN.
+  Разбор: Если W.inventoryScript110==0, записывается literal "inventoryitems/weapons/weapon_flare.txt"101af0f0 минус stringBase; native JZ1003eed6 использует flags от SUB, поэтому повторяет цикл при нулевом полученном string offset. Ненулевой W.overrideScript174 затем замещает110. Далее читается V.iuser1248. При ==1 сначала W.Think78=1003da40, затем virtual8(float0), затем V.renderfx160=165. Срок208, repeat deadline1b8, body114 и owner19c самим Spawn не назначаются: их передаёт throwflare или иные внешние writers.
+  Разбор: Пять отдельных Particle сообщений, каждое MessageBegin(dest2,id=DWORD10226490,origin0,recipient0): SHORT IndexOfEdict(W.pev.edict), STRING effect, BYTE0, STRING "models/weapons/flare/w_flare.mdl", SHORT attachment0, MessageEnd. Порядок effect: aurora/signal.aur → aurora/blacksmoke.aur → aurora/flare_sparks.aur → aurora/flare_glow.aur → aurora/flare_extinguish.aur. Все пять отправляются уже при Spawn state1, включая extinguish; момент визуального проигрывания внутри клиентской Aurora этим не установлен. Model string здесь ВСЕГДА стандартный w_flare, даже при W170 model override; в отличие от dual Ignite packet BYTE здесь0, и у glow attachment0. Edict перечитывается для каждого пакета. Последний MessageEnd обычный CALL, после которого функция продолжает работу.
+  Разбор: Если iuser1!=1: state0 выставляет renderfx99, затем повторно получает W.pev; далее отдельная проверка state2 выставляет renderfx0. Для иных значений renderfx локально сохраняется. Эти пути сохраняют установленный FallInit callback; не назначают FlareThink и не отправляют пять Particle. Независимо от ветки в конце W10c = string_t стандартного "models/weapons/flare/w_flare.mdl"101af0cc, тоже без model override. W10c не путать с V.solid10c. Ни этот store, ни Particle model string не заменяют фактический model, ранее установленный SetModel.
+  Разбор: Связь с throwflare: Create вызывает первый Spawn до переноса исходного state; при signed F.iuser1>0 команда переносит state/body/time, очищает OWNER и вызывает Spawn второй раз, после него переносит expiry208. Для state1 этот второй вызов включает FlareThink/Particle; для state2 остаётся FallThink. При повторном Spawn снова выполняется FallInit и запись defaultAmmo/script/model metadata. Очередь: клиентский producer throwflare, полная standalone attack/frame/cleanup цепь и клиентская интерпретация renderfx/Aurora остаются открыты; stock engine physics/scheduler и точный момент callback не проверены runtime.
+  Основание: decompiled/server/partial-pass/functions/0x1003da40.c
+  Основание: decompiled/server/partial-pass/functions/0x1003ee20.c
+  Основание: decompiled/server/partial-pass/functions/0x1003e950.c
+  Основание: decompiled/server/partial-pass/functions/0x1001e600.c
+  Основание: decompiled/server/partial-pass/functions/0x1011d150.c
+  Основание: decompiled/server/partial-pass/functions/0x1011f680.c
+  Основание: decompiled/server/partial-pass/functions/0x10119fe0.c
+  Основание: decompiled/server/partial-pass/functions/0x10116990.c
+  Основание: decompiled/server/partial-pass/functions/0x10116940.c
+  Основание: decompiled/server/partial-pass/functions/0x10116a30.c
+  Основание: decompiled/server/partial-pass/functions/0x10017ac0.c
+  Основание: analysis/server-flare-world-lifecycle/1003da40-0.asm
+  Основание: analysis/server-flare-world-lifecycle/1003ee20-0.asm
+  Основание: analysis/server-flare-world-lifecycle/1003e950-0.asm
+  Основание: analysis/server-flare-world-lifecycle/1001e600-0.asm
+  Основание: analysis/server-flare-world-lifecycle/1011d150-0.asm
+  Основание: analysis/server-flare-world-lifecycle/1011f680-0.asm
+  Основание: analysis/server-flare-world-lifecycle/10119fe0-0.asm
+  Основание: analysis/server-flare-world-lifecycle/10116990-0.asm
+  Основание: analysis/server-flare-world-lifecycle/10116940-0.asm
+  Основание: analysis/server-flare-world-lifecycle/10116a30-0.asm
+  Основание: analysis/server-flare-world-lifecycle/10017ac0-0.asm
+  Основание: analysis/full-reverse-pass136-verification.json
+  Основание: analysis/server-flare-world-throw/contract.md
+  Основание: analysis/server-dual-flare-ignite/contract.md
+  Основание: analysis/server-item-lifecycle/contract.md
+  Основание: analysis/server-item-pickup/contract.md
+  Основание: analysis/network/usermessage-registry.json
+  Основание: external/hlsdk-portable/engine/eiface.h
+  Основание: external/hlsdk-portable/engine/progdefs.h
+  Основание: analysis/server-flare-world-lifecycle/contract.md
+  Основание: analysis/server-flare-world-lifecycle/evidence.json
+[/REVIEW]

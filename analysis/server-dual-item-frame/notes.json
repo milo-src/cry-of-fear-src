@@ -1,0 +1,90 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x10032e70",
+      "proposed_name": "CDualWeapon_ItemPostFrame",
+      "subsystem": "weapons",
+      "summary_ru": "Проверяет обе руки, обслуживает правую руку, flare и телефон, обновляет разброс и затем вызывает общий оружейный frame.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10032e70.c",
+        "decompiled/server/partial-pass/functions/0x10038dc0.c",
+        "decompiled/server/partial-pass/functions/0x100e0310.c",
+        "decompiled/server/partial-pass/functions/0x100e4e00.c",
+        "decompiled/server/partial-pass/functions/0x100f1df0.c",
+        "analysis/server-dual-item-frame/10032e70-0.asm",
+        "analysis/server-dual-item-frame/10038dc0-0.asm",
+        "analysis/server-dual-item-frame/100e0310-0.asm",
+        "analysis/server-dual-item-frame/100e4e00-0.asm",
+        "analysis/server-dual-item-frame/100f1df0-0.asm",
+        "analysis/full-reverse-pass127-verification.json",
+        "analysis/server-dual-frame/contract.md",
+        "analysis/server-dual-frame/evidence.json",
+        "analysis/server-inventory-combine/contract.md",
+        "analysis/server-mobile-frame/contract.md",
+        "analysis/server-player-ammo-customization/contract.md",
+        "analysis/server-glock-frame/contract.md",
+        "analysis/server-spread-application/contract.md",
+        "analysis/server-sentence-lifecycle/contract.md",
+        "analysis/network/usermessage-registry.json",
+        "analysis/network/usermessage-registry.md",
+        "decompiled/server/partial-pass/functions/0x100334f0.c",
+        "external/hlsdk-portable/engine/eiface.h",
+        "analysis/server-dual-item-frame/contract.md",
+        "analysis/server-dual-item-frame/evidence.json"
+      ],
+      "details_ru": [
+        "ABI ECX=W, без stack arguments, plain RET. Concrete vtable101ad704+158=10032e70. Сначала при P!=NULL вызвать FindWeaponById100e0310(P,P1e70), сохранить L; перечитать P и вызвать lookup(P,P1e74), сохранить Rweapon. Полный lookup из server-inventory-combine обходит шесть inventory lists через virtual174 и возвращает его result, не обязательно исходный node. Два результата сохраняются до вызова right frame, не перепроверяются после его callbacks.",
+        "Затем10038dc0(current P) и проверка AL. Если true: когда global right owner102119a8==0, записать туда fresh W160; если после записи nonNULL либо owner уже был nonNULL, вызвать10038fc0(global R,current W160). Если owner уже ненулевой, сравнения его с текущим P нет; сам right frame переписывает owner входным P. Из этого нельзя заключать per-player изоляцию global state. Right frame выполняется ДО проверки L/Rweapon на NULL, поэтому deferred effects могут пройти раньше распада пары.",
+        "Если L или Rweapon отсутствует: current P nonNULL → BTR V.weapons16c по full W168 (регистр BTR использует индекс modulo32), затем P.virtual90(W). Аргумент W явно PUSH ESI перед virtual90, он потерян в saved C. После callback fresh P624=0 напрямую, без вызова100f2e10 и без собственного DualWield reset message; затем W.virtual160(). Если Rweapon nonNULL, выбрать его, иначе L. Выбранный сохранённый pointer получает virtual144() и virtual150(), результаты не проверяются; затем fresh W160.P252c=chosen и return. Правый surviving weapon имеет приоритет при этой ветке. Если обаNULL, вызвать100f1df0(fresh P) и return. Общий1011d560 не вызывается на обеих ранних ветках. Известный fallback имеет собственную необычную политику count-nodes→index-head; не заменять его выбором «первого доступного». Удалённые/изменённые pointers после callbacks не проверяются.",
+        "В missing-hand ветке P==NULL пропускает только BTR/virtual90, затем всё равно MOV[P+624],0 через NULL. Если P былNULL на самом входе, initial inventory block полностью пропускается, но normal path далее тоже не имеет общего NULL guard. Эти локальные unsafe случаи не исправляются в reverse contract.",
+        "Flare block только при W200==13, P!=NULL и lookup(P,13)!=NULL, результат F сохраняется. Если strict ordered now>F.pev.fuser1(+208) и F.pev.iuser1(+248)==1: fresh P5d0 &=~0x10; F.pev.iuser1=2; WV.skin114=0. Затем emitter100fc9f0(current P.edict,channel1,\"weapons/flare/flare_burn.wav\",0,0,flags0x20,pitch100). После stop: MessageBegin(dest8,KillWpnPart idglobal10226660,0,current P.edict), BYTE0, End. Затем MessageBegin(dest1,Particle idglobal10226490,0,current P.edict), SHORT IndexOfEdict(current W.edict), STRING\"aurora/flare_extinguish.aur\", BYTE1, STRING model, SHORT0, End. Model=F16c+fresh G.stringBase при F16c!=0, иначе \"models/weapons/flare/v_flare.mdl\". Это W edict index в particle payload, не F edict или player index. Message ID/engine transport динамические; имена/размеры закреплены прежним registry.",
+        "После particle, если BYTE F1f8==0: W.virtual198(4,1,0); d=f32(double(fresh now)+double(.4@101a1e30)); одинаковые bits d→fresh P308, W1d8, W1d0 в этом порядке. W1cc не пишется. Если F1f8!=0, только эти animation/deadline операции пропускаются. Потом независимо от истечения заново читается F.pev.iuser1. При1 установить P5d0 bit0x10, если не стоит; если strict now>F1fc, emit burn sample(channel1,volume float32(.3),atten float32(.8),flags0,pitch100), затем F1fc=f32(double(fresh now)+6.9@101ab018). При state!=1 очистить bit0x10, если стоит. Остальные bits сохраняются. Оба time gates COMISS/JBE отклоняют equality/NaN. Первое затухание и повторное включение bit теоретически зависят от свежего state после callbacks, не от неизменного snapshot.",
+        "Phone block активен, если W204==2 либо W200==2. При W204==2 сравнить global102119a0 с full DWORD P5cc. Если различаются, global=P5cc ДО MessageBegin; отправить ONE DualWield(id1022660c): STRING current P624+fresh stringBase, BYTE fresh global102119a0, BYTE fresh P1e70, BYTE fresh P1e74, End. Здесь нет null-model special branch или дополнительного SHORT, даже при P624==0. Каждое чтение разделено engine callbacks; payload не атомарный snapshot. Этот route обновляет phone skin/global, а не только model-string change как общий player update.",
+        "Если W200==2: WV.skin114 сравнить с P5cc; при отличии записать полное значение и W.virtual19c(current P,current WV.skin). После этого в любом phone path, если BYTE P1ec0 ровно1,100e4e00(P) возвращает AL0 и lookup(P,2)!=NULL, обработать SMS. Camera predicate из server-mobile-frame проверяет camera handles и view index, это не просто «alive» или «есть телефон». Branch по BYTE P1f1c==0 определяется ДО Begin. Обе ветви MessageBegin(dest1,id10226578 UnreadSMS,origin0,current P.edict), BYTE0, BYTE bool(P1f1c!=0), End. Даже когда C показывает пустой Begin, native имеет четыре args. Затем cdecl100334f0(fresh P5cc), caller ADD ESP4, после возврата fresh P1ec0=0. Helper читает локализованные phone text resources, его полная parsing/broadcast логика остаётся отдельной очередью. При непройденном gate latch здесь не очищается; после helper clear может затереть новый latch, выставленный callback.",
+        "Spread recovery после special item blocks: один snapshot now. Если strict ordered now>W100, проверить тем же now три deadlines W1cc,W1d0,W1d4. Только если все пройдены: s=f32 W118; ordered s>0 → s=f32(double(s)-double(.75@101a1e60)), записать W118. Затем ordered s<0 → DWORD W118=0. NaN не уменьшается/не clamp, -0 сохраняется. Независимо от прохождения трёх attack deadlines после успешного W100 gate записать W100=f32(double(fresh now)+.1@101a1df8). Нет цикла догоняющих ticks или умножения decay на frametime. Equal deadlines и unordered блокируют соответствующий gate.",
+        "Если W128==2 и W1f0==0, сначала DWORDglobal102119d0=0 (это R110), затем W128=0. Это связь правого состояния с окончанием reload, а не очистка R118 deferred event. Остальные значения state/неоконченный reload ничего не меняют в этом блоке.",
+        "Из fresh W118 выбирается isotropic cone, все три components W18c/W190/W194 получают один bit pattern: ordered s<1 →0; [1,2)→0x3c0f0846; [2,3)→0x3cd67770; [3,4)→0x3d566278; >=4→0x3db280f1. NaN проходит через JB/JBE gates в default0; +infinity идёт последний bucket, -infinity0. X/Y читаются из constants101ab65c/660/668/66c, Z задаётся совпадающим immediate, verified raw bits. Это собственное квантование dual frame, его нельзя подменять общим smooth spread recovery без подтверждения. После cone stores вызвать1011d560(W), затем return; shared generic frame уже имеет свой полный контракт server-glock-frame и может менять state/запускать primary/secondary/reload после этих операций. Own ItemPostFrame не содержит прямых вызовов route10034480/10035800 или собственной новой проверки stamina."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10038dc0",
+      "proposed_name": "DualWeaponRight_HasPlayerViewModel",
+      "subsystem": "weapons",
+      "summary_ru": "Возвращает bool в AL: player nonNULL и его model string_t P624 ненулевой.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10032e70.c",
+        "decompiled/server/partial-pass/functions/0x10038dc0.c",
+        "decompiled/server/partial-pass/functions/0x100e0310.c",
+        "decompiled/server/partial-pass/functions/0x100e4e00.c",
+        "decompiled/server/partial-pass/functions/0x100f1df0.c",
+        "analysis/server-dual-item-frame/10032e70-0.asm",
+        "analysis/server-dual-item-frame/10038dc0-0.asm",
+        "analysis/server-dual-item-frame/100e0310-0.asm",
+        "analysis/server-dual-item-frame/100e4e00-0.asm",
+        "analysis/server-dual-item-frame/100f1df0-0.asm",
+        "analysis/full-reverse-pass127-verification.json",
+        "analysis/server-dual-frame/contract.md",
+        "analysis/server-dual-frame/evidence.json",
+        "analysis/server-inventory-combine/contract.md",
+        "analysis/server-mobile-frame/contract.md",
+        "analysis/server-player-ammo-customization/contract.md",
+        "analysis/server-glock-frame/contract.md",
+        "analysis/server-spread-application/contract.md",
+        "analysis/server-sentence-lifecycle/contract.md",
+        "analysis/network/usermessage-registry.json",
+        "analysis/network/usermessage-registry.md",
+        "decompiled/server/partial-pass/functions/0x100334f0.c",
+        "external/hlsdk-portable/engine/eiface.h",
+        "analysis/server-dual-item-frame/contract.md",
+        "analysis/server-dual-item-frame/evidence.json"
+      ],
+      "details_ru": [
+        "ABI формально thiscall ECX=R, но this не читается; один stack P, RET4. Native MOV EAX,P; TEST EAX,EAX; если NULL→XOR AL,AL. Иначе compare DWORD[P+624],0; zero→XOR AL,AL,nonzero→MOV AL,1. Верхние24 bits EAX при ненулевом P сохраняются от pointer, поэтому full EAX не является нормализованным0/1 и не должен проверяться вместо AL. Никаких active weapon, model validity, owner R.e8, alive или stamina checks. Нет stores или calls. Caller10032e70 корректно делает TEST AL,AL."
+      ]
+    }
+  ]
+}

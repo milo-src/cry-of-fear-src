@@ -1,0 +1,10 @@
+{
+  "key": "server:0x100f6ca0",
+  "review_body": "  Предлагаемое имя: CBasePlayer_UpdateClientData\n  Подсистема: health\n  Назначение: Большой updater HUD/данных клиента; подтверждена передача HP всем клиентам и отдельные ранее разобранные rain-ветви.\n  Уверенность: высокая для описанного статического поведения\n  Разбор: Health compare: floatHP != float(intCache P+24f8). Передача каждому клиенту: BYTE(max(HP,0)),BYTE(subject index),BYTE(isMP), destination1. Cache=int(rawHP); дробноеHP может пересылаться повторно. Верхнийclamp255 отсутствует в данном отправителе. Не сводить функцию целиком к rain и не считать всё её тело семантически разобранным. Ранее разобранная rain-ветвь сохранена: при активном переходе параметры интерполируются к ideal через int(endTime-time+1); drips используют integer division. RainData: SHORT drips,5 COORD,SHORT mode,COORD height —16байт. Источники rain_settings и static rain_modify дают исходные параметры; подробнее analysis/graphics/server-effects.md.\n  Основание: decompiled/server/partial-pass/functions/0x100f6ca0.c\n  Основание: analysis/movement/health-stamina.md\n  Основание: decompiled/server/captures/graphics-server-weather/009-pseudocode.c\n  Основание: analysis/graphics/server-effects.md\n",
+  "evidence_paths": [
+    "decompiled/server/partial-pass/functions/0x100f6ca0.c",
+    "analysis/movement/health-stamina.md",
+    "decompiled/server/captures/graphics-server-weather/009-pseudocode.c",
+    "analysis/graphics/server-effects.md"
+  ]
+}

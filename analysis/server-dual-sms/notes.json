@@ -1,0 +1,50 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x100334f0",
+      "proposed_name": "DualWeapon_ReadLocalizedSMSLineAndDistributeProFont",
+      "subsystem": "weapons",
+      "summary_ru": "Читает выбранную локализованную строку телефонных сообщений и после чтения файла рассылает её всем подходящим клиентам через ProFont.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100334f0.c",
+        "decompiled/server/partial-pass/functions/0x100534d0.c",
+        "decompiled/server/partial-pass/functions/0x10119680.c",
+        "decompiled/server/partial-pass/functions/0x10119810.c",
+        "decompiled/server/partial-pass/functions/0x10117f60.c",
+        "analysis/server-dual-sms/100334f0-0.asm",
+        "analysis/server-dual-sms/100534d0-0.asm",
+        "analysis/server-dual-sms/10119680-0.asm",
+        "analysis/server-dual-sms/10119810-0.asm",
+        "analysis/server-dual-sms/10117f60-0.asm",
+        "analysis/full-reverse-pass128-verification.json",
+        "analysis/server-dual-item-frame/contract.md",
+        "analysis/server-dual-item-frame/evidence.json",
+        "analysis/server-mobile-frame/contract.md",
+        "analysis/server-mobile-frame/evidence.json",
+        "analysis/server-map-equipment-parser/contract.md",
+        "analysis/server-subtitle-playback/contract.md",
+        "analysis/graphics/engine-message-buffer-contract.md",
+        "analysis/network/usermessage-registry.json",
+        "analysis/network/usermessage-registry.md",
+        "external/hlsdk-portable/engine/eiface.h",
+        "analysis/server-dual-sms/contract.md",
+        "analysis/server-dual-sms/evidence.json"
+      ],
+      "details_ru": [
+        "ABI cdecl(int messageIndex), один stack DWORD, plain RET; ECX не используется как this. Подтверждён caller10032e70: PUSH fresh player5cc →CALL100334f0→ADD ESP4, после возврата отдельно очищается SMS latch. Функция сама не читает player5cc, не принимает recipient/weapon pointer и не меняет latch. EAX не оформлен как success bool. Stack path[256]=EBP-110h, selectedText[256]=EBP-210h, stream=EBP-2fch; std::string S=EBP-228h,length=EBP-218h,capacity=EBP-214h. SelectedText не инициализируется перед чтением или рассылкой.",
+        "GetGameDir102230d4 получает один pointer path. Cookie/SEH local не второй argument, несмотря на C. CVarGetFloat1022302c(\"cof_subtitlelanguage\")→ST0→FSTP f32→CVTTSS2SI signed selector; unsigned compare7 направляет отрицательные/большие values в default. При masked invalid conversion NaN/out-of-range даёт80000000 и default. Таблица100337e8:0/1→10033618 default,2→10033557 Dutch,3→10033577 French,4→1003359b German,5→100335bd Norwegian,6→100335d8 Spanish,7→100335f8 Swedish.",
+        "Каждая ветвь находит первый NUL в path и дописывает literal через REP MOVSD и WORD/BYTE tail. Default /txtfiles/phone_messages.txt;2 /txtfiles/languages/dutch/phone_messages.txt;3 french;4 german;5 norwegian;6 spanish;7 swedish. Соответствующие полные native копии с NUL:29/45/46/46/49/47/47 bytes по101adb4c/6c/9c/cc/fc,101adc30/60. Базовый путь и суммарная длина не ограничены256; no truncation/normalization. Если выбранного language file нет, default-файл не пробуется. Никаких writes/delete/rename файла в primary нет.",
+        "Open1002f8d0(this=stream,path,1,40h,1); параметры numeric mode/share сохранены без придумывания всей OS semantics. После open S.capacity=15,S.length=1,inline[0]=lowBYTE(messageIndex+1),inline[1]=0. Desired EBX=messageIndex+1 с32-bit wrap; logical counter EDI=1. Это однобайтовый seed, не десятичная строка номера и не начальное значение selectedText. Дополнительный S-подобный local EBP-240 получает NUL,length0,capacity15, но не используется в выборе/рассылке. Сразу вызывается getline1002f550(stream,&S), без is_open/found/file-exists guard.",
+        "После первого и каждого следующего getline проверяется BYTE iostate(stream+virtual-base+0c)&6. failbit2/badbit4 завершают loop; eofbit1 сам по себе допускает последнюю извлечённую строку. Shared getline1002f550→1002f350/1002f49f получает delimiter через locale facet virtual20(10); обычноLF. Успешный sentry(stream,1) не пропускает leading whitespace, очищает S; delimiter потребляется без записи, пустая delimiter-строка считается прочитанной. EOF после данных допускает их обработку, EOF до данных даётfail|eof. Эти семантики закреплены server-map-equipment-parser/mobile-frame; encoding/CRLF/locale exception mask остаются backend границей.",
+        "Если counter!=desired, counter++ и следующий getline. При совпадении unsigned S.length<=254 выбирает inline либо heap pointer (capacity>=16), копирует bytes до NUL в selectedText, потом ставит NUL поselectedText[length]. Copy loop не ограничивается length; поздний guard length>=256→1013dd48 не достижим на обычном неизменном пути после<=254. Embedded NUL завершает copy раньше, промежуток доforced terminator не очищается. После успешного copy counter++ и чтение продолжается до конца файла; нет early success return. Counter increment32-bit, overflow protection отсутствует.",
+        "При совпадении и length>=255:10117f60(4,literal101adc90,0,0,0,0), затем следующий getline БЕЗ counter++. Следующая физическая строка остаётся кандидатом для того же desired; короткая последующая строка может подменить слишком длинную. Несколько длинных подряд дают несколько warnings. Shared sender отправляет MSG_ALL(dest2) TextMsg(idglobal1022651c), BYTE4, STRING warning; нулевые четыре optional args не сериализуются. Raw warning bytes закреплены без необходимости угадывать locale encoding. Warning не exception/return и не очищает selectedText.",
+        "После любого обычного завершения line loop выполняется fanout без проверки успешного выбора, owner, флага телефона или подавления. Signed i=1..G.maxClients90; maxClients перечитывается после каждой итерации.10119680(i) проверяет i>0,i<=maxClients, engine PEntityOfEntIndex10223068, edict!=NULL,edict.free==0 и возвращает private7c. Каждый nonNULL private передаётся10119810(private,selectedText,1,0). Последний0 выбирает индивидуальную ветвь helper; это цикл личных сообщений, не одна broadcast отправка. Shared helper дополнительно требует recipient.virtuald4()!=0; далее MessageBegin(dest8,ProFont idglobal10226568,origin0,recipient.edict), BYTE1, STRINGselectedText, End. В primary нет alive/distance/team/owner filter.",
+        "Если open/read сразу fail, файл пуст, нужный logical counter не достигнут, либо все кандидаты слишком длинные, selectedText может остаться неинициализированным. Dispatch всё равно передаёт этот pointer, если есть подходящий recipient; нет empty-string fallback/found marker/проверки NUL. Это доказанный unsafe local путь, не утверждение о наблюдавшемся вылете. Длина<=254 также не гарантирует transport success: при N видимых bytes ProFont payload=N+2; прежний original engine contract ограничивает variable usermessage192, поэтому обычная совместимая граница190, а191..254 превышают её. Неизвестный callback replacement и невалидный buffer не считаются проверенными этим расчётом.",
+        "После fanout или пропуска цикла из-за maxClients<1: если S.capacity>=16,1002f290(S.heap,capacity+1); иначе inline не освобождается. Затем100308f0(this=stream), восстановление FS exception chain, cookie-check1013dbb3, RET. Основной код не проверяет close result, не сохраняет результат и не откатывает уже отправленные warnings/messages. Полный CRT/SEH/unwind/error backend остаётся внешним; наличие CALL1013dd48 в конце не доказывает возвращаемость fail-fast цепи. При exception или другом невозврате обычная рассылка/очистка может не закончиться.",
+        "Сравнение с CMobile100534d0: совпадают language suffixes и stream/length/counter/fanout helpers, но здесь desired берётся из stack argument, а не W.owner5cc; ECX owner не сохраняется; после loop нет проверки BYTE W1f9, которая у одиночного телефона подавляет только рассылку. Сопоставление этих ветвей подтверждено обоими native bodies; не заявлена полная побайтовая идентичность функций. Dual caller делает собственные UnreadSMS/camera/phone-presence gates ДО helper и latch-clear ПОСЛЕ него, но эти gates не превращаются в дополнительные проверки внутри100334f0."
+      ]
+    }
+  ]
+}

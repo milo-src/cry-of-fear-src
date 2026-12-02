@@ -1,0 +1,12 @@
+[REVIEW server:0x10018d60]
+  Предлагаемое имя: ClientCommand
+  Подсистема: commands
+  Назначение: Диспетчер клиентских команд на сервере.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Исследованы ветви say/say_team, inventoryuse, gamemenucmd, campaign, skillset, subtitleset и модальные guards. Остальные ветви большого диспетчера требуют отдельного разбора; адреса внутри тела не являются отдельными функциями.
+  Основание: decompiled/server/captures/chat-server-core/001-pseudocode.c
+  Основание: decompiled/server/captures/ghidra-inventory-batch/000-pseudocode.c
+  Основание: decompiled/server/captures/menu-switch-server-flow/001-pseudocode.c
+  Основание: decompiled/server/partial-pass/functions/0x10018d60.c
+  Основание: analysis/ui/chat-server.md
+[/REVIEW]

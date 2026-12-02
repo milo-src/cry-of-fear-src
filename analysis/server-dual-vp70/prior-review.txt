@@ -1,0 +1,8 @@
+[REVIEW server:0x10036620]
+  Предлагаемое имя: CDualWeapon_VP70Shoot
+  Подсистема: weapons
+  Назначение: Один шаг очереди VP70 с dual-wield поддержкой.
+  Уверенность: средняя; часть смысла восстановлена по контексту
+  Разбор: Проверяет блокировки, on-ground bit0x200, ammo выбранной руки и waterlevel3; пустой/подводный выстрел вызывает dry-fire с интервалами0.25/0.8. Создаёт shell/smoke/view effects, вызывает bullet helper, звук vp70_fire, расходует выбранный ammo кроме exemption flag. Счётчик ограничивает очередь3, повторы через0.027с; точные damage/spread/bullet args декомпилированы неполно.
+  Основание: decompiled/server/partial-pass/functions/0x10036620.c
+[/REVIEW]

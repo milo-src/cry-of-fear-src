@@ -1,0 +1,91 @@
+{
+  "functions": [
+    {
+      "module": "client",
+      "address": "0x100945e0",
+      "proposed_name": "VectorAngles_PositiveDegrees",
+      "subsystem": "camera",
+      "summary_ru": "Преобразует входной float[3] direction в float[3] (pitch,yaw,0), cdecl(input,output), plain RET. Input/output могут совпадать: все чтения входа предшествуют трём финальным записям. Название отражает обычный конечный ненулевой вход; произвольные NaN/Inf не валидируются и не дают обещания диапазона.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/client/captures/camera-view-native/000-pseudocode.c",
+        "decompiled/client/captures/camera-view-native/001-pseudocode.c",
+        "decompiled/client/captures/menu-sky-render/002-pseudocode.c",
+        "decompiled/client/captures/graphics-client-fog-waterlevel/000-pseudocode.c",
+        "decompiled/client/captures/graphics-studio-flow-abi/001-pseudocode.c",
+        "decompiled/client/captures/graphics-music-wire/000-pseudocode.c",
+        "analysis/client-camera-view/100945e0.asm",
+        "analysis/client-camera-view/100b3240.asm",
+        "analysis/client-camera-view/studio-camera-capture.asm",
+        "analysis/client-camera-view/view-camera-consume.asm",
+        "analysis/client-camera-view/coop-hook.asm",
+        "analysis/client-camera-view/atan2-wrapper.asm",
+        "analysis/client-camera-view/read-begin.asm",
+        "analysis/client-camera-view/read-byte.asm",
+        "analysis/full-reverse-pass159-verification.json",
+        "analysis/client-camera-view/rea-evidence.json",
+        "analysis/client-camera-view/rea-verification.json",
+        "analysis/client-camera-view/rea-request.json",
+        "decompiled/client/captures/camera-view-native/capture.json",
+        "analysis/client-camera-attach/contract.md",
+        "analysis/client-camera-attach/evidence.json",
+        "analysis/client-camera-attach/1001d5a0.asm",
+        "external/hlsdk-portable/engine/cdll_int.h",
+        "external/hlsdk-portable/common/cl_entity.h",
+        "external/hlsdk-portable/common/entity_state.h",
+        "external/hlsdk-portable/common/ref_params.h",
+        "analysis/client-queue/contract.md",
+        "analysis/client-camera-view/contract.md",
+        "analysis/client-camera-view/evidence.json"
+      ],
+      "details_ru": [
+        "Если x и y — ordered zero, yaw=+0; pitch=90 при z>0, иначе270. Поэтому zero vector возвращает (270,0,0), а не (0,0,0). В native COMISS/JBE z=NaN также выбирает270. ±0 у x/y допускается; unordered x/y идут в общую ветвь через UCOMISS/LAHF/TEST44/JP.",
+        "В общей ветви yaw=float32((double(atan2(y,x))*180)/pi); если yaw<0, добавляет float32 360. Горизонтальная длина получается из **float32** x*x+y*y, затем double sqrt, затем округление обратно float32 и расширение в double. Pitch=float32((double(atan2(z,horizontal))*180)/pi), затем при pitch<0 добавляет360. Выходной roll всегда+0. Здесь pitch положителен вверх; вызывающий studio camera block отдельно меняет его знак. Нет нормализации входа, epsilon, clamp или гарантии atan2(0,0) в общей ветви.",
+        "Ghidra теряет аргументы обоих100f7c30: native загружает y,x и z,horizontal в x87 stack перед CALL. Wrapper100f7c30 задаёт runtime descriptor10162920 с именем `atan2` и JMP10119130; константы pi/180/90/270/360 и sign mask проверены из PE. Это устанавливает операцию и ABI, но полный CRT dispatcher, floating-point environment, исключения и особые значения не объявлены побитово восстановленными. Negative square-sum branch вызывает100f84f0; обычная неотрицательная сумма проходит SQRTSD. Округления нельзя бесшумно заменить полностью double hypot, если нужна точность оригинала."
+      ]
+    },
+    {
+      "module": "client",
+      "address": "0x100b3240",
+      "proposed_name": "MsgFunc_CoopCamAnim",
+      "subsystem": "camera",
+      "summary_ru": "Обработчик `CoopCamAnim`, cdecl(name,size,buffer), plain RET/EAX1 во всех обычных путях. Hook block100b3053..100b3063 передаёт этот entry и literal1015a5f0 в engine pfnHookUserMsg[101b2650]. Имя не доказывает multiplayer-only gate: проверки числа клиентов в этом теле нет.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/client/captures/camera-view-native/000-pseudocode.c",
+        "decompiled/client/captures/camera-view-native/001-pseudocode.c",
+        "decompiled/client/captures/menu-sky-render/002-pseudocode.c",
+        "decompiled/client/captures/graphics-client-fog-waterlevel/000-pseudocode.c",
+        "decompiled/client/captures/graphics-studio-flow-abi/001-pseudocode.c",
+        "decompiled/client/captures/graphics-music-wire/000-pseudocode.c",
+        "analysis/client-camera-view/100945e0.asm",
+        "analysis/client-camera-view/100b3240.asm",
+        "analysis/client-camera-view/studio-camera-capture.asm",
+        "analysis/client-camera-view/view-camera-consume.asm",
+        "analysis/client-camera-view/coop-hook.asm",
+        "analysis/client-camera-view/atan2-wrapper.asm",
+        "analysis/client-camera-view/read-begin.asm",
+        "analysis/client-camera-view/read-byte.asm",
+        "analysis/full-reverse-pass159-verification.json",
+        "analysis/client-camera-view/rea-evidence.json",
+        "analysis/client-camera-view/rea-verification.json",
+        "analysis/client-camera-view/rea-request.json",
+        "decompiled/client/captures/camera-view-native/capture.json",
+        "analysis/client-camera-attach/contract.md",
+        "analysis/client-camera-attach/evidence.json",
+        "analysis/client-camera-attach/1001d5a0.asm",
+        "external/hlsdk-portable/engine/cdll_int.h",
+        "external/hlsdk-portable/common/cl_entity.h",
+        "external/hlsdk-portable/common/entity_state.h",
+        "external/hlsdk-portable/common/ref_params.h",
+        "analysis/client-queue/contract.md",
+        "analysis/client-camera-view/contract.md",
+        "analysis/client-camera-view/evidence.json"
+      ],
+      "details_ru": [
+        "Всегда вызывает BeginRead(buffer,size)10080850. Только если attached entity pointer10542bc0!=NULL, читает один unsigned byte100808b0. При результате>=0 вызывает engine GetClientTime[101b26e0], заново читает global camera pointer и записывает float time в entity+30c; ещё раз читает pointer и пишет sequence в entity+2dc. SDK32 layout связывает эти поля с curstate.animtime и curstate.sequence. Два чтения pointer после API-call не заменяются сохранённым указателем, дополнительного NULL guard нет.",
+        "При отсутствии camera payload даже не читается: BeginRead уже сбросил cursor/bad, затем return1. При недостатке данных reader возвращает−1, выставляет bad и не двигает cursor; sequence/time остаются прежними, return1. Byte255 является допустимым результатом чтения и записывается как sequence255; sentinel−1 получается от ошибки reader, не из wire0xff. Проверки числа model sequences, frame reset, latched sequence, ready-byte10542bb3 или producer authority нет. Лишние bytes игнорируются. Это локальная замена полей client entity, не самостоятельный server command."
+      ]
+    }
+  ]
+}

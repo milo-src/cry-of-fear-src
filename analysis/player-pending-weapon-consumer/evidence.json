@@ -1,0 +1,200 @@
+{
+  "module": "server",
+  "binary": "D:/Steam/steamapps/common/Cry of Fear/cryoffear/cl_dlls/hl.dll",
+  "sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+  "target_executed": false,
+  "primary": [],
+  "source_c": [
+    {
+      "entry": "0x100e4e00",
+      "primary": false,
+      "path": "decompiled/server/partial-pass/functions/0x100e4e00.c",
+      "sha256": "96045b3afcae90dcbd2817fbfeefdaf449008be09205bb1f34336df1b93ea0ff"
+    },
+    {
+      "entry": "0x100ead70",
+      "primary": false,
+      "partial_scope": "0x100edf36..0x100ee067 only; whole PostThink NOT reviewed",
+      "path": "decompiled/server/partial-pass/functions/0x100ead70.c",
+      "sha256": "ddbaba36c5f2d5ac879fce1e247ef90dd90c8781d02f0855a4fdbb11cfe472f0"
+    }
+  ],
+  "ranges": [
+    {
+      "entry": "0x100e4e00",
+      "start": "0x100e4e00",
+      "end_exclusive": "0x100e4e4c",
+      "path": "analysis/player-pending-weapon-consumer/100e4e00-0.asm",
+      "sha256": "f82235453f299ccfabee8f87395a13fb9d0708ebe7b3e3c817a2d628a891a7a8",
+      "binary_range_sha256": "85e7f1fda61dae4a88a99fe226dd2bd4d37acfef8debe815b989cb3c0d1fa50c"
+    },
+    {
+      "entry": "0x100ead70",
+      "start": "0x100edf36",
+      "end_exclusive": "0x100ee068",
+      "path": "analysis/player-pending-weapon-consumer/100ead70-pending-camera.asm",
+      "sha256": "1dd8d43d77c6a8dde862e595251c19deff603815ba1ec10b3f616c278d2da848",
+      "binary_range_sha256": "7f0a632549b1898f3cd82ad899faef043358c7eb27be95584e59f22d859c0f26"
+    }
+  ],
+  "raw": [
+    {
+      "address": "0x101a7bbc",
+      "bytes_hex": "90d500101071011080f61110b0710110b0d300101072011050d4001080d4001070d40010c0da001070d8001020ee031050e9031070dd111000f2111060ea111000e601105072011080df0010b0f6111070d5001080d50010d0d90010e0d9001090c30810b0720110907501100076011020d40010e0c7081000df001010df001010da0010e0d30010f0d30010d0d30010e0df001020da001080d8001020db001070df00103076011010e2001070e2001080e2001060df001090db0010d0da001000db0010a0df001030da00106076011080db001070db001090e20010f0760110a0e20010b0e20010e0e2001000d4001030e61110d0e2001040d60010a0d40010f0d50010a0d5001030d4001090da001050820810c0820810e0e10010d0020110d0e0011060e70110b0e00110d0e50110c0e5011060b8111030b5111000dc031020c01110a0d60310308d011060dc031040f00110f0e5011070df031010cf1110d0df111020b9111010e51110c0f5111080fc111020e1011020ed011030ed011080f0011030d01110e0d01110b08c0110a0e4111090e51110d0f5111040f6111020d51110f0e90310f0eb031050ed011070f0011020e9011030e90110c0e0011080e9011070f40310e0ec111070ec011050f0011040d90310",
+      "label": "CFlare vtable through idle callbacks"
+    },
+    {
+      "address": "0x101de3cc",
+      "bytes_hex": "d0c20f10",
+      "label": "Singleplayer rules vslot1c"
+    },
+    {
+      "address": "0x101d60a8",
+      "bytes_hex": "20890c10",
+      "label": "Multiplayer rules vslot1c"
+    },
+    {
+      "address": "0x101a4dac",
+      "bytes_hex": "10710110f0e10010",
+      "label": "Player scheduler vslots4/8"
+    },
+    {
+      "address": "0x101a4fd0",
+      "bytes_hex": "e0010e10",
+      "label": "Player gun position vslot228"
+    },
+    {
+      "address": "0x101a1370",
+      "bytes_hex": "00000000",
+      "label": "native constant operand"
+    },
+    {
+      "address": "0x101a22c0",
+      "bytes_hex": "00007f43",
+      "label": "native constant operand"
+    },
+    {
+      "address": "0x101a9ae4",
+      "bytes_hex": "776561706f6e5f616374696f6e00",
+      "label": "literal"
+    },
+    {
+      "address": "0x10208af0",
+      "bytes_hex": "00000000ffffffff0000000024ac2000010000004e0300004e030000188b20005098200088a52000",
+      "label": "export directory"
+    }
+  ],
+  "support_documents": [
+    {
+      "path": "analysis/full-reverse-pass143-verification.json",
+      "sha256": "421ee274a311d3d0f583803b881531c90591a6b1568824a6d42b2b521166ba46"
+    },
+    {
+      "path": "analysis/server-flare-delayed-actions/contract.md",
+      "sha256": "a9dfb7bdf732f843def1b0c82cfa7c117d1a34177a5f7cbc8201968b9f821fd6"
+    },
+    {
+      "path": "analysis/server-weapon-animation/contract.md",
+      "sha256": "a93dc4ae4ef84f25aee1e5218b56892db4a3653492bb0fcbec2ab5f968a54a14"
+    },
+    {
+      "path": "analysis/server-weapon-melee/contract.md",
+      "sha256": "b7dd5b63dae4c50975f55c43caf11a50cda53b7824da3b43785356894ecfd362"
+    },
+    {
+      "path": "analysis/server-flare-descriptor-save/contract.md",
+      "sha256": "7aed6e6f6332e318742d71510cc6c2c39d0128aecb62c669e1fcdee36bcf8d68"
+    },
+    {
+      "path": "analysis/server-rules-next-weapon/contract.md",
+      "sha256": "e737c2e9c8503a526cd586bc018c56b3de86eee230496ebadcca8ed0e664f849"
+    },
+    {
+      "path": "analysis/server-mobile-frame/contract.md",
+      "sha256": "f51c983db74dcd00c227bef0e09c2d94d2d5d6b5260b58034ba74c662b03c3fe"
+    },
+    {
+      "path": "analysis/server-inventory-removal/contract.md",
+      "sha256": "50844002f17db2eff4a7a443ecbc10b09506d6f6d5d7612f3961f44c936dafd1"
+    },
+    {
+      "path": "analysis/server-player-inventory/contract.md",
+      "sha256": "db987b45ef166746bc1c848a5aa8568c20e60742830bdae752c7f7e2be179701"
+    },
+    {
+      "path": "analysis/server-entity-predicates/contract.md",
+      "sha256": "306633ef577cc67365c7161e2f365e98ab3c4e55f866a961632b730cb0b74cf0"
+    },
+    {
+      "path": "analysis/server-glock-deploy/contract.md",
+      "sha256": "daae5347abfbf51b9b8faabad9807ae9ccfb755c0867845aa918ea018d01f541"
+    },
+    {
+      "path": "analysis/server-flare-item-frame/contract.md",
+      "sha256": "f925fb49ea9dc1589d3b3c6035d7bff71065a3cc371e90b607c63824d33fc875"
+    },
+    {
+      "path": "analysis/server-flare-world-throw/contract.md",
+      "sha256": "5dbbb8c05466044d46618ce096a5f18a0702ed8a452ab558a034df96cdea680e"
+    },
+    {
+      "path": "analysis/flare-animation-bridge/contract.md",
+      "sha256": "d4c0fe05610ce3f2ff8d5173e272bdb60a53f791688e2d188ff5c49abdf9242d"
+    },
+    {
+      "path": "analysis/flare-animation-bridge/evidence.json",
+      "sha256": "55fdcc359322d1ea62eba7681c4559b84f79aace0b8d129e27a12d0d652010ab"
+    },
+    {
+      "path": "analysis/server-glock-frame/contract.md",
+      "sha256": "858cbfcd49c12251b08899f0dc772bdcf5215a6e04443f5ceb4c902d55d33381"
+    },
+    {
+      "path": "analysis/server-studio-events/contract.md",
+      "sha256": "01b54f978396d264d3b0fa94456eacd68952bf6d0a97d872b008014ef11936bf"
+    },
+    {
+      "path": "analysis/server-dual-flare-cleanup/contract.md",
+      "sha256": "7495f042138c8d85bc01dfcb3119cb88a723d818d76d2648eca4205ef717cfa2"
+    },
+    {
+      "path": "analysis/server-dual-flare-ignite/contract.md",
+      "sha256": "b35486c2d608dadf404e1b85a5c25c701d92bc0098692b5d05c299c6482b832b"
+    },
+    {
+      "path": "analysis/server-item-lifecycle/contract.md",
+      "sha256": "0d35da6c651a9e30083c6809d4650acf7d668efbc82f912ecb40c406a0dfe81d"
+    },
+    {
+      "path": "analysis/server-item-pickup/contract.md",
+      "sha256": "bb0a05ef0354cff12800271fee688363648e9057cb2ffe921011986c9eb6fb4a"
+    },
+    {
+      "path": "analysis/network/usermessage-registry.json",
+      "sha256": "a02684fb8a45f5d201af1e3c30c86fce7c446b52aa8cf4ce34097c3be6a71f22"
+    },
+    {
+      "path": "external/hlsdk-portable/engine/eiface.h",
+      "sha256": "5a2b1a37d25364b173d312cdb26cf11e8b6dae3e0a3d495cde735fc025e910a5"
+    },
+    {
+      "path": "external/hlsdk-portable/engine/progdefs.h",
+      "sha256": "0bd81e4cdea857c5dbeba32590613621916d87413d1acc4aab0a2e78f5af7cf8"
+    }
+  ],
+  "partial_review": [
+    {
+      "entry": "0x100ead70",
+      "start": "0x100edf36",
+      "end_exclusive": "0x100ee068",
+      "entry_preconditions": "EDI=P, EDX=current P.pev supplied by preceding block; reachability guards outside scope"
+    }
+  ],
+  "literals": [
+    {
+      "address": "0x101a9ae4",
+      "value": "weapon_action"
+    }
+  ],
+  "exports": []
+}

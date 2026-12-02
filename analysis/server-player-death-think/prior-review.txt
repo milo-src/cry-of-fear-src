@@ -1,0 +1,9 @@
+[REVIEW server:0x100ea310]
+  Предлагаемое имя: CBasePlayer_PlayerDeathThink
+  Подсистема: player-lifecycle
+  Назначение: Обслуживает состояние смерти и открытие экрана смерти.
+  Уверенность: средняя; часть смысла восстановлена по контексту
+  Разбор: Продвигает animation при наличии состояния; после time+field deadline в single-player-like режиме один раз отправляет CustomDoc при наличии пути и VGUIMenu(35,flag). При on-ground гасит скорость шагом20, переводит movetype в0 и deadflag1→2; сбрасывает frame/weapon-related fields и think. Возрождение/загрузка сейва здесь не реализованы.
+  Основание: decompiled/server/partial-pass/functions/0x100ea310.c
+  Основание: decompiled/server/partial-pass/functions/0x100e5fc0.c
+[/REVIEW]
