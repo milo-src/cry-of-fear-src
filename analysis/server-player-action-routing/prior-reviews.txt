@@ -1,0 +1,23 @@
+[REVIEW server:0x100ead70]
+  Предлагаемое имя: CBasePlayer_PostThink
+  Подсистема: movement
+  Назначение: Большой PostThink: ранее разобраны landing/stamina; дополнительно раскрыта доставка pending PlayMP3 и её два участка.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Landing требуетground200+HP>0. ПриfallSpeed22c4>=350,watertype!=-3,строгоspeed>580:rulesvirtual44(player),damage>0→FallOver затемvirtual64 TakeDamage(world,world,damage,0x20). Asm100eeef0..100eef10 доказаларгументы. Приdamage>HPстрогопроигрываетbodysplat. Grounded очищает22c4;SPsound>64проверяетсяпосле мутирующегоfallhelper. Такжеcall100f4d70; всёгигантскоетело не исчерпано.
+  Разбор: Music sender в C lines339–357 и2232–2250: path!=0 → MSG_ONE PlayMP3 BYTE(loop),BYTE1,WRITE_COORD(playFade+2320),WRITE_STRING(base+path); path0 → BYTE0,BYTE0,COORD(stopFade+2318),STRING nothing. Оба очищают pending+2314; stop также очищает2318.
+  Разбор: Первый sender после gate DAT10222f04!=0 || virtual+bc()==0; gate уходит к финальномуLAB100ef068, где второй sender остаётся доступен. Pending clear предотвращает простой повтор одного запроса; промежуточные callees могут поставить новый.
+  Разбор: Остальные ветви огромного метода не считаются раскрытыми музыкальным разбором.
+  Разбор: Native asm100eb864 и100ef0da закрывает stop адресат: MessageBegin(1,[10226544],0,[[player+4]+20c]). Общие со play аргументы подготовлены до условного jump; Ghidra потерял их на stop branches. Это MSG_ONE конкретному player, не broadcast.
+  Основание: decompiled/server/partial-pass/functions/0x100ead70.c
+  Основание: analysis/movement/health-stamina.md
+  Основание: analysis/movement/health-evidence/capture.json
+  Основание: analysis/graphics/music-server-protocol.md
+  Основание: analysis/abi/GiveFnptrsToDll.asm
+  Основание: external/hlsdk-portable/engine/eiface.h
+  Основание: decompiled/server/partial-pass/functions/0x100ea5c0.c
+  Основание: decompiled/server/partial-pass/functions/0x100ea600.c
+  Основание: analysis/graphics/music-server-state-contract.md
+  Основание: analysis/graphics/music-server-state-evidence.json
+  Основание: analysis/graphics/music-server-state-stop-early.asm
+  Основание: analysis/graphics/music-server-state-stop-late.asm
+[/REVIEW]

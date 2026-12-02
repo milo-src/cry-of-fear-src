@@ -1,0 +1,8 @@
+[REVIEW server:0x100e8b40]
+  Предлагаемое имя: CBasePlayer_MeleePushBack
+  Подсистема: combat
+  Назначение: Выполняет ближнее отталкивающее действие с расходом выносливости.
+  Уверенность: средняя; часть смысла восстановлена по контексту
+  Разбор: Требует player+0x21f0>0; звук melee_swing, уменьшение поля на15 кроме exemption byte+0x21e8; импульс вида(1,1,-8). В радиусе40 от virtual origin перечисляет живые monster-convertible цели кроме себя, вызывает TakeDamage-like slot+0x64 с damage3 и flags0x5001000, играет melee_hit. Геометрия отталкивания отдельно не установлена.
+  Основание: decompiled/server/partial-pass/functions/0x100e8b40.c
+[/REVIEW]

@@ -1,0 +1,22 @@
+[REVIEW server:0x1003bbd0]
+  Предлагаемое имя: weapon_famas_primary
+  Подсистема: combat weapon
+  Назначение: Основной выстрел weapon_famas; параметры, ветвления и анимации сверены с native телом.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Базовый урон: 15 constant; цикл: 0.06 с; fire sequences: [4, 17]. Это параметры конкретного оружия, не всей системы.
+  Разбор: Перенос: src/cof/server/cof_ranged.cpp; общий жизненный цикл: cof_weapons.cpp. Собственные SDK поля заменяют private offsets.
+  Разбор: Статический контракт: analysis/weapons/ranged.json и ranged.md. Ограничения и текущие проверки: analysis/weapons/implementation.md.
+  Основание: decompiled/server/partial-pass/functions/0x1003bbd0.c
+  Основание: analysis/weapons/ranged.json
+[/REVIEW]
+[REVIEW server:0x1003c2c0]
+  Предлагаемое имя: weapon_famas_reload
+  Подсистема: combat weapon
+  Назначение: Вход перезарядки weapon_famas; контракт вместе с общими завершениями и таймерами описан в ranged.md.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Magazine replacement и вставка по одному патрону различаются; у Rifle, Revolver и Shotgun отдельные фазы. Нельзя переносить только функцию входа.
+  Разбор: Перенос: src/cof/server/cof_ranged.cpp; общий жизненный цикл: cof_weapons.cpp. Собственные SDK поля заменяют private offsets.
+  Разбор: Статический контракт: analysis/weapons/ranged.json и ranged.md. Ограничения и текущие проверки: analysis/weapons/implementation.md.
+  Основание: decompiled/server/partial-pass/functions/0x1003c2c0.c
+  Основание: analysis/weapons/ranged.json
+[/REVIEW]
