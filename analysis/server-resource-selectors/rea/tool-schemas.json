@@ -1,0 +1,1858 @@
+[
+  {
+    "name": "procedure_info",
+    "title": "Procedure Info",
+    "description": "Return provider metadata for one procedure identified by symbol or address: entrypoint, signature, locals, size, block count, and complete inclusive body ranges when observed. Extents reflect the provider's analyzed body; Ghidra terminal-call assumptions that may cut it are reported in Evidence limitations. Hopper locals preserve observed names and signed stack displacements; source types remain unknown. Body byte count and enclosing span remain distinct; unavailable extent is explicit.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "procedure": {
+          "type": "string"
+        },
+        "document": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "procedure"
+      ],
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "evidence_id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "subject": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "provider": {
+          "$ref": "#/$defs/__schema6"
+        },
+        "analysis_profile": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "predicate_type": {
+          "$ref": "#/$defs/__schema10"
+        },
+        "operation": {
+          "$ref": "#/$defs/__schema11"
+        },
+        "parameters": {
+          "$ref": "#/$defs/__schema9"
+        },
+        "caller_input_path": {
+          "$ref": "#/$defs/__schema12"
+        },
+        "caller_input_paths": {
+          "$ref": "#/$defs/__schema13"
+        },
+        "raw_result": {
+          "$ref": "#/$defs/__schema15"
+        },
+        "normalized_result": {
+          "$ref": "#/$defs/__schema16"
+        },
+        "confidence": {
+          "$ref": "#/$defs/__schema25"
+        },
+        "authority": {
+          "$ref": "#/$defs/__schema26"
+        },
+        "environment": {
+          "$ref": "#/$defs/__schema27"
+        },
+        "limitations": {
+          "$ref": "#/$defs/__schema28"
+        },
+        "relationship_coverage": {
+          "$ref": "#/$defs/__schema29"
+        },
+        "locations": {
+          "$ref": "#/$defs/__schema43"
+        },
+        "evidence_links": {
+          "$ref": "#/$defs/__schema44"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "subject",
+        "provider",
+        "analysis_profile",
+        "predicate_type",
+        "operation",
+        "parameters",
+        "raw_result",
+        "normalized_result",
+        "confidence",
+        "authority",
+        "environment",
+        "limitations",
+        "relationship_coverage",
+        "locations",
+        "evidence_links"
+      ],
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "$defs": {
+        "__schema0": {
+          "type": "string",
+          "pattern": "^ev_[a-f0-9]{64}$"
+        },
+        "__schema1": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "$ref": "#/$defs/__schema2"
+                    },
+                    "digest": {
+                      "$ref": "#/$defs/__schema3"
+                    },
+                    "local_path": {
+                      "$ref": "#/$defs/__schema5"
+                    },
+                    "format": {
+                      "type": "string",
+                      "enum": [
+                        "hopper",
+                        "analysis-database",
+                        "mach-o",
+                        "elf",
+                        "pe",
+                        "dos-mz",
+                        "dos-com",
+                        "zip",
+                        "ipa",
+                        "apk",
+                        "msix",
+                        "appx",
+                        "hap",
+                        "hsp",
+                        "app-pack",
+                        "asar",
+                        "ines",
+                        "godot-pck",
+                        "unityfs",
+                        "wxapkg",
+                        "uimage",
+                        "dmg",
+                        "pkg",
+                        "plist",
+                        "javascript",
+                        "source-map",
+                        "directory",
+                        "file",
+                        "unknown",
+                        "mach-o-universal",
+                        "javascript-bundle",
+                        "entitlements",
+                        "pyinstaller",
+                        "node-sea",
+                        "dotnet-bundle",
+                        "bun-standalone",
+                        "deno-standalone",
+                        "intel-hex",
+                        "srec",
+                        "esp-image",
+                        "uf2",
+                        "dfuse",
+                        "esp-flash-image",
+                        "fit",
+                        "ntfs-mft"
+                      ]
+                    },
+                    "architecture": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "x86",
+                            "x86_64",
+                            "arm",
+                            "arm64",
+                            "arm64_32",
+                            "mips",
+                            "riscv",
+                            "powerpc",
+                            "hexagon"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "digest",
+                    "local_path",
+                    "format",
+                    "architecture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "$ref": "#/$defs/__schema2"
+                    },
+                    "digest": {
+                      "$ref": "#/$defs/__schema3"
+                    },
+                    "local_path": {
+                      "$ref": "#/$defs/__schema5"
+                    },
+                    "format": {
+                      "type": "string",
+                      "const": "raw-binary"
+                    },
+                    "architecture": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "6502",
+                            "x86",
+                            "x86_64",
+                            "arm",
+                            "arm64",
+                            "arm64_32",
+                            "mips",
+                            "riscv",
+                            "powerpc",
+                            "m68k",
+                            "hexagon"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "digest",
+                    "local_path",
+                    "format",
+                    "architecture"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "$ref": "#/$defs/__schema2"
+                    },
+                    "digest": {
+                      "$ref": "#/$defs/__schema3"
+                    },
+                    "local_path": {
+                      "$ref": "#/$defs/__schema5"
+                    },
+                    "format": {
+                      "type": "string",
+                      "const": "gamecube-dol"
+                    },
+                    "architecture": {
+                      "type": "string",
+                      "const": "powerpc"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "digest",
+                    "local_path",
+                    "format",
+                    "architecture"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "__schema2": {
+          "type": "string",
+          "minLength": 1
+        },
+        "__schema3": {
+          "type": "object",
+          "properties": {
+            "sha256": {
+              "$ref": "#/$defs/__schema4"
+            }
+          },
+          "required": [
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "__schema4": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "__schema5": {
+          "type": "string",
+          "pattern": "^[^\\x00]*$"
+        },
+        "__schema6": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        "__schema7": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "$ref": "#/$defs/__schema8"
+                },
+                "parameters": {
+                  "$ref": "#/$defs/__schema9"
+                },
+                "digest": {
+                  "$ref": "#/$defs/__schema4"
+                }
+              },
+              "required": [
+                "provider",
+                "parameters",
+                "digest"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "__schema8": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        "__schema9": {
+          "type": "object",
+          "additionalProperties": {}
+        },
+        "__schema10": {
+          "type": "string",
+          "minLength": 1
+        },
+        "__schema11": {
+          "type": "string",
+          "minLength": 1
+        },
+        "__schema12": {
+          "description": "Verbatim direct-request path; not part of semantic identity.",
+          "$ref": "#/$defs/__schema5"
+        },
+        "__schema13": {
+          "description": "Verbatim auxiliary input paths keyed by argument name; repeated selections retain their order. Caller assertions are outside semantic identity.",
+          "$ref": "#/$defs/__schema14"
+        },
+        "__schema14": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/__schema5"
+          },
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema5"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema5"
+                }
+              }
+            ]
+          }
+        },
+        "__schema15": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "__schema16": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "symbol": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "primary": {
+                      "type": "boolean"
+                    },
+                    "dynamic": {
+                      "type": "boolean"
+                    },
+                    "external": {
+                      "type": "boolean"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string",
+                      "enum": [
+                        "default",
+                        "analysis",
+                        "ai",
+                        "imported",
+                        "user_defined"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "primary",
+                    "dynamic",
+                    "external",
+                    "type",
+                    "source"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "entrypoint": {
+              "type": "string"
+            },
+            "basicblock_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "length": {
+              "type": "number",
+              "minimum": 0
+            },
+            "signature": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "locals": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "type": "string"
+                  },
+                  "provenance": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "stack_displacement": {
+                    "description": "Observed signed stack byte displacement, encoded as decimal to preserve precision.",
+                    "$ref": "#/$defs/__schema17"
+                  }
+                },
+                "required": [
+                  "description",
+                  "provenance"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "classification": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "external": {
+                      "type": "boolean"
+                    },
+                    "thunk": {
+                      "type": "boolean"
+                    },
+                    "thunk_target": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "provenance": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "external",
+                    "thunk",
+                    "thunk_target",
+                    "provenance"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "body": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "available": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "available",
+                    "reason"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "available": {
+                      "$ref": "#/$defs/__schema18"
+                    },
+                    "provenance": {
+                      "$ref": "#/$defs/__schema19"
+                    },
+                    "ranges": {
+                      "$ref": "#/$defs/__schema20"
+                    },
+                    "total_bytes": {
+                      "$ref": "#/$defs/__schema21"
+                    },
+                    "span_bytes": {
+                      "$ref": "#/$defs/__schema22"
+                    },
+                    "non_contiguous": {
+                      "$ref": "#/$defs/__schema23"
+                    },
+                    "contains_entry": {
+                      "$ref": "#/$defs/__schema24"
+                    }
+                  },
+                  "required": [
+                    "available",
+                    "provenance",
+                    "ranges",
+                    "total_bytes",
+                    "span_bytes",
+                    "non_contiguous",
+                    "contains_entry"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "entrypoint",
+            "basicblock_count",
+            "length",
+            "signature",
+            "locals",
+            "classification",
+            "body"
+          ],
+          "additionalProperties": false
+        },
+        "__schema17": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?\\d+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "__schema18": {
+          "type": "boolean",
+          "const": true
+        },
+        "__schema19": {
+          "type": "string",
+          "minLength": 1
+        },
+        "__schema20": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "start": {
+                "type": "string"
+              },
+              "end": {
+                "type": "string",
+                "description": "Inclusive last address of this observed body range."
+              }
+            },
+            "required": [
+              "start",
+              "end"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "__schema21": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "__schema22": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "__schema23": {
+          "type": "boolean"
+        },
+        "__schema24": {
+          "type": "boolean"
+        },
+        "__schema25": {
+          "type": "string",
+          "enum": [
+            "observed",
+            "derived",
+            "inferred"
+          ]
+        },
+        "__schema26": {
+          "type": "string",
+          "enum": [
+            "shipped-artifact",
+            "controlled-replay",
+            "historical-reference",
+            "external-service",
+            "analyst-inference"
+          ]
+        },
+        "__schema27": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "platform": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "architecture": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "isolation": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "process",
+                    "container",
+                    "virtual-machine"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "platform",
+                "architecture",
+                "isolation"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "__schema28": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "__schema29": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "complete"
+                    },
+                    "diagnostics": {
+                      "$ref": "#/$defs/__schema30"
+                    },
+                    "discovery": {
+                      "$ref": "#/$defs/__schema32"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "partial"
+                    },
+                    "limitations": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/__schema34"
+                      }
+                    },
+                    "limited_directions": {
+                      "$ref": "#/$defs/__schema35"
+                    },
+                    "diagnostics": {
+                      "$ref": "#/$defs/__schema30"
+                    },
+                    "discovery": {
+                      "$ref": "#/$defs/__schema32"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "limitations"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "unknown"
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "limited_directions": {
+                      "$ref": "#/$defs/__schema35"
+                    },
+                    "diagnostics": {
+                      "$ref": "#/$defs/__schema30"
+                    },
+                    "discovery": {
+                      "$ref": "#/$defs/__schema32"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "reason"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "__schema30": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema31"
+          }
+        },
+        "__schema31": {
+          "type": "string",
+          "minLength": 1
+        },
+        "__schema32": {
+          "type": "object",
+          "properties": {
+            "callers": {
+              "$ref": "#/$defs/__schema33"
+            },
+            "callees": {
+              "$ref": "#/$defs/__schema33"
+            }
+          },
+          "additionalProperties": false
+        },
+        "__schema33": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "unknown"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "__schema34": {
+          "type": "string",
+          "minLength": 1
+        },
+        "__schema35": {
+          "anyOf": [
+            {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/__schema36"
+                }
+              ],
+              "items": {
+                "$ref": "#/$defs/__schema37"
+              },
+              "minItems": 1,
+              "maxItems": 1
+            },
+            {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/__schema38"
+                }
+              ],
+              "items": {
+                "$ref": "#/$defs/__schema39"
+              },
+              "minItems": 1,
+              "maxItems": 1
+            },
+            {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/__schema40"
+                },
+                {
+                  "$ref": "#/$defs/__schema41"
+                }
+              ],
+              "items": {
+                "$ref": "#/$defs/__schema42"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ]
+        },
+        "__schema36": {
+          "type": "string",
+          "const": "callers"
+        },
+        "__schema37": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema36"
+            }
+          ]
+        },
+        "__schema38": {
+          "type": "string",
+          "const": "callees"
+        },
+        "__schema39": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema38"
+            }
+          ]
+        },
+        "__schema40": {
+          "type": "string",
+          "const": "callers"
+        },
+        "__schema41": {
+          "type": "string",
+          "const": "callees"
+        },
+        "__schema42": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema40"
+            },
+            {
+              "$ref": "#/$defs/__schema41"
+            }
+          ]
+        },
+        "__schema43": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "address"
+                  },
+                  "address": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "kind",
+                  "address"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "address-range"
+                  },
+                  "start": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "end": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "kind",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "artifact-path"
+                  },
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "kind",
+                  "path"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "file-offset"
+                  },
+                  "offset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "kind",
+                  "offset"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "file-offset-range"
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "kind",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "__schema44": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^ev_[a-f0-9]{64}$"
+          }
+        }
+      },
+      "$id": "urn:rea:tool-output:sha256:2e9335ee45daa7bb3841717020d7924c25f7a708390399d5742404b592be9522"
+    }
+  },
+  {
+    "name": "open_binary",
+    "title": "Open Binary",
+    "description": "Open a validated local artifact or analysis database and bind its analysis provider. Switching target/provider can discard ephemeral Ghidra edits even if the later open fails; retained investigation Evidence does not restore them. Reopening the same target/profile retains the engine and edits. provider_id selects a provider or deterministic auto routing, with no failure fallback. Omitted format uses headers; format dos-com admits 1..65280 headerless bytes, while raw-binary requires architecture and entry_point and maps file offset 0 there. Optional snapshots must match target, provider and analysis profile; close/reopen before importing into a mutated engine. For Ghidra cross-process edits, set a private absolute REA_GHIDRA_CHECKPOINT_DIR at startup (stock ELF/PE/Mach-O on Linux/macOS); normal opens/closes restore/save metadata. Failed opens report selection_at_failure and target/provider at completion; use binary_session for current state. close_binary releases engine resources; reset_investigation clears retained records.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Absolute local filesystem path for the analysis target; relative paths are rejected."
+        },
+        "format": {
+          "type": "string",
+          "description": "Explicit interpretation: dos-com or raw-binary (headerless), gamecube-dol (GameCube/Wii DOL, never auto-detected), or esp-flash-image (an ESP flash dump read with flash_offset and partition_table_offset). Omission preserves header-based detection."
+        },
+        "architecture": {
+          "type": "string",
+          "description": "Caller-supplied CPU family. Required with format=raw-binary; rejected otherwise. format=gamecube-dol takes powerpc from the header, so it must be omitted."
+        },
+        "entry_point": {
+          "type": "string",
+          "description": "Caller-supplied load and entry address (0xhex). File offset 0 is mapped here. Required with format=raw-binary; rejected otherwise. Optional with format=gamecube-dol; must equal the DOL header entry."
+        },
+        "flash_offset": {
+          "type": "string",
+          "description": "Flash address (0xhex) of the dump's first byte, when it does not start at flash address 0. Only with format=esp-flash-image."
+        },
+        "partition_table_offset": {
+          "type": "string",
+          "description": "Flash address (0xhex, a multiple of 0x1000) of the partition table, which disables the table scan. Only with format=esp-flash-image."
+        },
+        "provider_id": {
+          "type": "string",
+          "description": "Exact deep-analysis provider ID, or automatic selection when omitted."
+        },
+        "snapshot_path": {
+          "type": "string",
+          "description": "Absolute local filesystem path for the analysis snapshot; relative paths are rejected."
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "Advertised in reduced form by the compact input schema profile; the server still validates complete canonical inputs.",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "$defs": {
+        "__schema0": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "$ref": "#/$defs/__schema1"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/__schema2"
+                },
+                "kind": {
+                  "$ref": "#/$defs/__schema3"
+                },
+                "format": {
+                  "type": "string",
+                  "const": "elf"
+                },
+                "architecture": {
+                  "type": "string",
+                  "enum": [
+                    "x86",
+                    "x86_64",
+                    "arm",
+                    "arm64",
+                    "mips",
+                    "riscv",
+                    "powerpc",
+                    "hexagon"
+                  ]
+                }
+              },
+              "required": [
+                "path",
+                "sha256",
+                "kind",
+                "format",
+                "architecture"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "$ref": "#/$defs/__schema1"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/__schema2"
+                },
+                "kind": {
+                  "$ref": "#/$defs/__schema3"
+                },
+                "format": {
+                  "type": "string",
+                  "const": "mach-o"
+                },
+                "architecture": {
+                  "type": "string",
+                  "enum": [
+                    "x86",
+                    "x86_64",
+                    "arm",
+                    "arm64",
+                    "arm64_32"
+                  ]
+                }
+              },
+              "required": [
+                "path",
+                "sha256",
+                "kind",
+                "format",
+                "architecture"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "$ref": "#/$defs/__schema1"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/__schema2"
+                },
+                "kind": {
+                  "$ref": "#/$defs/__schema3"
+                },
+                "format": {
+                  "type": "string",
+                  "enum": [
+                    "mach-o-universal",
+                    "pe",
+                    "dos-mz",
+                    "dos-com"
+                  ]
+                },
+                "architecture": {
+                  "type": "string",
+                  "enum": [
+                    "x86",
+                    "x86_64",
+                    "arm",
+                    "arm64"
+                  ]
+                }
+              },
+              "required": [
+                "path",
+                "sha256",
+                "kind",
+                "format",
+                "architecture"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "$ref": "#/$defs/__schema1"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/__schema2"
+                },
+                "kind": {
+                  "$ref": "#/$defs/__schema3"
+                },
+                "format": {
+                  "type": "string",
+                  "const": "raw-binary"
+                },
+                "architecture": {
+                  "type": "string",
+                  "enum": [
+                    "6502",
+                    "x86",
+                    "x86_64",
+                    "arm",
+                    "arm64",
+                    "m68k"
+                  ]
+                },
+                "entry_point": {
+                  "description": "Canonical caller-selected address where raw file offset 0 is mapped and execution is seeded.",
+                  "$ref": "#/$defs/__schema4"
+                }
+              },
+              "required": [
+                "path",
+                "sha256",
+                "kind",
+                "format",
+                "architecture",
+                "entry_point"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "$ref": "#/$defs/__schema1"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/__schema2"
+                },
+                "kind": {
+                  "$ref": "#/$defs/__schema3"
+                },
+                "format": {
+                  "type": "string",
+                  "const": "gamecube-dol"
+                },
+                "architecture": {
+                  "type": "string",
+                  "const": "powerpc"
+                },
+                "entry_point": {
+                  "description": "Canonical entry address taken from the caller-selected DOL header.",
+                  "$ref": "#/$defs/__schema4"
+                }
+              },
+              "required": [
+                "path",
+                "sha256",
+                "kind",
+                "format",
+                "architecture",
+                "entry_point"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "$ref": "#/$defs/__schema1"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/__schema2"
+                },
+                "kind": {
+                  "type": "string",
+                  "const": "database"
+                },
+                "format": {
+                  "type": "string",
+                  "const": "analysis-database"
+                },
+                "architecture": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "path",
+                "sha256",
+                "kind",
+                "format",
+                "architecture"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "$ref": "#/$defs/__schema1"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/__schema2"
+                },
+                "kind": {
+                  "type": "string",
+                  "const": "archive"
+                },
+                "format": {
+                  "type": "string",
+                  "enum": [
+                    "zip",
+                    "ipa",
+                    "apk",
+                    "msix",
+                    "appx",
+                    "hap",
+                    "hsp",
+                    "app-pack",
+                    "asar",
+                    "ines",
+                    "godot-pck",
+                    "unityfs",
+                    "wxapkg",
+                    "uimage",
+                    "dmg",
+                    "pkg",
+                    "intel-hex",
+                    "srec",
+                    "esp-image",
+                    "uf2",
+                    "dfuse",
+                    "fit",
+                    "ntfs-mft"
+                  ]
+                },
+                "architecture": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "path",
+                "sha256",
+                "kind",
+                "format",
+                "architecture"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "$ref": "#/$defs/__schema1"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/__schema2"
+                },
+                "kind": {
+                  "type": "string",
+                  "const": "archive"
+                },
+                "format": {
+                  "type": "string",
+                  "const": "esp-flash-image"
+                },
+                "architecture": {
+                  "type": "null"
+                },
+                "flash_offset": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema5"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Caller-selected flash address of the dump's first byte; null reads it as flash address 0."
+                },
+                "partition_table_offset": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema6"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Caller-selected partition table address; null tries 0x8000, then a scan."
+                }
+              },
+              "required": [
+                "path",
+                "sha256",
+                "kind",
+                "format",
+                "architecture",
+                "flash_offset",
+                "partition_table_offset"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "$ref": "#/$defs/__schema1"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/__schema2"
+                },
+                "kind": {
+                  "type": "string",
+                  "const": "artifact"
+                },
+                "format": {
+                  "type": "string",
+                  "enum": [
+                    "plist",
+                    "javascript",
+                    "source-map"
+                  ]
+                },
+                "architecture": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "path",
+                "sha256",
+                "kind",
+                "format",
+                "architecture"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "__schema1": {
+          "type": "string"
+        },
+        "__schema2": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "__schema3": {
+          "type": "string",
+          "const": "executable"
+        },
+        "__schema4": {
+          "type": "string",
+          "pattern": "^0x[0-9A-Fa-f]{1,16}$"
+        },
+        "__schema5": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "__schema6": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      },
+      "$id": "urn:rea:tool-output:sha256:13138bba21c5e16e33f52cb555a25878a7642d4468c72393710bcdc424c35e45"
+    }
+  },
+  {
+    "name": "close_binary",
+    "title": "Close Binary",
+    "description": "Release the active engine and owned resources while retaining investigation Evidence and complete Unknown history in memory. Drains earlier requests and queues later ones. If cleanup fails, keep this connection and retry close_binary without snapshot_path after the reported condition settles. Optional snapshot_path saves a target-bound snapshot first; resource-only sessions have no snapshot binding, existing files require overwrite, and failed saves keep the engine open. Metadata edits prevent immutable snapshot saves until recreation. Ghidra checkpoint mode saves metadata on normal close and retains the Program for retry if saving fails. Closing does not persist investigation records: export_evidence_bundle to save them, or reset_investigation to clear them.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "snapshot_path": {
+          "type": "string",
+          "minLength": 1,
+          "allOf": [
+            {
+              "pattern": "^[^\\x00]*$"
+            },
+            {
+              "pattern": "^[^\\uD800-\\uDFFF]*$"
+            },
+            {
+              "pattern": "^\\/"
+            }
+          ]
+        },
+        "overwrite": {
+          "type": "boolean"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "$defs": {
+        "__schema0": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "primitive_entries": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991,
+                  "description": "Retained eligible primitive query bindings."
+                },
+                "workflow_entries": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991,
+                  "description": "Retained eligible composed workflow bindings."
+                },
+                "evidence_records": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991,
+                  "description": "All retained Evidence records, including observations without replay bindings."
+                }
+              },
+              "required": [
+                "path",
+                "bytes",
+                "primitive_entries",
+                "workflow_entries",
+                "evidence_records"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "$id": "urn:rea:tool-output:sha256:8a32f576cedd988969146e42aca5272425f25e92c028d49091ce857dea07d12f"
+    }
+  },
+  {
+    "name": "reset_investigation",
+    "title": "Reset Investigation",
+    "description": "Discard retained Evidence and Unknown revision history, including engine replay/source bindings, while keeping a healthy active engine open. Drains earlier work and queues later requests. Optional save_path atomically syncs and publishes a complete bundle first; import_evidence_bundle restores its IDs/history. Cancellation, failed save or incomplete cleanup preserves records; any already-published checkpoint is reported. Without save_path, records are lost. binary_session reports the representation budget; no automatic persistence or eviction occurs.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "save_path": {
+          "type": "string",
+          "minLength": 1,
+          "allOf": [
+            {
+              "pattern": "^[^\\x00]*$"
+            },
+            {
+              "pattern": "^[^\\uD800-\\uDFFF]*$"
+            },
+            {
+              "pattern": "^\\/"
+            }
+          ]
+        },
+        "overwrite": {
+          "type": "boolean"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "$defs": {
+        "__schema0": {
+          "type": "object",
+          "properties": {
+            "cleared_evidence_records": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "cleared_unknown_revisions": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "cleared_unknown_heads": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "retained_target": {
+              "type": "boolean"
+            },
+            "saved_bundle": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "records": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "unknowns": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "path",
+                "bytes",
+                "records",
+                "unknowns"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "cleared_evidence_records",
+            "cleared_unknown_revisions",
+            "cleared_unknown_heads",
+            "retained_target"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "$id": "urn:rea:tool-output:sha256:0e8084ce4129d8124830d4e0a09b8d082c300eceb0de014a592a6e7fad433d19"
+    }
+  },
+  {
+    "name": "export_evidence_bundle",
+    "title": "Export Evidence Bundle",
+    "description": "Atomically write the session's deterministic Evidence bundle to the requested local path. Existing files require overwrite: true; records and manifests use canonical byte-stable ordering.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Absolute local filesystem path for the exported evidence bundle; relative paths are rejected."
+        },
+        "overwrite": {
+          "type": "boolean",
+          "description": "Whether an existing destination may be replaced."
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "description": "Advertised in reduced form by the compact input schema profile; the server still validates complete canonical inputs.",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "$defs": {
+        "__schema0": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "records": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "unknowns": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "records",
+            "unknowns"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "$id": "urn:rea:tool-output:sha256:8f25c6189cc54a6a9705844d3b51f53abe7d85c22aebe665040d2fade659c4ed"
+    }
+  }
+]

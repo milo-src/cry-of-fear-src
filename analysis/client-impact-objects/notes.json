@@ -1,0 +1,135 @@
+{
+  "functions": [
+    {
+      "module": "client",
+      "address": "0x10012340",
+      "proposed_name": "MaterialTable_BinarySearchName12",
+      "subsystem": "client-impact-objects",
+      "summary_ru": "Ищет материал по имени текстуры в двух параллельных массивах, возвращает byte в AL. Cdecl(char* name), plain RET; тело[10012340,10012399),89 bytes. Default ASCII C(0x43), а не0: это уточняет связь texture classifier→material dispatch из PASS247. Upper24 bits EAX не являются частью подтверждённого return contract.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/client/captures/impact-objects-native/000-pseudocode.c",
+        "decompiled/client/captures/impact-objects-native/001-pseudocode.c",
+        "decompiled/client/captures/impact-objects-native/002-pseudocode.c",
+        "decompiled/client/captures/impact-objects-native/003-pseudocode.c",
+        "analysis/client-impact-objects/10012340.asm",
+        "analysis/client-impact-objects/10093e20.asm",
+        "analysis/client-impact-objects/10094000.asm",
+        "analysis/client-impact-objects/10057da0.asm",
+        "analysis/full-reverse-pass247-verification.json",
+        "decompiled/client/captures/impact-objects-native/capture.json",
+        "analysis/client-event-material/contract.md",
+        "external/hlsdk-portable/engine/cdll_int.h",
+        "analysis/client-impact-objects/rea-evidence.json",
+        "analysis/client-impact-objects/rea-request.json",
+        "analysis/client-impact-objects/rea-verification.json",
+        "analysis/client-impact-objects/contract.md",
+        "analysis/client-impact-objects/evidence.json"
+      ],
+      "details_ru": [
+        "Count DWORD101ada80, names101ada88 stride13, material bytes101af488 stride1. Начальные lo=0,hi=int32(count−1); signed negative hi возвращает C. Цикл mid=trunc_toward_zero(int32(hi+lo)/2); native CDQ/SUB/SAR сохраняет эту последовательность, overflow32 нельзя заменить неограниченными integers для повреждённого count. Вызывает1010ba73(name,names+13*mid,12). REA помечает callee __strnicmp; этот пакет не реверсит locale/CRT comparison implementation.",
+        "Compare result0→materials[mid]; positive→lo=mid+1; negative→hi=mid−1. Продолжает пока signed lo<=hi; no match→C. Нет записи в массивы/входную строку, NULL guard или местной сортировки/инициализации. Sorted table, корректные count и доступность name — предпосылки алгоритма, не проверяемые им. Префиксы/обрезка12 выполняются caller1004ea60 до этого тела. Loader, source material file, capacity и comparator internals остаются в очереди; по расположению массивов не объявляется доказанным количество записей."
+      ]
+    },
+    {
+      "module": "client",
+      "address": "0x10093e20",
+      "proposed_name": "CSmokePuff_ConstructFiveElements",
+      "subsystem": "client-impact-objects",
+      "summary_ru": "Создаёт объект эффекта с пятью записями по28bytes, исходной позицией, вектором движения и случайной scalar-величиной. Thiscall ECX=storage; stack64 bytes=(position3,normal3,primary,secondary,A,B,scalarMin,scalarMax,C,R,G,B); RET40 возвращает исходный this в EAX. Полное тело[10093e20,10093fd3),435bytes. Caller1004ea60 выделяет0xac. В native RTTI vptr10151c4c с одним подтверждённым slot10094120, locator1016fedc→type descriptor10192544→'.?AVCSmokePuff@@'. Поведение virtual10094120 отдельно.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/client/captures/impact-objects-native/000-pseudocode.c",
+        "decompiled/client/captures/impact-objects-native/001-pseudocode.c",
+        "decompiled/client/captures/impact-objects-native/002-pseudocode.c",
+        "decompiled/client/captures/impact-objects-native/003-pseudocode.c",
+        "analysis/client-impact-objects/10012340.asm",
+        "analysis/client-impact-objects/10093e20.asm",
+        "analysis/client-impact-objects/10094000.asm",
+        "analysis/client-impact-objects/10057da0.asm",
+        "analysis/full-reverse-pass247-verification.json",
+        "decompiled/client/captures/impact-objects-native/capture.json",
+        "analysis/client-event-material/contract.md",
+        "external/hlsdk-portable/engine/cdll_int.h",
+        "analysis/client-impact-objects/rea-evidence.json",
+        "analysis/client-impact-objects/rea-request.json",
+        "analysis/client-impact-objects/rea-verification.json",
+        "analysis/client-impact-objects/contract.md",
+        "analysis/client-impact-objects/evidence.json"
+      ],
+      "details_ru": [
+        "Header: +0=vptr; +4 и+8 здесь НЕ инициализируются (их пишет10094000). Пять record blocks начинаются+0c, stride1c, заполняют диапазон+0c..+97: внутри record позиция+0/+4/+8, вектор+0c/+10/+14, scalar+18. Общие поля: +98=secondary,+9c=primary,+a0/+a4/+a8=RGB. Смысл primary/secondary/scalar как lifetime/size не присваивается без consumer10094120. Native stores подтверждают обратный порядок primary/secondary относительно stack arguments.",
+        "Вначале zeroes два local vec3 и вызывает100943d0(&normal,&localE4,&localF0), затем сохраняет общие поля. В local stack slot secondary пишет C XOR0x80000000 (маска1013e430 по всем lanes); это точная смена sign bit float32, включая NaN payload и signed zero, а не произвольное округление. Original secondary уже записан в object+98.",
+        "Каждая из пяти итераций копирует position by value, получает RandomFloat(scalarMin,scalarMax) и округляет x87 return через FSTP float32 в record.scalar; обнуляет record.vector. Затем три calls10094770 с четырьмя cdecl аргументами: (vector,RandomFloat(A,B),&normal,vector); (vector,RandomFloat(signFlip(C),C),&localF0,vector); (vector,RandomFloat(signFlip(C),C),&localE4,vector). Для каждого RandomFloat передаются ровно два float32 bounds; vector pointers уже на stack для следующего helper и ошибочно попали в его аргументы у декомпилятора. RandomFloat results перед helper тоже округляются FSTP. Итого20 engine RandomFloat calls,15 vector-helper calls и один basis-helper на normal path. Caller PASS247 задаёт scalarMin/Max10/20; A/B/C зависят bulletType. Конкретную формулу helper10094770/базис100943d0 этот contract не подменяет SDK-аналогией.",
+        "Loop counter5,record pointer+=1c,ровно пять проходов без ранних exits. Нет allocator/NULL guard/manager calls; storage обязан быть доступен. No full-object memset, поля+4/+8 остаются прежними до linking. Нормаль подаётся по адресу stack copy,не caller trace; helpers могут менять stack/record в соответствии со своим ещё не разобранным contract. Runtime PRNG,particle update/draw/destruction отдельно."
+      ]
+    },
+    {
+      "module": "client",
+      "address": "0x10094000",
+      "proposed_name": "ParticleManager_PrependAndTimestamp",
+      "subsystem": "client-impact-objects",
+      "summary_ru": "Добавляет node в начало односвязного списка и пишет время создания. Thiscall ECX=manager,one stack argument node,RET4; тело[10094000,1009401c),28bytes. Сначала oldHead=[manager],затем[node+8]=oldHead,[manager]=node,потом engine GetClientTime101b26e0() и FSTP float32→[node+4]. Meaningful EAX return не установлен.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/client/captures/impact-objects-native/000-pseudocode.c",
+        "decompiled/client/captures/impact-objects-native/001-pseudocode.c",
+        "decompiled/client/captures/impact-objects-native/002-pseudocode.c",
+        "decompiled/client/captures/impact-objects-native/003-pseudocode.c",
+        "analysis/client-impact-objects/10012340.asm",
+        "analysis/client-impact-objects/10093e20.asm",
+        "analysis/client-impact-objects/10094000.asm",
+        "analysis/client-impact-objects/10057da0.asm",
+        "analysis/full-reverse-pass247-verification.json",
+        "decompiled/client/captures/impact-objects-native/capture.json",
+        "analysis/client-event-material/contract.md",
+        "external/hlsdk-portable/engine/cdll_int.h",
+        "analysis/client-impact-objects/rea-evidence.json",
+        "analysis/client-impact-objects/rea-request.json",
+        "analysis/client-impact-objects/rea-verification.json",
+        "analysis/client-impact-objects/contract.md",
+        "analysis/client-impact-objects/evidence.json"
+      ],
+      "details_ru": [
+        "Порядок наблюдаем: во время engine callback новый head уже опубликован, timestamp ещё не записан. Нет allocation,virtual calls,дедупликации,проверки NULL или release. При node0 первая запись обращается к address8; это НЕ безопасное принятие NULL. PASS247 зафиксировал explicit NULL branch caller,но его verifier использовал mocked manager; это не доказывает runtime принятие NULL. Reachability NULL зависит ещё не разобранной CRT allocation/failure policy. Этот пакет уточняет dependency,не меняет pinned historical proof. Полное владение/удаление/обход списка10094070 и virtual10094120 остаются отдельным разбором."
+      ]
+    },
+    {
+      "module": "client",
+      "address": "0x10057da0",
+      "proposed_name": "CustomDecal_CacheOrSelectWorldSurfaces",
+      "subsystem": "client-impact-objects",
+      "summary_ru": "Принимает position3,normal3,name*,staticFlag,выбирает world surfaces для custom decal и сохраняет запись в статический/динамический пул; cdecl8DWORD/32bytes,plainRET. Полное тело[10057da0,100584e2),1858bytes. Значимый return не установлен. Это consumer10057d40 из PASS247; полный renderer,клиппер и pool allocation этим телом не исчерпываются.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/client/captures/impact-objects-native/000-pseudocode.c",
+        "decompiled/client/captures/impact-objects-native/001-pseudocode.c",
+        "decompiled/client/captures/impact-objects-native/002-pseudocode.c",
+        "decompiled/client/captures/impact-objects-native/003-pseudocode.c",
+        "analysis/client-impact-objects/10012340.asm",
+        "analysis/client-impact-objects/10093e20.asm",
+        "analysis/client-impact-objects/10094000.asm",
+        "analysis/client-impact-objects/10057da0.asm",
+        "analysis/full-reverse-pass247-verification.json",
+        "decompiled/client/captures/impact-objects-native/capture.json",
+        "analysis/client-event-material/contract.md",
+        "external/hlsdk-portable/engine/cdll_int.h",
+        "analysis/client-impact-objects/rea-evidence.json",
+        "analysis/client-impact-objects/rea-request.json",
+        "analysis/client-impact-objects/rea-verification.json",
+        "analysis/client-impact-objects/contract.md",
+        "analysis/client-impact-objects/evidence.json"
+      ],
+      "details_ru": [
+        "Вход: cvar pointer101bf360 читается без NULL guard, value+C сравнивается с0 через UCOMISS/LAHF/TEST44/JNP. Ordered0 отключает всё,включая cache; negative/NaN проходят при masked FP policy. Затем10059110(),engine GetEntityByIndex(0),deref model pointer entity+B94 (entityNULL здесь не защищён). Имя cvar/registration и смысл10059110 остаются отдельной зависимостью.",
+        "ModelNULL→отложенный cache. Count101bf354 signed<256; отрицательные значения не блокируются. Record base101c9368+count*2c:position+0..8,normal+c..14,name+18,staticFlag+28;count++после записей. Сначала копирует name доNUL без bound,потом position/normal/flag. Между name иflag16bytes; ограничение строки не проверяется,запись может выйти за поле/record. При count>=256 вызывает1007d400(\"Too many decals in cache!\\n\") и return. Нельзя заменить это ring overwrite или silently truncate,считая поведение оригинальным.",
+        "Modelnonnull→10058cc0(name),если nonNULL thiscall10058e10(ECX=result); если descriptorNULL return. Descriptor+4/+8 — signed integer размеры W/H в местных вычислениях,+c float scale для dedup. Calls10058e40(normal3 by value,&basisB,&basisA),cdecl5DWORD. Internals обоих lookups и basis helper открыты. Radius: int32(W*W+H*H) с overflow32,затем CVTDQ2PS(float32),CVTPS2PD(double),sqrt(double)/100f84f0 negative-input path,затем CVTSD2SS(float32). Это не full-precision hypot; square sum сначала округлён float32. Новый position проецируется на basisA/B в SSE порядке ((y*by)+(x*bx))+(z*bz).",
+        "Обходит model firstSurface+70,count+74,surface base+B4,stride5c; local EBX=surface+8. Если signed count<=0 exits. Plane pointer=surface+4,normal3+0..8,dist+c. Если flags&2 вызывает10094730(&localNormal) и dist*=−1; точное преобразование localNormal зависит от helper,не подменяется догадкой. Проверка dot(normal,inNormal) использует SSE y-product+x-product then z,преобразование в double и threshold double0.7. Отбрасывает,если ordered dot<0.7; unordered проходит. Затем abs(dot(position,planeNormal)−dist) через conditional multiply−1,отбрасывает только ordered value>radius. Equality допускается; NaN опять не отклоняется этими JA branches. Прочие guards: flags&0x14==0 и surface+54 nonNULL.",
+        "Polygon pointer=surface+24,vertex count+8,vertexdata+10,stride1c. Копирует xyz в local stack array stridec без проверки верхней границы count; два рабочих массива начинаются stable ESP+60 и+360, расстояние300hex=64vec3. Это описание размещения,не доказательство безопасного maxcount. Никакого cap64 или pointer guard в local loop нет.",
+        "Последовательно четыре clipping stages100579c0(inputVertices*,count,planeNormal3 by value,planePoint3 by value,outputVertices*),9DWORD/36bytes cdecl. Plane points получает10094770(&position,float(−W),&basisA,&point),потом+W,+/−H наbasisB; отрицание integer выполняется доfloatconversion с32bit wrap. Normals stages A,−A,B,−B. Buffers чередуются60→360→60→360→60. Каждый returned count подаётся следующему stage; early0 не прерывает цепочку. Только последний count==0 пропускает создание record; negative count не равен0 и проходит. Клиппер/векторная функция ещё открыты; геометрическая корректность не доказывается одним wrapper.",
+        "Если final count!=0 иstaticFlag!=0:10057990(),NULL→Con_Printf(\"Warning: too many static decals on level!\\n\") и return из всей функции,не continue следующей surface. ПриstaticFlag0 ищет reuse среди signed positive count101bf348 records101c1368 stride20: совпадение surface pointer,descriptor widths W/H; identity descriptor/texture НЕ сравнивается. Проецирует oldposition на текущие basis,вычитает new projections,берёт abs conditional multiply−1. Reuse требует строго absDeltaA<float(W)*scale И absDeltaB<float(H)*scale. Equality/unordered не удовлетворяют JA,поэтому reuse не происходит. Первый matching record выбирается;иначе10057950(). Для результата dynamic allocator local NULLguard отсутствует.",
+        "Записывает record32bytes:surface pointer+0,position+4/+8/+c,normal+10/+14/+18,descriptor+1c; все float values копируются raw bits без преобразования в integer,несмотря на Ghidra casts. Clipped vertices в record не сохраняет: результат здесь используется для допуска surface. Затем продолжает все поверхности;не останавливается после первого hit. Полное сохранение/отрисовка/лимиты динамического и статического пулов,cache replay,texture loading и cvar definition остаются у callees."
+      ]
+    }
+  ]
+}

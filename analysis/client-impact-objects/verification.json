@@ -1,0 +1,39 @@
+{
+  "result": "PASS",
+  "target_executed": false,
+  "primary_bodies": 4,
+  "source_c": 4,
+  "assembly_ranges": 4,
+  "verified_byte_rows": 654,
+  "semantic_checkpoints": 91,
+  "branches": 40,
+  "direct_calls": 25,
+  "constants": 3,
+  "rtti_type": "CSmokePuff",
+  "constructor_cases": 5,
+  "lookup_cases": 225,
+  "manager_cases": 2,
+  "clipping_stages": 4,
+  "record_bit_copy_words": 8,
+  "native_subset_steps": 16008,
+  "radius_models": 6,
+  "gate_models": 24,
+  "checks": [
+    "independent PE/SHA/REA full boundaries",
+    "original RTTI and native constants",
+    "SDK32 engine API slots",
+    "all direct transfers and selected local control/field checkpoints",
+    "native constructor stack/loop through explicit mocked helpers",
+    "native binary search with ASCII-only comparison stub",
+    "native four-stage clipping argument/order forwarding, early0 still forwarded",
+    "manager head publication before timestamp and absence of NULL guard",
+    "record raw bit-copy and float/int boundary models"
+  ],
+  "unresolved": [
+    "CRT comparator locale, material table writers",
+    "basis/vector helper implementations, real engine PRNG",
+    "particle virtual consumer/update/destruction",
+    "custom decal lookup/cache replay/pools/clipper/renderer",
+    "runtime equivalence and platform FP exception policy"
+  ]
+}

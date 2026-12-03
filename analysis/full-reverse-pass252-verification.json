@@ -1,0 +1,56 @@
+{
+  "scope": "Static reverse; saved corpus only, not whole-game completeness",
+  "target_executed": false,
+  "before_reviewed": 3802,
+  "new_reviewed": 5,
+  "updated_existing": [],
+  "after_reviewed": 3807,
+  "remaining_unreviewed": 4959,
+  "prior_reviews_exactly_preserved": 3802,
+  "all_catalog_evidence_references": 110635,
+  "packages": {
+    "client-decal-pools-draw": {
+      "source_files": 5,
+      "client_support_source_files": 0,
+      "assembly_ranges": 7,
+      "verified_assembly_byte_rows": 169,
+      "raw_records": 1,
+      "decoded_save_fields": 0,
+      "pinned_paths": 25,
+      "standalone": "{\"result\": \"PASS\", \"target_executed\": false, \"primary_bodies\": 5, \"source_c\": 5, \"assembly_ranges\": 7, \"verified_byte_rows\": 169, \"semantic_checkpoints\": 23, \"branches\": 15, \"direct_calls\": 7, \"dynamic_cases\": 36, \"static_cases\": 8, \"replay_cases\": 12, \"draw_cases\": 55, \"teardown_cases\": 4, \"native_subset_steps\": 37584, \"checks\": [\"independent PE/SHA/REA boundaries/direct transfers and known support ranges\", \"SDKengine API and pinned named native GL dispatch/enums\", \"2051 sequential ring allocations plus signed/equality boundaries\", \"44byte replay records/8DWORD byvalue ABI and dynamic count rereads\", \"nested actual replay and release instructions; explicit creation/draw/GL/unknown teardown mocks\", \"physical pool draw order,success counters,GL state/callee cleanup and tail frame\"], \"unresolved\": [\"100587d0 per-record visibility/projection/draw and clipper dependencies\", \"10069eb0 first teardown callee and outer call lifecycle\", \"texture-stage helper actual driver side effects\", \"real engine/GL behavior,FP exceptions and corrupt memory states outside fixtures\"]}"
+    }
+  },
+  "original_client_sha256": "e0d0ef0eac981bda321c834e7d73ad7a905cc66bcbed13706bc8e24eac284360",
+  "other_originals_unchanged": {
+    "server": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+    "engine": "9dd34e536c4bb7cda3bc1bc4f0f5f6163687566a16f35c0ea0be59f93da62875"
+  },
+  "checks": {
+    "catalog_matches_all_canonical_notes": true,
+    "catalog_idempotent": true,
+    "catalog_tests": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.004s\n\nOK",
+    "main": true,
+    "no_commits": true,
+    "scope_only_analysis_decompiled_catalog": true,
+    "git_diff_check": true
+  },
+  "hashes": {
+    "decompiled/FUNCTION_CATALOG.txt": "fac748790131b1c2cadb0a7c56333a58d0784c7bbacbc43da5f217481524b5e9",
+    "decompiled/PROGRESS.json": "4bfe7af920ef0b3cf4f2c82cb9519e07760ce5dd83632637ecbf8f0d5dc97b8c"
+  },
+  "file_accounting": {
+    "c_files": 8878,
+    "c_files_in_reviewed_records": 3919,
+    "c_files_in_unreviewed_records": 4959,
+    "definition": "Counts saved C files including repeated captures; REVIEW may be partial, not recovered compilable original sources."
+  },
+  "percentages": {
+    "reviewed_c_files_percent": 44.14,
+    "reviewed_address_records_percent": 43.43
+  },
+  "source_reconstruction": {
+    "percent": null,
+    "status": "not_assessed",
+    "reason": "No audited inventory of reconstructed compilable implementations and their verified equivalence to the original. Static REVIEW coverage cannot supply this percentage."
+  }
+}

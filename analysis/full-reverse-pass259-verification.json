@@ -1,0 +1,56 @@
+{
+  "scope": "Static reverse; saved corpus only, not whole-game completeness",
+  "target_executed": false,
+  "before_reviewed": 3831,
+  "new_reviewed": 14,
+  "updated_existing": [],
+  "after_reviewed": 3845,
+  "remaining_unreviewed": 4939,
+  "prior_reviews_exactly_preserved": 3831,
+  "all_catalog_evidence_references": 112326,
+  "packages": {
+    "server-booklaser": {
+      "source_files": 14,
+      "client_support_source_files": 0,
+      "assembly_ranges": 14,
+      "verified_assembly_byte_rows": 1037,
+      "raw_records": 29,
+      "decoded_save_fields": 1,
+      "pinned_paths": 71,
+      "standalone": "{\"result\": \"PASS\", \"target_executed\": false, \"primary_bodies\": 14, \"existing_source_c\": 14, \"new_c\": 0, \"primary_bytes\": 4026, \"assembly_byte_rows\": 1037, \"raw_records\": 29, \"semantic_checkpoints\": 162, \"direct_calls\": 46, \"direct_branches\": 60, \"native_subset_fixtures\": {\"cases\": 315, \"steps\": 7928, \"bodies\": 7, \"target_executed\": false, \"scope\": \"saved decoded x86 action bodies, explicit mocked callbacks; masked nearest FP; exact small x87 sums\"}, \"lifecycle_fixtures\": {\"result\": \"PASS\", \"cases\": 100, \"native_subset_steps\": 1998, \"limits\": \"Actual saved instructions; explicit CreateEntity/private allocator, base Save/Restore and generic serializer mocks. Factory faults stop before invalid access. No original DLL execution or allocator/serialization implementation equivalence. Spawn/Precache verified by bytes and textual analysis only.\"}, \"frame_prefix_fixtures\": {\"cases\": 262, \"steps\": 13533, \"target_executed\": false, \"scope\": \"bounded ItemPostFrame active prefix [0x10023900,0x10023bb1); stop before common motion; external calls mocked; not full frame equivalence\"}, \"checks\": [\"independent PE mapping and every byte of 14 primary assembly ranges\", \"original source/index hashes and 14 fresh REA exact body/provenance records\", \"PE export, RTTI, virtual slots, save descriptor, SDK engine cells and literals\", \"direct branch targets and selected calling convention/state/FP/message checkpoints\"], \"limitations\": [\"static analysis and native-subset simulation, not runtime equivalence\", \"frame prefix [10023900,10023bb1) has native-subset fixtures; remaining motion tail has full native audit/checkpoints only\", \"engine callbacks, asynchronous mutation, asset availability and live networking not executed\", \"hardware exception/unmasked floating-point behavior and full x87 precision are not simulated\", \"decompiler source is analysis evidence, not recovered original compilable source\"]}"
+    }
+  },
+  "original_server_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+  "other_originals_unchanged": {
+    "client": "e0d0ef0eac981bda321c834e7d73ad7a905cc66bcbed13706bc8e24eac284360",
+    "engine": "9dd34e536c4bb7cda3bc1bc4f0f5f6163687566a16f35c0ea0be59f93da62875"
+  },
+  "checks": {
+    "catalog_matches_all_canonical_notes": true,
+    "catalog_idempotent": true,
+    "catalog_tests": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.004s\n\nOK",
+    "main": true,
+    "no_commits": true,
+    "scope_only_analysis_decompiled_catalog": true,
+    "git_diff_check": true
+  },
+  "hashes": {
+    "decompiled/FUNCTION_CATALOG.txt": "1bafe8e8d82fbbd156d61d49ab8661115d7995af98cb90c780735bf96ae0b649",
+    "decompiled/PROGRESS.json": "43851bb9e16b82165e9238e3e1a0c82c83f08e5774ccd3c563f6e0df4ec0b39a"
+  },
+  "file_accounting": {
+    "c_files": 8896,
+    "c_files_in_reviewed_records": 3957,
+    "c_files_in_unreviewed_records": 4939,
+    "definition": "Counts saved C files including repeated captures; REVIEW may be partial, not recovered compilable original sources."
+  },
+  "percentages": {
+    "reviewed_c_files_percent": 44.48,
+    "reviewed_address_records_percent": 43.77
+  },
+  "source_reconstruction": {
+    "percent": null,
+    "status": "not_assessed",
+    "reason": "No audited inventory of reconstructed compilable implementations and their verified equivalence to the original. Static REVIEW coverage cannot supply this percentage."
+  }
+}

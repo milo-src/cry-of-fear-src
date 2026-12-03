@@ -1,0 +1,120 @@
+{
+  "functions": [
+    {
+      "module": "client",
+      "address": "0x1004e3d0",
+      "proposed_name": "TempEntity_RestoreSavedImpactPose",
+      "subsystem": "client-event-impact",
+      "summary_ru": "Callback TEMPENTITY восстанавливает entity.origin из entity.baseline.vuser1, entity.angles из baseline.vuser2. Полное тело [1004e3d0,1004e410),64 bytes. Cdecl: читает только первый stack argument ent; callback signature из r_efx.h также допускает frametime,currenttime, но они в native не читаются. Plain RET, EAX incidental bits последней Z-компоненты, не осмысленный результат.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/client/captures/event-impact-native/000-pseudocode.c",
+        "decompiled/client/captures/event-impact-native/001-pseudocode.c",
+        "decompiled/client/captures/event-impact-native/002-pseudocode.c",
+        "analysis/client-event-impact/1004e3d0.asm",
+        "analysis/client-event-impact/1004e410.asm",
+        "analysis/client-event-impact/1004e530.asm",
+        "analysis/client-event-impact/tempmodel-callback-registration.asm",
+        "analysis/full-reverse-pass244-verification.json",
+        "decompiled/client/captures/event-impact-native/capture.json",
+        "analysis/client-event-view/contract.md",
+        "analysis/client-event-shell/contract.md",
+        "analysis/client-profont-dependencies/contract.md",
+        "analysis/client-ripple-lifecycle/contract.md",
+        "external/hlsdk-portable/common/r_efx.h",
+        "external/hlsdk-portable/engine/cdll_int.h",
+        "external/hlsdk-portable/common/cl_entity.h",
+        "external/hlsdk-portable/common/entity_state.h",
+        "external/hlsdk-portable/pm_shared/pm_defs.h",
+        "external/hlsdk-portable/cl_dll/ev_hldm.cpp",
+        "analysis/client-event-impact/rea-evidence.json",
+        "analysis/client-event-impact/rea-request.json",
+        "analysis/client-event-impact/rea-verification.json",
+        "analysis/client-event-impact/contract.md",
+        "analysis/client-event-impact/evidence.json"
+      ],
+      "details_ru": [
+        "SDK32 TEMPENTITY.entity имеет offset44; cl_entity.baseline8,baseline.vuser1=124,vuser2=130,entity.origin=b48,angles=b54. Поэтому native source170/174/178→destb8c/b90/b94 и source17c/180/184→destb98/b9c/ba0. Копирует 24 байта, без float arithmetic/нормализации/clamp: MOVQ pairs и DWORD tail сохраняют bit patterns, включая NaN. Других stores и calls нет; flags/die/velocity/parent/hitSound не меняются, NULL не проверяется.",
+        "Producer range100506de..10050780: pEfxAPI+c0 R_TempModel возвращает pointer; NULL пропускает настройку. Для non-NULL OR flags80000 (FTENT_CLIENTCUSTOM), записываются сохранённые векторы170..184 и callback+28=1004e3d0. SDK ev_hldm.cpp называет аналог EV_BoltCallback и объясняет визуально застрявший болт. Это подтверждает назначение фиксации позы, но не полный разбор weapon producer. Callback не является gravity/collision интегратором гильзы и не ищет обновлённую позу движущейся поверхности: он повторяет сохранённые значения. Порядок вызова engine update относительно этого callback и lifetime остаются отдельными."
+      ]
+    },
+    {
+      "module": "client",
+      "address": "0x1004e410",
+      "proposed_name": "Event_CheckTracerFrequencyAndOffset",
+      "subsystem": "client-event-impact",
+      "summary_ru": "Проверяет частоту трассеров, увеличивает переданный счётчик и при выбранном выстреле вызывает1004dfe0 R_TracerEffect. Cdecl(idx,src*,end*,forward*,right*,bulletType,int frequency,int* count), plain RET/full EAX0 либо1. Тело [1004e410,1004e52d),285 bytes. BulletType stack+1c не читается: в этом helper нет разных алгоритмов по типам пуль.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/client/captures/event-impact-native/000-pseudocode.c",
+        "decompiled/client/captures/event-impact-native/001-pseudocode.c",
+        "decompiled/client/captures/event-impact-native/002-pseudocode.c",
+        "analysis/client-event-impact/1004e3d0.asm",
+        "analysis/client-event-impact/1004e410.asm",
+        "analysis/client-event-impact/1004e530.asm",
+        "analysis/client-event-impact/tempmodel-callback-registration.asm",
+        "analysis/full-reverse-pass244-verification.json",
+        "decompiled/client/captures/event-impact-native/capture.json",
+        "analysis/client-event-view/contract.md",
+        "analysis/client-event-shell/contract.md",
+        "analysis/client-profont-dependencies/contract.md",
+        "analysis/client-ripple-lifecycle/contract.md",
+        "external/hlsdk-portable/common/r_efx.h",
+        "external/hlsdk-portable/engine/cdll_int.h",
+        "external/hlsdk-portable/common/cl_entity.h",
+        "external/hlsdk-portable/common/entity_state.h",
+        "external/hlsdk-portable/pm_shared/pm_defs.h",
+        "external/hlsdk-portable/cl_dll/ev_hldm.cpp",
+        "analysis/client-event-impact/rea-evidence.json",
+        "analysis/client-event-impact/rea-request.json",
+        "analysis/client-event-impact/rea-verification.json",
+        "analysis/client-event-impact/contract.md",
+        "analysis/client-event-impact/evidence.json"
+      ],
+      "details_ru": [
+        "До проверки frequency вычисляет player=(signed idx>=1 && signed idx<=GetMaxClients()). При idx<1 не вызывает GetMaxClients; при положительном вызывает даже для frequency0. Это только диапазон, не lookup живой entity. Сохранённый idx в ESI позволяет переиспользовать старший byte stack argument для local bool; это не запись в состояние caller вне его argument slot.",
+        "Frequency0: возвращает0, count pointer и src/end/forward/right contents не разыменовывает, счётчик не меняет. Иначе читает signed old=*count, выполняет CDQ/IDIV frequency, затем LEA old+1/store DWORD*count. Только ПОСЛЕ деления увеличивается счётчик. При remainder!=0 return0 без tracer. При old=INT_MIN,frequency=−1 IDIV вызывает #DE до increment; guard отсутствует. Негативная frequency допускается, signed remainder имеет знак dividend. При old=INT_MAX increment аппаратно wrap вINT_MIN. Ghidra переставляет increment перед выражением `%`; для exception/order fidelity это неверно. Нельзя переносить этот порядок из C буквально или использовать Python `%` как signed remainder.",
+        "При remainder0 строит local vec3. Nonplayer: копирует src.x/y/z. Player: x=((right.x+right.x)+(src.x+0.0))+(forward.x*16); y аналогично; z=((right.z+right.z)+(src.z−4))+(forward.z*16). Каждое ADDSS/MULSS/SUBSS отдельно, с native operand order; удвоение right выполнено сложением с собой. Нулевые сложения X/Y присутствуют. End pointer передаётся без копии/изменения. Forward/right не нормализуются, нет trace/наведения/random или viewheight callback.",
+        "Вызывает1004dfe0(&localSrc,end). Callback return игнорируется. После обычного возврата результат=(frequency!=1). Поэтому frequency1 создаёт tracer при каждом вызове, всегда увеличивает count, но возвращает0; result0 не означает отсутствие эффекта. Для прочих ненулевых frequency result1 только в сработавшем modulo случае. У SDK комментарий связывает этот флаг с разрешением decals, однако точный consumer CoF bullet loop1004e5f0 здесь ещё не разобран, не выдаётся за доказанный контракт всех callers. API wrapper разобран в [event-view](../client-event-view/contract.md); его внутренний renderer остаётся engine scope."
+      ]
+    },
+    {
+      "module": "client",
+      "address": "0x1004e530",
+      "proposed_name": "Event_SelectDamageDecalName",
+      "subsystem": "client-event-impact",
+      "summary_ru": "Выбирает имя decal по physent.classnumber и rendermode, форматирует его в общий buffer101ba510 и возвращает этот pointer. Cdecl(physent_t*), plain RET. Полное тело [1004e530,1004e5a8),120 bytes. SDK32 classnumber+8c и rendermode+68 независимо подтверждены layout; это не чтение cl_entity/state.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/client/captures/event-impact-native/000-pseudocode.c",
+        "decompiled/client/captures/event-impact-native/001-pseudocode.c",
+        "decompiled/client/captures/event-impact-native/002-pseudocode.c",
+        "analysis/client-event-impact/1004e3d0.asm",
+        "analysis/client-event-impact/1004e410.asm",
+        "analysis/client-event-impact/1004e530.asm",
+        "analysis/client-event-impact/tempmodel-callback-registration.asm",
+        "analysis/full-reverse-pass244-verification.json",
+        "decompiled/client/captures/event-impact-native/capture.json",
+        "analysis/client-event-view/contract.md",
+        "analysis/client-event-shell/contract.md",
+        "analysis/client-profont-dependencies/contract.md",
+        "analysis/client-ripple-lifecycle/contract.md",
+        "external/hlsdk-portable/common/r_efx.h",
+        "external/hlsdk-portable/engine/cdll_int.h",
+        "external/hlsdk-portable/common/cl_entity.h",
+        "external/hlsdk-portable/common/entity_state.h",
+        "external/hlsdk-portable/pm_shared/pm_defs.h",
+        "external/hlsdk-portable/cl_dll/ev_hldm.cpp",
+        "analysis/client-event-impact/rea-evidence.json",
+        "analysis/client-event-impact/rea-request.json",
+        "analysis/client-event-impact/rea-verification.json",
+        "analysis/client-event-impact/contract.md",
+        "analysis/client-event-impact/evidence.json"
+      ],
+      "details_ru": [
+        "При classnumber==1 первая ветвь имеет приоритет над rendermode: pfnRandomLong[101b2718](0,2), EAX+=1, formatter1000c900(buffer,\"{break%i\",value). При classnumber!=1 и rendermode!=0 (включая отрицательный) formatter(buffer,\"{bproof1\") без random call. Иначе RandomLong(0,4)+1 и \"{shot%i\". При обычном API диапазоне это break1..3 или shot1..5. Проверки/ограничения returned random нет, INC32 wrapping сохраняется; engine endpoint/PRNG policy отдельно.",
+        "Форматтер — уже разобранный varargs sprintf-like wrapper в [profont dependencies](../client-profont-dependencies/contract.md) и [ripple lifecycle](../client-ripple-lifecycle/contract.md). В native даже bproof ветвь вызывает formatter, не strcpy из SDK. Длины буфера этот caller не передаёт; локальный размер32 в SDK не доказывает allocation bound оригинального binary global. Возвращаемый buffer общий, следующий вызов перезаписывает результат; нет allocation/ownership transfer/thread-safety гарантии. Все обычные ветви возвращают один101ba510 независимо от formatter return. Функция не рисует decal и не оценивает trace hit/texture/material; это следующий consumer1004e890/1004e5b0."
+      ]
+    }
+  ]
+}

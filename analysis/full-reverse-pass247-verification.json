@@ -1,0 +1,56 @@
+{
+  "scope": "Static reverse; saved corpus only, not whole-game completeness",
+  "target_executed": false,
+  "before_reviewed": 3782,
+  "new_reviewed": 2,
+  "updated_existing": [],
+  "after_reviewed": 3784,
+  "remaining_unreviewed": 4959,
+  "prior_reviews_exactly_preserved": 3782,
+  "all_catalog_evidence_references": 109997,
+  "packages": {
+    "client-event-material": {
+      "source_files": 2,
+      "client_support_source_files": 0,
+      "assembly_ranges": 4,
+      "verified_assembly_byte_rows": 451,
+      "raw_records": 12,
+      "decoded_save_fields": 0,
+      "pinned_paths": 18,
+      "standalone": "{\"result\": \"PASS\", \"target_executed\": false, \"primary_bodies\": 2, \"source_c\": 2, \"assembly_ranges\": 4, \"verified_byte_rows\": 451, \"semantic_checkpoints\": 21, \"branches\": 44, \"direct_calls\": 12, \"constants\": 10, \"switch_targets\": 10, \"material_cases\": 6144, \"index_cases\": 14, \"texture_cases\": 11, \"shot_cases\": 72, \"native_subset_steps\": 1132596, \"checks\": [\"independent PE byte mapper, exact raw tables and original SHA\", \"REA complete boundaries and normalized C\", \"SDK32 trace/physent/API layouts\", \"all direct transfers plus material jump table\", \"normal native paths interpreted with explicit mocked callees\", \"constructor/streak/shot stack widths and arguments, bit-copy pose\", \"all material bytes, bullet parameter variants, NULL allocation branch\", \"index/texture prefix/float ordered gate cases\"], \"unresolved\": [\"10012340 texture classifier internals\", \"10093e20 constructor and 10094000 ownership/update\", \"10057da0 custom surface builder\", \"CRT allocation failure, full SEH unwind and exception policy\", \"engine callbacks and original runtime equivalence\"]}"
+    }
+  },
+  "original_client_sha256": "e0d0ef0eac981bda321c834e7d73ad7a905cc66bcbed13706bc8e24eac284360",
+  "other_originals_unchanged": {
+    "server": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+    "engine": "9dd34e536c4bb7cda3bc1bc4f0f5f6163687566a16f35c0ea0be59f93da62875"
+  },
+  "checks": {
+    "catalog_matches_all_canonical_notes": true,
+    "catalog_idempotent": true,
+    "catalog_tests": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.004s\n\nOK",
+    "main": true,
+    "no_commits": true,
+    "scope_only_analysis_decompiled_catalog": true,
+    "git_diff_check": true
+  },
+  "hashes": {
+    "decompiled/FUNCTION_CATALOG.txt": "8021b602f55c2b69aebe4fe684545809201f8a249f232507104f96ab7bc2c7ec",
+    "decompiled/PROGRESS.json": "ceab1c30d2e8e4598b4e412737709a5d7886b9dc94857669d0ca5001764478a5"
+  },
+  "file_accounting": {
+    "c_files": 8855,
+    "c_files_in_reviewed_records": 3896,
+    "c_files_in_unreviewed_records": 4959,
+    "definition": "Counts saved C files including repeated captures; REVIEW may be partial, not recovered compilable original sources."
+  },
+  "percentages": {
+    "reviewed_c_files_percent": 44.0,
+    "reviewed_address_records_percent": 43.28
+  },
+  "source_reconstruction": {
+    "percent": null,
+    "status": "not_assessed",
+    "reason": "No audited inventory of reconstructed compilable implementations and their verified equivalence to the original. Static REVIEW coverage cannot supply this percentage."
+  }
+}

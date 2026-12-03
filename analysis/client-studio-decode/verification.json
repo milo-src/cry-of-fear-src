@@ -1,0 +1,28 @@
+{
+  "result": "PASS",
+  "target_executed": false,
+  "primary_bodies": 6,
+  "source_c": 6,
+  "assembly_ranges": 9,
+  "verified_byte_rows": 816,
+  "semantic_checkpoints": 170,
+  "branches": 42,
+  "direct_calls": 19,
+  "constants": 10,
+  "controller_dispatch_types": 32,
+  "symbolic_quaternion_ops": 29,
+  "rle_frame_fixtures": 9,
+  "checks": [
+    "pinned original PE and portable C/Evidence",
+    "exact REA body ranges including quaternion NOP gap",
+    "native ABI/branch/table/offset evidence",
+    "SDK32 controller/bone/anim layouts",
+    "symbolic AngleQuaternion formula and stores",
+    "bounded RLE/controller/slerp fixtures (static models, no target execution)"
+  ],
+  "unresolved": [
+    "7 studio vtable bodies",
+    "full libm implementations and FP control/error behavior",
+    "original runtime/asset equivalence"
+  ]
+}

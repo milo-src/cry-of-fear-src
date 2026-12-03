@@ -1,0 +1,69 @@
+{
+  "result": "PASS",
+  "target_executed": false,
+  "primary_bodies": 3,
+  "source_c": 3,
+  "assembly_ranges": 3,
+  "verified_byte_rows": 338,
+  "semantic_checkpoints": 95,
+  "branches": 24,
+  "direct_calls": 6,
+  "constants": 2,
+  "switch_targets": 5,
+  "symbolic_sse_steps": 57,
+  "symbolic_endpoint_outputs": 6,
+  "nested_api_stack_steps": 24,
+  "nested_api_calls": [
+    [
+      "IndexFromTrace",
+      [
+        45056
+      ]
+    ],
+    [
+      "new.IndexFromName",
+      [
+        49152
+      ]
+    ],
+    [
+      "old.DrawIndex",
+      [
+        12
+      ]
+    ],
+    [
+      "old.DecalShoot",
+      [
+        42,
+        77,
+        0,
+        40960,
+        0
+      ]
+    ]
+  ],
+  "ricochet_fixtures": 32776,
+  "ricochet_normal_counts": [
+    3277,
+    3277,
+    3277,
+    3276,
+    3276
+  ],
+  "sequence_fixtures": 144,
+  "checks": [
+    "independent PE byte mapper and pinned original",
+    "complete REA boundaries and normalized C",
+    "SDK32 pmtrace/physent/API layouts",
+    "all direct transfers plus indirect switch table",
+    "scalar SSE operand order for both spread routes",
+    "native nested decal stack with cached/current API distinction",
+    "normal PRNG domain and signed remainder boundaries,ordered gate/sequence models"
+  ],
+  "unresolved": [
+    "material/audio1004ea60 and custom shot10057d40",
+    "engine trace/PRNG/effects and original runtime equivalence",
+    "weapon callers and server damage"
+  ]
+}

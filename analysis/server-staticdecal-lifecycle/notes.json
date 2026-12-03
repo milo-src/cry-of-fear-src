@@ -1,0 +1,121 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x1009f1f0",
+      "proposed_name": "CStaticDecal_SpawnInvisibleNonSolid",
+      "subsystem": "server-staticdecal-lifecycle",
+      "summary_ru": "Thiscall ECX=D, no stack arguments, plainRET. Sets D.pev.solid+10c=0, D.pev.movetype+108=0, then ORs D.pev.effects+118 with80h. Full body [1009f1f0,1009f218),40 bytes. Native vtable101c2f90 slot2c identifies this CStaticDecal Spawn override.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1009f1f0.c",
+        "decompiled/server/partial-pass/functions/0x10092260.c",
+        "decompiled/server/partial-pass/functions/0x100aa810.c",
+        "analysis/server-staticdecal-lifecycle/1009f1f0.asm",
+        "analysis/server-staticdecal-lifecycle/10092260.asm",
+        "analysis/server-staticdecal-lifecycle/100aa810.asm",
+        "analysis/full-reverse-pass257-verification.json",
+        "analysis/server-customdecal-senders/contract.md",
+        "analysis/server-targets/contract.md",
+        "analysis/player-map-bootstrap/contract.md",
+        "external/hlsdk-portable/engine/eiface.h",
+        "external/hlsdk-portable/engine/progdefs.h",
+        "decompiled/server/partial-pass/index.json",
+        "external/hlsdk-portable/common/const.h",
+        "analysis/graphics/server-effects.md",
+        "decompiled/server/partial-pass/functions/0x1000dba0.c",
+        "decompiled/server/partial-pass/functions/0x100167d0.c",
+        "analysis/server-staticdecal-lifecycle/rea-evidence.json",
+        "analysis/server-staticdecal-lifecycle/rea-request.json",
+        "analysis/server-staticdecal-lifecycle/rea-verification.json",
+        "analysis/server-staticdecal-lifecycle/000-procedure_info.json",
+        "analysis/server-staticdecal-lifecycle/001-procedure_info.json",
+        "analysis/server-staticdecal-lifecycle/002-procedure_info.json",
+        "analysis/server-staticdecal-lifecycle/contract.md",
+        "analysis/server-staticdecal-lifecycle/evidence.json"
+      ],
+      "details_ru": [
+        "Native ENTVARS descriptors1021ac90/1021aca0/1021acd0 confirm solid/movetype/effects offsets and FIELD_INTEGER type10. Pinned SDK constants name these values SOLID_NOT0, MOVETYPE_NONE0, EF_NODRAW128. Effects uses OR, preserving every other bit; it is not an assignment to80. This body rereads D+4 before each of its three stores, with no callbacks or asynchronous behavior modeled between them. EAX happens to contain the last pev pointer; no meaningful Spawn result is established. ECX/stack and callee-saved registers remain intact.",
+        "No SetOrigin, SetModel, precache, texture validation, bounds update, Think scheduling, movement, trace, message or server-to-client send occurs here. Skin direction, netname, origin and private fields remain unchanged by this body. There is no NULL guard for D/pev. The source point entity is hidden and nonsolid; downstream custom decals are separately produced by SendToClient1009bc60, not by drawing this point's model. Visibility of the resulting client decal still depends on the client pipeline and engine lifecycle; the Spawn flags alone do not prove a rendered decal."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10092260",
+      "proposed_name": "CStaticDecal_EnsurePrivateFactory",
+      "subsystem": "server-staticdecal-lifecycle",
+      "summary_ru": "Cdecl(entvarsPointer), plainRET; preserves ESI/EBP and returns the existing or allocated private pointer in EAX on normal paths. For new allocation requests exactlyDCh (220 decimal) bytes and writes only vptr101c2f90 and object.pev+4. Full body [10092260,100922bc),92 bytes. No constructor chain or Spawn is invoked.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1009f1f0.c",
+        "decompiled/server/partial-pass/functions/0x10092260.c",
+        "decompiled/server/partial-pass/functions/0x100aa810.c",
+        "analysis/server-staticdecal-lifecycle/1009f1f0.asm",
+        "analysis/server-staticdecal-lifecycle/10092260.asm",
+        "analysis/server-staticdecal-lifecycle/100aa810.asm",
+        "analysis/full-reverse-pass257-verification.json",
+        "analysis/server-customdecal-senders/contract.md",
+        "analysis/server-targets/contract.md",
+        "analysis/player-map-bootstrap/contract.md",
+        "external/hlsdk-portable/engine/eiface.h",
+        "external/hlsdk-portable/engine/progdefs.h",
+        "decompiled/server/partial-pass/index.json",
+        "external/hlsdk-portable/common/const.h",
+        "analysis/graphics/server-effects.md",
+        "decompiled/server/partial-pass/functions/0x1000dba0.c",
+        "decompiled/server/partial-pass/functions/0x100167d0.c",
+        "analysis/server-staticdecal-lifecycle/rea-evidence.json",
+        "analysis/server-staticdecal-lifecycle/rea-request.json",
+        "analysis/server-staticdecal-lifecycle/rea-verification.json",
+        "analysis/server-staticdecal-lifecycle/000-procedure_info.json",
+        "analysis/server-staticdecal-lifecycle/001-procedure_info.json",
+        "analysis/server-staticdecal-lifecycle/002-procedure_info.json",
+        "analysis/server-staticdecal-lifecycle/contract.md",
+        "analysis/server-staticdecal-lifecycle/evidence.json"
+      ],
+      "details_ru": [
+        "Copies the input pointer to ESI and initially writes it back into the argument slot[EBP+8]. With inputNULL calls CreateEntity10222f9c(), and only a nonnull returned edict replaces ESI with edict+80. Writes that selected pointer back to the argument slot. It then reads containing edict from[ESI+20c]. Nonnull containing edict with nonnull private pointer atedict+7c immediately returns that private pointer, without verifying type/class/vtable and without updating its pev or any private fields. Existing-private path is a direct jump to epilogue100922b9. There is no access to address4 on this normal reuse path, despite the misleading merged iRam00000004 pseudocode.",
+        "If containing edict isNULL or its private pointer isNULL, calls PvAllocEntPrivateData10223044(edict,DCh). Engine callbacks use cdecl; caller removes8 bytes. The function then overwrites its own input argument stack slot with returned EAX. If nonzero, stores [EAX]=vptr101c2f90 and[EAX+4]=original selected ESI, then returns that EAX. No memset, engine private-pointer publication, fields beyond+4, classname, model, keyvalue, timers or Spawn writes are present in this factory. Engine allocation ownership/zeroing and edict linkage remain external; the local stores alone do not prove them. It does not re-read a callback-mutated caller argument as the selected pev.",
+        "Failures are not safe NULL-return branches. If CreateEntity returnsNULL, ESI remains0 and instruction10092281 attempts to read[0+20c]. If allocator returnsNULL,100922b4 explicitly XORs EAX to0 and100922b6 attempts MOV[EAX+4],ESI, a write to address4. These are native instructions, not fabricated globals in Ghidra. The fixture interpreter stops at these access sites; no fault is caused in the original process. Existence of these paths does not prove they are reachable in normal engine use, and the engine's own fatal/exception policy is not established by this packet. A reconstruction should not silently describe them as graceful failure handling."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100aa810",
+      "proposed_name": "env_static_decal_ExportThunk",
+      "subsystem": "server-staticdecal-lifecycle",
+      "summary_ru": "Exported env_static_decal entry is exactly E9 JMP10092260, [100aa810,100aa815),5 bytes. It forwards the original stack argument and return address to CStaticDecal_EnsurePrivateFactory, adding no validation, allocation, initialization or Spawn call of its own.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1009f1f0.c",
+        "decompiled/server/partial-pass/functions/0x10092260.c",
+        "decompiled/server/partial-pass/functions/0x100aa810.c",
+        "analysis/server-staticdecal-lifecycle/1009f1f0.asm",
+        "analysis/server-staticdecal-lifecycle/10092260.asm",
+        "analysis/server-staticdecal-lifecycle/100aa810.asm",
+        "analysis/full-reverse-pass257-verification.json",
+        "analysis/server-customdecal-senders/contract.md",
+        "analysis/server-targets/contract.md",
+        "analysis/player-map-bootstrap/contract.md",
+        "external/hlsdk-portable/engine/eiface.h",
+        "external/hlsdk-portable/engine/progdefs.h",
+        "decompiled/server/partial-pass/index.json",
+        "external/hlsdk-portable/common/const.h",
+        "analysis/graphics/server-effects.md",
+        "decompiled/server/partial-pass/functions/0x1000dba0.c",
+        "decompiled/server/partial-pass/functions/0x100167d0.c",
+        "analysis/server-staticdecal-lifecycle/rea-evidence.json",
+        "analysis/server-staticdecal-lifecycle/rea-request.json",
+        "analysis/server-staticdecal-lifecycle/rea-verification.json",
+        "analysis/server-staticdecal-lifecycle/000-procedure_info.json",
+        "analysis/server-staticdecal-lifecycle/001-procedure_info.json",
+        "analysis/server-staticdecal-lifecycle/002-procedure_info.json",
+        "analysis/server-staticdecal-lifecycle/contract.md",
+        "analysis/server-staticdecal-lifecycle/evidence.json"
+      ],
+      "details_ru": [
+        "REA marks this entry as thunk with target10092260. Its saved C expands the factory's body; it must not be interpreted as a second92-byte implementation or a duplicate invocation. Export naming is retained in the original saved index and PE export table. Factory and thunk remain two address records in the existing catalog, while their shared logic is documented explicitly. Native EAX return and caller-cleaned argument behavior are inherited from the target, even though saved C uses void. The engine entrypoint can be invoked for an already allocated private object and need not create a new CStaticDecal each time."
+      ]
+    }
+  ]
+}

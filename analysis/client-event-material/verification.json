@@ -1,0 +1,35 @@
+{
+  "result": "PASS",
+  "target_executed": false,
+  "primary_bodies": 2,
+  "source_c": 2,
+  "assembly_ranges": 4,
+  "verified_byte_rows": 451,
+  "semantic_checkpoints": 21,
+  "branches": 44,
+  "direct_calls": 12,
+  "constants": 10,
+  "switch_targets": 10,
+  "material_cases": 6144,
+  "index_cases": 14,
+  "texture_cases": 11,
+  "shot_cases": 72,
+  "native_subset_steps": 1132596,
+  "checks": [
+    "independent PE byte mapper, exact raw tables and original SHA",
+    "REA complete boundaries and normalized C",
+    "SDK32 trace/physent/API layouts",
+    "all direct transfers plus material jump table",
+    "normal native paths interpreted with explicit mocked callees",
+    "constructor/streak/shot stack widths and arguments, bit-copy pose",
+    "all material bytes, bullet parameter variants, NULL allocation branch",
+    "index/texture prefix/float ordered gate cases"
+  ],
+  "unresolved": [
+    "10012340 texture classifier internals",
+    "10093e20 constructor and 10094000 ownership/update",
+    "10057da0 custom surface builder",
+    "CRT allocation failure, full SEH unwind and exception policy",
+    "engine callbacks and original runtime equivalence"
+  ]
+}
