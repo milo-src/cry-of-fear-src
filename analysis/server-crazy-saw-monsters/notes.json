@@ -1,0 +1,882 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x1006a2c0",
+      "proposed_name": "CRCrazy_Factory_ReuseOrAllocate36C",
+      "subsystem": "monsters",
+      "summary_ru": "Создаёт приватный объект CRCrazy либо возвращает уже существующий.",
+      "confidence": "high",
+      "details_ru": [
+        "cdecl(pev*), 92B. При NULL pev вызывает CreateEntity10222f9c; edict+80→pev. Existing edict.private7c возвращается без переписывания. Иначе AllocEntPrivateData10223044(edict,36c), затем только vptr101b831c и pev; constructor/Spawn/memset здесь нет.",
+        "Оригинальные NULL hazards сохранены: CreateEntityNULL→read[20c]1006a2e1; allocationNULL→write[4]1006a316. Не безопасные NULL returns. Factory и экспорт достигнуты decoded fixtures, allocation/engine остаются mocks."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006a2c0.c",
+        "analysis/server-crazy-saw-monsters/p288_a.md",
+        "analysis/server-crazy-saw-monsters/p288_a.json",
+        "analysis/server-crazy-saw-monsters/p288_identity.json",
+        "analysis/server-crazy-saw-monsters/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006a320",
+      "proposed_name": "CRCrazy_AlertSound_ThreeVariants",
+      "subsystem": "monsters",
+      "summary_ru": "Выбирает один из трёх alert-звуков с небольшим разбросом высоты.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot230. Thiscall(), RET. RNG(0,9)+95 pitch, затем RNG(0,2); четыре staged sound args не являются параметрами второго RNG. Table10212bf0 содержит rcrazy/rc_alert1..3.wav.100fc9f0(fresh own edict,2,sound,1,.8,0,pitch).",
+        "Нет health/cooldown gate или index clamp; EAX incidental. Шесть decoded cases проверяют края pitch и все варианты; engine audio не исполнялось."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006a320.c",
+        "analysis/server-crazy-saw-monsters/p288_a.md",
+        "analysis/server-crazy-saw-monsters/p288_a.json",
+        "analysis/server-crazy-saw-monsters/p288_identity.json",
+        "analysis/server-crazy-saw-monsters/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006a380",
+      "proposed_name": "CRCrazy_CheckRangeAttack1_ReturnFalse",
+      "subsystem": "monsters",
+      "summary_ru": "Первую дальнюю атаку монстр никогда не разрешает.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot170. Точное5B33c0c20800: полный EAX0; RET8, два DWORD аргумента игнорируются. This/поля не читаются, эффектов нет.",
+        "Имя связано с CBaseMonster vslot через p288_identity.json. Обе инструкции достигнуты fixture с проверкой callee cleanup; это не реализация стрельбы."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006a380.c",
+        "analysis/server-crazy-saw-monsters/p288_a.md",
+        "analysis/server-crazy-saw-monsters/p288_a.json",
+        "analysis/server-crazy-saw-monsters/p288_identity.json",
+        "analysis/server-crazy-saw-monsters/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006a390",
+      "proposed_name": "CRCrazy_CheckRangeAttack2_ReturnFalse",
+      "subsystem": "monsters",
+      "summary_ru": "Вторую дальнюю атаку монстр никогда не разрешает.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot174. Точное5B33c0c20800: полный EAX0; RET8, два DWORD аргумента игнорируются. Не plain RET и не возврат только AL.",
+        "Имя установлено slot identity; обе инструкции и cleanup достигнуты decoded fixture."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006a390.c",
+        "analysis/server-crazy-saw-monsters/p288_a.md",
+        "analysis/server-crazy-saw-monsters/p288_a.json",
+        "analysis/server-crazy-saw-monsters/p288_identity.json",
+        "analysis/server-crazy-saw-monsters/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006a3a0",
+      "proposed_name": "CRCrazy_Classify_CustomOrSeven",
+      "subsystem": "monsters",
+      "summary_ru": "Возвращает пользовательский class override либо класс7.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot50. Thiscall(),RET. DWORD W350!=0 выбирается CMOVNE целиком; иначе полный EAX7. Значения80000000/ffffffff не нормализуются.",
+        "17B полностью разобраны; пять fixture значений подтверждают ширину. Семантическое имя enum7 здесь не изобретено."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006a3a0.c",
+        "analysis/server-crazy-saw-monsters/p288_a.md",
+        "analysis/server-crazy-saw-monsters/p288_a.json",
+        "analysis/server-crazy-saw-monsters/p288_identity.json",
+        "analysis/server-crazy-saw-monsters/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006a3c0",
+      "proposed_name": "CRCrazy_HandleAnimEvent_ThreeMeleeSwings",
+      "subsystem": "monsters",
+      "summary_ru": "События1/2/3 выполняют разные удары с импульсом и звуками попадания/промаха.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot11c,thiscall(event*),RET4,639B. Другие eventDWORD→CALL100bf310. Свои→10087950(this,55,CVTTSS2SI(skill),4,0,0),calleeRET20.1/2 используют102267e0 sk_rcrazy_dmg_one_slash,3→102267e4 sk_rcrazy_dmg_both_slash; NaN/overflow→80000000.",
+        "BYTE hitV.flags1a8&28: event1 punch.z=-18,x=5,velocity-=fresh right*100;2 z=18,x=5,+right*100;3 x=5,unchangedz,-forward*100. Hit Classify вызывается дважды: first==0 или second==1 подавляет звук; результаты[1,0] дают звук. NULLhit→slash,otherhit→slice; RNG(-5,5)+100 затем RNG(0,0),channel1,volume1,atten.8. Fresh callback reads и двойной Classify проверены, helper internals/audio mocked."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006a3c0.c",
+        "analysis/server-crazy-saw-monsters/p288_a.md",
+        "analysis/server-crazy-saw-monsters/p288_a.json",
+        "analysis/server-crazy-saw-monsters/p288_identity.json",
+        "analysis/server-crazy-saw-monsters/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006a640",
+      "proposed_name": "CRCrazy_IgnoreConditions_MeleeGraceTimer",
+      "subsystem": "monsters",
+      "summary_ru": "Меняет маску игнорируемых условий и двухсекундный таймер в зависимости от activity.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot1dc,thiscall(),RET. Сначала100bf880, полный результат cached. ActivityW214==1e и orderedW368>=time→base|300; COMISS/JB при NaN сохраняет base.1a/1b и только orderedtime>deadline→W368=f32(time+2).",
+        "Equal/NaN не обновляет timer; другие activities без own effects. Base callback может менять поля до чтения; fixture проверяет это. Activity codes оставлены числовыми, save semantics не доказаны."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006a640.c",
+        "analysis/server-crazy-saw-monsters/p288_a.md",
+        "analysis/server-crazy-saw-monsters/p288_a.json",
+        "analysis/server-crazy-saw-monsters/p288_identity.json",
+        "analysis/server-crazy-saw-monsters/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006a6b0",
+      "proposed_name": "CRCrazy_Killed_LatchAwardOwnerAndDeathState",
+      "subsystem": "monsters",
+      "summary_ru": "Обрабатывает первую смерть: счётчики, уведомление owner, остановку звука и death state.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot6c,thiscall(attackerV*,gib),RET8. BYTEW2ec&80 gate.1008ac70 exactalwaysfalse RET4; gib-action10087940 exactRET0 недостижим. Firstdeath actor.private/vd0; W200&04000000→actor670++ else674++;100befc0 award; ORDWORDW2ec80,stop common/null.wav,ORDWORDW180100,W228=8.",
+        "OwnerV19c/private.virtual54(fresh ownV). После falsegib BYTEV.flags&20→W7c0,virtual144,freshV. Только orderedhealth<-99→0;NaN/equality сохранены;W228=8 снова. Пять gib-action instructions static-only; остальные достигнуты. Counter names numeric, engine/award/owner effects mocks."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006a6b0.c",
+        "analysis/server-crazy-saw-monsters/p288_a.md",
+        "analysis/server-crazy-saw-monsters/p288_a.json",
+        "analysis/server-crazy-saw-monsters/p288_identity.json",
+        "analysis/server-crazy-saw-monsters/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006a820",
+      "proposed_name": "CRCrazy_Precache_ModelAndFiveSounds",
+      "subsystem": "monsters",
+      "summary_ru": "Предзагружает модель runningcrazy и пять звуков в исходном порядке.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot30,thiscall(),RET. Custom V.model string_t+b8→G.stringbase+handle, иначе models/runningcrazy.mdl.10116990(model),10116a30(slice),10116a30(slash), затем alert1/2/3 через10212bf0 table.",
+        "Cleanup12 включает model argument; loop offsets0,4,8. Нет own writes/error gate. Model/sound wrapper identity опирается на prior REVIEW/engine provenance; реальная загрузка ресурсов не проверялась."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006a820.c",
+        "analysis/server-crazy-saw-monsters/p288_a.md",
+        "analysis/server-crazy-saw-monsters/p288_a.json",
+        "analysis/server-crazy-saw-monsters/p288_identity.json",
+        "analysis/server-crazy-saw-monsters/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006a880",
+      "proposed_name": "CRCrazy_SetYawSpeed_TruncatedHumanCvar",
+      "subsystem": "monsters",
+      "summary_ru": "Устанавливает yaw_speed из CVar с исходным усечением до целого.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot1c0. CVarGetFloat(cof_monsterhumanyawspeed) ST0→FSTPfloat32→CVTTSS2SI→CVTDQ2PS→freshV.b0. Фракция отбрасывается к0;NaN/overflow→float -2147483648, без clamp.",
+        "Не меняет текущий угол.52B полностью достигнуты, включая callback changing ownV. Маскированные float exceptions/обычный rounding assumed; engine CVar mocked."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006a880.c",
+        "analysis/server-crazy-saw-monsters/p288_a.md",
+        "analysis/server-crazy-saw-monsters/p288_a.json",
+        "analysis/server-crazy-saw-monsters/p288_identity.json",
+        "analysis/server-crazy-saw-monsters/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006a8c0",
+      "proposed_name": "CRCrazy_Spawn_ModelIntegerBoundsHealthAndMonsterInit",
+      "subsystem": "monsters",
+      "summary_ru": "Настраивает модель, collision bounds, здоровье и базовую инициализацию монстра.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot2c.Spawn calls virtual30 Precache;fresh model→SetModel;cof_monsterhumanscale ST0float32→signedintk. Min=(-k,-k,0),max=(k,k,72) after wrapNEG and float conversion→1011a030. Это bbox width, не V.scale. NaN/out-of-range80000000 даёт обе отрицательные границы; no correction.",
+        "FreshV.solid10c3,movetype1084;W31c247. Только ordered±0health164→skill102267dc sk_rcrazy_health,NaN/nonzero preserve. Viewofs(0,0,28),W208=.5,W2240,W304340hex;virtual13c MonsterInit last. W368 не init здесь. Сохранены aligned stack/128zero spill и reload после callbacks; inherited init mocked."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006a8c0.c",
+        "analysis/server-crazy-saw-monsters/p288_a.md",
+        "analysis/server-crazy-saw-monsters/p288_a.json",
+        "analysis/server-crazy-saw-monsters/p288_identity.json",
+        "analysis/server-crazy-saw-monsters/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006aa10",
+      "proposed_name": "CRCrazy_TakeDamage_ExactBulletKnockbackAndThirtyPercent",
+      "subsystem": "monsters",
+      "summary_ru": "Для точного типа урона2 добавляет отталкивание и передаёт30% урона базовому монстру.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot64,thiscall(inflictorV*,attackerV*,damage,bits),RET16. Только bits==2,неbits&2. Direction ownorigin−float32centerInflictorBounds;float32 sum squares→double sqrt→float32. Zero length→(0,0,1);NaN propagates.10087da0(this,originaldamage)ST0floatforce;cached direction,fresh ownV.velocity +=direction*force;damage=roundfloat(original*double.3).",
+        "Alive virtualbc затем BYTEW1fc==0 gate virtual238; exact actualtarget10014050 no-op RET0,не pain sound.1008bc50 получает original pointers/bits и effective damage;full EAX forwarded. Dead still receives own impulse. CRTsqrt fallback1006aacc static-only; helper might add more force, mock scope explicit."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006aa10.c",
+        "analysis/server-crazy-saw-monsters/p288_a.md",
+        "analysis/server-crazy-saw-monsters/p288_a.json",
+        "analysis/server-crazy-saw-monsters/p288_identity.json",
+        "analysis/server-crazy-saw-monsters/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006ac00",
+      "proposed_name": "monster_rcrazy_ExportTailFactory",
+      "subsystem": "monsters",
+      "summary_ru": "Экспорт monster_rcrazy передаёт управление фабрике CRCrazy.",
+      "confidence": "high",
+      "details_ru": [
+        "Точное5B tail JMP1006a2c0, прежний cdecl аргумент и return address. Развёрнутая Ghidra псевдофабрика не является отдельной реализацией.",
+        "Fixture реально проходит jump и factory instructions с reuse/allocation/NULL hazards; export identity подтверждён PE exports в p288_identity.json."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006ac00.c",
+        "analysis/server-crazy-saw-monsters/p288_a.md",
+        "analysis/server-crazy-saw-monsters/p288_a.json",
+        "analysis/server-crazy-saw-monsters/p288_identity.json",
+        "analysis/server-crazy-saw-monsters/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006ac10",
+      "proposed_name": "Ensure_CSawCrazy_PrivateData",
+      "subsystem": "monsters",
+      "summary_ru": "Возвращает существующий private object либо выделяет 0x36c байт и записывает vptr/pev; два NULL-пути остаются опасными.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006ac10.c",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_b.md",
+        "analysis/server-crazy-saw-monsters/p288_b.json",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.py",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.md"
+      ],
+      "details_ru": [
+        "Полные 92B/35instructions. Cdecl(pev*), plainRET и полный EAX; сохраняет EBP/ESI, перезаписывает первый stack slot. Если pevNULL, вызывает engineCreateEntity10222f9c(); nonNULLedict даёт pev=edict+80h. При NULL create дальше читает[20c], без безопасного возврата.",
+        "Берёт edict=[pev+20c]. Если edict nonNULL и private=[edict+7c] nonNULL, возвращает private в EAX, ничего не инициализируя. Иначе вызывает engineAllocPrivateData10223044(edict,36ch), caller cleanup8. При успехе пишет только [object]=101b857c и[object+4]=pev, без Spawn/конструктора/zero-fill.",
+        "При NULL allocator result native XOR EAX,EAX и запись[EAX+4]=pev; это доступ по 4, не допустимый NULL return. Ghidra void/iRam00000004 не отражает ABI и разделение путей. Движковая таблица base10222f48. Полная RTTI/145slots и directCBaseMonster provenance — отдельный root identity packet."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006ac70",
+      "proposed_name": "CSawCrazy_CheckMeleeAttack1_AlwaysFalse",
+      "subsystem": "monsters",
+      "summary_ru": "Безусловно запрещает стандартный MeleeAttack1 через возвращаемый EAX0.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006ac70.c",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_b.md",
+        "analysis/server-crazy-saw-monsters/p288_b.json",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.py",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.md"
+      ],
+      "details_ru": [
+        "Полные 5B/2instructions: XOR EAX,EAX; RET8. Thiscall, два stack DWORD снимаются и не читаются; ECX и память не используются. Binding CSawCrazy vtable+178h. Это отдельный entry, несмотря на совпадение байтов соседних gates.",
+        "Никаких distance/dot/state/health/timing checks. Запрет стандартного AI attack gate не означает отсутствие атаки: собственный Think1006af00 независимо вызывает melee trace/damage helper."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006ac80",
+      "proposed_name": "CSawCrazy_CheckMeleeAttack2_AlwaysFalse",
+      "subsystem": "monsters",
+      "summary_ru": "Безусловно запрещает стандартный MeleeAttack2 через возвращаемый EAX0.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006ac80.c",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_b.md",
+        "analysis/server-crazy-saw-monsters/p288_b.json",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.py",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.md"
+      ],
+      "details_ru": [
+        "Полные 5B/2instructions: XOR EAX,EAX; RET8. Thiscall, два stack DWORD снимаются и не читаются; ECX и память не используются. Binding CSawCrazy vtable+17ch. Это отдельный entry, несмотря на совпадение байтов соседних gates.",
+        "Никаких distance/dot/state/health/timing checks. Запрет стандартного AI attack gate не означает отсутствие атаки: собственный Think1006af00 независимо вызывает melee trace/damage helper."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006ac90",
+      "proposed_name": "CSawCrazy_CheckRangeAttack1_AlwaysFalse",
+      "subsystem": "monsters",
+      "summary_ru": "Безусловно запрещает стандартный RangeAttack1 через возвращаемый EAX0.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006ac90.c",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_b.md",
+        "analysis/server-crazy-saw-monsters/p288_b.json",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.py",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.md"
+      ],
+      "details_ru": [
+        "Полные 5B/2instructions: XOR EAX,EAX; RET8. Thiscall, два stack DWORD снимаются и не читаются; ECX и память не используются. Binding CSawCrazy vtable+170h. Это отдельный entry, несмотря на совпадение байтов соседних gates.",
+        "Никаких distance/dot/state/health/timing checks. Запрет стандартного AI attack gate не означает отсутствие атаки: собственный Think1006af00 независимо вызывает melee trace/damage helper."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006aca0",
+      "proposed_name": "CSawCrazy_CheckRangeAttack2_AlwaysFalse",
+      "subsystem": "monsters",
+      "summary_ru": "Безусловно запрещает стандартный RangeAttack2 через возвращаемый EAX0.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006aca0.c",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_b.md",
+        "analysis/server-crazy-saw-monsters/p288_b.json",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.py",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.md"
+      ],
+      "details_ru": [
+        "Полные 5B/2instructions: XOR EAX,EAX; RET8. Thiscall, два stack DWORD снимаются и не читаются; ECX и память не используются. Binding CSawCrazy vtable+174h. Это отдельный entry, несмотря на совпадение байтов соседних gates.",
+        "Никаких distance/dot/state/health/timing checks. Запрет стандартного AI attack gate не означает отсутствие атаки: собственный Think1006af00 независимо вызывает melee trace/damage helper."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006acb0",
+      "proposed_name": "CSawCrazy_Classify",
+      "subsystem": "monsters",
+      "summary_ru": "Возвращает ненулевой override+350, иначе класс 7.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006acb0.c",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_b.md",
+        "analysis/server-crazy-saw-monsters/p288_b.json",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.py",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.md"
+      ],
+      "details_ru": [
+        "Полные 17B/5instructions. Thiscall без stack args, plainRET. Читает DWORD[this+350], EAX=7, CMOVNE заменяет на весь ненулевой DWORD; отрицательные/неизвестные значения не фильтруются. Установка override и полный gameplay смысл class7 — внешние контракты."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006acd0",
+      "proposed_name": "CSawCrazy_DeathSound",
+      "subsystem": "monsters",
+      "summary_ru": "Отправляет death.wav по каналу 2 через общую звуковую обёртку.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006acd0.c",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_b.md",
+        "analysis/server-crazy-saw-monsters/p288_b.json",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.py",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.md"
+      ],
+      "details_ru": [
+        "Полные 47B/12instructions. Thiscall, plainRET. Из текущих this.pev берёт edict+20c и передаёт EmitSound100fc9f0(edict,2,\"sawcrazy/death.wav\",float1,float0.8,flags0,pitch100); callercleanup28. vtable22c по root identity.",
+        "Нет health/deadflag/random/timer guards, локальных writes или вызова baseDeathSound. Звуковая обёртка имеет собственные sentence/global attenuation правила; запрос не доказывает слышимый результат в движке."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006ad00",
+      "proposed_name": "CSawCrazy_IgnoreConditions_FlinchDeadline",
+      "subsystem": "monsters",
+      "summary_ru": "Дополняет общую маску условий флагами 300h и обслуживает flinch deadline+368.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006ad00.c",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_b.md",
+        "analysis/server-crazy-saw-monsters/p288_b.json",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.py",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.md"
+      ],
+      "details_ru": [
+        "Полные 98B/28instructions. Thiscall, plainRET/EAXmask. Сначала direct100bf880(this), его полный результат сохраняется в EDX; только после него читает activity DWORD+214, globalvars pointer10223188 и floatdeadline+368. Побочные изменения base callback видны последующим чтениям.",
+        "При activity30: COMISS(deadline,now), JB пропускает OR. Поэтому ordereddeadline>=now добавляет 300h, меньшее либо NaN не добавляет. При activity26 или 27: только orderednow>deadline пишет float32(now+float2) в+368; equality/NaN не обновляют. Другие activity ничего не пишут. Маска остаётся исходной на всех остальных ветках.",
+        "Числа 26/27/30 согласуются SDK SMALL_FLINCH/BIG_FLINCH/MELEE_ATTACK1; native числа и offsets первичны. Это маска, не boolean. Доступы private+368 не доказывают собственную save/restore регистрацию; класс наследует serializers."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006ad70",
+      "proposed_name": "CSawCrazy_Killed",
+      "subsystem": "monsters",
+      "summary_ru": "Однократно начисляет убийство, останавливает звук пилы, уведомляет owner и запускает подготовку мёртвого монстра.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006ad70.c",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_b.md",
+        "analysis/server-crazy-saw-monsters/p288_b.json",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.py",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.md"
+      ],
+      "details_ru": [
+        "Полные 400B/108instructions. Thiscall(attackerPeV*,gibPolicyDWORD), RET8. Если BYTE[this+2ec]&80h уже установлен, вызывает original1008ac70(this,gibPolicy) и выходит при 0. Этот directhelper целиком XOR EAX,EAX;RET4, поэтому локальная ветка GibAction10087940 недостижима при исходном helper; статически сохранена, не принуждается fixture.",
+        "При первом вызове читает attackerPeV+20c без NULL attacker guard; если edictNULL, enginePEntityOfEntOffset1022305c(0). Только validedict/private и весь EAX target.virtuald0()!=0 позволяют increment DWORD killer+670 при this+200&04000000h, иначе killer+674; wrap допускается. Затем 100befc0(this,currentV.classnameID+currentG.stringbase,killer), RET8; helper имеет отдельную survival policy и не использует переданный первый аргумент.",
+        "Сначала EmitSound(currentedict,channel0,\"sawcrazy/dblsawloop.wav\",0,0,flags20h,pitch100). Лишь ПОСЛЕ возврата OR DWORD[this+2ec],80h. Поэтому sound callback видит ещё не установленный latch; локальной защиты от reentry до этой записи нет. Затем EmitSound свежего edict,channel1,\"common/null.wav\",1,0.8,0,100; OR conditions+180,100h; idealstate+228=8.",
+        "Читает currentV.owner+19c; при NULL снова PEntityOfEntOffset(0), далее valid private.virtual54(currentV). После callback originalgibpredicate0. Если BYTE[currentV.flags+1a8]&20h, очищает touch callback this+7c и вызывает virtual144 (actualBecomeDead100876d0), затем перечитывает pev. Только orderedhealth< -99 пишет health0; equality/NaN не меняет. Снова+228=8. Другие side effects BecomeDead определяются отдельным inherited контрактом.",
+        "Нет локального Destroy/Remove, записи deadflag, team/owner ownership guard, отмены начислений или rollback. Исходный gibaction full3B RET0. Поля и pointers читаются заново в указанных местах, lifetime / reentrant engine effects остаются открытыми."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006af00",
+      "proposed_name": "CSawCrazy_Think_SawDamageAndSounds",
+      "subsystem": "monsters",
+      "summary_ru": "Обновляет звук пилы, отдельно наносит ближний урон и обслуживает случайные реплики перед общим кадром монстра.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006af00.c",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_b.md",
+        "analysis/server-crazy-saw-monsters/p288_b.json",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.py",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.md"
+      ],
+      "details_ru": [
+        "Полные 596B/152instructions. Thiscall, plainRET. Все три timing gates используют COMISS(now,deadline)/JBE: только orderednow>deadline проходит, equality и NaN блокируют. При now>V260 играет dblsawloop.wav channel0,1,0.8,0,100. После EmitSound перечитывает G/time и this.pev, пишет V260=float32(now+float7). Нет selfAlive guard для звука.",
+        "При now>V25c вызывает self.virtualbc. ActualCSawCrazy bc10013550 проверяет только rawdeadflag!=2, не health>0. При nonzero вызывает 10087950(this,float55,int200,damageBits4,playerOnly0,unused0), calleeRET20. Это уже trace AND DAMAGE helper, поэтому последующие IsPlayer/IsAlive gates не защищают от базового урона другим hitentities. HelperEAX сохраняется как rawprivate без revalidation.",
+        "Если hitnonNULL, hit.virtuald0()!=0 и затем hit.virtualbc()!=0, повторно вызывает hit.virtuald0(). Только второй nonzero добавляет punchangle.z=-18, punchangle.x=5 и velocity -= currentG.v_right*float100, каждый компонент MULSS/SUBSS. Pointerpev перечитывается после callbacks; после второго IsPlayer0 всё равно исполняется hit sound. Hit sound: currentattackeredict,channel1,\"sawrunner/chainsaw_attack_hit.wav\",1,0.8,0,100. Первый IsPlayer0 или IsAlive0 его пропускают.",
+        "После каждого разрешённого selfAlive attack, включая NULLhit, пишет V258=float32(double(currenttime)+double0.25). ВАЖНО: V25c не обновляется. V258 — тот же deadline, который ниже управляет idle sounds; не заменять эту запись на attackcooldown25c. Возможны атаки каждый кадр при неизменном 25c; full engine/baseThink writers отдельно.",
+        "После атаки заново читает now/V258. При orderednow>V258 RandomLong(0,1):0→random1.wav,1→random2.wav, прочие→беззвука. Channel2,1,0.8,0,100. Затем всегда RandomLong(10,50), signedint→float32, ADDSS с freshnow, запись currentV258. RNG out-of-contract результаты не clamped. Наконец всегда direct100c0430(this), общий MonsterThink. При NaN/Inf/largeclock соблюдаются native rounding/comparison; без catch-up loops и rollback."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006b160",
+      "proposed_name": "CSawCrazy_Precache",
+      "subsystem": "monsters",
+      "summary_ru": "Выбирает текущую модель и безусловно запрашивает пять звуков.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006b160.c",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_b.md",
+        "analysis/server-crazy-saw-monsters/p288_b.json",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.py",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.md"
+      ],
+      "details_ru": [
+        "Полные 93B/23instructions. Thiscall, plainRET. Читает currentV.modelstringID+b8:0→\"models/sawcrazy.mdl\", иначе currentG.stringbase+ID; не проводит локальной валидации. PrecacheModel10116990(name), затем PrecacheSound10116a30 для dblsawloop.wav,death.wav,random1.wav,random2.wav из sawcrazy и sawrunner/chainsaw_attack_hit.wav.",
+        "Шесть cdecl pointers накапливаются на стеке, одна очистка 24B; все wrapper return values игнорируются. Отказ model/resource lookup не отменяет следующие запросы. Не изменяет own fields или callback; actual resource files/lifetime и engine wrapper поведение отдельны."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006b1c0",
+      "proposed_name": "CSawCrazy_SawTouch",
+      "subsystem": "monsters",
+      "summary_ru": "Экспортированный обработчик обнуляет здоровье живой переданной сущности и напрямую вызывает её Killed.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006b1c0.c",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_b.md",
+        "analysis/server-crazy-saw-monsters/p288_b.json",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.py",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.md"
+      ],
+      "details_ru": [
+        "Полные 55B/21instructions. Decorated PE export ordinal265 ?SawTouch@CSawCrazy@@QAEXPAVCBaseEntity@@@Z; thiscall(other*),RET4, но входной ECX=this ни разу не используется. При otherNULL сразувыход. Иначе other.virtualbc(); весь EAX0→выход, nonzero→freshother.pev.health+164=0, затем freshother.vtable+6c(other.pev,1), calleeRET8.",
+        "Нет IsPlayer, distance/team/owner/takedamage/deadflag проверки в самом теле, нет TakeDamage/TraceAttack/таймера. Attacker передан как собственные entvars жертвы, не this.pev. Health обнулён до Killedcallback. Произвольный IsAliveoverride остаётся virtual; callback может заменить pev, и freshload это учитывает.",
+        "Обычная collisionreachability НЕ установлена: собственный Spawn не устанавливает touch, vtable слота SawTouch нет. Rootboundedscan не нашёл absoluteDWORD/directE8/E9reference; это не доказывает deadcode, поскольку функция реально экспортирована и возможны externalnamebinding/savecallbacklookup. Не объявлять весь CSawCrazy нормальным contact instakill до доказанного binding."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006b200",
+      "proposed_name": "CSawCrazy_SetYawSpeed_FromCvar",
+      "subsystem": "monsters",
+      "summary_ru": "Преобразует cof_monsterhumanyawspeed через truncatingint и сохраняет float yaw_speed.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006b200.c",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_b.md",
+        "analysis/server-crazy-saw-monsters/p288_b.json",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.py",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.md"
+      ],
+      "details_ru": [
+        "Полные 52B/18instructions. Thiscall, plainRET. engineCVarGetFloat1022302c(\"cof_monsterhumanyawspeed\") возвращает ST0; FSTPfloat32, CVTTSS2SI, MOVD/CVTDQ2PS и запись freshthis.pev+b0. Стек cdecl argument очищается caller4.",
+        "Дробь усекается к нулю; отрицательные значения допускаются. NaN/Inf/out-of-signed32 range даёт integer80000000h→float-2147483648, без clamp. Это не сохранение исходного floatcvar. Fixture проверяет оба края; native заново читает pev после callback; original FPexception/MXCSRtraps не моделируются."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006b240",
+      "proposed_name": "CSawCrazy_Spawn",
+      "subsystem": "monsters",
+      "summary_ru": "Инициализирует модель, человеческий hull и здоровье 150 только принулевом health, затем вызывает MonsterInit и устанавливаеттри deadline.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006b240.c",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_b.md",
+        "analysis/server-crazy-saw-monsters/p288_b.json",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.py",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.md"
+      ],
+      "details_ru": [
+        "Полные 371B/92instructions. Thiscall, plainRET, dynamic16-byte stackalignment с восстановлением EBX/EBP/ESI. Сначала virtualPrecache+30. После callback заново читает V.modelID:0→models/sawcrazy.mdl, иначе G.stringbase+ID; engineSetModel(edict,name). CVarGetFloat(cof_monsterhumanscale),ST0→float32→CVTTSS2SI int32. Bounds=(-int,-int,0)..(int,int,72), с 32-bitNEG; NaN/overflowINT_MIN остаётся INT_MIN и после NEG.",
+        "SetBounds1011a030(currentV,&mins,&maxs), затем freshV.solid+10c=3,movetype+108=4; this.bloodcolor+31c=247. Только orderedhealth==±0 устанавливает literalfloat150; отрицательное,ненулевое,NaN сохраняет. UCOMISS/LAHF/TESTAH44h/JP исключает unordered. Нет чтения skillglobal для health.",
+        "Далее V.view_ofs=(0,0,28), this.field_of_view+208=float0.5,state+224=0,capabilities+304=340h. Вызывает virtual13c (actualMonsterInit100c0200). После его callback freshV260=currentG.time bits, freshV25c=V260, freshV258=V25c; эти чтения не раньше MonsterInit. Частичные preInitwrites не объявляются окончательным состоянием.",
+        "Не ставит SawTouch и неинициализирует own+368 локально. Save/Restore наследуются CBaseMonster; отсутствие ownregistration не доказываетполноту save path. Раскладка стандартныхполей подтверждается SDK/предыдущимиконтрактами; сравнениябайтов и roundingnative первичны."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006b3c0",
+      "proposed_name": "CSawCrazy_TakeDamage_BulletResistance",
+      "subsystem": "monsters",
+      "summary_ru": "Для точного типа 2 добавляет импульс и умножает урон на 0.3, затем передаёт в базовый TakeDamage.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006b3c0.c",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_b.md",
+        "analysis/server-crazy-saw-monsters/p288_b.json",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.py",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.md"
+      ],
+      "details_ru": [
+        "Полные 491B/118instructions. Thiscall(inflictorPeV*,attackerPeV*,floatdamage,DWORDbits),RET16; base1008bc50 результат EAX проходитнаружу, хотя Ghidra объявляет void. Только fullDWORDbits==2 запускает спецветку,не bitmask&2:3/6/80000002h пропускаютеё. NULLinflictor при 2 не защищён.",
+        "direction=ownV.origin - float32(float32(inflictor.absmax+absmin)*float0.5), покомпонентно. lengthSquared=float32(float32(y*y+x*x)+z*z), float32 products; расширение double,sqrt,наузком negativepathCRT1016be90,потом float32length. Orderedlength==0→(0,0,1), иначе float32reciprocal=1/length и float32componentproducts. NaN идётчерезделение,не zero-fallback.",
+        "Вызывает DamageForce10087da0(this,ОРИГИНАЛЬНЫЙ damage),RET4/ST0. Возвращённаясиласужается float32. Freshthis.pev.velocity+=direction*force через MULSS/ADDSS. Направление сохранено на стеке,поэтому force callback может поменять pev,но не пересчитает direction. Damage=float32(double(originaldamage)*double0.3),однократное позднее округление;нет finite/signclamp.",
+        "После обеих ветвей virtualbc(this);при fullnonzero и BYTE[this+1fc]==0 вызывает virtual238. ActualCSawCrazybc→10013550(rawdeadflag!=2),238→10014050(no-op); upper24bits+1fc игнорируются. Затем directCBaseMonsterTakeDamage1008bc50 сисходными inflictor,attacker,bits и преобразованным damage. Basehealth/armor/impulsepolicy отдельна: здесьнетлокальногоуспехауронаили rollback. Базовыйповторныйимпульснельзяисключитьпоэтому caller."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006b5b0",
+      "proposed_name": "monster_sawcrazy_ExportThunk",
+      "subsystem": "monsters",
+      "summary_ru": "Публичный classnameexport передаёт управление фабрике CSawCrazy.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006b5b0.c",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_b.md",
+        "analysis/server-crazy-saw-monsters/p288_b.json",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.py",
+        "analysis/server-crazy-saw-monsters/p288_b_fixtures.md"
+      ],
+      "details_ru": [
+        "Полные 5B/1instruction: JMP1006ac10, без нового stack frame илиаргументов. ABI идентичен cdeclfactory(pev*), результат EAX исходной фабрики. Ghidra дублируетпсевдотело фабрики,но native здесь только tail-JMP. Считаетсяотдельнаяиндексированнаязапись,не ещё 92 байта фабрики."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006b5c0",
+      "proposed_name": "Ensure_CSawrunner_PrivateData",
+      "subsystem": "monsters",
+      "summary_ru": "Получает private object Sawrunner или выделяет его и записывает vptr/pev.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные92B. Cdecl(pev*), plain RET, полный EAX; argument slot изменяется по ходу вызова. При NULL pev вызывает CreateEntity10222f9c; nonNULL edict даёт pev=edict+80. Неудача создания оставляетNULL, после чего native читает[20c]: безопасного NULL return нет.",
+        "Читает edict=pev+20c; при nonNULL edict и nonNULL private+7c возвращает существующий private, не меняя его vptr/pev. Иначе AllocPrivateData10223044(edict,36ch). При успехе object[0]=101b895c (CSawrunner),object+4=pev; EAX сохраняет object. Spawn/constructor или другая инициализация здесь не вызываются.",
+        "При NULL allocator result XOR EAX,EAX и запись[4]=pev: небезопасный путь, а не нормальный return0. Fixtures записывают эти адреса символически, не исполняют DLL и не пишут low memory. Allocation zero-fill/lifetime и engine failure behavior не предполагались."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006b5c0.c",
+        "analysis/server-crazy-saw-monsters/p288_c.md",
+        "analysis/server-crazy-saw-monsters/p288_c.json",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_identity.json"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006b620",
+      "proposed_name": "CSawrunner_AlertSound_StartLoopAndRandomVoice",
+      "subsystem": "monsters",
+      "summary_ru": "Включает петлю бензопилы и выбирает один из трёх alert samples.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные130B; vptr101b895c slot230. Thiscall(), RET. Первый RandomLong(0,9) сохраняется как pitch=EAX+95 с DWORD wrap. Затем100fc9f0(fresh pev.edict,channel0,boss/sawer/chainsaw_loop.wav,float1,float0.8,flags0,pitch100). Этот loop не использует случайный pitch.",
+        "После sound новый RandomLong(0,2), прямое индексирование DWORD table10212c0c: sawrunner/sawrunner_alert10.wav,alert20.wav,alert30.wav. Второй EmitSound использует свежий pev/edict,channel2,volume1,attenuation0.8,flags0,сохранённый pitch95+первый RNG. Выбор без bounds check.",
+        "Оба RNG имеют ровно два аргумента, хотя Ghidra приписывает поздно очищаемые sound arguments второму RNG. Native staging сохраняет четыре последних sound DWORD на stack во время RNG; cleanup8 для RNG и28 для каждого sound. Audio output и допустимость RNG результатов остаются engine boundary."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006b620.c",
+        "analysis/server-crazy-saw-monsters/p288_c.md",
+        "analysis/server-crazy-saw-monsters/p288_c.json",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_identity.json"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006b6b0",
+      "proposed_name": "CSawrunner_AttackSound_RandomTwoSamples",
+      "subsystem": "monsters",
+      "summary_ru": "Выбирает один из двух attack samples со случайным pitch.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные82B, direct thiscall helper без собственного vtable override; вызывается HandleAnimEvent1006b750. RandomLong(−5,5)→pitch=EAX+100 DWORD wrap; затем независимо RandomLong(0,1). Table10212c04/08 содержит sawrunner/sawrunner_attack1.wav и attack2.wav.",
+        "EmitSound100fc9f0(fresh pev.edict,channel2,sample,float1,float0.8,flags0,pitch). Возвращается plain RET. Второй RNG получает только два DWORD; остальные четыре staged sound arguments не являются его параметрами. Индекс не clamp-ится, engine sound helper не выполнялся в fixtures."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006b6b0.c",
+        "analysis/server-crazy-saw-monsters/p288_c.md",
+        "analysis/server-crazy-saw-monsters/p288_c.json",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_identity.json"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006b710",
+      "proposed_name": "CSawrunner_CheckRangeAttack1_Disabled",
+      "subsystem": "monsters",
+      "summary_ru": "Первый range-attack predicate всегда возвращает0.",
+      "confidence": "high",
+      "details_ru": [
+        "Точное тело5B: XOR EAX,EAX; RET8. CSawrunner slot170 заменяет родительский100bd850. Два stack DWORD (dot,distance по dispatch ABI) игнорируются, ECX не читается. Полный EAX0 при любых битах аргументов.",
+        "Это запрещение только данного predicate; отсутствие любой дальнобойной механики во всём классе по одному телу не утверждается. Оба native instructions покрыты; исходная Ghidra void(void) сигнатура скрывает RET8."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006b710.c",
+        "analysis/server-crazy-saw-monsters/p288_c.md",
+        "analysis/server-crazy-saw-monsters/p288_c.json",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_identity.json"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006b720",
+      "proposed_name": "CSawrunner_CheckRangeAttack2_Disabled",
+      "subsystem": "monsters",
+      "summary_ru": "Второй range-attack predicate всегда возвращает0.",
+      "confidence": "high",
+      "details_ru": [
+        "Точное тело5B: XOR EAX,EAX; RET8. CSawrunner slot174 заменяет родительский100bd890. Два stack DWORD игнорируются; нет чтения this, состояния и внешних calls. Возвращает полный EAX0.",
+        "Полный native ABI проверен, включая снятие8 bytes. Gameplay-значение ограничено этим dispatch slot, не является доказательством отсутствия других атак."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006b720.c",
+        "analysis/server-crazy-saw-monsters/p288_c.md",
+        "analysis/server-crazy-saw-monsters/p288_c.json",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_identity.json"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006b730",
+      "proposed_name": "CSawrunner_Classify",
+      "subsystem": "monsters",
+      "summary_ru": "Возвращает custom classification либо18.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные17B; slot50. Thiscall()/RET. Читает DWORD M350 целиком: при ненулевом значении CMOVNE копирует его в EAX, иначе EAX18. Значение не clamp-ится и не ограничивается знаком; high-bit/negative custom class сохраняется.",
+        "Нативный Monster descriptor именует M350 m_iClass. Никаких callbacks или записей; результат полный DWORD, не bool."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006b730.c",
+        "analysis/server-crazy-saw-monsters/p288_c.md",
+        "analysis/server-crazy-saw-monsters/p288_c.json",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_identity.json"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006b750",
+      "proposed_name": "CSawrunner_HandleAnimEvent_MeleeImpulseAndReversedSamples",
+      "subsystem": "monsters",
+      "summary_ru": "События1/2/3 выполняют melee, толкают цель и выбирают звуки по оригинальным ветвям.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные608B; slot11c. Thiscall(event*), RET4. Только exact DWORD[event]1,2,3 — local attacks; любой иной ID вызывает100bf310(M,event*) и возвращается. NULL event не защищён.",
+        "Каждая атака вызывает10087950 с ПЯТЬЮ DWORD: (float55,CVTTSS2SI(skill),1004h,0,0), callee RET20. Для1/2 skill10226804=sk_sawrunner_dmg_one_slash; для3 skill10226808=sk_sawrunner_dmg_both_slash. Helper возвращает hit private илиNULL, не bool снятияHP; original damage conversion сохраняет signed truncation/indefinite80000000 для невалидного float при masked FP.",
+        "При nonNULL hit только BYTE hit.pev.flags1a8&28h разрешает punch/velocity. Event1: punch.z70=−18,punch.x68=5,velocity20..28-=G.v_right40..48*100. Event2: punch.z=18,punch.x=5,velocity+=v_right*100. Event3: только punch.x=5,velocity-=G.v_forward28..30*100; punch.z сохраняется. MULSS/ADDSS/SUBSS округляют float32 по шагам; basis читается после melee helper, не вычисляется здесь.",
+        "Оригинальное соответствие файлов: helper nonNULL выбирает table10212c20=sawrunner/chainsaw_attack_miss.wav даже если flags не прошли; helperNULL выбирает10212c24=chainsaw_attack_hit.wav. Это реально обратное ожидаемым именам; не исправлять при восстановлении. В обоих случаях RNG(−5,5) для pitch100+RNG, затем RNG(0,0) для прямого table index без guard.",
+        "Затем fresh own edict→EmitSound(channel1,sample,1,0.8,0,pitch). Новый RNG(0,1): любой nonzero вызывает direct1006b6b0(M), zero пропускает. Нет local cooldown, attack-state write или проверки жизни жертвы кроме flags. Native/fixtures проверяют все event branches и full ABI; trace/damage helper и engine effects остаются отдельными REVIEW/mock boundaries."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006b750.c",
+        "analysis/server-crazy-saw-monsters/p288_c.md",
+        "analysis/server-crazy-saw-monsters/p288_c.json",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_identity.json"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006b9b0",
+      "proposed_name": "CSawrunner_IgnoreConditions_ActivityDeadline",
+      "subsystem": "monsters",
+      "summary_ru": "Дополняет inherited condition mask и обновляет отдельный deadline по activity.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные98B; slot1dc; thiscall()/RET, полный EAXmask. Сначала100bf880(M), результат сохраняется. После callback читается свежий DWORD M214 activity. При1eh: COMISS(M368,now)/JB; только ordered M368>=now возвращает baseMask OR300h. NaN/timeNaN не добавляет300h.",
+        "При activity1ah или1bh: только ordered now>M368 пишет M368=f32(now+float32 2) через ADDSS. Equality, future deadline и unordered сохраняют поле. Остальные activity не меняют mask/deadline. M368 не переименован по аналогии: это отдельное derived поле, исходное имя/persistence не доказаны данным телом.",
+        "Base mask остаётся snapshot до последующих reads. Fixture callback mutation подтверждает fresh activity; inherited mask internals не исполнялись и не получают новый REVIEW credit."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006b9b0.c",
+        "analysis/server-crazy-saw-monsters/p288_c.md",
+        "analysis/server-crazy-saw-monsters/p288_c.json",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_identity.json"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006ba20",
+      "proposed_name": "CSawrunner_Killed_StopChainsawThenLatchAndNotify",
+      "subsystem": "monsters",
+      "summary_ru": "Обрабатывает первую смерть, останавливает бензопилу, ставит latch и уведомляет owner.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные400B; slot6c; thiscall(attackerEntvars*,gibPolicy), RET8. Сначала BYTE M2ec&80h. При latch вызывает1008ac70(policy), exact pinned XOR EAX,EAX/RET4, поэтому немедленный return. Пять инструкций gib-action ветви1006ba3f/41/46/47/48 статически недостижимы при оригинальном helper;10087940 сам RET0.",
+        "Без latch: attacker+20c→edict, приNULL fallback1022305c(0); nonNULL private+7c и его virtuald0 nonzero разрешают DWORD recipient670++ если M200&04000000h, иначе674++, с wrap. Затем100befc0(M,current classname pointer,recipient), RET8; helper не использует первый переданный DWORD. Общего attackerNULL guard перед+20c нет.",
+        "Затем EmitSound(fresh own edict,channel0,boss/sawer/chainsaw_loop.wav,0,0,SND_STOP32,100). ТОЛЬКО ПОСЛЕ этого callback freshV и OR DWORD M2ec,80h. Далее EmitSound(channel1,common/null.wav,1,0.8,flags0,100). Следовательно первый stop callback видит ещё неустановленный latch; не переносить latch раньше для удобства.",
+        "После второго sound: freshV, M180 OR100h, M228=8. Owner изV19c, fallbackedict0 приNULL; при private!=NULL owner.virtual54(fresh own V), RET4. Затем ShouldGib снова exact0. Если fresh V.flags lowBYTE&20h: M7c=0 и virtual144(M), после которого V перечитывается. Очищается Touch7c, не Think78.",
+        "COMISS(−99,health164)/JBE обнуляет health только при ordered health<−99; equal/NaN сохраняет. Повторно M228=8. Inherited144 здесь100876d0 и может менять health/movetype/deadline, поэтому caller-only mocks не дают final live state. Counters670/674 не получили недоказанных смысловых имён; game/audio/owner callbacks не исполнялись."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006ba20.c",
+        "analysis/server-crazy-saw-monsters/p288_c.md",
+        "analysis/server-crazy-saw-monsters/p288_c.json",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_identity.json"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006bbb0",
+      "proposed_name": "CSawrunner_PainSound_SignedGateAndRandomVoice",
+      "subsystem": "monsters",
+      "summary_ru": "Условно воспроизводит один из двух pain samples.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные99B; slot238; thiscall()/RET. Всегда RNG(0,9)→pitch95+EAX, затем RNG(0,5). Signed CMP/JGE2: только результат<2 продолжает; negative mocked result тоже проходит. Без предположения равномерного корректного RNG точная вероятность не доказана.",
+        "На прошедшем пути RNG(0,1) индексирует table10212c18/1c: sawrunner/sawrunner_pain1.wav/pain2.wav. Fresh own pev.edict, EmitSound(channel2,1,0.8,0,pitch95+первыйRNG). Нет собственного timer/state write. Второй/третий RNG не получают staged sound args, несмотря на C signature noise; indices без bounds guard."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006bbb0.c",
+        "analysis/server-crazy-saw-monsters/p288_c.md",
+        "analysis/server-crazy-saw-monsters/p288_c.json",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_identity.json"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006bc20",
+      "proposed_name": "CSawrunner_Precache_CustomModelAndSoundArrays",
+      "subsystem": "monsters",
+      "summary_ru": "Предзагружает текущую либо стандартную модель и все sound arrays Sawrunner.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные165B; slot30; thiscall()/RET. Если V.model+b8 string_t!=0, модель=G.stringBase98+ID; иначе literal models/sawrunner.mdl.10116990 получает один pointer, результат не проверяется.",
+        "Далее10116a30: table10212c20 miss sample,10212c24 hit sample; loop2 по10212c04 attack1/2, loop3 по10212c0c alert10/20/30, loop2 по10212c18 pain1/2; последним literal boss/sawer/chainsaw_loop.wav. Всего1model+10sound calls; table pointers перечитываются при каждом loop iteration.",
+        "Нет inherited Precache, cache flags, индексов моделей или early exit по failure. Loops используют DWORD offsets4 и unsigned bounds8/12/8. Проверены обе model branches и точный порядок; engine filesystem/audio загрузка не выполнялась."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006bc20.c",
+        "analysis/server-crazy-saw-monsters/p288_c.md",
+        "analysis/server-crazy-saw-monsters/p288_c.json",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_identity.json"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006bcd0",
+      "proposed_name": "CSawrunner_SetYawSpeed_TruncatedHumanCvar",
+      "subsystem": "monsters",
+      "summary_ru": "Устанавливает yaw_speed через целочисленное усечение human cvar.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные52B; slot1c0. Thiscall()/RET. Engine CVarGetFloat(cof_monsterhumanyawspeed)→ST0→FSTP float32→CVTTSS2SI signed32→CVTDQ2PS float32; результат в fresh V.yaw_speed+b0.",
+        "Это не прямое float assignment: дробная часть отбрасывается к нулю, negative сохраняется. NaN/Inf/out-of-range даёт INT_MIN и затем float−2147483648 при modeled masked SSE. Нет clamp/finite guard или умножения на frametime. После callback pev читается заново."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006bcd0.c",
+        "analysis/server-crazy-saw-monsters/p288_c.md",
+        "analysis/server-crazy-saw-monsters/p288_c.json",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_identity.json"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006bd10",
+      "proposed_name": "CSawrunner_Spawn_HumanBoundsAndConditionalSkillHealth",
+      "subsystem": "monsters",
+      "summary_ru": "Настраивает модель, размеры и здоровье Sawrunner перед inherited MonsterInit.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные331B; slot2c. Thiscall()/RET с native16-byte stack realignment через EBX. Сначала virtual30 Precache concrete1006bc20; затем fresh V.model string_t выбирает G.stringBase+ID или models/sawrunner.mdl для engine SetModel. Модель может измениться между Precache и Spawn reads.",
+        "Получает cof_monsterhumanscale через ST0/FSTP float32, CVTTSS2SI→n. Bounds mins(float32(signed NEG32(n)),same,0),maxs(float32(n),same,72). NEG32(INT_MIN) остаётсяINT_MIN; NaN/overflow conversion даёт обе отрицательные стороны, исправления/clamp нет.1011a030 получает свежий V и localvectors.",
+        "Далее V.solid10c=3,movetype108=4,M31c=247. Только ordered V.health164==±0 заменяется raw skill10226800 (sk_sawrunner_health); ненулевой иNaN сохраняется. V.view_ofs=(0,0,28),M208=.5,M224=0,M304=340h.",
+        "Затем virtual13c(M), inherited100c0200. Предыдущие записи — caller pre-init state, не гарантия final flags/health/callbacks. Собственное M368 здесь не инициализируется. Возвраты precache/model/bounds не проверяются; engine initial allocation contents не предполагались."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006bd10.c",
+        "analysis/server-crazy-saw-monsters/p288_c.md",
+        "analysis/server-crazy-saw-monsters/p288_c.json",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_identity.json"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006be60",
+      "proposed_name": "CSawrunner_TakeDamage_ExactBulletImpulseAndScale",
+      "subsystem": "monsters",
+      "summary_ru": "Для exact damageBits2 добавляет импульс и уменьшает damage до0.3 перед базовым обработчиком.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные491B; slot64; thiscall(inflictorV*,attackerV*,damage float32,bits DWORD), RET16. Ветка только при bits==2 целиком, не bits&2. При иных bits не читает inflictor geometry и передаёт исходный damage.",
+        "Для exact2: delta=ownV.origin−f32(f32(inflictor.absmax+absmin)*float0.5), покомпонентно offsets d0/c4,d4/c8,d8/cc. Norm sum=f32(f32(y²+x²)+z²), squaresfloat32; расширение доdouble,SQRTSD,обратноfloat32 length. Ordered length0 даёт direction(0,0,1); иначе reciprocalfloat32 и MULSS. NaN проходит reciprocal; отрицательная norm fallback CALL1016be90 статически недостижима при обычной арифметике суммы квадратов и остаётсянеисполненной.",
+        "10087da0(M,исходныйdamage), RET4/ST0, затем FSTPfloat32 force. После callback fresh V.velocity +=direction*force через MULSS/ADDSS. Direction хранится через callback. Forwarded damage=f32(f64(originalDamage)*double0.3), literal101a1378. Нет local inflictorNULL/sign/finite checks на exact2.",
+        "Затем own virtualbc без args. Для pinned CSawrunner это10013550: rawdeadflag!=2, не health>0. Полный nonzero EAX и свежий BYTE M1fc==0 вызывают virtual238 PainSound. Caller проверяет именно BYTE, higher bits не участвуют. Scaled damage сохранён на stack до virtual callbacks.",
+        "Всегда1008bc50(M,исходныеinflictor/attacker,выбранныйdamage,исходныеbits), RET16; полный EAX базового результата проходит наружу. Base TakeDamage имеет собственный pain gate и может повторно вызвать PainSound: wrapper не suppress-ит его. Внешние force/base/virtual internals — mocks и prior REVIEW, не полная runtime симуляция."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006be60.c",
+        "analysis/server-crazy-saw-monsters/p288_c.md",
+        "analysis/server-crazy-saw-monsters/p288_c.json",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_identity.json"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006c050",
+      "proposed_name": "monster_sawrunner",
+      "subsystem": "monsters",
+      "summary_ru": "Экспортная перемычка к фабрике CSawrunner.",
+      "confidence": "high",
+      "details_ru": [
+        "Точное тело5B: tail JMP1006b5c0. Не добавляет return address, не меняет arguments или cleanup. Полный return/NULL hazard определяет фабрика. Развёрнутое C декомпилятора не является второй implementation.",
+        "Fixtures проходят обычные и символические fault paths через этот thunk; экспорт/RTTI/factory identity дополнительно закреплены в p288_identity.json. DLL не выполнялась."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006c050.c",
+        "analysis/server-crazy-saw-monsters/p288_c.md",
+        "analysis/server-crazy-saw-monsters/p288_c.json",
+        "analysis/server-crazy-saw-monsters/contract.md",
+        "analysis/server-crazy-saw-monsters/p288_identity.json"
+      ]
+    }
+  ]
+}

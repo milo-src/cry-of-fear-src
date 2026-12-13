@@ -1,0 +1,62 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x10076310",
+      "proposed_name": "CStranger_Precache_ModelDeathAndVoiceLoop",
+      "subsystem": "monsters",
+      "summary_ru": "Загружает model и два звуковых ресурса в исходном порядке.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall()/plain RET,65B/17instructions. ModelID V+b8==0 выбирает models/stranger.mdl101baea4; иначе ADD32(global.stringbase+98,ID). Нет sign/overflow/NULL проверки здесь. Один cdecl10116990(name), затем10116a30 по свежему указателю10212df4(st_death.wav), затем10212df0(st_voiceloop.wav).",
+        "Три independent one-argument calls; final ADD ESP,0c очищает накопленные arguments. Результаты игнорируются, resource failure не отменяет следующие calls. Sound pointers читаются после предыдущих callbacks. Sample name не доказывает loop scheduling. Twelve decoded cases: default/custom/wrapped ID, ignored results, callback-mutated pointers; engine/file IO mocked."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10076310.c",
+        "analysis/server-stranger/c_contract.md",
+        "analysis/server-stranger/native.json",
+        "analysis/server-stranger/c_support.json",
+        "analysis/server-stranger/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10076360",
+      "proposed_name": "CStranger_SetYawSpeed_TruncatedHumanCvar",
+      "subsystem": "monsters",
+      "summary_ru": "Записывает yaw_speed через исходное float32→int32→float32 преобразование cvar.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall()/RET,52B/18instructions; сохраняет ESI/EBP. Engine CVarGetFloat1022302c получает cof_monsterhumanyawspeed101aaf1c; x87ST0 сначала FSTP float32, затем CVTTSS2SI truncation, MOVD/CVTDQ2PS и storefloat V+b0. ECX this сохраняется в ESI; pev перечитывается после callback. cdeclargument clean4.",
+        "Нет clamp/default/sign gate. При обычных masked FP NaN/Inf/out-of-range→INT_MIN→-2147483648.0. Отрицательные дроби усекаются к нулю, signedzero становится +0. Предварительное float32 narrowing существенно:1.999999999→2.0→2. Sixteen cases включая callback replacement pev; нестандартные rounding/FTZ/DAZ/unmasked exceptions не моделируются."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10076360.c",
+        "analysis/server-stranger/c_contract.md",
+        "analysis/server-stranger/native.json",
+        "analysis/server-stranger/c_support.json",
+        "analysis/server-stranger/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100763a0",
+      "proposed_name": "CStranger_Spawn_ScaledHumanBoundsAndSkillHealth",
+      "subsystem": "monsters",
+      "summary_ru": "Инициализирует Stranger с cvar-размером корпуса и вызывает наследуемый MonsterInit.",
+      "confidence": "high",
+      "details_ru": [
+        "Aligned-stack thiscall()/RET,331B/83instructions. virtual30Precache; freshpev/modelID/global→SetModel10222f50(edict20c,name). CVarGetFloat(cof_monsterhumanscale101aaf80)→FSTPfloat32→CVTTSS2SI n; bounds(-n,-n,0)/(n,n,72) используют integer NEG32. Negative n инвертирует XY; INT_MIN wraps, обе стороныINT_MIN. Нет sanitization. Bounds1011a030 получает freshpev; ADDESP10 очищает12bounds+4cvararguments.",
+        "XMMzero spilled16B across bounds callback. Freshpev solid10c=3,movetype108=4;M31c247. Только orderedhealth==±0 заменяется raw skill1022682c; negative/nonzero/Inf/NaN currenthealth сохраняются. Skill producer afc64 PUSHsk_stranger_health101cdfac→afc69 CALLfc6c0→afc6e FSTP1022682c; runtime value/config not assumed.",
+        "view_ofs(0,0,28),M208FOV0.5,M224state0,M304cap340h; last freshvslot13c MonsterInit100c0200. Это pre-MonsterInit состояние, не гарантия финального runtime: callback может менять/отклонять/планировать. Spawn напрямую не задаёт yaw,flags,nextthink и не вызывает Think. 956decodedcases проверяютscale/health/model edges,freshpev/stringbase/skill/vslot,finalcallback mutations,4stackalignments; externalcallbacks mocked."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100763a0.c",
+        "analysis/server-stranger/c_contract.md",
+        "analysis/server-stranger/native.json",
+        "analysis/server-stranger/c_support.json",
+        "analysis/server-stranger/contract.md"
+      ]
+    }
+  ]
+}

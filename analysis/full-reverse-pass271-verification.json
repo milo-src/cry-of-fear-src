@@ -1,0 +1,56 @@
+{
+  "scope": "Static reverse; saved corpus only, not whole-game completeness",
+  "target_executed": false,
+  "before_reviewed": 3988,
+  "new_reviewed": 18,
+  "updated_existing": [],
+  "after_reviewed": 4006,
+  "remaining_unreviewed": 4778,
+  "prior_reviews_exactly_preserved": 3988,
+  "all_catalog_evidence_references": 126440,
+  "packages": {
+    "server-state-watchers": {
+      "source_files": 18,
+      "client_support_source_files": 0,
+      "assembly_ranges": 18,
+      "verified_assembly_byte_rows": 609,
+      "raw_records": 88,
+      "decoded_save_fields": 3,
+      "pinned_paths": 96,
+      "standalone": "{\n  \"result\": \"PASS\",\n  \"target_executed\": false,\n  \"primary_bodies\": 18,\n  \"existing_source_c\": 18,\n  \"new_c\": 0,\n  \"primary_ranges\": 18,\n  \"primary_bytes\": 1759,\n  \"assembly_byte_rows\": 609,\n  \"decoded_instructions\": 602,\n  \"raw_records\": 88,\n  \"rea_queries\": 18,\n  \"direct_calls\": 23,\n  \"direct_branches\": 74,\n  \"semantic_checkpoints\": 134,\n  \"vtable_slots\": 144,\n  \"save_fields\": 3,\n  \"jump_tables\": 3,\n  \"native_subset_fixtures\": {\n    \"fixtures_count.py\": {\n      \"result\": \"PASS\",\n      \"cases\": 1635,\n      \"steps\": 110863,\n      \"covered_instructions\": 108,\n      \"total_instructions\": 132,\n      \"gaps\": [\n        \"0x10112e6a\",\n        \"0x10112e6b\",\n        \"0x10112e71\",\n        \"0x10112e76\",\n        \"0x10112e7d\",\n        \"0x10112e7f\",\n        \"0x10112e80\",\n        \"0x10112e86\",\n        \"0x10112e87\",\n        \"0x10112e88\",\n        \"0x10112e8d\",\n        \"0x10112e90\",\n        \"0x10112ec0\",\n        \"0x10112ec1\",\n        \"0x10112ec7\",\n        \"0x10112ecc\",\n        \"0x10112ed3\",\n        \"0x10112ed5\",\n        \"0x10112ed6\",\n        \"0x10112edc\",\n        \"0x10112edd\",\n        \"0x10112ede\",\n        \"0x10112ee3\",\n        \"0x10112ee6\"\n      ],\n      \"body_sha256\": {\n        \"10111240\": \"ce47634c72088c9f30eaae6f9b1b5225e2631c772e89e967dcf0e9dd7217b9fb\",\n        \"1010ea90\": \"50de216315904afe007be250f8c2bffa6ec509c5eb7bf66621136a50c0e8e0d6\",\n        \"1010b630\": \"2c3340a3424983f08ed7dacd8fb4504e2049dce69b9c9f74c83b75f09471eaf4\",\n        \"10112dd0\": \"0d1f1faf16fd4da7c82cb2bdf210569322702c2b2027635aae22147f3b8fe467\"\n      },\n      \"limits\": \"Four complete native bodies captured/interpreted with external scheduler/find/caps/FireTargets mocks. Contradictory threshold-crossing event branches statically audited, not forced; no count-wrap billions-loop or real engine enumeration execution. No DLL/gameplay equivalence claim.\"\n    },\n    \"fixtures_state.py\": {\n      \"result\": \"PASS\",\n      \"cases\": 1845,\n      \"steps\": 143213,\n      \"covered_instructions\": 203,\n      \"total_instructions\": 203,\n      \"primary_bodies\": 6,\n      \"primary_bytes\": 587,\n      \"body_sha256\": {\n        \"1010a930\": \"695c9bf39ea725f8083eb80a2324b9563fcacbfd7deea004ab7e31d6898f82a3\",\n        \"1010b5b0\": \"d3523df61da9d3b646ca8f740d9292a8aabb3b41fd52cc26ab737a73ef36ba06\",\n        \"1010b5d0\": \"d9a6a8d876df296ea35bde7228cbcf932181c1af1993c9e73671f8a74a11c78a\",\n        \"1010e9d0\": \"50de216315904afe007be250f8c2bffa6ec509c5eb7bf66621136a50c0e8e0d6\",\n        \"10110ab0\": \"a0dc3b4bc47bcd59096029721ec9807be11647e94734fea7c9aea26424407583\",\n        \"10112750\": \"ace048b3e8a9def095f2d56cd374f5121819ecd0342d1e068cd196349b8dbab6\"\n      },\n      \"limits\": \"Six native instruction bodies interpreted with explicit target lookup/GetState/scheduler/dispatch/attached-caps mocks. KeyValue and CRT are static only. Callback mutation probes are adversarial, not claims about actual engine side effects. No DLL/game execution or runtime equivalence claim.\"\n    }\n  },\n  \"limits\": \"18 complete static bodies. Instruction fixtures, where present, have explicit external mocks and bounded arithmetic semantics; consult fixture limits. Numeric parser and engine dependencies do not receive runtime equivalence claims. No original DLL/game execution, source reconstruction or whole-game equivalence claim.\"\n}"
+    }
+  },
+  "original_server_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+  "other_originals_unchanged": {
+    "client": "e0d0ef0eac981bda321c834e7d73ad7a905cc66bcbed13706bc8e24eac284360",
+    "engine": "9dd34e536c4bb7cda3bc1bc4f0f5f6163687566a16f35c0ea0be59f93da62875"
+  },
+  "checks": {
+    "catalog_matches_all_canonical_notes": true,
+    "catalog_idempotent": true,
+    "catalog_tests": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.005s\n\nOK",
+    "main": true,
+    "no_commits": true,
+    "scope_only_analysis_decompiled_catalog": true,
+    "git_diff_check": true
+  },
+  "hashes": {
+    "decompiled/FUNCTION_CATALOG.txt": "3f82ce2d0070106eea28c0c8c35dcd3631fb1feb9c51d02d9f862742d80eb1ef",
+    "decompiled/PROGRESS.json": "b88a6e3139dcce31e3c7e6111bff6490a5285e9e788f145cd8863db1314f38f9"
+  },
+  "file_accounting": {
+    "c_files": 8896,
+    "c_files_in_reviewed_records": 4118,
+    "c_files_in_unreviewed_records": 4778,
+    "definition": "Counts saved C files including repeated captures; REVIEW may be partial, not recovered compilable original sources."
+  },
+  "percentages": {
+    "reviewed_c_files_percent": 46.29,
+    "reviewed_address_records_percent": 45.61
+  },
+  "source_reconstruction": {
+    "percent": null,
+    "status": "not_assessed",
+    "reason": "No audited inventory of reconstructed compilable implementations and their verified equivalence to the original. Static REVIEW coverage cannot supply this percentage."
+  }
+}

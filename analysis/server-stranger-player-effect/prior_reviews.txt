@@ -1,0 +1,324 @@
+[REVIEW server:0x101186b0]
+  Предлагаемое имя: Entity_FindNextInSphere
+  Подсистема: entities
+  Назначение: Возвращает private data единственного следующего результата engine sphere search.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: start переводится в edict как у10118480;10222f88=FindEntityInSphere получает origin/radius без локальной нормализации. Возвращает edict+7c при ненулевых edict и EntOffsetOfPEntity.
+  Разбор: В отличие от string search, не повторяет запрос при private data==0: такой результат сразу становится0. Engine spatial критерий здесь не раскрыт.
+  Основание: decompiled/server/partial-pass/functions/0x101186b0.c
+  Основание: analysis/server-targets/contract.md
+  Основание: analysis/server-targets/evidence.json
+  Основание: analysis/server-targets/101186b0.asm
+[/REVIEW]
+
+[REVIEW server:0x10017790]
+  Предлагаемое имя: EntityHandle_ResolvePrivateObject
+  Подсистема: entity-core
+  Назначение: Разрешает serial-checked edict и читает его private pointer.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: CALL10017ba0; при нулевом результате EAX0, иначе DWORD[edict+7c]. Нулевой private pointer допускается; bool helper может при этом вернуть1.
+  Разбор: Другая точка входа100177a0 имеет ту же семантику. Точное исходное имя C++ operator и engine lifetime этим не доказаны. DelayThink использует handle temporary+e4.
+  Основание: decompiled/server/partial-pass/functions/0x10017790.c
+  Основание: analysis/server-handles/contract.md
+  Основание: analysis/server-handles/evidence.json
+[/REVIEW]
+
+[REVIEW server:0x10017ba0]
+  Предлагаемое имя: EntityHandle_ResolveEdictBySerial
+  Подсистема: entity-core
+  Назначение: Возвращает edict только при ненулевом pointer и совпадении serial.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: ECX=handle. Читает pointer+0 и сравнивает edict+4 с сохранённым serial+4. При NULL/mismatch возвращает EAX0, иначе исходный edict.
+  Разбор: Не очищает невалидный handle; не проверяет edict free flag/private pointer, диапазон или lifetime памяти. Для чтения serial edict уже должен указывать на доступную память.
+  Основание: decompiled/server/partial-pass/functions/0x10017ba0.c
+  Основание: analysis/server-handles/contract.md
+  Основание: analysis/server-handles/evidence.json
+[/REVIEW]
+
+[REVIEW server:0x10119c00]
+  Предлагаемое имя: UTIL_ScreenFade
+  Подсистема: camera
+  Назначение: Строит локальные параметры затемнения и вызывает отправку.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: cdecl(recipient,color,duration,hold,alpha,flags), stack object16bytes;10119cc0 затем10119d40. Построение выполняется и приNULL recipient.
+  Разбор: Без heapallocation/server scheduling; получатель и клиентская обработка — отдельные пути.
+  Основание: decompiled/server/partial-pass/functions/0x10119c00.c
+  Основание: analysis/server-client-effects/10119c00.asm
+  Основание: analysis/server-client-effects/contract.md
+  Основание: analysis/server-client-effects/evidence.json
+[/REVIEW]
+
+[REVIEW server:0x10119cc0]
+  Предлагаемое имя: UTIL_ScreenFadeBuild
+  Подсистема: camera
+  Назначение: Создаёт16-байтную структуру параметров затемнения.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: cdecl(out,color,duration,hold,alpha,flags). +0=float32(U16Clamp(duration*4096)),+4=float32(U16Clamp(hold*4096)),+8 rawflags,+c..e lowbyte(CVTTSS2SI RGB),+f lowbytealpha.
+  Разбор: RGB неclamp: толькоtruncate/lowbyte. Ghidra high32 synthetic result неверен: EDX=out сохраняется через известный helper101166d0. Нет pointer/alias guards.
+  Основание: decompiled/server/partial-pass/functions/0x10119cc0.c
+  Основание: analysis/server-client-effects/10119cc0.asm
+  Основание: analysis/server-client-effects/contract.md
+  Основание: analysis/server-client-effects/evidence.json
+[/REVIEW]
+
+[REVIEW server:0x10119d40]
+  Предлагаемое имя: UTIL_ScreenFadeWrite
+  Подсистема: camera
+  Назначение: Отправляет10-байтный ScreenFade подходящей сущности.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: cdecl(fade,recipient), NULL или virtual+d4==0 ->return; MessageBegin(1,ID[10226720],NULL,recipient.pev+20c).
+  Разбор: SHORT trunc(float0),SHORT trunc(float4),SHORT DWORD8,BYTE c,d,e,f; tailMessageEnd. Регистрация ScreenFade10 доказана native; флаги сужаются engine WriteShort.
+  Разбор: Значение virtual+d4 трактуется только как eligibility; всеderived overrides/клиентское blending не установлены.
+  Основание: decompiled/server/partial-pass/functions/0x10119d40.c
+  Основание: analysis/server-client-effects/10119d40.asm
+  Основание: analysis/server-client-effects/contract.md
+  Основание: analysis/server-client-effects/evidence.json
+[/REVIEW]
+
+[REVIEW server:0x101166d0]
+  Предлагаемое имя: FixedUnsigned16_ConvertThenClamp
+  Подсистема: abi
+  Назначение: Умножает float32, преобразует в signed32 и ограничивает результат диапазоном0..65535.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: MULSS;CVTTSS2SI;CMOVNS;CMOVG. Возврат полногоDWORD EAX, не толькоAX. Конечный представимый продукт усекается кнулю доclamp.
+  Разбор: При masked SIMD invalid NaN/overflow даёт INT_MIN, далее0; это не floating saturation передconversion. Ambient MXCSR/unmasked exception остаются внешними.
+  Основание: decompiled/server/partial-pass/functions/0x101166d0.c
+  Основание: analysis/server-client-effects/101166d0.asm
+  Основание: analysis/server-client-effects/contract.md
+  Основание: analysis/server-client-effects/evidence.json
+[/REVIEW]
+
+[REVIEW server:0x100fc9f0]
+  Предлагаемое имя: EmitSound_WithSentenceAndGlobalAttenuation
+  Подсистема: Звук / общая серверная обёртка
+  Назначение: Передаёт звук движку; для имён с ! предварительно разрешает sentence, а при глобальном флаге ослабляет громкость до четверти.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: При DAT_10226489 != 0 умножает param_4 на0.25, кроме указателя на литерал player/morphine_dream.wav. В псевдокоде сравниваются указатели, не содержимое строк: это различие важно перед переносом.
+  Разбор: Для !sentence вызывает100fe300 с32-байтовым local buffer; отрицательный результат печатает Unable to find ... in sentences.txt, иначе проигрывает разрешённый звук через DAT_10222fbc. Затем вызывается1011a220(originalName,param_1+0x88); назначение этого дополнительного действия здесь не восстановлено.
+  Разбор: Остальные звуки сразу передаются в DAT_10222fbc. Смысл параметров канала/затухания/флагов/тона следует типизировать отдельно, а глобальный флаг не называть конкретным режимом по одному имени исключения.
+  Основание: decompiled/server/partial-pass/functions/0x100fc9f0.c
+[/REVIEW]
+
+[REVIEW server:0x100125e0]
+  Предлагаемое имя: GetClassPtr_CBasePlayer_ReuseOrAllocate281c
+  Подсистема: player-prethink-effects
+  Назначение: Уточнение прежней карточки EnsurePrivateObject_CBasePlayerVtable: cdecl(entvars*), EAX pointer, 281ch allocation, vptr101a4da8 с native RTTI CBasePlayer. Control flow соответствует rifle factory: существующий edict.private7c возвращается без записей, только новый успешный объект получает vptr и pev. Старый C-only текст не доказывал return ABI; теперь он подтверждён native.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: NULL entvars пытается CreateEntity и преобразует nonNULL edict в+80. NULL CreateEntity оставляет последующее чтение[0+20c]; NULL edict передаётся allocator. При allocatorNULL именно10012634 XOR EAX,EAX и10012636 MOV[EAX+4],ESI обращаются по адресу4. Таким образом Ghidra iRam00000004 ошибочно смешивает failure/reuse paths: запись на reuse отсутствует, но allocation failure instruction действительно существует. Никакого безопасного восстановления после этих отказов не заявляется. В успешной ветви no constructor chain/Spawn/Precache call; Respawn отдельно tail-dispatches Spawn. Исходное evidence C прежнего REVIEW сохранено.
+  Основание: decompiled/server/partial-pass/functions/0x100f67f0.c
+  Основание: decompiled/server/partial-pass/functions/0x1001f0a0.c
+  Основание: decompiled/server/partial-pass/functions/0x1011bb50.c
+  Основание: decompiled/server/partial-pass/functions/0x100f92a0.c
+  Основание: decompiled/server/partial-pass/functions/0x100e6b20.c
+  Основание: decompiled/server/partial-pass/functions/0x10065db0.c
+  Основание: decompiled/server/partial-pass/functions/0x100125e0.c
+  Основание: decompiled/server/partial-pass/functions/0x100f91b0.c
+  Основание: decompiled/server/partial-pass/functions/0x100fc9f0.c
+  Основание: analysis/server-player-prethink-effects/100f67f0-0.asm
+  Основание: analysis/server-player-prethink-effects/1001f0a0-0.asm
+  Основание: analysis/server-player-prethink-effects/1011bb50-0.asm
+  Основание: analysis/server-player-prethink-effects/100f92a0-0.asm
+  Основание: analysis/server-player-prethink-effects/100e6b20-0.asm
+  Основание: analysis/server-player-prethink-effects/10065db0-0.asm
+  Основание: analysis/server-player-prethink-effects/100125e0-0.asm
+  Основание: analysis/server-player-prethink-effects/100f91b0-0.asm
+  Основание: analysis/server-player-prethink-effects/100fc9f0-0.asm
+  Основание: analysis/server-player-prethink-effects/prethink-rifle-factory.asm
+  Основание: analysis/server-player-prethink-effects/prethink-reset-respawn.asm
+  Основание: analysis/server-player-prethink-effects/prethink-kick-vomit.asm
+  Основание: analysis/server-player-prethink-effects/prethink-lowhealth-vocal.asm
+  Основание: analysis/full-reverse-pass179-verification.json
+  Основание: analysis/network/usermessage-registry.md
+  Основание: analysis/server-inventory-drop/evidence.json
+  Основание: decompiled/server/partial-pass/functions/0x100ef2d0.c
+  Основание: external/hlsdk-portable/engine/eiface.h
+  Основание: external/hlsdk-portable/engine/progdefs.h
+  Основание: external/hlsdk-portable/common/const.h
+  Основание: analysis/server-weapon-melee/contract.md
+  Основание: analysis/server-weapon-melee/evidence.json
+  Основание: analysis/server-spread-callers/contract.md
+  Основание: analysis/server-spread-callers/evidence.json
+  Основание: analysis/movement/physics.md
+  Основание: analysis/server-player-prethink-effects/contract.md
+  Основание: analysis/server-player-prethink-effects/evidence.json
+[/REVIEW]
+
+[REVIEW server:0x10013560]
+  Предлагаемое имя: CBasePlayer_IsAlive
+  Подсистема: health
+  Назначение: Проверяет отсутствие deadflag и положительное HP.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Player vtable+bc указывает сюда; условие V+174==0 && V+164>0. Это проверено чтением vtable, а не выведено только из SDK.
+  Основание: decompiled/server/partial-pass/functions/0x10013560.c
+  Основание: analysis/movement/health-stamina.md
+  Основание: analysis/movement/health-evidence/capture.json
+[/REVIEW]
+
+[REVIEW server:0x100ead70]
+  Предлагаемое имя: CBasePlayer_PostThink
+  Подсистема: player-knockdown
+  Назначение: Уточнены падение Taller, приземление, лежание, разные SP/MP пути подъёма, возврат отложенного оружия и reset подводного pain flag; весь PostThink остаётся частично разобранным.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Landing требуетground200+HP>0. ПриfallSpeed22c4>=350,watertype!=-3,строгоspeed>580:rulesvirtual44(player),damage>0→FallOver затемvirtual64 TakeDamage(world,world,damage,0x20). Asm100eeef0..100eef10 доказаларгументы. Приdamage>HPстрогопроигрываетbodysplat. Grounded очищает22c4;SPsound>64проверяетсяпосле мутирующегоfallhelper. Такжеcall100f4d70; всёгигантскоетело не исчерпано.
+  Разбор: Music sender в C lines339–357 и2232–2250: path!=0 → MSG_ONE PlayMP3 BYTE(loop),BYTE1,WRITE_COORD(playFade+2320),WRITE_STRING(base+path); path0 → BYTE0,BYTE0,COORD(stopFade+2318),STRING nothing. Оба очищают pending+2314; stop также очищает2318.
+  Разбор: Первый sender после gate DAT10222f04!=0 || virtual+bc()==0; gate уходит к финальномуLAB100ef068, где второй sender остаётся доступен. Pending clear предотвращает простой повтор одного запроса; промежуточные callees могут поставить новый.
+  Разбор: Остальные ветви огромного метода не считаются раскрытыми музыкальным разбором.
+  Разбор: Native asm100eb864 и100ef0da закрывает stop адресат: MessageBegin(1,[10226544],0,[[player+4]+20c]). Общие со play аргументы подготовлены до условного jump; Ghidra потерял их на stop branches. Это MSG_ONE конкретному player, не broadcast.
+  Разбор: Область следует за water sounds и начинается чтением fresh V.waterlevel1c4. Signed value>2 выбирает water branch, иначе dry. Все ветви сходятся на 100ed61f, где PostThink продолжается, не return функции. Предыдущие alive/rules/phone/music guards этим фрагментом не заменяются; отсутствие local health/stamina gate не доказывает отсутствие внешнего gate.
+  Разбор: Общие classname сравнения case-sensitive, unrolled по 2bytes до NUL, равенствоEAX0. Active checks получают classname через W.pev.edict20c→edict+80→classname→G.stringBase98; mask при NULL edict даётNULL, который затем разыменовывается, это не безопасная NULL-ветка. Inventory scans используют непосредственно W.pev.classname. No case folding/cycle/null-string/owner/lifetime checks. Четыре встроенных скана (water100ec84d, first punch100ecb21, sprint100ecf6d, second punch100ed1e3) идут по 6heads и next164, останавливаясь на первом exact weapon_action. Для найденного W вызвать virtual144 Deploy, потом через fresh W.vptr virtual150, и только ПОСЛЕcallbacks P252c=W. Возвраты не проверяются; старое оружие перед этим не Holster-ится локально. Concrete CAction150→1001f040 (previous base contract); название/эффект произвольного override этим не определяется.
+  Разбор: HasClass100e2380(P, name) возвращаетBOOL0/1, а не item pointer. Полное тело ищет exact name во всех 6chains и linked nodes, RET4; matches возвращают 1, конец 0. Путь SelectAction поэтому сперва проверяет HasClass, при 0вызывает 100e0a80(P, "weapon_action",0,0), игнорируетreturn, затем зановоHasClass и при необходимости выполняет свой scan. Failed Give не останавливает всю routing ветвь; финальные active/classname guards ещё выполняются. FullHasNon17Head100e2530 проверяет только 6heads:nonNULL&&head.ID168!=17→1; иначе 0. Он не идёт поnext164 и не проверяет ammo/usable/classname, поэтому предмет за headID17 этим helper не обнаруживается.
+  Разбор: Water branch100ec75d..100ec984: обеспечить наличие action, снять snapshot activeESI. Если nonNULL и classname!=action, сохранить его вP253c; приNULL/ужеaction прежнийP253c не очищается. После повторногоHasClass, если snapshot active неaction, scan+Deploy+150+active assignment. Проверить CURRENT active/classname; приexact action, если current mode не ordered exact1, записатьfloat1. NaN также заменяется 1 черезUCOMISS/LAHF/TEST44. Затем выход из области к 100ed61f. Water branch не проверяетattack/return-item/mode20, не проводитdry punch/run/restore и не возвращает оружие при погружении.
+  Разбор: Dry first punch eligibility100ec985..100eca1b: A==NULL допускает проверкуbutton; иначе A.classname обязан бытьaction и COMISS(0, current V.fuser3+260)/JB не должен сработать, то есть fuser3 ordered<=0. Positive/NaN уходят к последующей run routing. ПриA==NULL fuser3 вообще не проверяется. Нужен held V.button184&800 (SDK IN_ATTACK2, не pressed-edge) иstrict ordered G.time>P4c4 черезCOMISS/JBE. State20/2, stamina, ammo иP308 в этом first gate не проверяются.
+  Разбор: First punch selection: если HasClass false, Give и перечитать A вESI; иначе сохранить current A на stack, оставив pre-Has ESI. Если ESI NULL или classnameaction, ESI=0; затем БЕЗУСЛОВНО P253c=ESI. Это может стереть прежний return-item при уже выбранномaction. Повторный HasClass; проверка сохранённого A; scan/deploy если нужно. Если CURRENT active exact action, запустить punch pipeline ниже БЕЗ mode2 guard. После pipeline эта ветвь ВСЕГДА переходит к 100ece28(run/fallback), а не завершает область. Порядок важен: последующая run selection при прошедших gates может заменить только что записанныйmode10/11 на 2.
+  Разбор: Punch pipeline A100ecc2d..100ece27 и B100ed306..100ed514: P.virtual8(floatbits3e6e978d, ≈0.233f), потом P.Think78=100e7af0 (MeleeHitThinkPunch), затем P4c4=ADDSS(fresh G.time,1.0). Concrete player8→1000e1f0 передаёт delay,0 в virtual4→10017110: это scheduling request, не синхронный damage. Далее MakeVectors10119320(&fresh V.v_angle74); P.virtual228(&start). Full100e01e0 выдаёт float32(origin+view_ofs). End=start+fresh G.forward*32 покомпонентно MULSS/ADDSS. Это НЕ G.right и НЕ viewangle+punchangle; Ghidra распутал stack неверно (unaff_ESI), native stack показывает корректный start vector.
+  Разбор: Cdecl1011a800(start*, end*,0, current P.edict, &trace),5 DWORD. Full helper сравнивает 3-й arg с 1, нормализует вbool и tail-jump engineTraceLine10222fc4; переданный 0 остаётся 0. TraceResult.fraction расположен local base+10h: outputbuffer[esp+38], прочитанный fraction[esp+48] после восстановления стека. За trace следуют 100f91b0(P,1.0,1.0,3.0) и 100fc9f0(P.edict, channel0, "weapons/mobile/punch_swing.wav", volume1, attenuation0.8, flags0, pitch100). Trace здесь выбирает анимацию, он сам не наносит damage; callback100e7af0 — отдельная граница. Recoil helper при rules.virtual20 nonzero отправляет PlaybackEvent flags16 с triple(1,1,3), иначе float32 vuser3.x−=20, y+=20, z+=60; velocity не меняет.
+  Разбор: После sound перечитать CURRENT active и его pev. COMISS(1.0, trace.fraction)/JBE выбирает no-hit branch при fraction>=1 ИЛИ NaN; только ordered fraction<1 идёт hit. На hit повторно exact classname action и если mode не ordered exact4.0, записать float10. На miss/unordered повторно classname action и если mode не ordered exact5.0, записать float11. Guards сравнивают 4/5, а пишут 10/11 — native mismatch сохранён. Режимы 10/11 сами по себе не блокируют перезапись при следующем допущенном ударе. No direct health/stamina debit или Think clearing в этом launcher.
+  Разбор: После первого punch либо его отказа run eligibility100ece28 вызывает HasNon17Head. Только результат 0, current V.flags40000 установлен, BYTEP50c==0, ordered P22c4<350 (COMISS350, fall/JBE отвергает equality/NaN) и strict ordered G.time>P308 допускают run selection. При успехе обеспечить action; если current active не action, сохранить его вP253c, иначе прежний return-item оставить. Далее HasClass+scan/Deploy/150; при CURRENT active action установить mode2, кроме случая ordered exact2. Затем перейти 100ed61f, без fallback/restore. Local horizontal speed и ground flag200 здесь не проверяются: CActionIdle mode2 сам требует speed>10. Этот producer подтверждает run-условие, но не расшифровывает writerP50c.
+  Разбор: Если run gate отклонён,100ed0a5 СНОВА вызывает HasNon17Head. Если результат nonzero, или P253c!=0, или fuser3 positive/NaN — перейти в restore100ed515. Только HasNon17Head0, return-itemNULL и ordered fuser3<=0 допускают second punch input gate: button800 и strict now>P4c4. Input/timer failure просто выходит 100ed61f. Затем ensure/select action как water/sprint, сохранениеP253c только для non-action. После CURRENT action/classname требуется mode НЕ ordered exact2: mode2 блокирует удар, NaN проходит. Затем тот же pipelineB и выход из области. First punch при static now ставит P4c4=now+1, поэтому нормально second pipeline в этом же проходе отсекается; в native два самостоятельных gate, не единый else.
+  Разбор: Restore100ed515..61e: current active обязан быть nonNULL/exact action. Current mode: ordered exact20→skip; ordered exact3→допуск; иначе ordered exact5→skip; все остальные, включаяNaN, допускают restore. Вызвать A.virtual14c Holster; после callback snapshot R=P253c и обнулить P252c. Если RNULL, закончить. Иначе HasClass(P, R.pev.classname+base); если 0, оставить activeNULL и P253c нетронутым. Если 1, вызвать Deploy на СОХРАНЁННОМ R, а не найденном item: helper возвращал BOOL. Затем fresh P253c.virtual150; снова fresh R=P253c; P253c=0; P252c=R. Return Deploy/150 игнорируются; pointer validity/serial/ownership тождество не проверяются. Если callbacks меняют P253c, последующие calls/assignment используют новое значение. Ветка не обнуляет P253c при ошибке поиска и не удаляет action из inventory.
+  Разбор: Итоговые связи, не полная реконструкция PostThink: water>2→action mode1; unarmed-head/sprint gate→mode2; secondary-held punch→Think100e7af0 позже, preview trace→mode10/11; CActionIdle→20; CActionframe после строгого прохождения primary deadline→0; restore gate снова Deploy-ит saved item. Режимы 3/12/13 здесь не производятся, а P50c только читается. Их writers, полный punch callback, предшествующие PostThink gates и другие ветви требуют следующего разбора. Runtime parity или портирование не объявлены.
+  Разбор: Исправление терминов Pass198: native ENTVARS save descriptors дают V.punchangle=68h, V.v_angle=74h, fuser1=258h, fuser3=260h; P.m_bWaitingToFall — BYTE50ch. Поэтому прежние названия «punchangle74» и «fuser1+260» ошибочны. В текущей карточке они заменены на v_angle74 и fuser3+260; адреса, ветвления и числовые условия не меняются. Старый текст сохранён в prior-reviews.txt, исторический packet не переписывается. Punch resolver100e7af0 уже полностью разобран в server-punch-resolution; повторно отмечать его неразобранным или добавлять к new count нельзя. Routing Pass198 связывает launcher с этим существующим resolver; дальнейшие неизвестные producers mode3/12/13 всё ещё открыты. Запись float3 в10021f8f принадлежит CBoat::BoatThink, не доказанному CAction producer.
+  Разбор: Обозначения: P=EDI (prologue100ead8c), V=[P4], F=BYTE P50c, getupStarted=BYTE P500, bodyDeadline=float P4f4, getupDeadline=float P4fc, knockdownDeadline=float P1ecc, knockdownPending=BYTE P1ed0. Все имена кроме m_bWaitingToFall и entvars — reconstructed labels. Native field descriptors также подтверждают vuser1+268 и vuser4+28c. Остальные внешние guards PostThink не заменяются local условиями. Доказанный upstream writer F=1 — CTaller_HandleAnimationEvent1007b970 event1, см. server-taller-combat; его body не реверсится второй раз.
+  Разбор: Порядок native внутри одного PostThink: fall/lie/land100ebe0c..100ec217 → прочие ветви, включая action routing → pending-item restore100edfb4..100ee067 → recovery100ee393..100ee5ec. Эти диапазоны не return функции. Recovery выставляет P1ef9 уже ПОСЛЕ pending-item branch; без внешней re-entry обработка этого нового flag ждёт следующего вызова PostThink. Остальные ветви между диапазонами остаются отдельными границами и могут менять состояние.
+  Разбор: Fall: при F!=0 и V.fuser3 НЕ ordered exact2.0 выполнить LookupSequence(P,"taller_fall"); exact−1 заменяется0, другие отрицательные значения отдельно не отсекаются. При sequence!=index либо DWORD P.fc==0 сбросить frame134=0; gait130=0 всегда. Затем GetModelPtr(V.edict) и1000f390(model,index), свежий G.time прибавить x87 FADD и округлить FSTP→P4f4. Если текущий sequence отличается, записать index, заново P.pev.frame=0 и ResetSequenceInfo1000e9e0. При той же looping sequence frame может сохраниться, но deadline всё равно обновляется. F и fuser3 этим блоком не изменяются; NaN fuser3 проходит в fall.
+  Разбор: Lie — следующая независимая проверка: ordered exact fuser3==2, P500==0 и strict ordered now>P4f4. F здесь вообще не проверяется. Выбирает "taller_lie" с тем же exact−1→0 fallback, gait0 и duration pipeline; P4f4 продлевается. Не заменять на else к fall/land. Даже неудавшийся lookup с fallback0 проходит duration/update; это отличается от100ea240, который при−1 возвращает.
+  Разбор: Land: после двух предыдущих блоков нужны F!=0, V.flags&200h (ground) и ordered exact fuser3==0. Сначала EmitSound(P.edict,channel0,"taller/taller_player_impact.wav",1,0.8,0,pitch90), затем "taller_land" через тот же lookup/fallback/duration pipeline. Каждая компонента current V.velocity20/24/28 умножается MULSS на0.5, P.pev перечитывается между записями. Никакого последующего повторного ground/F gate после callbacks нет.
+  Разбор: Затем правила: nonNULL rules и virtual20()!=0 дают knockdownDeadline=ADDSS(fresh now,3.0); NULL/zero дают ADDSS(now,5.0). Установить P1ed0=1 и fresh V.fuser3=2. MessageBegin(dest1,id[102265b4] FallOver,originNULL,P.edict), WriteByte(1), RandomLong(6,12), WriteByte(random), MessageEnd. Размер переменный, не два обязательных bytes для выключения. Затем100f3d90(P,100,0) — это Player_ShowLocalizedHintOnce(string_t offset100,ignored secondDWORD), НЕ damage100; helper имеет RET8 и local-MP gate.
+  Разбор: После подсказки два RandomLong(-35,35), каждый CVTDQ2PS→float32. Первый результат становится третьим аргументом, второй — вторым;100f91b0(P,-30,secondRandom,firstRandom). Здесь view impulse, не новый velocity kick; helper описан ранее. Потом100e9eb0(P) pain voice. После callbacks заново V.flags &=~40000h. Maxspeed V214 берётся из global102268b0, либо102268b4 при flags80000h; BYTE P1ec8!=0 имеет приоритет и выбирает102268bc. Затем если ordered maxspeed<30, записать30; равенство и NaN не clamp-ятся. Значения globals здесь не зафиксированы и не превращаются в константы. Блок не списывает stamina/HP и не создаёт новый action item.
+  Разбор: Общий animation duration support1000f390(model,index): NULL model, signed index>=numseq или numframes<=1 возвращают x87 FLDZ. Иначе numframes−1→CVTDQ2PS, DIVSS на fps, float32 scratch→FLD. Нижней границы index и проверки fps/finite нет. Caller держит index на стеке ДО GetModelPtr: engine получает только edict, ADD ESP4, PUSH model, затем cdecl(model,index) и cleanup8. Нельзя приписывать engine два аргумента, как в saved C. Все четыре inline fall/lie/land/SP-getup pipelines сохраняют порядок initial frame/gait, duration, final sequence compare; ни одно duration не фиксировано вручную.
+  Разбор: Pending-item branch100edfb4: BYTE P1ef9!=0 и strict ordered now>P308. Сначала snapshot ESI=P2538, P2534=current P252c, затем P252c=ESI ДО callbacks. Если ESI NULL — только clear P1ef9. Если nonNULL, exact case-sensitive classname через pev.edict→edict+80→G.stringBase; exact weapon_action пропускает оба callbacks, но остаётся active. Иначе вызвать saved ESI.virtual144 Deploy; затем fresh P252c.virtual150. Не проверять результат Deploy; P2538 не очищается; прежний active не Holster-ится локально. После этого P1ef9=0. Это ДРУГОЕ поле, чем action return-item P253c из Pass198; проверки HasClass здесь нет. NULL edict mask не является безопасной защитой от dereference, и callbacks не сопровождаются lifetime/ownership проверками.
+  Разбор: Recovery gate: strict ordered now>P1ecc, P1ed0!=0, P.virtualBC()!=0, именно в этом порядке. Конкретный playerBC10013560 допускает только deadflag0 и ordered health>0; NaN/zero/negative health отвергаются. Если F==0, послать FallOver byte0, обнулить fresh fuser3 и P1ed0, без getup animation, без P1ef9, без сброса P500/4f8/508. Если F!=0, выбрать MP через nonNULL rules.virtual20()!=0.
+  Разбор: MP recovery: при P500==0 вызвать100ea240(P,"taller_getup",0); после возврата сохранить текущий P4f4→P4fc и записать P500=1. При P500!=0 использовать прежний P4fc. Named request может вернуть при lookup−1 без нового deadline: caller не проверяет успех и всё равно ставит latch/copies old4f4. Только strict ordered fresh now>P4fc завершает recovery; equality/NaN оставляют flags/state. При завершении: FallOver(dest1,byte0); P4f8=P508=-1; если fresh fuser3 ordered exact2, выставить P1ef9=1; fuser3=0, P1ed0=0, F=0;100f2a50(P,1). Selector аргумент снимает RET4, но не читает; никакого отдельного case1 там нет. P500 здесь НЕ обнуляется.
+  Разбор: SP/NULL-rules recovery: FallOver byte0 сразу; при ordered exact fuser3==2 выставить P1ef9=1; inline "taller_getup" с exact−1→0, gait0, model-duration→P4f4, sequence/reset pipeline. Затем fuser3=0, F=0, P1ed0=0. Здесь НЕ ждут новый P4f4, НЕ ставят P500, НЕ копируют4fc, НЕ сбрасывают4f8/508 и НЕ вызывают100f2a50. Следовательно одинаковая анимационная строка не означает одинаковый transition timing в SP/MP. Фактическое client FallOver/camera rendering этой работой не воспроизводилось.
+  Основание: decompiled/server/partial-pass/functions/0x100e9eb0.c
+  Основание: decompiled/server/partial-pass/functions/0x1000f390.c
+  Основание: decompiled/server/partial-pass/functions/0x10013560.c
+  Основание: decompiled/server/partial-pass/functions/0x100ead70.c
+  Основание: analysis/server-player-knockdown/100e9eb0-0.asm
+  Основание: analysis/server-player-knockdown/1000f390-0.asm
+  Основание: analysis/server-player-knockdown/10013560-0.asm
+  Основание: analysis/server-player-knockdown/postthink-fall-land-lie.asm
+  Основание: analysis/server-player-knockdown/postthink-getup.asm
+  Основание: analysis/server-player-knockdown/postthink-pending-item.asm
+  Основание: analysis/server-player-knockdown/postthink-this-binding.asm
+  Основание: analysis/server-player-knockdown/postthink-underwater-pain-reset.asm
+  Основание: decompiled/server/partial-pass/functions/0x100e2380.c
+  Основание: decompiled/server/partial-pass/functions/0x100e2530.c
+  Основание: decompiled/server/partial-pass/functions/0x100e01e0.c
+  Основание: decompiled/server/partial-pass/functions/0x1011a800.c
+  Основание: decompiled/server/partial-pass/functions/0x100f91b0.c
+  Основание: decompiled/server/partial-pass/functions/0x1000e1f0.c
+  Основание: analysis/server-player-action-routing/100e2380-0.asm
+  Основание: analysis/server-player-action-routing/100e2530-0.asm
+  Основание: analysis/server-player-action-routing/100e01e0-0.asm
+  Основание: analysis/server-player-action-routing/1011a800-0.asm
+  Основание: analysis/server-player-action-routing/100f91b0-0.asm
+  Основание: analysis/server-player-action-routing/1000e1f0-0.asm
+  Основание: analysis/server-player-action-routing/postthink-action-routing.asm
+  Основание: analysis/server-player-action-routing/postthink-this-binding.asm
+  Основание: analysis/movement/health-stamina.md
+  Основание: analysis/movement/health-evidence/capture.json
+  Основание: analysis/graphics/music-server-protocol.md
+  Основание: analysis/abi/GiveFnptrsToDll.asm
+  Основание: external/hlsdk-portable/engine/eiface.h
+  Основание: decompiled/server/partial-pass/functions/0x100ea5c0.c
+  Основание: decompiled/server/partial-pass/functions/0x100ea600.c
+  Основание: analysis/graphics/music-server-state-contract.md
+  Основание: analysis/graphics/music-server-state-evidence.json
+  Основание: analysis/graphics/music-server-state-stop-early.asm
+  Основание: analysis/graphics/music-server-state-stop-late.asm
+  Основание: analysis/full-reverse-pass197-verification.json
+  Основание: analysis/server-action-weapon/contract.md
+  Основание: analysis/server-dual-flare-cleanup/contract.md
+  Основание: analysis/graphics/music-server-notes.json
+  Основание: analysis/graphics/music-server-state-notes.json
+  Основание: analysis/server-player-action-routing/prior-reviews.txt
+  Основание: analysis/server-g43-fire-reload/contract.md
+  Основание: analysis/server-g43-lifecycle/contract.md
+  Основание: analysis/server-item-lifecycle/contract.md
+  Основание: decompiled/server/partial-pass/functions/0x100e7af0.c
+  Основание: external/hlsdk-portable/common/const.h
+  Основание: analysis/server-player-action-routing/contract.md
+  Основание: analysis/server-player-action-routing/evidence.json
+  Основание: analysis/full-reverse-pass198-verification.json
+  Основание: analysis/server-player-knockdown/prior-reviews.txt
+  Основание: analysis/server-player-action-routing/notes.json
+  Основание: analysis/server-punch-resolution/contract.md
+  Основание: analysis/server-punch-resolution/evidence.json
+  Основание: analysis/server-player-animation-selector/contract.md
+  Основание: analysis/server-player-animation-selector/evidence.json
+  Основание: analysis/server-player-animation-request/contract.md
+  Основание: analysis/server-taller-combat/contract.md
+  Основание: analysis/server-taller-combat/evidence.json
+  Основание: analysis/server-glock-suicide-taclight/contract.md
+  Основание: analysis/server-animation-state/contract.md
+  Основание: analysis/network/usermessage-registry.json
+  Основание: external/hlsdk-portable/engine/progdefs.h
+  Основание: analysis/server-player-knockdown/contract.md
+  Основание: analysis/server-player-knockdown/evidence.json
+[/REVIEW]
+
+[REVIEW server:0x100f6030]
+  Предлагаемое имя: CBasePlayer_TakeDamage
+  Подсистема: health
+  Назначение: Применяет разрешение урона, масштабирование режима, броню и целочисленное HP-повреждение игрока.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Player vtable101a4da8 slot64 подтверждён чтением PE. Guard byte1ea4, IsAlive и rules virtual48. При armor!=0 и !(flags&140a4): HP20%, armorCost=80%damage*bonus, bonus0.5 (1 при flag40+MP); при недостатке armor остаток возвращается HP. Перед1008bc50 damage обрезается черезfloat(int). Сохраняет2498, timed-damage counters, event, damageflags и punch cvars. Иммунитет в общей функции проверяется после изменения брони. Множитель monster/MP включает1010a470; смысл return helper отдельно не доказан.
+  Основание: decompiled/server/partial-pass/functions/0x100f6030.c
+  Основание: analysis/movement/health-stamina.md
+  Основание: analysis/movement/health-evidence/capture.json
+[/REVIEW]
+
+[REVIEW server:0x100af810]
+  Предлагаемое имя: RefreshSkillData_Ordered111ReadsAnd101FloatSlots
+  Подсистема: skill-config
+  Назначение: Выбирает сложность1..4 и последовательно обновляет101 skill-поле через111 cvar чтений.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Полное native100af810..100aff63, no-arg plain RET; определённого status нет. Engine CVarGetFloat(slot57) читает literal "difficulty"; FSTP сужает ST0 в float32, CVTTSS2SI даёт truncation к signed int. Неограниченный integer сохраняется в10222efc. Signed значение<1 заменяется1, >4 заменяется4; результат пишется10226728. При masked invalid conversion NaN/бесконечность/out-of-range дают INT_MIN и итоговый index1, а не верхний clamp. Engine AlertMessage(slot61) получает(1,literal101cd9fc,index); исходный cvar difficulty назад не записывается.
+  Разбор: После AlertMessage идут111 вызовов100fc6c0 с literal base-cvar; каждый результат ST0 сразу FSTP в отдельный float32 global. Полный ordered список push/call/store адресов и строк сохранён в skill-writes.tsv и evidence.skill_writes. Заполняются все101 DWORD от1022672c до102268bc с шагом4, но порядок не монотонный. Десять hitgroup множителей monster/player повторно читаются и записываются:84/88/8c/90/94 и98/9c/a0/a4/a8 относительно10226800. Повторные callbacks не заменять одной cached выборкой.
+  Разбор: Это последовательное частичное обновление без транзакции, zeroing/reset таблицы, проверки sign/finite/диапазона float или fallback. При ошибке/невозврате callback предыдущие записи остаются. Helper100fc6c0 заново читает global skill index при каждом вызове, поэтому при reentrant изменении10226728 серия может смешать разные индексы; значения globals не являются константами ресурсов. Refresh не реализует регистрацию cvars или выполнение skill.cfg.
+  Разбор: Связь удара: вызов100afca9 с literal101cdffc="sk_cof_punch" сохраняет float по10226844 в100afcae; player punch100e7af0 читает тот же float перед victim.virtual+60. Установленный skill.cfg, прочитанный без запуска игры и закреплённый SHA256 в evidence, содержит sk_cof_punch1..4="5"; это file-default для четырёх уровней, НЕ доказанное runtime damage. Остальные read-only file-defaults прежней карточки сохранены: primary75,secondary45,sprint125,stair50 для всех4; syringe100/80/60/50.
+  Разбор: Необычный lookup97: native pointer101ce1c4 начинается bytes736b5f706c725fe4f0eee1eee2e8eae0 и без промежуточного NUL продолжается literal "sk_primary_speed" с101ce1d4; завершение NUL только101ce1e4. Полная raw строка закреплена, результат сохраняется102268ac. Это не исправленная догадка "sk_plr_shotgun": требуется воспроизводить точный byte lookup либо отдельно решать исправление при будущем восстановлении. Lookup108 отдельно начинает с101ce1d4 и правильно читает "sk_primary_speed". Кодировка не используется для вывода смысла испорченного префикса.
+  Разбор: Основные таблицы: syringe1022672c, flashlight-charge10226880, melee/punch10226834..4c, firearm10226850..6c, movement102268b0/b4/b8/bc. Полное соответствие остальных health/attack/equipment/hitgroup строк не выводится из соседства адресов, а доказано каждым native PUSH→CALL→FSTP в приложенной таблице. Полнота локального тела не означает закрытые engine cvar producers, порядок исполнения конфигов, все readers или runtime значения.
+  Основание: decompiled/server/partial-pass/functions/0x100af810.c
+  Основание: analysis/server-skill-refresh/100af810-0.asm
+  Основание: analysis/server-skill-refresh/evidence.json
+  Основание: analysis/server-skill-refresh/contract.md
+  Основание: analysis/server-skill-refresh/skill-writes.tsv
+  Основание: analysis/movement/health-stamina.md
+  Основание: analysis/movement/health-evidence/capture.json
+[/REVIEW]
+
+[REVIEW server:0x100fc6c0]
+  Предлагаемое имя: GetSkillCvar_FormatCurrentIndexAndReturnFloatST0
+  Подсистема: skill-config
+  Назначение: Строит имя base+decimal skill index и возвращает engine float в ST0.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: cdecl(baseName*) с plain RET; ECX не this. Выделяет64-byte char buffer поEBP-44h перед cookie поEBP-4. PUSH currentDWORD10226728,baseName,format101de4a8="%s%d",buffer →1001f160. Формат не содержит разделителя: например sk_cof_punch +1 даёт sk_cof_punch1. Index читается один раз для этого lookup и не clamp-ится здесь; signed decimal определяется format backend.
+  Разбор: Результат formatter EAX игнорируется. Затем engine CVarGetFloat1022302c(slot57) получает buffer; routine возвращает исходный ST0 после cookie check1013dbb3. Обычный cookie path только сравнивает ECX с1021baf4 и возвращает, не трогая ST0. Ghidra void signature скрывает реальный float-return ABI; Refresh вызывает FSTP после каждого lookup. Cookie failure передаёт управление1013dc4f, его exceptional backend здесь не закрывается.
+  Разбор: Нет NULL/base length guard, локального bound64, проверки success форматирования, существования cvar или finite результата. Wrapper1001f160 получает размерffffffff, а не64; cookie не делает formatter ограниченным. Для штатных закреплённых коротких base literals буфер вмещает обычный index1..4, но это не general safety guarantee. GetSkillCvar не меняет10226728, не регистрирует cvar, не устанавливает default и не читает skill.cfg самостоятельно.
+  Основание: decompiled/server/partial-pass/functions/0x100fc6c0.c
+  Основание: analysis/server-skill-refresh/100fc6c0-0.asm
+  Основание: analysis/server-skill-refresh/evidence.json
+  Основание: analysis/server-skill-refresh/contract.md
+  Основание: analysis/server-skill-refresh/skill-writes.tsv
+  Основание: analysis/movement/health-stamina.md
+  Основание: analysis/movement/health-evidence/capture.json
+[/REVIEW]
+
+[REVIEW server:0x100762b0]
+  Предлагаемое имя: CStranger_Think_SetEnemyPlayerByte1f04ThenBase
+  Подсистема: monsters
+  Назначение: Условно выставляет byte1f04 у разрешённого противника и tail-передаёт кадр базовому Think.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Thiscall(), native tail JMP100c0430; 96 байт / 29 инструкций. Сохраняет ESI/EDI, this удерживается EDI. Первый10017780(&M184 m_hEnemy) даёт bool валидного edict/serial; ноль сразу ведёт к inherited Think. Этот bool сам по себе не доказывает наличие private object.
+  Разбор: При valid: первый100177a0(&M184) возвращает private; результат без NULL guard разыменовывается для vptr и virtual+d0 IsPlayer. Полный EAX==0 завершает собственную часть. При ненуле второй, независимый100177a0(&M184) разрешает handle заново; его private.pev читается без NULL guard. Это не cached первый private: callback между ними может сменить handle/object; локальной повторной проверки IsPlayer для второго результата нет.
+  Разбор: Второй pev передаётся одним DWORD в cdecl100125e0, caller cleanup4. По прежнему native контракту helper возвращает существующий private или пытается выделить CBasePlayer281ch; это не RTTI cast и не доказательство типобезопасности произвольного объекта. Полученный EAX здесь отдельно проверяется на NULL; ненулевой объект имеет BYTE+1f04, который меняется с0 на1 только при исходном нуле. Любое ненулевое значение, включая2/ff, сохраняется. Назначение поля, consumers и gameplay-эффект не установлены; не называть его damage/fear/flashlight flag по соседству.
+  Разбор: На всех обычных путях ECX восстанавливается this, EDI/ESI снимаются и1007630b делает JMP100c0430 на исходном return stack. Это tail transfer, не CALL как в Spitter Think. Базовый кадр выполняется и после установки байта; его изменения не откатываются. Здесь нет проверки здоровья/дальности/видимости, таймера, собственного scheduling или общего null/lifetime guard. Fixture проверяет две разные resolutions, full-EAX IsPlayer gate, fresh second pev, NULL factory result, все BYTE состояния и последующий base callback; наследуемый Think остаётся mock.
+  Основание: decompiled/server/partial-pass/functions/0x100762b0.c
+  Основание: analysis/server-stranger/b_contract.md
+  Основание: analysis/server-stranger/native.json
+  Основание: analysis/server-stranger/b_support.json
+  Основание: analysis/server-stranger/c_support.json
+  Основание: analysis/server-stranger/contract.md
+[/REVIEW]

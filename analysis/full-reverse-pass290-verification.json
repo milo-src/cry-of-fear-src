@@ -1,0 +1,72 @@
+{
+  "result": "PASS",
+  "scope": "Static saved-corpus reverse analysis; no compiling-source or runtime-parity claim",
+  "target_executed": false,
+  "before_reviewed": 4385,
+  "new_reviewed": 19,
+  "after_reviewed": 4404,
+  "remaining_unreviewed": 4380,
+  "prior_reviews_exactly_preserved": 4385,
+  "historical_hashes_preserved": 884,
+  "all_catalog_evidence_references": 170569,
+  "file_accounting": {
+    "c_files": 8896,
+    "unique_address_records": 8784,
+    "c_files_in_reviewed_records": 4516,
+    "c_files_in_unreviewed_records": 4380
+  },
+  "percentages": {
+    "reviewed_c_files_percent": 50.76,
+    "reviewed_address_records_percent": 50.14
+  },
+  "source_reconstruction": {
+    "percent": null,
+    "status": "not_assessed",
+    "reason": "No audited inventory of reconstructed compilable implementations and their verified equivalence to the original. Static REVIEW coverage cannot supply this percentage."
+  },
+  "packet_proof": {
+    "result": "PASS",
+    "target_executed": false,
+    "primary_bodies": 19,
+    "primary_bytes": 2847,
+    "primary_instructions": 786,
+    "raw_pins": 224,
+    "dependencies": 40,
+    "fresh_rea_bodies": 19,
+    "notes": 19,
+    "omitted_native_helper": {
+      "bytes": 637,
+      "instructions": 150,
+      "new_review_credit": 0
+    },
+    "replays": {
+      "capture.py": "PASS",
+      "a_support_capture.py": "PASS",
+      "b_support_capture.py": "PASS",
+      "c_capture.py": "PASS",
+      "a_fixtures.py": "PASS",
+      "b_fixtures.py": "PASS",
+      "c_fixtures.py": "PASS"
+    },
+    "limitations": "Static analysis and decoded instructions with external mocks; no source/runtime equivalence."
+  },
+  "original_binaries_unchanged": {
+    "server": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+    "client": "e0d0ef0eac981bda321c834e7d73ad7a905cc66bcbed13706bc8e24eac284360",
+    "engine": "9dd34e536c4bb7cda3bc1bc4f0f5f6163687566a16f35c0ea0be59f93da62875"
+  },
+  "checks": {
+    "catalog_tests": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.020s\n\nOK",
+    "catalog_idempotent": true,
+    "canonical_notes_match": true,
+    "main": true,
+    "no_commits": true,
+    "scope_only_analysis": true,
+    "git_diff_check": true
+  },
+  "hashes": {
+    "decompiled/FUNCTION_CATALOG.txt": "2776d8dfd0e1a410b7d014babe0ac3992dad6881ea808dbb666259eaf6c6a41f",
+    "decompiled/PROGRESS.json": "2b851c5ffc57bb15ddd8449ce1e45f4517dfa444b483206c7d8107112e253ed9",
+    "tools/catalog_decompiled.py": "4bb69f25b7d4924d1d27d5a899f89ecf54c30829c16197906c67073b2af7bd19"
+  }
+}

@@ -1,0 +1,5 @@
+# Independent root review — lifecycle
+
+Read complete canonical C and all206 native instructions across seven ranges for six bodies,777bytes. Independently followed Deploy write/scheduler/helper order, three Fidget COMISS/JA gates and RNG50/selector mapping, eleven ItemInfo DWORD stores and RET4, Holster fresh owner/time and delayed Think, staged precache arguments/custom handle reload, and both disjoint PrimaryAttack ranges.
+
+Confirmed primary sound→fresh owner toggle→animation→fresh owner/flags8→fresh time sequence, no direct TurnOn/Off, double0.5 rounding, and NaN-admitting JA gates. Primary range gap contains other methods and is excluded. Read fixture implementation's explicit API mocks, exact RET cleanup/canaries and callback mutation coverage. The numeric/memory model is bounded and does not prove asynchronous changes between duplicate gates, hardware FP exception state or runtime game equivalence. No contradiction found in the six contracts. Original DLL not executed; helper implementations remain previously reviewed support.

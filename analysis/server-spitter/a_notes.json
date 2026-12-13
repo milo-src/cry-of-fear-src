@@ -1,0 +1,221 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x100730c0",
+      "proposed_name": "CSpitter_Factory_ReuseOrAllocate378",
+      "subsystem": "monsters",
+      "summary_ru": "Возвращает существующий объект CSpitter либо выделяет приватные378h байт.",
+      "confidence": "high",
+      "details_ru": [
+        "cdecl(pev*), preserves EBP/ESI, plain RET and full EAX pointer. NULL input calls CreateEntity through10222f9c; nonNULL edict gives pev=edict+80. It reads pev+20c; existing nonNULL edict.private+7c is returned unchanged. Otherwise AllocEntPrivateData10223044(edict,378) is called even if edict isNULL, with caller cleanup8.",
+        "NonNULL allocation receives exactly two DWORD stores, vptr101ba038 and pev at+4; no constructor, memset or Spawn occurs. The original input stack slot is overwritten first with pev and later allocation on that path. Failed CreateEntity with NULL input reaches read[20c] at100730e1; NULL allocation reaches write[4]=pev at10073116. The reuse path does not execute this low-address write. Ghidra void/iRam00000004 rendering is not the native ABI.",
+        "Fixtures cover provided/created pev, edict/private reuse, exact call order and arguments, all untouched allocation bytes after the first8, and both symbolic NULL faults. Real allocator lifetime/initialization remains external."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100730c0.c",
+        "analysis/server-spitter/a_contract.md",
+        "analysis/server-spitter/native.json",
+        "analysis/server-spitter/a_support.json",
+        "analysis/server-spitter/a_fixtures.json",
+        "analysis/server-spitter/c_support.json",
+        "analysis/server-spitter/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10073140",
+      "proposed_name": "CSpitter_AlertSound_TwoFlygareVariants",
+      "subsystem": "monsters",
+      "summary_ru": "Выбирает один из двух flygare alert-звуков с изменением pitch.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall(), preserves ESI=W, plain RET. RNG102230b0(0,9), cleanup8; pitch=result+95 decimal using DWORD wrap. Stage four sound-tail arguments, then RNG(0,1), cleanup8; table10212d70 indexes flygare/flygare_alert1.wav or flygare/flygare_alert2.wav.",
+        "Following RNG, reload W+4 then V+20c; EmitSound100fc9f0(fresh edict,2,sample,1.0f,0.8f,0,pitch), cleanup1c. Float argument bits are3f800000/3f4ccccd. The staged sound tail is not additional RNG arguments despite the decompiler. No pre-gate, timer, health check, state write or index clamp; EAX return incidental. Fixtures check both choices, pitch wrap and fresh pev after RNG."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10073140.c",
+        "analysis/server-spitter/a_contract.md",
+        "analysis/server-spitter/native.json",
+        "analysis/server-spitter/a_support.json",
+        "analysis/server-spitter/a_fixtures.json",
+        "analysis/server-spitter/c_support.json",
+        "analysis/server-spitter/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10073200",
+      "proposed_name": "CSpitter_CheckRangeAttack1_ReturnFalse",
+      "subsystem": "monsters",
+      "summary_ru": "Всегда возвращает false для первого range-attack predicate.",
+      "confidence": "high",
+      "details_ru": [
+        "Slot170. Exact five bytes XOR EAX,EAX; RET8. ECX and both DWORD arguments are ignored. Full EAX zero, no memory access, callback or state change.",
+        "NaN/infinity argument encodings have no floating-point interpretation here. Fixtures verify cleanup and high-bit patterns; this local false predicate does not exclude other direct/custom projectile logic elsewhere."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10073200.c",
+        "analysis/server-spitter/a_contract.md",
+        "analysis/server-spitter/native.json",
+        "analysis/server-spitter/a_support.json",
+        "analysis/server-spitter/a_fixtures.json",
+        "analysis/server-spitter/c_support.json",
+        "analysis/server-spitter/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10073210",
+      "proposed_name": "CSpitter_CheckRangeAttack2_ReturnFalse",
+      "subsystem": "monsters",
+      "summary_ru": "Всегда возвращает false для второго range-attack predicate.",
+      "confidence": "high",
+      "details_ru": [
+        "Slot174. Exact five bytes XOR EAX,EAX; RET8. Returns the full DWORD zero, not just AL. No argument/this reads or memory effects.",
+        "This separate entry is interpreted and checked independently; it is not evidence that the whole CSpitter class lacks attacks outside these two predicates."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10073210.c",
+        "analysis/server-spitter/a_contract.md",
+        "analysis/server-spitter/native.json",
+        "analysis/server-spitter/a_support.json",
+        "analysis/server-spitter/a_fixtures.json",
+        "analysis/server-spitter/c_support.json",
+        "analysis/server-spitter/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10073220",
+      "proposed_name": "CSpitter_Classify_OverrideOr7",
+      "subsystem": "monsters",
+      "summary_ru": "Возвращает ненулевой override класса, иначе числовой default7.",
+      "confidence": "high",
+      "details_ru": [
+        "Slot50, thiscall()/RET. Reads DWORD[W+350] exactly once into ECX, sets EAX7, TEST ECX and CMOVNE EAX,ECX. Every nonzero bit pattern, including signed-negative/high-bit values, passes unchanged.",
+        "No validation, second field read, callbacks or writes. Fixtures cover0/1/7/ffffffff/80000000. Default is recorded numerically7 without inventing an enum name."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10073220.c",
+        "analysis/server-spitter/a_contract.md",
+        "analysis/server-spitter/native.json",
+        "analysis/server-spitter/a_support.json",
+        "analysis/server-spitter/a_fixtures.json",
+        "analysis/server-spitter/c_support.json",
+        "analysis/server-spitter/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10073240",
+      "proposed_name": "CSpitter_DeathSound_SingleFlygareSample",
+      "subsystem": "monsters",
+      "summary_ru": "Проигрывает flygare death sample, сохраняя оба вызова RNG.",
+      "confidence": "high",
+      "details_ru": [
+        "Slot22c, thiscall()/RET, preserves ESI=W. First RNG(95,105) returns pitch directly with no addition. After staging sound tail, a second RNG(0,0) is still called; its result indexes table10212d7c containing flygare/flygare_death.wav. Do not optimize away the degenerate RNG call when reproducing sequence/side effects.",
+        "Fresh W+4/V+20c after second RNG, EmitSound100fc9f0(edict,2,sample,1,.8,0,pitch), cleanup1c. There is no state/timing write or local index guard. The Killed body10073430 does not directly invoke this method; the slot establishes dispatch identity, not a proven universal death timing. Fixtures use explicit RNG/audio mocks and include callback replacement of pev."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10073240.c",
+        "analysis/server-spitter/a_contract.md",
+        "analysis/server-spitter/native.json",
+        "analysis/server-spitter/a_support.json",
+        "analysis/server-spitter/a_fixtures.json",
+        "analysis/server-spitter/c_support.json",
+        "analysis/server-spitter/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10073290",
+      "proposed_name": "CSpitter_IgnoreConditions_MeleeCooldown36C",
+      "subsystem": "monsters",
+      "summary_ru": "Расширяет inherited condition mask и обновляет float deadline+36c.",
+      "confidence": "high",
+      "details_ru": [
+        "Slot1dc, thiscall()/RET, full DWORD EAX. First100bf880 BaseIgnoreConditions, cache result in EDX, then read fresh activityW214, timerW36c and G.time. Decimal activity30: COMISS(timer,now)/JB skips less and unordered; only ordered timer>=now returns baseMask|300h.",
+        "Decimal activities26/27: COMISS(now,timer)/JBE skips <= and unordered; only ordered now>timer stores float32(now+2.0f). Equality does not extend, NaN excludes the branches. Other activities leave mask/timer unchanged. After BaseIgnoreConditions there are no more callbacks. The current offset is36c, not the preceding class offset368.",
+        "Fixtures121 cases include equality/strict boundaries, NaNs, high-bit masks and a base callback changing activity/deadline/global pointer. This field is not renamed as a proven serializer member; full base cinematic/schedule behavior is external."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10073290.c",
+        "analysis/server-spitter/a_contract.md",
+        "analysis/server-spitter/native.json",
+        "analysis/server-spitter/a_support.json",
+        "analysis/server-spitter/a_fixtures.json",
+        "analysis/server-spitter/c_support.json",
+        "analysis/server-spitter/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10073430",
+      "proposed_name": "CSpitter_Killed_FirstCreditAndCorpseState",
+      "subsystem": "monsters",
+      "summary_ru": "Первый и повторный вход смерти, credit counters, owner notification и corpse transition.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall(attacker entvars*,policy DWORD), RET8; slot6c. First TEST BYTE[W+2ec],80h. Repeated entry calls1008ac70(this,policy); exact33c0c20400 returns full EAX0 and RET4, so it returns without reading attacker or repeating credit. Nonzero branch instructions1007344f/51/56/57/58 are unreachable with this original stub; call target10087940 is full c20000 RET0, not particle/removal code.",
+        "First entry reads attacker+20c without NULL attacker guard. If edictNULL, engine PEntityOfEntOffset(0) through1022305c; NULL result or NULL edict.private+7c skips credit. NonNULL private.virtuald0() full EAX!=0 gates credit. This is attacker dispatch, not a fixed IsPlayer implementation; no edict.free/team/health/RTTI check here.",
+        "After d0 callback reads fresh W200 damage mask: bit04000000 increments recipient+670, else+674, DWORD wrapping. Then fresh W.pev.classname plus fresh G.stringbase+98 is passed as first DWORD to100befc0(this,className,recipient), RET8. Historical helper does not read first DWORD, resolves classname itself and has survival gates; those downstream effects are not local. Counters precede those gates and the memory guard.",
+        "After credit, load fresh pev, set DWORD W2ec|=80h and emit100fc9f0(edict,channel1,common/null.wav,1,.8,0,100). The memory guard is installed only after credit; no pre-credit reentrancy protection is implied. Reload pev after sound; W180|=100h, W228=8. Read V.owner+19c; ifNULL independently call PEntityOfEntOffset(0). Valid owner/private invokes owner.virtual54(fresh W.pev), RET4. No BaseKilled call occurs.",
+        "Reload policy after owner callback, call exact-false1008ac70. Fresh V.flags lowBYTE&20h controls clearing W7c Touch callback and virtual144; pinned slot points to100876d0 BecomeDead. That prior helper sets takedamage1, health=float32(old max_health*.5), max_health5, movetype6 except exact monster_spitter, teleport_time=now+20 and radsuit_finished1; it does not set deadflag. Callback and classname/engine effects remain dependencies, not expanded fixture runtime.",
+        "Caller reloads pev after virtual144. COMISS(-99,health)/JBE only clamps ordered health<-99 to raw +0; equality, NaN and+Inf preserved, -Inf→0. It then writes W228=8 again even after callback changes. No local deadflag/solid/Think reset, head-gib spawn, removal or unconditional health0 was added. No direct10073240 DeathSound call is present.",
+        "Fixtures819 cases cover low-byte memory, exact policies, both independent edict fallback/privateNULL chains, full-EAX player gate, counterwrap, fresh mask/pev/stringpool, owner/policy changes and post-BecomeDead health/state. Five impossible gib instructions remain static-only, not forced reachable with a fabricated helper result. Arbitrary recursive engine behavior is outside scope."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10073430.c",
+        "analysis/server-spitter/a_contract.md",
+        "analysis/server-spitter/native.json",
+        "analysis/server-spitter/a_support.json",
+        "analysis/server-spitter/a_fixtures.json",
+        "analysis/server-spitter/c_support.json",
+        "analysis/server-spitter/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100738d0",
+      "proposed_name": "CSpitter_PainSound_SignedGateSingleSample",
+      "subsystem": "monsters",
+      "summary_ru": "Проигрывает одиночный flygare pain sample при signed RNG<2.",
+      "confidence": "high",
+      "details_ru": [
+        "Slot238, thiscall()/RET, preserves ESI/EDI with EDI=W. RNG(0,9), cache pitch+95 in ESI; RNG(0,5), cleanup10h. Signed CMP EAX,2/JGE suppresses>=2. Both random calls occur even when silent; valid0/1 continue, negative out-of-contract results also continue. No separate zero helper or health/cooldown gate.",
+        "Continuing path stages sound tail then calls RNG(0,0) despite one sample, table10212d78 flygare/flygare_pain.wav. Fresh W+4/V+20c and helper100fc9f0 channel2/volume1/attenuation.8/flags0/pitch, cleanup1c. Do not delete the degenerate RNG call. No index clamp or state writes. Signed gate boundaries, wrapped pitch and callback freshness are checked; no random distribution/probability claim."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100738d0.c",
+        "analysis/server-spitter/a_contract.md",
+        "analysis/server-spitter/native.json",
+        "analysis/server-spitter/a_support.json",
+        "analysis/server-spitter/a_fixtures.json",
+        "analysis/server-spitter/c_support.json",
+        "analysis/server-spitter/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10073e40",
+      "proposed_name": "monster_spitter_FactoryTailThunk",
+      "subsystem": "monsters",
+      "summary_ru": "Экспорт monster_spitter передаёт управление фабрике CSpitter.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete five bytes JMP100730c0. Keeps original cdecl frame and full factory pointer result; C-expanded pseudocode is not a second implementation. Class/export provenance resides in c_support.json.",
+        "Fixture executes thunk plus factory: reuse/allocation and original NULL create read20c / NULL allocation write4. It does not independently invoke constructor/Spawn and does not prove all class behavior."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10073e40.c",
+        "analysis/server-spitter/a_contract.md",
+        "analysis/server-spitter/native.json",
+        "analysis/server-spitter/a_support.json",
+        "analysis/server-spitter/a_fixtures.json",
+        "analysis/server-spitter/c_support.json",
+        "analysis/server-spitter/contract.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x10073940",
+      "proposed_name": "CSpitter_Precache_BodySpitSpritesAndSounds",
+      "subsystem": "monsters",
+      "summary_ru": "Загружает model и фиксированный набор spit/sound ресурсов.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall()/RET, 194B/49instructions; preservesESI. ModelID!=0→ADD32(global.stringbase,ID), иначе models/spitter.mdl. Всего5model calls и8sound calls: body model; attack×2/death/alert×2/pain; bigspit,tinyspit,xssmke1,flier_spit sprites; acid_hit/fallhit sounds.",
+        "Последние7 cdeclarguments очищаются вместе ADDESP1c; это не дополнительные аргументы следующихcallee. Каждый soundpointer читается после предыдущихcallbacks. Results ignored, no scale/gore gate/headgibs. Fixture17cases проверяет resourceorder/fresharray/wrappedstringID, actualengine mocked."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10073940.c",
+        "analysis/server-spitter/c_contract.md",
+        "analysis/server-spitter/native.json",
+        "analysis/server-spitter/c_support.json",
+        "analysis/server-spitter/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10073a10",
+      "proposed_name": "CSpitter_Restore_TwoActivationIntegers",
+      "subsystem": "monsters",
+      "summary_ru": "Восстанавливает базовый блок и два integer-флага активации.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall(reader*),RET4,49B/20instructions; preservedESI/EBP, fullEAX. Base100c19a0 first; exact0→early0. Nonzero→fresh reader from caller[ebp+8], ReadFields10117010(CSpitter,this,10212d48,2),RET16; resultEAX forwarded withoutcleanup/rollback.",
+        "Own type10/count1/flags0 descriptors:10212d48 name m_iActivated offset370;10212d58 m_iActivating374. RawDWORD integer semantics, generic4bytes; no bool normalization/time relocation. Timers368/36c absent fromown/inherited49. PriorReadFields clearing/unknownfield/returnlimitations retained; parent may already mutate even onfailure.",
+        "Fixtures distinguish freshRestore reader from cachedSave writer after parentmutates callerarg; fullhighbitresult,derivedfieldmutations and stackcleanup checked. Genericserializer/base remain externalmocks; complete savecontainer parity notclaimed."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10073a10.c",
+        "analysis/server-spitter/c_contract.md",
+        "analysis/server-spitter/native.json",
+        "analysis/server-spitter/c_support.json",
+        "analysis/server-spitter/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10073a50",
+      "proposed_name": "CSpitter_Save_TwoActivationIntegers",
+      "subsystem": "monsters",
+      "summary_ru": "Сохраняет базовый блок и два флага без преобразования времени.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall(writer*),RET4,95B/40instructions; writer cachedEDI beforeBase100c1ec0. ExactEAX0→return0; otherwise freshpev/globalstringbase produce diagnosticOwner=targetname1d0 ifnonzero elseclassname0,ADD32. ECX=cachedwriter;WriteFields1011adc0(owner,CSpitter,this,10212d48,2),RET20; fullEAX preserved.",
+        "Own m_iActivated370/m_iActivating374 type10 rawDWORD/count1/flags0. Priorwriter skips allzero fields and writes integerpayload without timebase subtraction. Diagnosticowner notserializedfield. Genericwriter normally1 even diagnosticerrors; fixture arbitraryreturns provewrapperforwarding, notinvented writerbehavior.",
+        "Parentchanges topev/global/name observed; changing incomingwriterargdoesnotreplacecachedEDI, unlikeRestore. Derivedcallbackwrites survive; no rollback. 258combinedSave/Restorecases coverbranches/labels/wrap/results/callbackmutations."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10073a50.c",
+        "analysis/server-spitter/c_contract.md",
+        "analysis/server-spitter/native.json",
+        "analysis/server-spitter/c_support.json",
+        "analysis/server-spitter/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10073ab0",
+      "proposed_name": "CSpitter_SetYawSpeed_120",
+      "subsystem": "monsters",
+      "summary_ru": "Устанавливает точное значение yaw_speed120.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall()/RET,14B/3instructions: readpev,storeDWORD42f00000 at+b0,RET. Vslot1c0. No cvar/callback/clamp/nullguard; EAXpev incidental. Sixcases verifyexactbits andothermemorypreservation."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10073ab0.c",
+        "analysis/server-spitter/c_contract.md",
+        "analysis/server-spitter/native.json",
+        "analysis/server-spitter/c_support.json",
+        "analysis/server-spitter/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10073ac0",
+      "proposed_name": "CSpitter_Spawn_InactiveFlyingState",
+      "subsystem": "monsters",
+      "summary_ru": "Создаёт исходное неактивное состояние Spitter и планирует InactiveThink.",
+      "confidence": "high",
+      "details_ru": [
+        "Alignedstack thiscall()/RET,386B/91instructions. virtual30Precache thenfreshpev/model/global→SetModel;freshpev→bounds(-12,-12,0)/(12,12,72). XMMzero spilled16B acrossbounds. Thenfreshpev:solid3,movetype5,flags|1,bloodM31c247. Onlyorderedhealth==±0 copies rawsk_spitter_health10226738;negative/nonzero/NaN preserved.",
+        "view(0,0,4),FOVM208=float32-.7,stateM224=0,capM304=340h; direct100c20c0 requests appearidle. Successhelper maycallownyaw120;failurepathdiffers. SpawnitselfdoesnotcallMonsterInit13c orforceyaw. Aftersequence freshvtable,zeroM370/M374,virtual8(.1); inherited8→1000e1f0 forwardsrelative(delay,0)toslot4.",
+        "After schedulercallback:ThinkM78=10073300; cdecl10119790 precaches temporaryacidspit; stackarg reused asfloat0,thencontrollerindex1→thiscall1000eb70(1,0),RET8. x87ST0return explicitlypopped. Schedulerflagchanges survive;Thinkisoverwrittenaftercallback;finalcontrollerchangesnotcorrected.",
+        "69Spawncases verifymodels/health/skill/bounds/flags/XMMclobber,resourcecallbacks freshpev/stringbase,sequencechangedvtable,activationreset order andscheduler/finalcontroller effects. Engine/sequence/scheduler/resource/controller explicitmocks; realgame parity notclaimed."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10073ac0.c",
+        "analysis/server-spitter/c_contract.md",
+        "analysis/server-spitter/native.json",
+        "analysis/server-spitter/c_support.json",
+        "analysis/server-spitter/contract.md"
+      ]
+    }
+  ]
+}

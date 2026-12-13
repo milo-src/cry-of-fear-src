@@ -1,0 +1,326 @@
+{
+  "result": "PASS",
+  "scope": "Static saved-corpus reverse analysis; no compiling-source or runtime-parity claim",
+  "target_executed": false,
+  "before_reviewed": 4289,
+  "new_reviewed": 34,
+  "after_reviewed": 4323,
+  "remaining_unreviewed": 4461,
+  "prior_reviews_exactly_preserved": 4289,
+  "historical_hashes_preserved": 878,
+  "all_catalog_evidence_references": 170105,
+  "file_accounting": {
+    "c_files": 8896,
+    "unique_address_records": 8784,
+    "c_files_in_reviewed_records": 4435,
+    "c_files_in_unreviewed_records": 4461
+  },
+  "percentages": {
+    "reviewed_c_files_percent": 49.85,
+    "reviewed_address_records_percent": 49.21
+  },
+  "source_reconstruction": {
+    "percent": null,
+    "status": "not_assessed",
+    "reason": "No audited inventory of reconstructed compilable implementations and their verified equivalence to the original. Static REVIEW coverage cannot supply this percentage."
+  },
+  "packet_proof": {
+    "result": "PASS",
+    "packet": "D:\\github\\cry-of-fear-src\\analysis\\server-roofboss",
+    "binary_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+    "target_executed": false,
+    "new_review_credit": 0,
+    "source_recovery_percentage": null,
+    "prior_open_primaries": 34,
+    "primary_bytes": 6625,
+    "instructions_by_group": {
+      "a": 762,
+      "b": 464,
+      "c": 302,
+      "root": 245
+    },
+    "total_instructions": 1773,
+    "prior_support": {
+      "entry": "0x10068b50",
+      "bytes": 354,
+      "counted_new": false
+    },
+    "unindexed": {
+      "entry": "0x1006a220",
+      "bytes": 103,
+      "counted_new": false,
+      "rea_errors": 2,
+      "identity": "unresolved"
+    },
+    "rea_successful_bounds": 35,
+    "classes": 3,
+    "vtables_slots_checked": 361,
+    "own_descriptors": 14,
+    "notes": 34,
+    "evidence_refs": 175,
+    "checks": {
+      "raw_pins": 240,
+      "source_checks": 141,
+      "dependency_checks": 72,
+      "review_snapshots": 48
+    },
+    "replays": {
+      "p287_a_fixtures.py": {
+        "result": "PASS",
+        "unchanged_outputs": [
+          "p287_a_fixtures.md"
+        ],
+        "suppressed_write_count": 1,
+        "stdout_sha256": "c8fe008b5d297a0fe71f631e3ab526d2945cfc4278957945891adff585471981",
+        "fixture_result": {
+          "cases": 588,
+          "completed_cases": 584,
+          "expected_fault_cases": 4,
+          "coverage_metric": "instruction addresses reached; includes four expected faulting instructions",
+          "decoded_instruction_steps": 96646,
+          "covered_instructions": 757,
+          "total_instructions": 762,
+          "uncovered": [
+            {
+              "address": "0x100689ff",
+              "instruction": "mov ecx,esi"
+            },
+            {
+              "address": "0x10068a01",
+              "instruction": "call 0x10087940"
+            },
+            {
+              "address": "0x10068a06",
+              "instruction": "pop esi"
+            },
+            {
+              "address": "0x10068a07",
+              "instruction": "pop ebp"
+            },
+            {
+              "address": "0x10068a08",
+              "instruction": "ret 0x8"
+            }
+          ],
+          "groups": {
+            "animation-event": 20,
+            "head-relationship": 9,
+            "boss-zero-slot": 1,
+            "head-damage": 20,
+            "boss-death": 36,
+            "boss-death-actors": 8,
+            "collector-gates": 240,
+            "collector-empty": 6,
+            "think-z": 24,
+            "think-idle": 12,
+            "think-tracking": 4,
+            "think-open": 64,
+            "think-collector-uninitialized": 2,
+            "think-select-target": 2,
+            "think-travel": 24,
+            "think-fire": 96,
+            "think-sphere-mismatch": 4,
+            "think-second-alive": 1,
+            "think-vector-bits": 3,
+            "think-fresh-idle-time": 1,
+            "death-fresh-entvars": 1,
+            "death-offset-fallback": 1,
+            "think-close-callback-rearm": 1,
+            "think-head-enemy-gates": 2,
+            "think-create-null": 1,
+            "collector-33rd-write": 1,
+            "think-collector-cookie-overwrite": 1,
+            "collector-class-mismatch": 3
+          },
+          "expected_native_hazards": [
+            {
+              "group": "think-collector-uninitialized",
+              "pc": "0x100691e2",
+              "fault": "32636"
+            },
+            {
+              "group": "think-collector-uninitialized",
+              "pc": "0x100691e2",
+              "fault": "32636"
+            },
+            {
+              "group": "think-create-null",
+              "pc": "0x10069403",
+              "fault": "4"
+            },
+            {
+              "group": "think-collector-cookie-overwrite",
+              "pc": "0x10069492",
+              "fault": "('stack cookie mismatch', '0x47ffc')"
+            }
+          ],
+          "vm_sha256": "7e129367c3fd53e9ed53002b17e176cb38bc59b14aa57cb221cfee16879a61f6",
+          "script_sha256": "b6abe5e0568999198155f167df2ce35fdb4b67bcaff191a5b364f12a1f8e20f3",
+          "target_executed": false
+        }
+      },
+      "p287_b_fixtures.py": {
+        "result": "PASS",
+        "unchanged_outputs": [
+          "p287_b_fixtures.md"
+        ],
+        "suppressed_write_count": 1,
+        "stdout_sha256": "838eac855292247062c54e82561fd09a06786c2ea4664560e2cd5c5544aa4d9e",
+        "fixture_result": {
+          "result": "PASS",
+          "cases": 977,
+          "decoded_steps": 138150,
+          "covered_instructions": 457,
+          "total_instructions": 464,
+          "static_only_addresses": [
+            "0x10069d28",
+            "0x10069dc7",
+            "0x10069e05",
+            "0x10069e0d",
+            "0x10069e15",
+            "0x10069e1d",
+            "0x10069ed9"
+          ]
+        }
+      },
+      "p287_c_fixtures.py": {
+        "result": "PASS",
+        "unchanged_outputs": [],
+        "suppressed_write_count": 0,
+        "stdout_sha256": "9542722f4106c2bea58e16c7fa3aff93fed65ab2605f19972e08f88e0ee14c0d",
+        "fixture_result": {
+          "cases": 835,
+          "cases_by_entry": {
+            "0x10068750": 2,
+            "0x100694a0": 8,
+            "0x10069530": 8,
+            "0x10069550": 2,
+            "0x100695e0": 64,
+            "0x100697b0": 9,
+            "0x10069810": 218,
+            "0x10069950": 524
+          },
+          "covered_instructions": 302,
+          "decoded_steps": 81243,
+          "external_calls": "Explicit mocks; only virtual Precache invokes decoded selected body",
+          "missing": [],
+          "result": "PASS",
+          "target_executed": false,
+          "total_instructions": 302
+        }
+      },
+      "p287_root_fixtures.py": {
+        "result": "PASS",
+        "unchanged_outputs": [
+          "p287_root_fixtures.md"
+        ],
+        "suppressed_write_count": 1,
+        "stdout_sha256": "b769b840bfee2d05930ff0498acc86fb84d919b67614ae2debf7aff800096d3e",
+        "fixture_result": {
+          "result": "PASS",
+          "cases": 244,
+          "decoded_steps": 4622,
+          "covered_instructions": 245,
+          "total_instructions": 245,
+          "groups": {
+            "factory-null-write": 24,
+            "factory": 48,
+            "factory-null-read": 6,
+            "restore": 72,
+            "save": 72,
+            "boss-classify": 7,
+            "head-classify": 12,
+            "yaw": 3
+          },
+          "target_executed": false,
+          "limits": [
+            "External allocator/create/base serializer/field serializer calls are mocked.",
+            "Null accesses are symbolic faults, not real process faults.",
+            "Instruction coverage is not original game runtime equivalence."
+          ]
+        }
+      },
+      "p287_a_capture.py": {
+        "result": "PASS",
+        "unchanged_outputs": [
+          "p287_a.json"
+        ],
+        "suppressed_write_count": 1,
+        "stdout_sha256": "b5630e64eb3eae81c3c64828d8f64405dea1b10c1557378660d1a17054d0a50b",
+        "capture_result": {
+          "bodies": 7,
+          "bytes": 2839,
+          "instructions": 762
+        }
+      },
+      "p287_b_capture.py": {
+        "result": "PASS",
+        "unchanged_outputs": [
+          "p287_b.json"
+        ],
+        "suppressed_write_count": 1,
+        "stdout_sha256": "b6180990c5157fb9c35d3b2aca4da2e74507cc3882a5ff53afc39d8f1833e8a3",
+        "capture_result": {
+          "bodies": 6,
+          "bytes": 1867,
+          "instructions": 464
+        }
+      },
+      "p287_c_capture.py": {
+        "result": "PASS",
+        "unchanged_outputs": [
+          "p287_c.json"
+        ],
+        "suppressed_write_count": 2,
+        "stdout_sha256": "28ed4486e8dcc627612372561c989b7bc8e82301f2a03e28f842c1d1bfd79362",
+        "capture_result": {
+          "result": "PASS",
+          "bytes": 1276,
+          "instructions": 302,
+          "raw": 51,
+          "dependencies": 21
+        }
+      },
+      "p287_root_capture.py": {
+        "result": "PASS",
+        "unchanged_outputs": [
+          "p287_root.json"
+        ],
+        "suppressed_write_count": 1,
+        "stdout_sha256": "c656cccfd5384f19b2706412496b23a881ee3aa76b8b5066e12866eea213b971",
+        "capture_result": {
+          "bodies": 13,
+          "bytes": 643,
+          "instructions": 245,
+          "pins": 34
+        }
+      }
+    },
+    "fixture_execution_requested": true,
+    "capture_replay_requested": true,
+    "limits": [
+      "Static evidence/instruction checks are not game runtime equivalence.",
+      "Unindexed103B candidate has no REVIEW credit or denominator change.",
+      "Optional fixture replays use explicit external-call mocks."
+    ]
+  },
+  "original_binaries_unchanged": {
+    "server": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+    "client": "e0d0ef0eac981bda321c834e7d73ad7a905cc66bcbed13706bc8e24eac284360",
+    "engine": "9dd34e536c4bb7cda3bc1bc4f0f5f6163687566a16f35c0ea0be59f93da62875"
+  },
+  "checks": {
+    "catalog_tests": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.007s\n\nOK",
+    "catalog_idempotent": true,
+    "canonical_notes_match": true,
+    "main": true,
+    "no_commits": true,
+    "scope_only_analysis": true,
+    "git_diff_check": true
+  },
+  "hashes": {
+    "decompiled/FUNCTION_CATALOG.txt": "62892c5622f14a4aa90c378357c494896c0b135c0a7876219b7470e920d949d9",
+    "decompiled/PROGRESS.json": "9a2a4b37aa60795ee2e2d7508bdb12f11fae35c2161f0a5c3da6e22df08ad2d6",
+    "tools/catalog_decompiled.py": "b3bf86608c6ea99a26cf7454e983a21d0cea33a1fbb3efc72c19b70b2dc98f1f"
+  }
+}

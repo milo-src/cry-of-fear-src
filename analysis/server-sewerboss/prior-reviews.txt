@@ -1,0 +1,374 @@
+[REVIEW server:0x100af810]
+  Предлагаемое имя: RefreshSkillData_Ordered111ReadsAnd101FloatSlots
+  Подсистема: skill-config
+  Назначение: Выбирает сложность1..4 и последовательно обновляет101 skill-поле через111 cvar чтений.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Полное native100af810..100aff63, no-arg plain RET; определённого status нет. Engine CVarGetFloat(slot57) читает literal "difficulty"; FSTP сужает ST0 в float32, CVTTSS2SI даёт truncation к signed int. Неограниченный integer сохраняется в10222efc. Signed значение<1 заменяется1, >4 заменяется4; результат пишется10226728. При masked invalid conversion NaN/бесконечность/out-of-range дают INT_MIN и итоговый index1, а не верхний clamp. Engine AlertMessage(slot61) получает(1,literal101cd9fc,index); исходный cvar difficulty назад не записывается.
+  Разбор: После AlertMessage идут111 вызовов100fc6c0 с literal base-cvar; каждый результат ST0 сразу FSTP в отдельный float32 global. Полный ordered список push/call/store адресов и строк сохранён в skill-writes.tsv и evidence.skill_writes. Заполняются все101 DWORD от1022672c до102268bc с шагом4, но порядок не монотонный. Десять hitgroup множителей monster/player повторно читаются и записываются:84/88/8c/90/94 и98/9c/a0/a4/a8 относительно10226800. Повторные callbacks не заменять одной cached выборкой.
+  Разбор: Это последовательное частичное обновление без транзакции, zeroing/reset таблицы, проверки sign/finite/диапазона float или fallback. При ошибке/невозврате callback предыдущие записи остаются. Helper100fc6c0 заново читает global skill index при каждом вызове, поэтому при reentrant изменении10226728 серия может смешать разные индексы; значения globals не являются константами ресурсов. Refresh не реализует регистрацию cvars или выполнение skill.cfg.
+  Разбор: Связь удара: вызов100afca9 с literal101cdffc="sk_cof_punch" сохраняет float по10226844 в100afcae; player punch100e7af0 читает тот же float перед victim.virtual+60. Установленный skill.cfg, прочитанный без запуска игры и закреплённый SHA256 в evidence, содержит sk_cof_punch1..4="5"; это file-default для четырёх уровней, НЕ доказанное runtime damage. Остальные read-only file-defaults прежней карточки сохранены: primary75,secondary45,sprint125,stair50 для всех4; syringe100/80/60/50.
+  Разбор: Необычный lookup97: native pointer101ce1c4 начинается bytes736b5f706c725fe4f0eee1eee2e8eae0 и без промежуточного NUL продолжается literal "sk_primary_speed" с101ce1d4; завершение NUL только101ce1e4. Полная raw строка закреплена, результат сохраняется102268ac. Это не исправленная догадка "sk_plr_shotgun": требуется воспроизводить точный byte lookup либо отдельно решать исправление при будущем восстановлении. Lookup108 отдельно начинает с101ce1d4 и правильно читает "sk_primary_speed". Кодировка не используется для вывода смысла испорченного префикса.
+  Разбор: Основные таблицы: syringe1022672c, flashlight-charge10226880, melee/punch10226834..4c, firearm10226850..6c, movement102268b0/b4/b8/bc. Полное соответствие остальных health/attack/equipment/hitgroup строк не выводится из соседства адресов, а доказано каждым native PUSH→CALL→FSTP в приложенной таблице. Полнота локального тела не означает закрытые engine cvar producers, порядок исполнения конфигов, все readers или runtime значения.
+  Основание: decompiled/server/partial-pass/functions/0x100af810.c
+  Основание: analysis/server-skill-refresh/100af810-0.asm
+  Основание: analysis/server-skill-refresh/evidence.json
+  Основание: analysis/server-skill-refresh/contract.md
+  Основание: analysis/server-skill-refresh/skill-writes.tsv
+  Основание: analysis/movement/health-stamina.md
+  Основание: analysis/movement/health-evidence/capture.json
+[/REVIEW]
+[REVIEW server:0x100fc6c0]
+  Предлагаемое имя: GetSkillCvar_FormatCurrentIndexAndReturnFloatST0
+  Подсистема: skill-config
+  Назначение: Строит имя base+decimal skill index и возвращает engine float в ST0.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: cdecl(baseName*) с plain RET; ECX не this. Выделяет64-byte char buffer поEBP-44h перед cookie поEBP-4. PUSH currentDWORD10226728,baseName,format101de4a8="%s%d",buffer →1001f160. Формат не содержит разделителя: например sk_cof_punch +1 даёт sk_cof_punch1. Index читается один раз для этого lookup и не clamp-ится здесь; signed decimal определяется format backend.
+  Разбор: Результат formatter EAX игнорируется. Затем engine CVarGetFloat1022302c(slot57) получает buffer; routine возвращает исходный ST0 после cookie check1013dbb3. Обычный cookie path только сравнивает ECX с1021baf4 и возвращает, не трогая ST0. Ghidra void signature скрывает реальный float-return ABI; Refresh вызывает FSTP после каждого lookup. Cookie failure передаёт управление1013dc4f, его exceptional backend здесь не закрывается.
+  Разбор: Нет NULL/base length guard, локального bound64, проверки success форматирования, существования cvar или finite результата. Wrapper1001f160 получает размерffffffff, а не64; cookie не делает formatter ограниченным. Для штатных закреплённых коротких base literals буфер вмещает обычный index1..4, но это не general safety guarantee. GetSkillCvar не меняет10226728, не регистрирует cvar, не устанавливает default и не читает skill.cfg самостоятельно.
+  Основание: decompiled/server/partial-pass/functions/0x100fc6c0.c
+  Основание: analysis/server-skill-refresh/100fc6c0-0.asm
+  Основание: analysis/server-skill-refresh/evidence.json
+  Основание: analysis/server-skill-refresh/contract.md
+  Основание: analysis/server-skill-refresh/skill-writes.tsv
+  Основание: analysis/movement/health-stamina.md
+  Основание: analysis/movement/health-evidence/capture.json
+[/REVIEW]
+[REVIEW server:0x100c1ec0]
+  Предлагаемое имя: CBaseMonster_Save
+  Подсистема: monsters
+  Назначение: Сохраняет наследуемое состояние и native 49-field блок CBaseMonster, возвращая результат writer.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: ECX=this, stack writer*, RET4; Ghidra void неверен: полный EAX preserved. Inherited10102b20(CBaseToggle)0→ранний0; иначе WriteFields1011adc0 EAX возвращается напрямую. Core writer на обычном возврате всегда ставит1 (ASM1011b097), даже после overflow/warnings; это не проверка целостности записи.
+  Разбор: ECX=writer; stack args diagnosticOwner,"CBaseMonster",this,table10216e08,count31hex=49decimal. diagnosticOwner=stringBase+targetname(pev1d0) если ID!=0, иначе stringBase+classname(pev0). Это диагностический аргумент, не дополнительное serializable field.
+  Разбор: Table stride10hex: typeDWORD,nameptr,offsetDWORD,countWORD,flagsWORD. Полные49 записей в evidence; собственный блок не включает runtime schedule230/route/index2bc/deadline364. Descriptor m_hRushEntity+358=STRING type1 несмотря на имя.
+  Разбор: Не гарантирует атомарность writer/context или последующее успешное восстановление; общие token/field/type правила зафиксированы в server-serializer. Generic Save100b09e0 вызывает этот базовый слой перед своими четырьмя полями.
+  Основание: analysis/server-monster-state/contract.md
+  Основание: analysis/server-monster-state/evidence.json
+  Основание: analysis/server-monster-state/capture.py
+  Основание: decompiled/server/partial-pass/functions/0x100c1ec0.c
+  Основание: analysis/server-monster-state/100c1ec0.asm
+  Основание: decompiled/server/partial-pass/functions/0x10102b20.c
+  Основание: analysis/server-monster-state/10102b20.asm
+  Основание: decompiled/server/partial-pass/functions/0x1000eaa0.c
+  Основание: analysis/server-monster-state/1000eaa0.asm
+  Основание: decompiled/server/partial-pass/functions/0x100b09e0.c
+  Основание: analysis/server-monster-state/100b09e0.asm
+  Основание: analysis/server-serializer/contract.md
+  Основание: analysis/server-serializer/1011adc0.asm
+[/REVIEW]
+[REVIEW server:0x100c19a0]
+  Предлагаемое имя: CBaseMonster_Restore
+  Подсистема: monsters
+  Назначение: Читает 49 полей монстра и принудительно сбрасывает маршрут/расписание даже после ошибки собственного reader-блока.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: ECX=this, stack reader*, RET4, полный EAX. Inherited10102890(CBaseToggle) result0→немедленно0 без собственного reader/cleanup.
+  Разбор: Иначе ECX=reader, ReadFields10117010("CBaseMonster",this,10216e08,49decimal). Сохраняет EAX результата и независимо от него вызывает100c1a70, затем schedule+230=0,status+22c=0,currentActivity+214=0.
+  Разбор: Route cleanup100c1a70→100c1ab0: route[0].flags+244=0,index+2bc=0,pev+130=0,memory+2ec&=~20,movementGoal+2b8=0,movementActivity+2d0=1; не весь route array и не velocity.
+  Разбор: Enemy EHANDLE+184 invalid→conditions+180=0; valid→условия не сбрасывает. Invalid handle сам не обнуляется. Return сохранённый reader EAX даже при0; ошибка не rollback.
+  Разбор: ScheduleIndex+234/idealActivity+218 не сбрасываются этой функцией; собственная table содержит их, в отличие от schedule pointer230/route array/index/goal/deadline364. 49 native descriptors полностью сохранены. m_hRushEntity+358 имеет type1 STRING, enemy+184 type4, pCine34c type3.
+  Разбор: Inherited цепь и общая serializer relocation/error семантика имеют отдельные reviewed contracts; derived postprocessing не распространяется на всех монстров.
+  Основание: analysis/server-monster-state/contract.md
+  Основание: analysis/server-monster-state/evidence.json
+  Основание: analysis/server-monster-state/capture.py
+  Основание: decompiled/server/partial-pass/functions/0x100c19a0.c
+  Основание: analysis/server-monster-state/100c19a0.asm
+  Основание: decompiled/server/partial-pass/functions/0x10102890.c
+  Основание: analysis/server-monster-state/10102890.asm
+  Основание: decompiled/server/partial-pass/functions/0x1000ea60.c
+  Основание: analysis/server-monster-state/1000ea60.asm
+  Основание: decompiled/server/partial-pass/functions/0x100c1a70.c
+  Основание: analysis/server-monster-state/100c1a70.asm
+  Основание: decompiled/server/partial-pass/functions/0x100c1ab0.c
+  Основание: analysis/server-monster-state/100c1ab0.asm
+  Основание: decompiled/server/partial-pass/functions/0x10017780.c
+  Основание: analysis/server-monster-state/10017780.asm
+[/REVIEW]
+[REVIEW server:0x100bd850]
+  Предлагаемое имя: Monster_RangeGate784
+  Подсистема: monsters
+  Назначение: Принимает ordered distance в (64,784] и dot>=0.5; не выполняет trace.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: M — private monster object, V=[M+4] — entvars, E — entity argument диспетчера. Native factory100b05e0 при успешном выделении0x378 байт устанавливает vptr101ce36c; COL/type descriptor называют CGenericMonster, hierarchy включает CBaseMonster. Таблица этой concrete разновидности содержит +170→100bd850, +174→100bd890, +178→100bd7b0, +17c→100bd810. Это доказанный пример concrete dispatch, не утверждение, что все monster subclasses используют те же overrides. Порядок первых двух range checks и последних двух melee checks установлен адресами, а не по соседству функций.
+  Разбор: MONSTER10216e08 именует M180=m_afConditions, M184=m_hEnemy, M304=m_afCapability; BASE10211760 — M58=m_fNextThink, M78=m_pfnThink; ENTVARS1021aae0 — V50=angles, V110=skin, V108=movetype, V1a4=spawnflags, V1a8=flags, V1cc=target, V1d0=targetname. Числа offset/mask/activity ID далее hex, дистанции и десятичные FP-константы обозначены явно. Все четыре предиката имеют два stack float32 аргумента (dot,distance), RET8 и полный EAX0/1. Первые три чистых числовых проверки не нуждаются в ECX;100bd7b0 использует ECX=M.
+
+  Разбор: Возвращает полный EAX1 только при ordered distance>64.0f, ordered distance<=784.0f и ordered dot>=0.5f. Все сравнения float32 COMISS, отказ JBE для нижней границы и JB для верхней/dot. Значение64 исключено,784 включено, dot0.5 включён. Любой NaN аргумент отвергается при замаскированном FP exception; +infinity distance отвергается верхним пределом, -infinity нижним. Dot+infinity допускается, отдельного upper clamp нет. Нет чтения entity/handle/полей или записи состояния. CGenericMonster slot170 указывает сюда.
+
+  Основание: decompiled/server/partial-pass/functions/0x100bd850.c
+  Основание: analysis/server-monster-attack-dispatch/contract.md
+  Основание: analysis/server-monster-attack-dispatch/evidence.json
+  Основание: decompiled/server/partial-pass/functions/0x100bcef0.c
+  Основание: decompiled/server/partial-pass/functions/0x100bd7b0.c
+  Основание: decompiled/server/partial-pass/functions/0x100bd810.c
+  Основание: decompiled/server/partial-pass/functions/0x100bd890.c
+  Основание: decompiled/server/partial-pass/functions/0x100c2450.c
+  Основание: decompiled/server/partial-pass/functions/0x100b4aa0.c
+  Основание: decompiled/server/partial-pass/functions/0x10119320.c
+  Основание: decompiled/server/partial-pass/functions/0x10017780.c
+  Основание: decompiled/server/partial-pass/functions/0x100177a0.c
+  Основание: decompiled/server/partial-pass/functions/0x1000e950.c
+  Основание: decompiled/server/partial-pass/functions/0x1000f450.c
+  Основание: decompiled/server/partial-pass/functions/0x10118590.c
+  Основание: decompiled/server/partial-pass/functions/0x100c2650.c
+  Основание: decompiled/server/partial-pass/functions/0x100c2a70.c
+  Основание: decompiled/server/partial-pass/functions/0x1000aa50.c
+  Основание: decompiled/server/partial-pass/functions/0x1011f680.c
+  Основание: decompiled/server/partial-pass/functions/0x1000e1f0.c
+  Основание: decompiled/server/partial-pass/functions/0x10017110.c
+  Основание: decompiled/server/partial-pass/functions/0x100b05e0.c
+  Основание: decompiled/server/partial-pass/functions/0x10017ba0.c
+  Основание: decompiled/server/partial-pass/functions/0x1000d3b0.c
+  Основание: decompiled/server/partial-pass/functions/0x10001160.c
+  Основание: decompiled/server/partial-pass/functions/0x100bddb0.c
+  Основание: decompiled/server/partial-pass/functions/0x100bd100.c
+  Основание: decompiled/server/partial-pass/functions/0x10101910.c
+  Основание: analysis/server-monster-attack-dispatch/100bcef0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bd7b0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bd810-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bd850-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bd890-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100c2450-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100b4aa0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10119320-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10017780-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100177a0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1000e950-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1000f450-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10118590-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100c2650-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100c2a70-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1000aa50-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1011f680-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1000e1f0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10017110-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100b05e0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10017ba0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1000d3b0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10001160-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bddb0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bd100-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10101910-0.asm
+  Основание: analysis/server-follower-behavior/contract.md
+  Основание: analysis/server-follower-tasks/contract.md
+  Основание: analysis/server-monster-decisions/contract.md
+  Основание: analysis/server-monster-state/contract.md
+  Основание: analysis/server-animation-state/contract.md
+  Основание: analysis/exports/hl.csv
+  Основание: external/hlsdk-portable/engine/progdefs.h
+[/REVIEW]
+[REVIEW server:0x100bd890]
+  Предлагаемое имя: Monster_RangeGate512
+  Подсистема: monsters
+  Назначение: Принимает ordered distance в (64,512] и dot>=0.5; не читает entity state.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: M — private monster object, V=[M+4] — entvars, E — entity argument диспетчера. Native factory100b05e0 при успешном выделении0x378 байт устанавливает vptr101ce36c; COL/type descriptor называют CGenericMonster, hierarchy включает CBaseMonster. Таблица этой concrete разновидности содержит +170→100bd850, +174→100bd890, +178→100bd7b0, +17c→100bd810. Это доказанный пример concrete dispatch, не утверждение, что все monster subclasses используют те же overrides. Порядок первых двух range checks и последних двух melee checks установлен адресами, а не по соседству функций.
+  Разбор: MONSTER10216e08 именует M180=m_afConditions, M184=m_hEnemy, M304=m_afCapability; BASE10211760 — M58=m_fNextThink, M78=m_pfnThink; ENTVARS1021aae0 — V50=angles, V110=skin, V108=movetype, V1a4=spawnflags, V1a8=flags, V1cc=target, V1d0=targetname. Числа offset/mask/activity ID далее hex, дистанции и десятичные FP-константы обозначены явно. Все четыре предиката имеют два stack float32 аргумента (dot,distance), RET8 и полный EAX0/1. Первые три чистых числовых проверки не нуждаются в ECX;100bd7b0 использует ECX=M.
+
+  Разбор: Те же ABI и ordered guards, что у100bd850, но верхняя distance —512.0f вместо784.0f: принимает (64,512] и dot>=0.5f. Проверяет аргументы, не производит trace/visibility/LOS и не проверяет врага. NaN отвергается; результат всегда полный EAX0/1. CGenericMonster slot174 указывает сюда.
+
+  Основание: decompiled/server/partial-pass/functions/0x100bd890.c
+  Основание: analysis/server-monster-attack-dispatch/contract.md
+  Основание: analysis/server-monster-attack-dispatch/evidence.json
+  Основание: decompiled/server/partial-pass/functions/0x100bcef0.c
+  Основание: decompiled/server/partial-pass/functions/0x100bd7b0.c
+  Основание: decompiled/server/partial-pass/functions/0x100bd810.c
+  Основание: decompiled/server/partial-pass/functions/0x100bd850.c
+  Основание: decompiled/server/partial-pass/functions/0x100c2450.c
+  Основание: decompiled/server/partial-pass/functions/0x100b4aa0.c
+  Основание: decompiled/server/partial-pass/functions/0x10119320.c
+  Основание: decompiled/server/partial-pass/functions/0x10017780.c
+  Основание: decompiled/server/partial-pass/functions/0x100177a0.c
+  Основание: decompiled/server/partial-pass/functions/0x1000e950.c
+  Основание: decompiled/server/partial-pass/functions/0x1000f450.c
+  Основание: decompiled/server/partial-pass/functions/0x10118590.c
+  Основание: decompiled/server/partial-pass/functions/0x100c2650.c
+  Основание: decompiled/server/partial-pass/functions/0x100c2a70.c
+  Основание: decompiled/server/partial-pass/functions/0x1000aa50.c
+  Основание: decompiled/server/partial-pass/functions/0x1011f680.c
+  Основание: decompiled/server/partial-pass/functions/0x1000e1f0.c
+  Основание: decompiled/server/partial-pass/functions/0x10017110.c
+  Основание: decompiled/server/partial-pass/functions/0x100b05e0.c
+  Основание: decompiled/server/partial-pass/functions/0x10017ba0.c
+  Основание: decompiled/server/partial-pass/functions/0x1000d3b0.c
+  Основание: decompiled/server/partial-pass/functions/0x10001160.c
+  Основание: decompiled/server/partial-pass/functions/0x100bddb0.c
+  Основание: decompiled/server/partial-pass/functions/0x100bd100.c
+  Основание: decompiled/server/partial-pass/functions/0x10101910.c
+  Основание: analysis/server-monster-attack-dispatch/100bcef0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bd7b0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bd810-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bd850-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bd890-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100c2450-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100b4aa0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10119320-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10017780-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100177a0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1000e950-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1000f450-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10118590-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100c2650-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100c2a70-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1000aa50-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1011f680-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1000e1f0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10017110-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100b05e0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10017ba0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1000d3b0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10001160-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bddb0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bd100-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10101910-0.asm
+  Основание: analysis/server-follower-behavior/contract.md
+  Основание: analysis/server-follower-tasks/contract.md
+  Основание: analysis/server-monster-decisions/contract.md
+  Основание: analysis/server-monster-state/contract.md
+  Основание: analysis/server-animation-state/contract.md
+  Основание: analysis/exports/hl.csv
+  Основание: external/hlsdk-portable/engine/progdefs.h
+[/REVIEW]
+[REVIEW server:0x100bd7b0]
+  Предлагаемое имя: Monster_CloseEnemyGroundGate
+  Подсистема: monsters
+  Назначение: Проверяет дистанцию, double-порог dot и флаг 0x200 собственного врага через EHANDLE.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: M — private monster object, V=[M+4] — entvars, E — entity argument диспетчера. Native factory100b05e0 при успешном выделении0x378 байт устанавливает vptr101ce36c; COL/type descriptor называют CGenericMonster, hierarchy включает CBaseMonster. Таблица этой concrete разновидности содержит +170→100bd850, +174→100bd890, +178→100bd7b0, +17c→100bd810. Это доказанный пример concrete dispatch, не утверждение, что все monster subclasses используют те же overrides. Порядок первых двух range checks и последних двух melee checks установлен адресами, а не по соседству функций.
+  Разбор: MONSTER10216e08 именует M180=m_afConditions, M184=m_hEnemy, M304=m_afCapability; BASE10211760 — M58=m_fNextThink, M78=m_pfnThink; ENTVARS1021aae0 — V50=angles, V110=skin, V108=movetype, V1a4=spawnflags, V1a8=flags, V1cc=target, V1d0=targetname. Числа offset/mask/activity ID далее hex, дистанции и десятичные FP-константы обозначены явно. Все четыре предиката имеют два stack float32 аргумента (dot,distance), RET8 и полный EAX0/1. Первые три чистых числовых проверки не нуждаются в ECX;100bd7b0 использует ECX=M.
+
+  Разбор: Сначала те же ordered distance<=64.0f и double-expanded dot>=double0.7, что у100bd810. После прохода вызывает10017780(&M184), требуя валидный EHANDLE edict/serial; при false возвращает0. Затем отдельно вызывает100177a0(&M184) и без NULL private guard разыменовывает результат+4. При установленной маске0200 в enemy.V.flags возвращает1, иначе0. Это собственный m_hEnemy, а не E аргумент изdispatcher, хотя обычный показанный caller передаёт собственного врага.
+  Разбор: 10017780 проверяет лишь ненулевой результат10017ba0: edict существует и serial совпадает.100177a0 заново выполняет ту же проверку и берёт edict+7c private pointer, который может бытьNULL; boolean первого getter не гарантирует private validity. Между двумя getters нет pin/lock и нет последующей защиты от изменения lifetime. Тело не проверяет alive/team/visibility/дистанцию повторно; собственных записей нет. CGenericMonster slot178 указывает сюда. Return полный EAX0/1 и RET8, не AL-only.
+
+  Основание: decompiled/server/partial-pass/functions/0x100bd7b0.c
+  Основание: analysis/server-monster-attack-dispatch/contract.md
+  Основание: analysis/server-monster-attack-dispatch/evidence.json
+  Основание: decompiled/server/partial-pass/functions/0x100bcef0.c
+  Основание: decompiled/server/partial-pass/functions/0x100bd810.c
+  Основание: decompiled/server/partial-pass/functions/0x100bd850.c
+  Основание: decompiled/server/partial-pass/functions/0x100bd890.c
+  Основание: decompiled/server/partial-pass/functions/0x100c2450.c
+  Основание: decompiled/server/partial-pass/functions/0x100b4aa0.c
+  Основание: decompiled/server/partial-pass/functions/0x10119320.c
+  Основание: decompiled/server/partial-pass/functions/0x10017780.c
+  Основание: decompiled/server/partial-pass/functions/0x100177a0.c
+  Основание: decompiled/server/partial-pass/functions/0x1000e950.c
+  Основание: decompiled/server/partial-pass/functions/0x1000f450.c
+  Основание: decompiled/server/partial-pass/functions/0x10118590.c
+  Основание: decompiled/server/partial-pass/functions/0x100c2650.c
+  Основание: decompiled/server/partial-pass/functions/0x100c2a70.c
+  Основание: decompiled/server/partial-pass/functions/0x1000aa50.c
+  Основание: decompiled/server/partial-pass/functions/0x1011f680.c
+  Основание: decompiled/server/partial-pass/functions/0x1000e1f0.c
+  Основание: decompiled/server/partial-pass/functions/0x10017110.c
+  Основание: decompiled/server/partial-pass/functions/0x100b05e0.c
+  Основание: decompiled/server/partial-pass/functions/0x10017ba0.c
+  Основание: decompiled/server/partial-pass/functions/0x1000d3b0.c
+  Основание: decompiled/server/partial-pass/functions/0x10001160.c
+  Основание: decompiled/server/partial-pass/functions/0x100bddb0.c
+  Основание: decompiled/server/partial-pass/functions/0x100bd100.c
+  Основание: decompiled/server/partial-pass/functions/0x10101910.c
+  Основание: analysis/server-monster-attack-dispatch/100bcef0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bd7b0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bd810-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bd850-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bd890-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100c2450-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100b4aa0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10119320-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10017780-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100177a0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1000e950-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1000f450-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10118590-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100c2650-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100c2a70-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1000aa50-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1011f680-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1000e1f0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10017110-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100b05e0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10017ba0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1000d3b0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10001160-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bddb0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bd100-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10101910-0.asm
+  Основание: analysis/server-follower-behavior/contract.md
+  Основание: analysis/server-follower-tasks/contract.md
+  Основание: analysis/server-monster-decisions/contract.md
+  Основание: analysis/server-monster-state/contract.md
+  Основание: analysis/server-animation-state/contract.md
+  Основание: analysis/exports/hl.csv
+  Основание: external/hlsdk-portable/engine/progdefs.h
+[/REVIEW]
+[REVIEW server:0x100bd810]
+  Предлагаемое имя: Monster_CloseGateDoubleDot
+  Подсистема: monsters
+  Назначение: Числовой close gate: distance<=64 и double(float32 dot)>=0.7, без нижнего предела distance.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: M — private monster object, V=[M+4] — entvars, E — entity argument диспетчера. Native factory100b05e0 при успешном выделении0x378 байт устанавливает vptr101ce36c; COL/type descriptor называют CGenericMonster, hierarchy включает CBaseMonster. Таблица этой concrete разновидности содержит +170→100bd850, +174→100bd890, +178→100bd7b0, +17c→100bd810. Это доказанный пример concrete dispatch, не утверждение, что все monster subclasses используют те же overrides. Порядок первых двух range checks и последних двух melee checks установлен адресами, а не по соседству функций.
+  Разбор: MONSTER10216e08 именует M180=m_afConditions, M184=m_hEnemy, M304=m_afCapability; BASE10211760 — M58=m_fNextThink, M78=m_pfnThink; ENTVARS1021aae0 — V50=angles, V110=skin, V108=movetype, V1a4=spawnflags, V1a8=flags, V1cc=target, V1d0=targetname. Числа offset/mask/activity ID далее hex, дистанции и десятичные FP-константы обозначены явно. Все четыре предиката имеют два stack float32 аргумента (dot,distance), RET8 и полный EAX0/1. Первые три чистых числовых проверки не нуждаются в ECX;100bd7b0 использует ECX=M.
+
+  Разбор: Возвращает1 при ordered distance<=64.0f и при double(float32 dot)>=native double0.7. Distance lower bound отсутствует: отрицательные конечные величины и -infinity допускаются этим числовым gate. Dot сначала CVTPS2PD, затем COMISD/JB с восьмибайтовой константой101a1e58. Поэтому ближайшее float32 представление0.7 (0.699999988079071) НЕ проходит; следующий float32 выше0.7 проходит. Это не эквивалентно сравнению dot>=0.7f. NaN каждого аргумента отвергается; +infinity dot допускается. В теле нет чтений M/target и side effects; RET8, полный EAX0/1. CGenericMonster slot17c указывает сюда.
+
+  Основание: decompiled/server/partial-pass/functions/0x100bd810.c
+  Основание: analysis/server-monster-attack-dispatch/contract.md
+  Основание: analysis/server-monster-attack-dispatch/evidence.json
+  Основание: decompiled/server/partial-pass/functions/0x100bcef0.c
+  Основание: decompiled/server/partial-pass/functions/0x100bd7b0.c
+  Основание: decompiled/server/partial-pass/functions/0x100bd850.c
+  Основание: decompiled/server/partial-pass/functions/0x100bd890.c
+  Основание: decompiled/server/partial-pass/functions/0x100c2450.c
+  Основание: decompiled/server/partial-pass/functions/0x100b4aa0.c
+  Основание: decompiled/server/partial-pass/functions/0x10119320.c
+  Основание: decompiled/server/partial-pass/functions/0x10017780.c
+  Основание: decompiled/server/partial-pass/functions/0x100177a0.c
+  Основание: decompiled/server/partial-pass/functions/0x1000e950.c
+  Основание: decompiled/server/partial-pass/functions/0x1000f450.c
+  Основание: decompiled/server/partial-pass/functions/0x10118590.c
+  Основание: decompiled/server/partial-pass/functions/0x100c2650.c
+  Основание: decompiled/server/partial-pass/functions/0x100c2a70.c
+  Основание: decompiled/server/partial-pass/functions/0x1000aa50.c
+  Основание: decompiled/server/partial-pass/functions/0x1011f680.c
+  Основание: decompiled/server/partial-pass/functions/0x1000e1f0.c
+  Основание: decompiled/server/partial-pass/functions/0x10017110.c
+  Основание: decompiled/server/partial-pass/functions/0x100b05e0.c
+  Основание: decompiled/server/partial-pass/functions/0x10017ba0.c
+  Основание: decompiled/server/partial-pass/functions/0x1000d3b0.c
+  Основание: decompiled/server/partial-pass/functions/0x10001160.c
+  Основание: decompiled/server/partial-pass/functions/0x100bddb0.c
+  Основание: decompiled/server/partial-pass/functions/0x100bd100.c
+  Основание: decompiled/server/partial-pass/functions/0x10101910.c
+  Основание: analysis/server-monster-attack-dispatch/100bcef0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bd7b0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bd810-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bd850-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bd890-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100c2450-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100b4aa0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10119320-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10017780-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100177a0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1000e950-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1000f450-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10118590-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100c2650-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100c2a70-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1000aa50-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1011f680-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1000e1f0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10017110-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100b05e0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10017ba0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/1000d3b0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10001160-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bddb0-0.asm
+  Основание: analysis/server-monster-attack-dispatch/100bd100-0.asm
+  Основание: analysis/server-monster-attack-dispatch/10101910-0.asm
+  Основание: analysis/server-follower-behavior/contract.md
+  Основание: analysis/server-follower-tasks/contract.md
+  Основание: analysis/server-monster-decisions/contract.md
+  Основание: analysis/server-monster-state/contract.md
+  Основание: analysis/server-animation-state/contract.md
+  Основание: analysis/exports/hl.csv
+  Основание: external/hlsdk-portable/engine/progdefs.h
+[/REVIEW]

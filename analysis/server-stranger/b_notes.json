@@ -1,0 +1,94 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x10076060",
+      "proposed_name": "CStranger_HandleAnimEvent_RenderOrRemove",
+      "subsystem": "monsters",
+      "summary_ru": "Обрабатывает события видимости и удаления; остальные передаёт базовому обработчику.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall(event*), RET4; полное тело 105 байт / 30 инструкций. Читает DWORD event+0 один раз. Точные ID5/6/7 выделяются вычитаниями 5,1,1; сравнивается полный DWORD, не младший байт. Event/options NULL не проверяются. EBP сохраняется; объявление void в C не доказывает отдельный статус возврата.",
+        "ID5: свежий pev=[this+4], DWORD pev+14c=5; затем повторно читает pev и пишет DWORD +150=0. ID6: аналогично +14c=0 и +150=437f0000 (float32 255). Это rendermode/renderamt по ENTVARS/SDK. Не меняет solid, takedamage, health, flags, model, Think или материал. Нет callbacks между двумя записями; повторные загрузки не являются обещанием потокобезопасности.",
+        "ID7 передаёт this одним stack DWORD в cdecl10119900, после вызова очищает4 байта и RET4. По прежнему контракту это UTIL_Remove с boss-bar cleanup, FL_KILLME и очисткой targetname; физическое освобождение оставлено движку. После callback this/pev больше не разыменовываются.",
+        "Другие ID: исходный event pointer остаётся в caller slot, ECX=this; POP EBP и native tail JMP100bf310, а не CALL с дополнительным возвратом. Callee получает исходный return address и снимает event через RET4. Никакого собственного звука/атаки/default error не добавляется: они принадлежат базовому обработчику. Fixture проверяет ветви и настоящий tail ABI, unknown/high-bit ID и callback удаления; базовый обработчик/удаление остаются mocks."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10076060.c",
+        "analysis/server-stranger/b_contract.md",
+        "analysis/server-stranger/native.json",
+        "analysis/server-stranger/b_support.json",
+        "analysis/server-stranger/c_support.json",
+        "analysis/server-stranger/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10076140",
+      "proposed_name": "CStranger_Killed_StopVoiceAndDeathState",
+      "subsystem": "monsters",
+      "summary_ru": "Однократно начисляет kill credit, останавливает голос и переводит монстра в состояние смерти.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall(attacker entvars*, gibPolicy DWORD), RET8; 354 байта / 97 инструкций. Первым проверяет BYTE M2ec &80h (m_afMemory). Повторный вход вызывает только1008ac70 с текущим policy. Native helper точно XOR EAX,EAX; RET4, поэтому повторная ветка возвращается, даже при attacker=NULL. Не переносить стандартную Half-Life ShouldGib политику: пять инструкций gib-пути недостижимы при закреплённом helper;10087940 сам является RET no-op.",
+        "При первом входе attacker+20c читается без attacker NULL guard. Нулевой edict разрешается engine PEntityOfEntOffset(0); нулевой fallback или edict.private7c пропускает credit. Ненулевой private вызывает virtual+d0; весь EAX!=0 разрешает счётчик. Свежий M200 &04000000h выбирает killer+670, иначе+674; INC DWORD переполняется modulo32. Затем свежие pev.classname и G.stringbase98 складываются ADD32 и передаются вместе с killer в thiscall100befc0, RET8. Первый аргумент этого существующего reward-helper фактически не читается; его полный survival/drop эффект остаётся отдельной зависимостью.",
+        "Далее M2ec |=80h и cdecl100fc9f0(edict,1,\"stranger/st_voiceloop.wav\",0.0,0.0,20h,100), caller cleanup28. Это запрос остановки конкретного канального звука (SND_STOP20h), не воспроизведение common/null.wav. Затем свежий pev; M180 |=100h (conditions), M228=8 (ideal state). Owner берётся из pev+19c; при NULL тот же engine fallback(0), затем проверяется private. Owner.virtual54 получает свежий this.pev, RET4. Owner notification и attacker credit имеют независимые resolution chains.",
+        "После owner callback свежий caller gibPolicy передаётся1008ac70. Закреплённый false не вызывает baseKilled или gib action. Свежий pev.flags low BYTE &20h: M7c=0 (Touch callback) перед virtual144 BecomeDead; после callback pev загружается снова. Затем только ordered health < -99 обнуляется; equality -99, NaN и +Inf не меняются, -Inf обнуляется. M228 снова=8. Реальный inherited144→100876d0 может менять health/max_health/movetype до этого clamp. Нет явной записи deadflag в данном теле; no rollback/lifetime guarantee и нет определённого EAX status.",
+        "Fixture покрывает первое/повторное убийство, full-EAX player gate, оба fallback/privateNULL пути, modulo counters, свежие classname/pev/globals/policy, owner и BecomeDead mutations, health/NaN/Inf и stop-sound tuple. ShouldGib применяется по точным байтам без искусственного true; пять зависимых инструкций остаются static-only. Внешние reward/engine/owner/death callbacks не исполняются транзитивно."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10076140.c",
+        "analysis/server-stranger/b_contract.md",
+        "analysis/server-stranger/native.json",
+        "analysis/server-stranger/b_support.json",
+        "analysis/server-stranger/c_support.json",
+        "analysis/server-stranger/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100762b0",
+      "proposed_name": "CStranger_Think_SetEnemyPlayerByte1f04ThenBase",
+      "subsystem": "monsters",
+      "summary_ru": "Условно выставляет byte1f04 у разрешённого противника и tail-передаёт кадр базовому Think.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall(), native tail JMP100c0430; 96 байт / 29 инструкций. Сохраняет ESI/EDI, this удерживается EDI. Первый10017780(&M184 m_hEnemy) даёт bool валидного edict/serial; ноль сразу ведёт к inherited Think. Этот bool сам по себе не доказывает наличие private object.",
+        "При valid: первый100177a0(&M184) возвращает private; результат без NULL guard разыменовывается для vptr и virtual+d0 IsPlayer. Полный EAX==0 завершает собственную часть. При ненуле второй, независимый100177a0(&M184) разрешает handle заново; его private.pev читается без NULL guard. Это не cached первый private: callback между ними может сменить handle/object; локальной повторной проверки IsPlayer для второго результата нет.",
+        "Второй pev передаётся одним DWORD в cdecl100125e0, caller cleanup4. По прежнему native контракту helper возвращает существующий private или пытается выделить CBasePlayer281ch; это не RTTI cast и не доказательство типобезопасности произвольного объекта. Полученный EAX здесь отдельно проверяется на NULL; ненулевой объект имеет BYTE+1f04, который меняется с0 на1 только при исходном нуле. Любое ненулевое значение, включая2/ff, сохраняется. Назначение поля, consumers и gameplay-эффект не установлены; не называть его damage/fear/flashlight flag по соседству.",
+        "На всех обычных путях ECX восстанавливается this, EDI/ESI снимаются и1007630b делает JMP100c0430 на исходном return stack. Это tail transfer, не CALL как в Spitter Think. Базовый кадр выполняется и после установки байта; его изменения не откатываются. Здесь нет проверки здоровья/дальности/видимости, таймера, собственного scheduling или общего null/lifetime guard. Fixture проверяет две разные resolutions, full-EAX IsPlayer gate, fresh second pev, NULL factory result, все BYTE состояния и последующий base callback; наследуемый Think остаётся mock."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100762b0.c",
+        "analysis/server-stranger/b_contract.md",
+        "analysis/server-stranger/native.json",
+        "analysis/server-stranger/b_support.json",
+        "analysis/server-stranger/c_support.json",
+        "analysis/server-stranger/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100764f0",
+      "proposed_name": "CStranger_TakeDamage_ExactBulletImpulseScaleAndBase",
+      "subsystem": "monsters",
+      "summary_ru": "Для точного damage bits2 добавляет импульс и снижает damage до0.3 перед базовым обработчиком.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall(inflictor entvars*, attacker entvars*, damage float32, bits DWORD), RET10h; 491 байт / 118 инструкций. EBP/ESI сохраняются, ESP выравнивается16 и восстанавливается через EBP. Только DWORD bits==2 активирует собственный импульс и scale; bits3/6/80000002h не проходят, это equality, не mask. Inflictor на этой ветке разыменовывается без NULL guard. Возвращается полный EAX базового1008bc50, хотя canonical C объявляет void.",
+        "Снимок текущего pev.origin минус center inflictor = f32(f32(absmax+absmin)*0.5) по каждой оси. Квадраты/сумма f32 в порядке y²+x², затем z²; расширение суммы в double, SQRTSD и сужение длины в f32. Ordered zero length выбирает(0,0,1); ненулевая или unordered NaN идёт через reciprocal1/length и MULSS. Редкая CALL1016be90 ветка требует отрицательной squared-sum и недостижима при обычном masked FP; NaN её не выбирает. Нет epsilon/finite guard или запрета отрицательного damage.",
+        "Вычисленная direction сохраняется на стеке до thiscall10087da0(this, текущий pre-call damage), RET4/ST0. Возвращённая force сужается FSTP в f32. После Force свежий this.pev и текущая velocity читаются заново, затем f32(direction*force+velocity) пишется по+20/+24/+28 (XY через MOVQ). Параметр damage перечитывается из caller[ebp+10] ПОСЛЕ Force; double0.3 (101a1378) умножается после расширения, затем CVTPD2PS. Это не multiplication rounded-float0.3. Force callback может изменить входной damage до scale, хотя сам Force получил прежний аргумент.",
+        "После ветки (или без неё) float32 damage сохраняется как raw DWORD в local[esp+8] ДО virtualbc IsAlive. Только full EAX!=0 и свежий BYTE M1fc==0 вызывают свежий virtual238 Pain. Закреплённые собственные slots: bc inherited10013550 (deadflag!=2),238 inherited10014050 no-op. Затем caller bits, attacker, inflictor перечитываются после callbacks; damage берётся из сохранённого local и уже не меняется от caller-slot mutation при Alive/Pain. Таким образом dead/alive gate ограничивает только Pain, а Force/scale/baseDamage не пропускаются из-за смерти. Прямой1008bc50 получает четыре аргумента и снимает16 байт; локального HP subtraction или своего hitgroup handling нет.",
+        "Fixture проверяет exact bits, damage/force sign и NaN/Inf, zero/nonzero center direction, float32 order и double0.3, full-EAX/BYTE gates, Force fresh pev и pre/post damage, сохранение damage через последующие callbacks и fresh remaining arguments. Искусственные virtual callback mutations проверяют локальный ABI/reload contract; они не являются утверждением, что concrete inherited no-op Pain их производит. Engine/Force/baseDamage mocks не доказывают runtime parity; CRT negative-sqrt остаётся static-only."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100764f0.c",
+        "analysis/server-stranger/b_contract.md",
+        "analysis/server-stranger/native.json",
+        "analysis/server-stranger/b_support.json",
+        "analysis/server-stranger/c_support.json",
+        "analysis/server-stranger/contract.md"
+      ]
+    }
+  ]
+}

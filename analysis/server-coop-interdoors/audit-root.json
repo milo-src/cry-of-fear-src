@@ -1,0 +1,438 @@
+{
+  "scope": "Ten configuration/persistence/spawn bodies fully read in native ASM and saved C; static only, no instruction execution fixtures",
+  "target_executed": false,
+  "functions": [
+    {
+      "address": "0x1004b0f0",
+      "instructions": 289
+    },
+    {
+      "address": "0x1004b440",
+      "instructions": 134
+    },
+    {
+      "address": "0x1004b5e0",
+      "instructions": 59
+    },
+    {
+      "address": "0x1004b6a0",
+      "instructions": 11
+    },
+    {
+      "address": "0x1004b6d0",
+      "instructions": 20
+    },
+    {
+      "address": "0x1004b710",
+      "instructions": 40
+    },
+    {
+      "address": "0x1004b770",
+      "instructions": 32
+    },
+    {
+      "address": "0x1004ba00",
+      "instructions": 51
+    },
+    {
+      "address": "0x1004bad0",
+      "instructions": 32
+    },
+    {
+      "address": "0x1004bb50",
+      "instructions": 12
+    }
+  ],
+  "semantic_points": [
+    {
+      "address": "0x1004b13e",
+      "instruction": "mov DWORD PTR [ecx+0x1ec],eax",
+      "meaning": "opensound fresh pev noise store"
+    },
+    {
+      "address": "0x1004b191",
+      "instruction": "mov DWORD PTR [ecx+0x1f0],eax",
+      "meaning": "closesound fresh pev noise1 store"
+    },
+    {
+      "address": "0x1004b1e5",
+      "instruction": "mov DWORD PTR [ebx+0x110],eax",
+      "meaning": "music private string ID"
+    },
+    {
+      "address": "0x1004b217",
+      "instruction": "mov DWORD PTR [ebx+0x114],eax",
+      "meaning": "lockedby ID"
+    },
+    {
+      "address": "0x1004b249",
+      "instruction": "mov DWORD PTR [ebx+0x118],eax",
+      "meaning": "lockedmsg ID"
+    },
+    {
+      "address": "0x1004b27f",
+      "instruction": "mov DWORD PTR [ecx+0x1f4],eax",
+      "meaning": "lockedsnd fresh pev noise2"
+    },
+    {
+      "address": "0x1004b2b4",
+      "instruction": "mov DWORD PTR [ecx+0x1f8],eax",
+      "meaning": "unlockedsnd fresh pev noise3"
+    },
+    {
+      "address": "0x1004b2e5",
+      "instruction": "mov DWORD PTR [ebx+0x11c],eax",
+      "meaning": "unlockedmsg ID"
+    },
+    {
+      "address": "0x1004b317",
+      "instruction": "mov DWORD PTR [ebx+0x120],eax",
+      "meaning": "propertarget ID"
+    },
+    {
+      "address": "0x1004b349",
+      "instruction": "mov DWORD PTR [ebx+0x124],eax",
+      "meaning": "useunlock ID"
+    },
+    {
+      "address": "0x1004b372",
+      "instruction": "call 0x1016f5ec",
+      "meaning": "float parser"
+    },
+    {
+      "address": "0x1004b37a",
+      "instruction": "fstp DWORD PTR [ebx+0x130]",
+      "meaning": "musicfadein float store"
+    },
+    {
+      "address": "0x1004b3ab",
+      "instruction": "fstp DWORD PTR [ebx+0x12c]",
+      "meaning": "musicfadeout float store"
+    },
+    {
+      "address": "0x1004b3d4",
+      "instruction": "call 0x1016b55e",
+      "meaning": "silentroom atoi"
+    },
+    {
+      "address": "0x1004b3de",
+      "instruction": "setne al",
+      "meaning": "boolean from full EAX"
+    },
+    {
+      "address": "0x1004b3e1",
+      "instruction": "mov BYTE PTR [ebx+0x108],al",
+      "meaning": "silentroom byte store"
+    },
+    {
+      "address": "0x1004b413",
+      "instruction": "mov DWORD PTR [ebx+0x104],eax",
+      "meaning": "newlevelsnd ID"
+    },
+    {
+      "address": "0x1004b42a",
+      "instruction": "call 0x101023c0",
+      "meaning": "unrecognized key base delegation"
+    },
+    {
+      "address": "0x1004b48a",
+      "instruction": "mov DWORD PTR [ebx+0x180],eax",
+      "meaning": "changelevel music ID"
+    },
+    {
+      "address": "0x1004b4da",
+      "instruction": "mov DWORD PTR [ebx+0x18],eax",
+      "meaning": "movewith private ID"
+    },
+    {
+      "address": "0x1004b51e",
+      "instruction": "call 0x1016b55e",
+      "meaning": "skill atoi"
+    },
+    {
+      "address": "0x1004b526",
+      "instruction": "mov DWORD PTR [ebx+0x60],eax",
+      "meaning": "skill store"
+    },
+    {
+      "address": "0x1004b574",
+      "instruction": "mov DWORD PTR [ebx+0x64],eax",
+      "meaning": "style store"
+    },
+    {
+      "address": "0x1004b585",
+      "instruction": "mov DWORD PTR [edi+0xc],0x0",
+      "meaning": "unknown key explicitly unhandled"
+    },
+    {
+      "address": "0x1004b5fe",
+      "instruction": "call 0x10116a30",
+      "meaning": "first sound precache"
+    },
+    {
+      "address": "0x1004b603",
+      "instruction": "mov eax,DWORD PTR [esi+0x4]",
+      "meaning": "refresh pev after sound callback"
+    },
+    {
+      "address": "0x1004b621",
+      "instruction": "call 0x10116a30",
+      "meaning": "second sound precache"
+    },
+    {
+      "address": "0x1004b644",
+      "instruction": "call 0x10116a30",
+      "meaning": "third sound precache"
+    },
+    {
+      "address": "0x1004b667",
+      "instruction": "call 0x10116a30",
+      "meaning": "fourth sound precache"
+    },
+    {
+      "address": "0x1004b678",
+      "instruction": "pop esi",
+      "meaning": "model selection after four optional sounds"
+    },
+    {
+      "address": "0x1004b68b",
+      "instruction": "call 0x10116990",
+      "meaning": "custom model helper"
+    },
+    {
+      "address": "0x1004b692",
+      "instruction": "mov eax,0x101b1190",
+      "meaning": "fallback model literal"
+    },
+    {
+      "address": "0x1004b698",
+      "instruction": "call 0x10116990",
+      "meaning": "fallback model helper"
+    },
+    {
+      "address": "0x1004b6bb",
+      "instruction": "call 0x10116a30",
+      "meaning": "changelevel noise only"
+    },
+    {
+      "address": "0x1004b6d9",
+      "instruction": "call 0x1000ea60",
+      "meaning": "base animating restore"
+    },
+    {
+      "address": "0x1004b6e0",
+      "instruction": "jne 0x1004b6e7",
+      "meaning": "base zero failure preserved"
+    },
+    {
+      "address": "0x1004b6ea",
+      "instruction": "push 0xd",
+      "meaning": "13 descriptors"
+    },
+    {
+      "address": "0x1004b6f7",
+      "instruction": "call 0x10117010",
+      "meaning": "reader method"
+    },
+    {
+      "address": "0x1004b71b",
+      "instruction": "call 0x1000eaa0",
+      "meaning": "base animating save"
+    },
+    {
+      "address": "0x1004b722",
+      "instruction": "jne 0x1004b72a",
+      "meaning": "base zero failure preserved"
+    },
+    {
+      "address": "0x1004b739",
+      "instruction": "mov edx,DWORD PTR [ecx+0x1d0]",
+      "meaning": "targetname owner label"
+    },
+    {
+      "address": "0x1004b74d",
+      "instruction": "je 0x1004b75f",
+      "meaning": "fallback owner label branch"
+    },
+    {
+      "address": "0x1004b754",
+      "instruction": "call 0x1011adc0",
+      "meaning": "writer thiscall"
+    },
+    {
+      "address": "0x1004b75f",
+      "instruction": "add eax,DWORD PTR [ecx]",
+      "meaning": "classname fallback"
+    },
+    {
+      "address": "0x1004b764",
+      "instruction": "call 0x1011adc0",
+      "meaning": "same writer method"
+    },
+    {
+      "address": "0x1004b77d",
+      "instruction": "call DWORD PTR ds:0x10223070",
+      "meaning": "GetModelPtr"
+    },
+    {
+      "address": "0x1004b78a",
+      "instruction": "jne 0x1004b79f",
+      "meaning": "null model branch"
+    },
+    {
+      "address": "0x1004b793",
+      "instruction": "call DWORD PTR ds:0x1022303c",
+      "meaning": "missing model warning"
+    },
+    {
+      "address": "0x1004b7a5",
+      "instruction": "imul ecx,DWORD PTR [edx+0x12c],0xb0",
+      "meaning": "sequence stride176"
+    },
+    {
+      "address": "0x1004b7af",
+      "instruction": "add ecx,DWORD PTR [esi+0xa8]",
+      "meaning": "studio seqindex"
+    },
+    {
+      "address": "0x1004b7bf",
+      "instruction": "call 0x1011a030",
+      "meaning": "SetSize adapter"
+    },
+    {
+      "address": "0x1004ba06",
+      "instruction": "test BYTE PTR [eax+0x1a4],0x4",
+      "meaning": "disabled spawnflag"
+    },
+    {
+      "address": "0x1004ba0f",
+      "instruction": "mov BYTE PTR [esi+0x100],0x1",
+      "meaning": "write byte only when flag set"
+    },
+    {
+      "address": "0x1004ba18",
+      "instruction": "call DWORD PTR [eax+0x30]",
+      "meaning": "virtual Precache"
+    },
+    {
+      "address": "0x1004ba1e",
+      "instruction": "mov DWORD PTR [eax+0x10c],0x3",
+      "meaning": "solid slidebox3"
+    },
+    {
+      "address": "0x1004ba30",
+      "instruction": "addss xmm0,DWORD PTR ds:0x101a1390",
+      "meaning": "origin.z plus1"
+    },
+    {
+      "address": "0x1004ba46",
+      "instruction": "call DWORD PTR ds:0x10222fb0",
+      "meaning": "DropToFloor before SetModel"
+    },
+    {
+      "address": "0x1004ba77",
+      "instruction": "call DWORD PTR ds:0x10222f50",
+      "meaning": "SetModel"
+    },
+    {
+      "address": "0x1004ba82",
+      "instruction": "call 0x1004b770",
+      "meaning": "sequence bounds"
+    },
+    {
+      "address": "0x1004ba9c",
+      "instruction": "mov DWORD PTR [esi+0x128],eax",
+      "meaning": "cooldown raw current time"
+    },
+    {
+      "address": "0x1004baa3",
+      "instruction": "test ah,0x44",
+      "meaning": "ordered zero only mask"
+    },
+    {
+      "address": "0x1004baa6",
+      "instruction": "jp 0x1004bab2",
+      "meaning": "nonzero or unordered leaves fadein"
+    },
+    {
+      "address": "0x1004baa8",
+      "instruction": "mov DWORD PTR [esi+0x130],0x40400000",
+      "meaning": "fadein default3"
+    },
+    {
+      "address": "0x1004babe",
+      "instruction": "test ah,0x44",
+      "meaning": "fadeout ordered zero mask"
+    },
+    {
+      "address": "0x1004bac3",
+      "instruction": "mov DWORD PTR [esi+0x12c],0x40400000",
+      "meaning": "fadeout default3"
+    },
+    {
+      "address": "0x1004bad5",
+      "instruction": "call DWORD PTR [eax+0x30]",
+      "meaning": "changelevel virtual Precache"
+    },
+    {
+      "address": "0x1004badb",
+      "instruction": "mov DWORD PTR [eax+0x10c],0x4",
+      "meaning": "solid BSP4"
+    },
+    {
+      "address": "0x1004bae8",
+      "instruction": "mov DWORD PTR [eax+0x108],0x7",
+      "meaning": "movetype push7"
+    },
+    {
+      "address": "0x1004baf5",
+      "instruction": "add eax,0x8",
+      "meaning": "origin pointer argument missing in pseudo"
+    },
+    {
+      "address": "0x1004bafa",
+      "instruction": "call 0x10119fe0",
+      "meaning": "SetOrigin(M,origin)"
+    },
+    {
+      "address": "0x1004bb11",
+      "instruction": "call 0x1011a030",
+      "meaning": "SetSize fresh P mins/maxs"
+    },
+    {
+      "address": "0x1004bb31",
+      "instruction": "call DWORD PTR ds:0x10222f50",
+      "meaning": "SetModel after size"
+    },
+    {
+      "address": "0x1004bb3a",
+      "instruction": "add esp,0x1c",
+      "meaning": "combined28byte cleanup"
+    },
+    {
+      "address": "0x1004bb3d",
+      "instruction": "mov DWORD PTR [eax+0x134],0x0",
+      "meaning": "frame reset after callbacks"
+    },
+    {
+      "address": "0x1004bb55",
+      "instruction": "call DWORD PTR [eax+0x30]",
+      "meaning": "disable controller virtual Precache"
+    },
+    {
+      "address": "0x1004bb5b",
+      "instruction": "mov DWORD PTR [eax+0x10c],0x0",
+      "meaning": "solid0"
+    },
+    {
+      "address": "0x1004bb68",
+      "instruction": "mov DWORD PTR [eax+0x118],0x80",
+      "meaning": "replace effects with nodraw"
+    },
+    {
+      "address": "0x1004bb76",
+      "instruction": "mov DWORD PTR [eax+0x108],0x0",
+      "meaning": "movetype0"
+    }
+  ]
+}

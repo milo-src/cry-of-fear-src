@@ -1,0 +1,7 @@
+# Root independent review — PASS282
+
+Все19 canonical C и19 полных native bodies прочитаны root отдельно от авторских отчётов:4585 bytes/1189 instructions. Полностью прочитаны три author audits и identity6. Native таблицы и оригинальные export arrays независимо закреплены capture_identity; fresh REA19 даёт те же полные inclusive body ranges. Циклические peer A→B/identity, B→C, C→A независимы от первичных авторов. Коррекция раннего skin→body выполнена до freeze по native ENTVARS114; имя поля не выведено из визуального эффекта.
+
+Root подтвердил точные byte stance reads; signed blood buckets и decrement wrap; ItemInfo untouched24; reset state2 при reload0; отсутствующую jump animation alternate и duration11 stop; RNG обеих ветвей с полными args; callback/time/owner re-reads и scheduling-before-Think; все14 trace DWORD copy, strict distance и NaN gates; одиночное yaw subtraction360 вместо modulo; factory caller argument overwrite/unsafe NULL branches; no-op exported BloodFingerprint и разные integer/x87 constant return slots. Эти выводы сохраняют оригинальные quirks, а не SDK-предположения.
+
+Ограничения fixtures перечислены в contract/author reports: external mocks, два static-only CRT call sites, bounded Spawn loop, modeled faults, default masked FP assumptions. Реальный DLL/игра не выполнялись, сборка/деплой/ресурсы не менялись. Старые support REVIEW не получают повторный credit. Полная компилируемая реконструкция и runtime эквивалентность не доказаны.

@@ -1,0 +1,165 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x1006c060",
+      "proposed_name": "CSewerboss_Factory_ReuseOrAllocate370",
+      "subsystem": "monsters",
+      "summary_ru": "Возвращает существующий приватный объект CSewerboss либо выделяет 370h байт.",
+      "confidence": "high",
+      "details_ru": [
+        "cdecl(pev*), 92B. NULL pev вызывает CreateEntity10222f9c; edict+80 становится pev. Existing edict.private7c возвращается без переписывания. Иначе AllocEntPrivateData10223044(edict,370), затем только vptr101b8c28 и pev; constructor, memset и Spawn здесь отсутствуют.",
+        "Оригинальные ошибки NULL: CreateEntityNULL→read[20c]1006c081; allocationNULL→write[4]1006c0b6. Fixture сохраняет их как symbolic faults. Полный EAX возвращает объект, plain RET. Engine allocation остаётся mock."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006c060.c",
+        "analysis/server-sewerboss/a_contract.md",
+        "analysis/server-sewerboss/native.json",
+        "analysis/server-sewerboss/a_support.json",
+        "analysis/server-sewerboss/identity.json",
+        "analysis/server-sewerboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006c0c0",
+      "proposed_name": "CSewerboss_AlertSound_ThreeSlowerVariants",
+      "subsystem": "monsters",
+      "summary_ru": "Выбирает один из трёх alert-звуков slower для sewer boss.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot230; thiscall(), RET. RNG(0,9)+95 pitch, затем RNG(0,2), table10212c40: slower_alert10/20/30.wav. Второй RNG получает два аргумента; четыре уже подготовленных аргумента относятся к будущему EmitSound.",
+        "100fc9f0(fresh own pev.edict,2,sample,1,.8,0,pitch), cleanup28. Нет health/cooldown gate, own-state writes или clamp индекса. Проверены все нормальные варианты, DWORD pitch wrap и свежий pev после callback; реальное аудио не исполнялось."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006c0c0.c",
+        "analysis/server-sewerboss/a_contract.md",
+        "analysis/server-sewerboss/native.json",
+        "analysis/server-sewerboss/a_support.json",
+        "analysis/server-sewerboss/identity.json",
+        "analysis/server-sewerboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006c120",
+      "proposed_name": "CSewerboss_AttackSound_TwoSlowerVariants",
+      "subsystem": "monsters",
+      "summary_ru": "Воспроизводит один из двух attack-звуков slower с разбросом высоты.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall(), RET; не собственный virtual slot. RNG(-5,5)+100 pitch, затем RNG(0,1); table10212c38: slower_attack1/2.wav. Fresh own pev.edict, channel2, volume1, attenuation.8, flags0; cleanup28, нет cooldown/state gate.",
+        "Реальный direct caller подтверждён: HandleAnimEvent1006c1c0, window1006c354/25B: RNG(0,1), TEST EAX, zero skip, nonzero CALL1006c120 at1006c368. Window independently pinned; полный caller в native.json/B contract. Fixture моделирует sound/engine calls, не все AI-пути."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006c120.c",
+        "analysis/server-sewerboss/a_contract.md",
+        "analysis/server-sewerboss/native.json",
+        "analysis/server-sewerboss/a_support.json",
+        "analysis/server-sewerboss/identity.json",
+        "analysis/server-sewerboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006c5f0",
+      "proposed_name": "CSewerboss_PainSound_SignedRandomGate",
+      "subsystem": "monsters",
+      "summary_ru": "Условно проигрывает один из двух pain-звуков после отдельного случайного gate.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot238; thiscall(), RET. Всегда RNG(0,9)+95 pitch и RNG(0,5); signed CMP EAX,2/JGE подавляет sound для >=2. При <2 ещё RNG(0,1), table10212c4c slower_pain1/2.wav и100fc9f0(fresh edict,2,sample,1,.8,0,pitch).",
+        "На подавленном пути оба первых RNG уже потреблены. Отрицательные вне-контракта значения gate также проходят signed проверку; fixtures это проверяют. Нет health/timer writes; точная вероятность зависит от внешнего RNG, а engine audio остаётся mock."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006c5f0.c",
+        "analysis/server-sewerboss/a_contract.md",
+        "analysis/server-sewerboss/native.json",
+        "analysis/server-sewerboss/a_support.json",
+        "analysis/server-sewerboss/identity.json",
+        "analysis/server-sewerboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006c660",
+      "proposed_name": "CSewerboss_Precache_ModelAndTenSounds",
+      "subsystem": "monsters",
+      "summary_ru": "Предзагружает модель sewer boss и десять звуков в фиксированном порядке.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot30; thiscall(), RET. V.model+b8 nonzero→G.stringbase98+ID, иначе models/sewer_boss.mdl. 10116990(model), затем10116a30 mace_hitflesh/hitwall/swing; общий cleanup16. Затем unsigned loops attack2, alert3, pain2 с cleanup4 на каждом вызове.",
+        "Один model плюс десять sound вызовов; строки и pointer tables10212c38..5c pinned. Возврат helper0 не прерывает последовательность. Нет own writes/rollback. Fixture проверяет custom/default model и оба helper-result случая, но ресурсный движок mock."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006c660.c",
+        "analysis/server-sewerboss/a_contract.md",
+        "analysis/server-sewerboss/native.json",
+        "analysis/server-sewerboss/a_support.json",
+        "analysis/server-sewerboss/identity.json",
+        "analysis/server-sewerboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006c7b0",
+      "proposed_name": "CSewerboss_SetYawSpeed_TruncatedHumanCvar",
+      "subsystem": "monsters",
+      "summary_ru": "Записывает yaw_speed из cof_monsterhumanyawspeed через целочисленное усечение.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot1c0. CVarGetFloat1022302c→ST0→FSTP float32→CVTTSS2SI signed32→CVTDQ2PS→fresh V.yaw_speed+b0. Это скорость поворота, не текущий yaw. Дробь отбрасывается к нулю после float32 rounding.",
+        "При masked FP NaN/Inf/out-of-range дают integer80000000 и float -2147483648; clamp отсутствует. Проверены границы, float truncation и fresh pev после callback; FP traps/MXCSR exceptions и поведение engine не моделируются."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006c7b0.c",
+        "analysis/server-sewerboss/a_contract.md",
+        "analysis/server-sewerboss/native.json",
+        "analysis/server-sewerboss/a_support.json",
+        "analysis/server-sewerboss/identity.json",
+        "analysis/server-sewerboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006c7f0",
+      "proposed_name": "CSewerboss_Spawn_WrappedScaleHullAndSkillHealth",
+      "subsystem": "monsters",
+      "summary_ru": "Настраивает модель, hull и начальные поля sewer boss перед MonsterInit.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot2c; thiscall(), RET, aligned16 stack с сохранением EBX anchor. Порядок virtualPrecache30→SetModel→cof_monsterhumanscale→1011a030 bounds→virtualMonsterInit13c. Fresh pev читается на callback boundaries. Scale ST0→float32→CVTTSS2SI k; ADD k,k wrap32 ДО float/NEG: maxXY=float(signed32(2*k)), minXY=float(signed32(-2*k)), Z0..100. V.scale не пишется.",
+        "NaN/Inf/out-of-range k80000000 doubles→0: XY hull нулевой; k40000000 doubles80000000, NEG тоже80000000. Нет нормализации inverted bounds. Solid10c=3, movetype108=4, W31c=247; только ordered ±0 health164 получает raw skill1022678c (sk_sewerboss_health, producer100af810). NaN/negative health сохраняется; nonfinite skill не очищается.",
+        "V.view_ofs178=(0,0,28), W208=.5f, W224=0, W304=340h; W368/W36c не инициализируются. Это состояние до последнего MonsterInit100c0200, который может его изменить. 220 matrix cases плюс fresh callbacks/nonfinite skill; внешние callbacks mock, не полная игровая верификация."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006c7f0.c",
+        "analysis/server-sewerboss/a_contract.md",
+        "analysis/server-sewerboss/native.json",
+        "analysis/server-sewerboss/a_support.json",
+        "analysis/server-sewerboss/identity.json",
+        "analysis/server-sewerboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006c9f0",
+      "proposed_name": "monster_sewerboss_ExportTailFactory",
+      "subsystem": "monsters",
+      "summary_ru": "Экспорт monster_sewerboss передаёт исходный cdecl frame фабрике CSewerboss.",
+      "confidence": "high",
+      "details_ru": [
+        "Полное native тело 5B — единственный JMP1006c060. Никакой второй реализации или дополнительной инициализации; expanded decompiler C является отображением tail-call.",
+        "Наследует factory reuse/allocate370, vptr101b8c28 и оба NULL hazards. Fixture проходит через реальный JMP с normal и symbolic-fault cases; ABI cdecl(pev*) и full EAX совпадает с фабрикой."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006c9f0.c",
+        "analysis/server-sewerboss/a_contract.md",
+        "analysis/server-sewerboss/native.json",
+        "analysis/server-sewerboss/a_support.json",
+        "analysis/server-sewerboss/identity.json",
+        "analysis/server-sewerboss/contract.md"
+      ]
+    }
+  ]
+}

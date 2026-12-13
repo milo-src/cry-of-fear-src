@@ -1,0 +1,56 @@
+{
+  "scope": "Static reverse; saved corpus only, not whole-game completeness",
+  "target_executed": false,
+  "before_reviewed": 3969,
+  "new_reviewed": 19,
+  "updated_existing": [],
+  "after_reviewed": 3988,
+  "remaining_unreviewed": 4796,
+  "prior_reviews_exactly_preserved": 3969,
+  "all_catalog_evidence_references": 124676,
+  "packages": {
+    "server-motion-controls": {
+      "source_files": 19,
+      "client_support_source_files": 0,
+      "assembly_ranges": 19,
+      "verified_assembly_byte_rows": 2139,
+      "raw_records": 140,
+      "decoded_save_fields": 18,
+      "pinned_paths": 116,
+      "standalone": "{\n  \"result\": \"PASS\",\n  \"target_executed\": false,\n  \"primary_bodies\": 19,\n  \"existing_source_c\": 19,\n  \"new_c\": 0,\n  \"primary_ranges\": 19,\n  \"primary_bytes\": 7403,\n  \"assembly_byte_rows\": 2139,\n  \"decoded_instructions\": 2137,\n  \"raw_records\": 140,\n  \"rea_queries\": 19,\n  \"direct_calls\": 137,\n  \"direct_branches\": 147,\n  \"semantic_checkpoints\": 188,\n  \"vtable_slots\": 213,\n  \"save_fields\": 18,\n  \"jump_tables\": 3,\n  \"native_subset_fixture\": {\n    \"result\": \"PASS\",\n    \"cases\": 379,\n    \"steps\": 75697,\n    \"covered_instructions\": 657,\n    \"total_instructions\": 659,\n    \"gaps\": [\n      \"0x1011512d\",\n      \"0x1011523e\"\n    ],\n    \"body_sha256\": {\n      \"10114a20\": \"4f56ba95a6e0f637e0b1c4ece23106e0ce9843b54b5c4f2ef252c953daf2dd9f\"\n    },\n    \"limits\": \"Original instructions interpreted with explicit lookup/calculation/ParseVector/VectorAngles/MakeVectors/Alert mocks. Two exceptional negative-square-sum CRT CALL instructions statically audited but not naturally exercised. No actual engine trig/parser/CRT or DLL execution; no gameplay equivalence claim.\"\n  },\n  \"limits\": \"19 complete static bodies. TriggerMotion native-subset fixtures use explicit external mocks and cover657/659 instructions; the two exceptional CRT square-root calls remain static only. Manager/worker lifecycle and parsing are statically audited, not instruction-executed. No original DLL/game execution, source reconstruction or whole-game equivalence claim.\"\n}"
+    }
+  },
+  "original_server_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+  "other_originals_unchanged": {
+    "client": "e0d0ef0eac981bda321c834e7d73ad7a905cc66bcbed13706bc8e24eac284360",
+    "engine": "9dd34e536c4bb7cda3bc1bc4f0f5f6163687566a16f35c0ea0be59f93da62875"
+  },
+  "checks": {
+    "catalog_matches_all_canonical_notes": true,
+    "catalog_idempotent": true,
+    "catalog_tests": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.004s\n\nOK",
+    "main": true,
+    "no_commits": true,
+    "scope_only_analysis_decompiled_catalog": true,
+    "git_diff_check": true
+  },
+  "hashes": {
+    "decompiled/FUNCTION_CATALOG.txt": "c497c6405fd7b34be3ff3387f9dc89811dbd8247ed1628f07c3fcd3c5c4a4713",
+    "decompiled/PROGRESS.json": "08484a6446ccabe20b66ae4c0534c0fca0df6ae53d2cb0eaaa198a9644245a76"
+  },
+  "file_accounting": {
+    "c_files": 8896,
+    "c_files_in_reviewed_records": 4100,
+    "c_files_in_unreviewed_records": 4796,
+    "definition": "Counts saved C files including repeated captures; REVIEW may be partial, not recovered compilable original sources."
+  },
+  "percentages": {
+    "reviewed_c_files_percent": 46.09,
+    "reviewed_address_records_percent": 45.4
+  },
+  "source_reconstruction": {
+    "percent": null,
+    "status": "not_assessed",
+    "reason": "No audited inventory of reconstructed compilable implementations and their verified equivalence to the original. Static REVIEW coverage cannot supply this percentage."
+  }
+}

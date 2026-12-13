@@ -1,0 +1,56 @@
+{
+  "scope": "Static reverse; saved corpus only, not whole-game completeness",
+  "target_executed": false,
+  "before_reviewed": 4112,
+  "new_reviewed": 18,
+  "updated_existing": [],
+  "after_reviewed": 4130,
+  "remaining_unreviewed": 4654,
+  "prior_reviews_exactly_preserved": 4112,
+  "all_catalog_evidence_references": 147697,
+  "packages": {
+    "server-flashlight-flare-boundaries": {
+      "source_files": 18,
+      "client_support_source_files": 0,
+      "assembly_ranges": 19,
+      "verified_assembly_byte_rows": 874,
+      "raw_records": 172,
+      "decoded_save_fields": 57,
+      "pinned_paths": 124,
+      "standalone": "{\n  \"result\": \"PASS\",\n  \"target_executed\": false,\n  \"primary_bodies\": 18,\n  \"existing_source_c\": 18,\n  \"new_reviewed\": 18,\n  \"refined_existing\": 0,\n  \"new_c\": 0,\n  \"primary_ranges\": 19,\n  \"primary_bytes\": 3259,\n  \"assembly_byte_rows\": 874,\n  \"decoded_instructions\": 826,\n  \"raw_records\": 172,\n  \"rea_queries\": 18,\n  \"direct_calls\": 22,\n  \"direct_branches\": 79,\n  \"semantic_checkpoints\": 129,\n  \"vtable_slots\": 497,\n  \"support_save_fields\": 57,\n  \"native_subset_fixtures\": {\n    \"fixtures_flare.py\": {\n      \"result\": \"PASS\",\n      \"cases\": 240,\n      \"steps\": 6336,\n      \"covered_instructions\": 106,\n      \"total_instructions\": 106,\n      \"primary_bodies\": 1,\n      \"primary_bytes\": 451,\n      \"body_sha256\": \"2310a3f33aca714d509acc48350ff2d3f44c1d23fb1255a738fc034c17883d05\",\n      \"target_executed\": false,\n      \"limits\": \"Entire original sender interpreted; engine network APIs mocked. Exact DWORD state gate, five packet order, fresh ID/pev/edict reads and final tailcall ABI. No network/client effects or actual caller reachability proof.\"\n    },\n    \"fixtures_frame.py\": {\n      \"result\": \"PASS\",\n      \"cases\": 517,\n      \"steps\": 27474,\n      \"covered_instructions\": 467,\n      \"total_instructions\": 469,\n      \"per_body_cases\": {\n        \"0x1003f850\": 248,\n        \"0x1003fd30\": 99,\n        \"0x1003ff10\": 72,\n        \"0x10040210\": 97\n      },\n      \"uncovered\": [\n        \"0x1003f88e\",\n        \"0x1003fb28\"\n      ],\n      \"primary_bodies\": 4,\n      \"primary_bytes\": 1902,\n      \"native_sha256\": {\n        \"1003f850\": \"bde7a0c09c9961a80b3f243319b8ca13708443dcd8f0de9aae4a1598a0bb48eb\",\n        \"1003fd30\": \"aa87cd2c77cf3d371db9b88a47e1d6d5706c7fff0f369bd2f340c62edee9e89c\",\n        \"1003ff10\": \"e07c54c6f9a36768e189071a9907334ef3c3b67731549a55a39d149ad0787a34\",\n        \"10040210\": \"4d8d1492dfcb1725fb923bfaa473362fbd3e5d3b4747a51ed465c475f8ecc446\"\n      },\n      \"target_executed\": false,\n      \"limits\": \"External callbacks explicit mocks; finite dyadic x87 duration/add model, not hardware extended precision or exception equivalence. Exceptional negative sqrt CRT path not exercised. One Spawn zero-string loop case stops after demonstrated backedge; FallInit tail checked, callee not interpreted.\"\n    },\n    \"fixtures_identity.py\": {\n      \"cases\": 142,\n      \"steps\": 330,\n      \"bodies\": 4,\n      \"bytes\": 27,\n      \"covered_instructions\": 8,\n      \"total_instructions\": 8,\n      \"target_executed\": false\n    },\n    \"fixtures_lifecycle.py\": {\n      \"cases\": 6132,\n      \"steps\": 132062,\n      \"bodies\": 6,\n      \"ranges\": 7,\n      \"bytes\": 777,\n      \"covered_instructions\": 206,\n      \"total_instructions\": 206,\n      \"uncovered\": [],\n      \"target_executed\": false\n    }\n  },\n  \"limits\": \"All18primaryC/native bodies read; PrimaryAttack has2noncontiguous ranges. Fixtures explicitly mock external calls. Sender caller reachability unproven. No original DLL/game execution, restored-source or whole-game equivalence claim.\"\n}"
+    }
+  },
+  "original_server_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+  "other_originals_unchanged": {
+    "client": "e0d0ef0eac981bda321c834e7d73ad7a905cc66bcbed13706bc8e24eac284360",
+    "engine": "9dd34e536c4bb7cda3bc1bc4f0f5f6163687566a16f35c0ea0be59f93da62875"
+  },
+  "checks": {
+    "catalog_matches_all_canonical_notes": true,
+    "catalog_idempotent": true,
+    "catalog_tests": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.005s\n\nOK",
+    "main": true,
+    "no_commits": true,
+    "scope_only_analysis_decompiled_catalog": true,
+    "git_diff_check": true
+  },
+  "hashes": {
+    "decompiled/FUNCTION_CATALOG.txt": "35d07ca22d817a2f9a423d47546f27f42efef3bbbdd6394fb495d975ec0a6f6b",
+    "decompiled/PROGRESS.json": "1dd030d82c52ee41028dc296698c2ff5cbec7f4dcd2bedec0a688decff25d879"
+  },
+  "file_accounting": {
+    "c_files": 8896,
+    "c_files_in_reviewed_records": 4242,
+    "c_files_in_unreviewed_records": 4654,
+    "definition": "Counts saved C files including repeated captures; REVIEW may be partial, not recovered compilable original sources."
+  },
+  "percentages": {
+    "reviewed_c_files_percent": 47.68,
+    "reviewed_address_records_percent": 47.02
+  },
+  "source_reconstruction": {
+    "percent": null,
+    "status": "not_assessed",
+    "reason": "No audited inventory of reconstructed compilable implementations and their verified equivalence to the original. Static REVIEW coverage cannot supply this percentage."
+  }
+}

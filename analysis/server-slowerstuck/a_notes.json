@@ -1,0 +1,164 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x100727c0",
+      "proposed_name": "CSlowerstuck_Factory_ReuseOrAllocate36C",
+      "subsystem": "monsters",
+      "summary_ru": "Возвращает существующий объект либо выделяет приватные 36ch байт.",
+      "confidence": "high",
+      "details_ru": [
+        "cdecl(pev*), 92B /35 instructions; полный EAX pointer, plain RET. NULL input вызывает CreateEntity10222f9c, edict+80→pev. Existing private[edict+7c] возвращается без reset. Иначе AllocEntPrivateData10223044(edict,36c); только vptr101b9dd8 и pev+4 записываются, без constructor/memset/Spawn.",
+        "NULL create с NULL input→read[20c] at100727e1; NULL allocation→write[4] at10072816. Входной argument slot перезаписывается; decompiler void/iRam не задаёт ABI. Fixture проверяет оба fault и нетронутые allocation bytes после8; allocator mock."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100727c0.c",
+        "analysis/server-slowerstuck/a_contract.md",
+        "analysis/server-slowerstuck/native.json",
+        "analysis/server-slowerstuck/a_support.json",
+        "analysis/server-slowerstuck/c_support.json",
+        "analysis/server-slowerstuck/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10072820",
+      "proposed_name": "CSlowerstuck_AlertSound_ThreeSlowerVariants",
+      "subsystem": "monsters",
+      "summary_ru": "Выбирает один из трёх alert-звуков slower.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot230, thiscall()/RET, preserves ESI. Никакого10071dc0 pre-gate нет. RNG(0,9)+95 pitch, затем RNG(0,2), table10212d14: slower_alert10/20/30.wav. DWORD pitch wraps.",
+        "После RNG заново читает W+4 и V+20c; helper100fc9f0(fresh edict,2,sample,1,.8,0,pitch), cleanup1c. Четыре staged sound args не являются RNG args. Нет index clamp/cooldown/state writes. Реальные audio/RNG не исполнялись."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10072820.c",
+        "analysis/server-slowerstuck/a_contract.md",
+        "analysis/server-slowerstuck/native.json",
+        "analysis/server-slowerstuck/a_support.json",
+        "analysis/server-slowerstuck/c_support.json",
+        "analysis/server-slowerstuck/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10072880",
+      "proposed_name": "CSlowerstuck_AttackSound_TwoSlowerVariants",
+      "subsystem": "monsters",
+      "summary_ru": "Выбирает один из двух attack-звуков slower.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall()/RET, preserves ESI; собственного vslot нет. RNG(-5,5)+100 pitch, затем RNG(0,1), table10212d0c slower_attack1/2.wav. Никакого zero helper нет; fresh edict, channel2, volume1, attenuation.8, flags0.",
+        "Прямой caller10072ba8 внутри HandleAnimEvent10072920: RNG(0,1), zero skip, nonzero call; окно10072b95/24B pinned. B разбирает event целиком. Fixtures проверяют обе samples/pitch wrap/fresh pev; audio явно mocked."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10072880.c",
+        "analysis/server-slowerstuck/a_contract.md",
+        "analysis/server-slowerstuck/native.json",
+        "analysis/server-slowerstuck/a_support.json",
+        "analysis/server-slowerstuck/c_support.json",
+        "analysis/server-slowerstuck/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100728e0",
+      "proposed_name": "CSlowerstuck_CheckRangeAttack1_ReturnFalse",
+      "subsystem": "monsters",
+      "summary_ru": "Всегда возвращает false для первого range-attack predicate.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot170; полные5B XOR EAX,EAX; RET8. Два DWORD stack args и ECX игнорируются, возвращается весь EAX0; memory effects отсутствуют.",
+        "Проверены точный cleanup и arbitrary high-bit/NaN encodings как необрабатываемые bits. Это локальный predicate, не утверждение об отсутствии всего ranged damage."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100728e0.c",
+        "analysis/server-slowerstuck/a_contract.md",
+        "analysis/server-slowerstuck/native.json",
+        "analysis/server-slowerstuck/a_support.json",
+        "analysis/server-slowerstuck/c_support.json",
+        "analysis/server-slowerstuck/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100728f0",
+      "proposed_name": "CSlowerstuck_CheckRangeAttack2_ReturnFalse",
+      "subsystem": "monsters",
+      "summary_ru": "Всегда возвращает false для второго range-attack predicate.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot174; полные5B XOR EAX,EAX; RET8. Нет чтения this/аргументов, state/callbacks. Возвращается полный DWORD0, не только AL.",
+        "Независимо проверен второй entry, stack cleanup8 и игнорирование всех bits аргументов. Runtime всей системы атак не моделируется."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100728f0.c",
+        "analysis/server-slowerstuck/a_contract.md",
+        "analysis/server-slowerstuck/native.json",
+        "analysis/server-slowerstuck/a_support.json",
+        "analysis/server-slowerstuck/c_support.json",
+        "analysis/server-slowerstuck/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10072900",
+      "proposed_name": "CSlowerstuck_Classify_OverrideOr7",
+      "subsystem": "monsters",
+      "summary_ru": "Возвращает ненулевой override класса, иначе числовой default7.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot50; thiscall()/RET, 17B. Одно DWORD чтение W+350 в ECX; EAX7, TEST ECX, CMOVNE EAX,ECX. Любой nonzero DWORD, включая negative/high-bit, возвращается без validation.",
+        "Нет повторного field read, callbacks или memory writes. Fixtures проверяют0/1/7/ffffffff/80000000. Default хранится числом7, без неподтверждённого имени enum."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10072900.c",
+        "analysis/server-slowerstuck/a_contract.md",
+        "analysis/server-slowerstuck/native.json",
+        "analysis/server-slowerstuck/a_support.json",
+        "analysis/server-slowerstuck/c_support.json",
+        "analysis/server-slowerstuck/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10072da0",
+      "proposed_name": "CSlowerstuck_PainSound_SignedRandomGate",
+      "subsystem": "monsters",
+      "summary_ru": "Выбирает pain-звук при signed результате RNG меньше2.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot238, thiscall()/RET, preserves ESI/EDI. RNG(0,9)+95 pitch, потом RNG(0,5); cleanup10h. Signed CMP/JGE подавляет>=2; два RNG расходуются даже без звука. Отрицательные out-of-contract результаты проходят; no10071dc0 pre-gate.",
+        "При проходе RNG(0,1), table10212d20 slower_pain1/2.wav, fresh pev.edict, helper100fc9f0 channel2/1/.8/0/pitch, cleanup1c. Нет cooldown/health writes. Проверены signed edges и callback replacement; вероятность без RNG distribution не утверждается."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10072da0.c",
+        "analysis/server-slowerstuck/a_contract.md",
+        "analysis/server-slowerstuck/native.json",
+        "analysis/server-slowerstuck/a_support.json",
+        "analysis/server-slowerstuck/c_support.json",
+        "analysis/server-slowerstuck/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100730b0",
+      "proposed_name": "monster_slowerstuck_FactoryTailThunk",
+      "subsystem": "monsters",
+      "summary_ru": "Экспорт monster_slowerstuck передаёт управление фабрике CSlowerstuck.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные5B: JMP100727c0; export identity подтверждена c_support.json. Сохраняет cdecl caller frame и полный pointer result фабрики. Decompiler-expanded body не отдельная реализация.",
+        "Fixture исполняет thunk и target вместе: reuse/allocation, NULL create read20c, NULL allocation write4. Не вызывает Spawn/constructor самостоятельно; body coverage не означает восстановление всего monster."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100730b0.c",
+        "analysis/server-slowerstuck/a_contract.md",
+        "analysis/server-slowerstuck/native.json",
+        "analysis/server-slowerstuck/a_support.json",
+        "analysis/server-slowerstuck/c_support.json",
+        "analysis/server-slowerstuck/contract.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x1006c710",
+      "proposed_name": "CSewerboss_Restore_ElectrocuteTime",
+      "subsystem": "monsters",
+      "summary_ru": "Восстанавливает собственный time-relative таймер после inherited Monster Restore.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные49B/20 instructions. Thiscall(context*),RET4,полныйEAX. Сначала100c19a0(this,context),RET4; exact0 прекращает derived read, любоеnonzero продолжает. Base может уже изменить inherited state до своего0: rollback отсутствует.",
+        "После base перечитывает caller argument slot вECX:10117010(context,\"CSewerboss\",this,10212c28,1),RET16; полныйEAX reader проходит наружу. При callback mutation контекста Restore использует свежий pointer, в отличие от Save.",
+        "Descriptor10212c28: type15,name101b8bb8 m_flElectrocuteTime,offset36c,count signedWORD1,flagsWORD0. Общий reader при совпавшем blocktoken очищает4bytes дажеoverlay, затемtype15=ADDSS(payload,restoreData.time550); отсутствующее поле остаётся0. Mismatch возвращает0 после rewind4 без derived clear. Это cross-link existing serializer, не runtime roundtrip.",
+        "Соседний producer1006c940 exactdamageBits100h пишетf32(f64(now)+2.5), consumer1006c560 проверяет orderednow>timer. Имена/типы установлены native descriptor, не догадкой по int cast C. Fixtures256wrappers/5120steps/60of60 и144prior timewriter support cases отделены от статических decoder/zero-field conclusions; игра/DLL не запускалась."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006c710.c",
+        "analysis/server-sewerboss/c_contract.md",
+        "analysis/server-sewerboss/c_support.json",
+        "analysis/server-sewerboss/c_fixtures.json",
+        "analysis/server-sewerboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006c750",
+      "proposed_name": "CSewerboss_Save_ElectrocuteTime",
+      "subsystem": "monsters",
+      "summary_ru": "Сохраняет один derived time-relative field через общий writer после Monster Save.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные95B/40 instructions. Thiscall(context*),RET4. Context кешируетсяEDI;100c1ec0(this,context),RET4. ExactEAX0→раннийreturn0; любые другиеDWORD→ownWriteFields. Нет rollback, validity checks или bool normalization.",
+        "После base свежиеpev/globalstringBase: ownerLabel=stringBase+targetname(V1d0), еслиnonzero, иначе+classname(V0); ADD32wrap. Это diagnostic label, не blockName.1011adc0(original cached context,ownerLabel,\"CSewerboss\",this,10212c28,1),RET20. Context изEDI сохраняется даже при callback mutation caller slot; pev/global обновления читаются.",
+        "Единственный descriptor type15/count1/flags0 сохраняетM36c=m_flElectrocuteTime. Writer сначала пропускает rawallzero поле; иначеtype15→1011b3c0 вычитаетsaveData.time550 черезSUBSS вlocalfloat, не меняя объект. Negativezero неallzero. Reader позже прибавляетновуюtimebase; это time relocation, неrawfloat copy.",
+        "Original generic writer наобычномвозврате ставитEAX1 даже после ряда buffer warnings; wrapper checks не гарантируютцелыйsave. Arbitrary fullDWORD mock returns проверяютABI, анеутверждаютactual writer error API. Decodedfixtures отдельно проверили wrapperall60instructions иprior timewriterall34instructions; engine IO/fullserializer/base state остаютсяграницами."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006c750.c",
+        "analysis/server-sewerboss/c_contract.md",
+        "analysis/server-sewerboss/c_support.json",
+        "analysis/server-sewerboss/c_fixtures.json",
+        "analysis/server-sewerboss/contract.md"
+      ]
+    }
+  ]
+}

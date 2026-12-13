@@ -1,0 +1,56 @@
+{
+  "scope": "Static reverse; saved corpus only, not whole-game completeness",
+  "target_executed": false,
+  "before_reviewed": 3907,
+  "new_reviewed": 12,
+  "updated_existing": [],
+  "after_reviewed": 3919,
+  "remaining_unreviewed": 4865,
+  "prior_reviews_exactly_preserved": 3907,
+  "all_catalog_evidence_references": 118087,
+  "packages": {
+    "server-trigger-patrol-textwindow": {
+      "source_files": 12,
+      "client_support_source_files": 0,
+      "assembly_ranges": 15,
+      "verified_assembly_byte_rows": 383,
+      "raw_records": 48,
+      "decoded_save_fields": 1,
+      "pinned_paths": 79,
+      "standalone": "{\n  \"result\": \"PASS\",\n  \"target_executed\": false,\n  \"primary_bodies\": 12,\n  \"existing_source_c\": 12,\n  \"new_c\": 0,\n  \"primary_bytes\": 714,\n  \"client_support_bytes\": 319,\n  \"client_support_assembly_byte_rows\": 108,\n  \"assembly_byte_rows\": 275,\n  \"raw_records\": 47,\n  \"rea_queries\": 12,\n  \"direct_calls\": 9,\n  \"direct_branches\": 31,\n  \"semantic_checkpoints\": 75,\n  \"save_fields\": 1,\n  \"native_subset_fixtures\": {\n    \"use\": {\n      \"result\": \"PASS\",\n      \"cases\": 94,\n      \"steps\": 2810,\n      \"full_bodies\": 2,\n      \"covered_instructions\": 86,\n      \"target_executed\": false,\n      \"limitations\": \"Resolver, ReadyMonster and engine calls mocked; invalid dereferences stop before address4; no original DLL or client UI execution\"\n    },\n    \"save\": {\n      \"result\": \"PASS\",\n      \"cases\": 256,\n      \"native_subset_steps\": 5120,\n      \"limits\": \"Two complete saved native wrappers plus RET4 effect, independent original PE byte matching and exact 16 bytes for one descriptor table. CBaseDelay and generic reader/writer are explicit mocks. Tests establish wrapper order/ABI/full EAX/fresh reads, not full base restoration, serializer internals, save-file validity, or original DLL execution.\"\n    }\n  },\n  \"limits\": \"12 bodies fully statically audited. Instruction fixtures cover two Use and two persistence wrappers with explicit external mocks; lifecycle wrappers have native byte/control-flow audits. No DLL execution or reconstructed game equivalence claim.\"\n}"
+    }
+  },
+  "original_server_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+  "other_originals_unchanged": {
+    "client": "e0d0ef0eac981bda321c834e7d73ad7a905cc66bcbed13706bc8e24eac284360",
+    "engine": "9dd34e536c4bb7cda3bc1bc4f0f5f6163687566a16f35c0ea0be59f93da62875"
+  },
+  "checks": {
+    "catalog_matches_all_canonical_notes": true,
+    "catalog_idempotent": true,
+    "catalog_tests": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.004s\n\nOK",
+    "main": true,
+    "no_commits": true,
+    "scope_only_analysis_decompiled_catalog": true,
+    "git_diff_check": true
+  },
+  "hashes": {
+    "decompiled/FUNCTION_CATALOG.txt": "949741031e733ab75509aef2739bae6d132e31e5e8e06f4268b7689bc3b6d484",
+    "decompiled/PROGRESS.json": "cd2ed08a6bc3f8e00ace9be1b6f64fe4cc94be60083fb37fd4e3ceeab95defb7"
+  },
+  "file_accounting": {
+    "c_files": 8896,
+    "c_files_in_reviewed_records": 4031,
+    "c_files_in_unreviewed_records": 4865,
+    "definition": "Counts saved C files including repeated captures; REVIEW may be partial, not recovered compilable original sources."
+  },
+  "percentages": {
+    "reviewed_c_files_percent": 45.31,
+    "reviewed_address_records_percent": 44.62
+  },
+  "source_reconstruction": {
+    "percent": null,
+    "status": "not_assessed",
+    "reason": "No audited inventory of reconstructed compilable implementations and their verified equivalence to the original. Static REVIEW coverage cannot supply this percentage."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x100e2560",
+      "proposed_name": "Receiver_UpdateStrangerProximityEffect",
+      "subsystem": "vitals",
+      "summary_ru": "Обрабатывает связанного monster_stranger поблизости: затемнение, общий отложенный heartbeat и урон при постановке интервала.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall(this), complete100e2560..100e2a26 exclusive1222B/304 instructions; no explicit arguments, plain RET, preserves EBP/EBX/ESI/EDI, aligns ESP to8 and restores via EBP. Return EAX is not a defined result. Entry calls virtual slotbc and tests full EAX; then requires BYTE[this+1f04]!=0 and BYTE[this+1ea4]==0. Early returns do not clear either flag, timer or global latch. Offset names remain descriptive/numeric, not recovered original declarations.",
+        "Iterates101186b0(start,this.pev+8,250.0f), first startNULL and subsequent start the original enumerated object. This support helper returns only the next engine sphere result private pointer; a NULL private can terminate iteration, and engine spatial criteria are external. Each next call reloads this.pev/origin. Candidate virtualbc must return nonzero. Its fresh pev+20c is converted branchlessly to edict+80 orNULL, then classname DWORD plus globalvars+98 stringbase is compared byte-exact to monster_stranger. NULL edict is NOT safely rejected: native subsequently dereferences address0. The comparison reads two bytes per loop, terminates at NUL, and has no length guard.",
+        "After exact classname, candidate virtual78 returns a separately cached object Q; NULL Q is skipped. ResolvePrivateObject10017790(&Q[184]) must equal this. Then fresh BYTE[Q+180]&20 must be0 and BYTE[Q+9] must be0. Native sets local BH=1 before computing distance. Thus accepted Q with zero/NaN/out-of-band distance still keeps this.byte1f04 active; BH means qualifying relationship/flags, not a successful fade/damage. Q.pev and this.pev are reloaded after the resolver. No own pev/handle lifetime safety is established.",
+        "Distance uses float32 differences Q.origin minus this.origin; float32 squares accumulated as (dy*dy+dx*dx)+dz*dz, converted to double, SQRTSD then rounded to float32. UCOMISD zero,sum and JA selects CRT1016be90 only for ordered negative sum; unordered takes SQRTSD. Negative sum cannot arise from ordinary masked finite squares/sums; no runtime fixture or FP trap claim. Ordered COMISS checks select disjoint (200,300], (100,200], (75,100], (0,75] bands. Exact0 and NaN select none; infinity selects none. Search radius is250 while top band ends300: preserve both, do not silently clamp or claim actual engine reachability.",
+        "Each selected band always calls10119c00(this,&localBlackRGB,0.5f,1.0f,alpha,0), cdecl cleanup24, regardless of timer/latch. Alpha respectively64,96,128,192. Prior frozen support identifies UTIL_ScreenFade; no rendering/client execution is established. Distance is spilled at stack+14 and reloaded after each of the first three fade calls, with boundary constants refreshed; it is not recomputed after callback movement. Sequential band tests retain native order rather than an invented nearest-monster aggregation.",
+        "Before each fade, a new interval is armed only if ordered fresh global time > FLOAT[this+1f00], BYTE[10226474]==0 and local BL==0. Equality/NaN fail COMISS/JBE. Top band writes global latch1, BL1, rereads time from the already loaded globalvars pointer, and stores ADDSS(time,1.0f). Second band same write order with reread time, double+0.75 then float32. Third/fourth bands use the already captured time, set BL1, store float32(double(time)+0.5 or0.25), then write latch1. BL survives callbacks in EBX and limits new arming to one per invocation; the latch is a shared byte, timer is per receiver. No multiplayer independence or reentrancy guarantee.",
+        "After enumeration, BH==0 clears only BYTE[this+1f04]. Even after that clear, a fresh ordered time > timer plus nonzero global latch emits100fc9f0(fresh this.pev.edict,channel0,stranger/st_hearbeat.wav,1.0f,0.8f,flags0,pitch100), cdecl cleanup28, then unconditionally clears latch AFTER the sound callback. Exact resource spelling is hearbeat. Sound is delayed until timer expiry; it is not emitted directly when BL is armed. Callback time/state changes can make both sound and damage happen in the same invocation.",
+        "If BL!=0, two separate engine1022305c(0) calls occur, each cdecl cleanup4 and NULL-toNULL/nonNULL-to-edict+80 conversion. First converted result is kept in EDI as attacker; second becomes inflictor. After the second callback, load FLOAT[10226830] and fresh this.vptr; virtual slot64(this,secondResult,firstResult,damage,0) consumes16 argument bytes. No zero/negative/NaN clamp or health recheck exists here. Damage is once per successful arming invocation, not per candidate and not gated by heartbeat emission. Engine calls may return different values; no merging is valid.",
+        "Static body audit only: original PE bytes, complete native disassembly and canonical C compared; no decoded-instruction fixtures, native execution or coverage claimed. Direct support calls101186b0/10017790/10119c00/100fc9f0 use frozen pre-pass REVIEW meanings. Indirect slotsbc/78/64 concrete dispatch, engine callback1022305c runtime behavior, field1ea4 purpose, damage global10226830 producer, global latch other writers, client presentation and actual caller schedule require separate supporting evidence; do not infer original names from offsets."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100e2560.c",
+        "analysis/server-stranger-player-effect/native.json",
+        "analysis/server-stranger-player-effect/body_contract.md",
+        "analysis/server-stranger-player-effect/contract.md"
+      ]
+    }
+  ]
+}

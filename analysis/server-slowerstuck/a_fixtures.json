@@ -1,0 +1,53 @@
+{
+  "result": "PASS",
+  "target_executed": false,
+  "primary_bodies": 8,
+  "primary_bytes": 387,
+  "cases": 96,
+  "completed_cases": 92,
+  "symbolic_faults": [
+    {
+      "entry": "0x100727c0",
+      "pc": "0x100727e1",
+      "address": "0x20c"
+    },
+    {
+      "entry": "0x100727c0",
+      "pc": "0x10072816",
+      "address": "0x4"
+    },
+    {
+      "entry": "0x100730b0",
+      "pc": "0x100727e1",
+      "address": "0x20c"
+    },
+    {
+      "entry": "0x100730b0",
+      "pc": "0x10072816",
+      "address": "0x4"
+    }
+  ],
+  "decoded_steps": 2121,
+  "covered_instructions": 127,
+  "total_instructions": 127,
+  "missing": [],
+  "groups": {
+    "factory": 16,
+    "factory-null-create": 2,
+    "factory-null-allocate": 2,
+    "alert-attack": 20,
+    "pain": 42,
+    "sound-fresh-pev": 3,
+    "0x100728e0": 3,
+    "0x100728f0": 3,
+    "0x10072900": 5
+  },
+  "vm_sha256": "7e129367c3fd53e9ed53002b17e176cb38bc59b14aa57cb221cfee16879a61f6",
+  "script_sha256": "6d731903c15a4919441b978dd765ddb4d97d53a0011843d089e2263d745d158f",
+  "limits": [
+    "Instruction-address coverage is not exhaustive state/path equivalence.",
+    "External allocator/engine/RNG/audio calls are explicit mocks; no target DLL execution.",
+    "No invented zero sound gate: original bodies call RNG directly.",
+    "No arbitrary invalid table-index or object lifetime model."
+  ]
+}

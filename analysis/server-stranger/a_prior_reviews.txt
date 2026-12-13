@@ -1,0 +1,66 @@
+[REVIEW server:0x100fc9f0]
+  Предлагаемое имя: EmitSound_WithSentenceAndGlobalAttenuation
+  Подсистема: Звук / общая серверная обёртка
+  Назначение: Передаёт звук движку; для имён с ! предварительно разрешает sentence, а при глобальном флаге ослабляет громкость до четверти.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: При DAT_10226489 != 0 умножает param_4 на0.25, кроме указателя на литерал player/morphine_dream.wav. В псевдокоде сравниваются указатели, не содержимое строк: это различие важно перед переносом.
+  Разбор: Для !sentence вызывает100fe300 с32-байтовым local buffer; отрицательный результат печатает Unable to find ... in sentences.txt, иначе проигрывает разрешённый звук через DAT_10222fbc. Затем вызывается1011a220(originalName,param_1+0x88); назначение этого дополнительного действия здесь не восстановлено.
+  Разбор: Остальные звуки сразу передаются в DAT_10222fbc. Смысл параметров канала/затухания/флагов/тона следует типизировать отдельно, а глобальный флаг не называть конкретным режимом по одному имени исключения.
+  Основание: decompiled/server/partial-pass/functions/0x100fc9f0.c
+[/REVIEW]
+
+[REVIEW server:0x100b4aa0]
+  Предлагаемое имя: GiveFnptrsToDll_CopyEngineTableAndGlobals
+  Подсистема: world
+  Назначение: Оригинальный PE export GiveFnptrsToDll, ordinal1. Native34 bytes, два stack DWORD `(engineFunctionTable*,globalvars*)`, RET8, сохраняет ESI/EDI/EBP. Загрузить второй argument в EAX ДО копирования, ECX=90h (144); ESI=arg1,EDI=10222f48; REP MOVSD; затем записать сохранённый arg2 в10223188. Таблица занимает240h bytes до10223187 включительно, globals pointer расположен сразу после неё. При стандартном ABI DF=0 это копия144 DWORD вперёд; инструкция CLD в теле отсутствует, поэтому нельзя приписывать функции нормализацию direction flag или memmove semantics.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Два arguments не проверяются на NULL/version/размер; указатели таблицы копируются как raw DWORD без validation и без вызовов callbacks. Global pointer сохраняется только после нормального окончания REP. Это первоначальная передача engine API, не регистрация game entity callbacks и не вызов Spawn. Возврат EAX случайно сохраняет bits arg2; meaningful int/bool результат интерфейсом не устанавливается. Функция не выделяет память, не очищает таблицу за пределами144 slots и не имеет блокировки/once guard.
+  Разбор: Evidence.engine_api_prefix фиксирует соответствие первых144 указателей порядку закреплённого enginefuncs_s: index0@10222f48=pfnPrecacheModel,index1@10222f4c=pfnPrecacheSound, последний index143@10223184=pfnGetPlayerAuthId. Это структурное сопоставление header prefix, не наблюдение конкретных runtime адресов engine callbacks и не доказательство ABI всей более новой версии SDK. Именно initializer обосновывает используемый другими пакетами base10222f48; никакие значения callbacks из работающего процесса не читались.
+  Основание: decompiled/server/partial-pass/functions/0x100b4aa0.c
+  Основание: decompiled/server/partial-pass/functions/0x100129d0.c
+  Основание: decompiled/server/partial-pass/functions/0x100132a0.c
+  Основание: decompiled/server/partial-pass/functions/0x10013520.c
+  Основание: decompiled/server/partial-pass/functions/0x100135a0.c
+  Основание: decompiled/server/partial-pass/functions/0x100135c0.c
+  Основание: decompiled/server/partial-pass/functions/0x100155b0.c
+  Основание: decompiled/server/partial-pass/functions/0x10015600.c
+  Основание: decompiled/server/partial-pass/functions/0x1000d4a0.c
+  Основание: decompiled/server/partial-pass/functions/0x10119810.c
+  Основание: decompiled/server/partial-pass/functions/0x10089d40.c
+  Основание: analysis/server-entity-small-methods/100b4aa0-0.asm
+  Основание: analysis/server-entity-small-methods/100129d0-0.asm
+  Основание: analysis/server-entity-small-methods/100132a0-0.asm
+  Основание: analysis/server-entity-small-methods/10013520-0.asm
+  Основание: analysis/server-entity-small-methods/100135a0-0.asm
+  Основание: analysis/server-entity-small-methods/100135c0-0.asm
+  Основание: analysis/server-entity-small-methods/100155b0-0.asm
+  Основание: analysis/server-entity-small-methods/10015600-0.asm
+  Основание: analysis/server-entity-small-methods/1000d4a0-0.asm
+  Основание: analysis/server-entity-small-methods/10119810-0.asm
+  Основание: analysis/server-entity-small-methods/10089d40-0.asm
+  Основание: analysis/server-monster-attack-policy/contract.md
+  Основание: analysis/server-monster-gib-policy/contract.md
+  Основание: analysis/server-squad-coordination/contract.md
+  Основание: analysis/server-subtitle-playback/contract.md
+  Основание: analysis/full-reverse-pass83-verification.json
+  Основание: external/hlsdk-portable/engine/eiface.h
+  Основание: external/hlsdk-portable/engine/progdefs.h
+  Основание: external/hlsdk-portable/dlls/player.h
+  Основание: external/hlsdk-portable/dlls/cbase.h
+  Основание: analysis/server-entity-small-methods/contract.md
+  Основание: analysis/server-entity-small-methods/evidence.json
+[/REVIEW]
+
+[REVIEW server:0x100bf880]
+  Предлагаемое имя: Monster_IgnoreConditionsMask
+  Подсистема: monsters
+  Назначение: Собирает маску игнорирования условий из hunger deadline и cinematic callback.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Thiscall, RET, DWORD EAX. Сначала100bdf60: при ненулевом результате baseMask0, при0 baseMask40h. NEG/SBB/AND/ADD используют весь EAX. Поэтому NaN deadline/time при продолжающемся COMISS даёт baseMask0, а не40h.
+  Разбор: Только при state+224==6 и nonNULL m_pCine+34c вызывает cinematic.virtual1dc с ECX=cinematic и возвращает callbackResult OR baseMask. Иначе возвращает только baseMask. Маска вычислена до callback и не пересчитывается после его побочных действий. GenericMonster virtual1dc связан с этим телом; cinematic100fb030 имеет отдельный контракт (0 либо300h), но произвольный override здесь не подменяется им.
+  Разбор: Нет локальных записей conditions/state и нет проверки lifetime m_pCine после загрузки. Это маска, не boolean. Имя каждого condition bit и полная политика конкретных monster overrides не выводятся только из арифметики.
+  Основание: decompiled/server/partial-pass/functions/0x100bf880.c
+  Основание: analysis/server-monster-controls/100bf880-0.asm
+  Основание: analysis/server-monster-controls/evidence.json
+  Основание: analysis/server-monster-controls/contract.md
+[/REVIEW]

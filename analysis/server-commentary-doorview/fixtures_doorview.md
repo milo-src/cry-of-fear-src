@@ -1,0 +1,13 @@
+# PASS275 — CDoorPropView instruction fixtures
+
+Result: **81 cases / 1,832 instruction steps / all 61 distinct instructions** across four complete primary bodies (219 bytes): CameraUse1002f080, Classify1002f0b0, Precache1002f0c0, Spawn1002f0d0.
+
+The runner reads the original PE, checks its fixed SHA256, maps sections independently, and compares every decoded objdump byte with the original file. It imports the immutable subset VM `analysis/server-customdecal-senders/native_vm.py` with SHA256 `7e129367c3fd53e9ed53002b17e176cb38bc59b14aa57cb221cfee16879a61f6` under its own module name. No native DLL is loaded or executed. All primary operations follow the captured instruction stream; Spawn invokes actual interpreted Precache rather than substituting an algorithm model.
+
+CameraUse cases include NULL and non-NULL activator, full virtual return values 0/1/100h/80000000h/FFFFFFFFh, arbitrary helper EAX, invalid unused this, and a predicate callback replacing the caller's activator argument with NULL. The assertion verifies that the preserved activator still reaches ProFont and that no own object fields change. Classify and Precache are also exercised with an unused invalid this; zero-result Classify and exact argument cleanup/returned EAX for Precache are checked.
+
+Spawn cases combine all eight combinations of pev replacement during precache/SetModel/SetBounds and four arbitrary helper results, including failure-like zero. They verify dispatch order, each freshly read pev, complete vector bit patterns, and the two earlier SetModel argument words still below three SetBounds arguments. Final stores must affect the last pev only and overwrite callback mutations of M31c/M224/M80. The interpreter checks the resulting combined cleanup20, native plain RET and RET16, preserved EBP/EBX/ESI/EDI, return sentinel, and untouched caller stack canary. Nested Precache's RET is applied and included in coverage/steps.
+
+External virtual+d0, ProFont10119810, model precache10116990, engine SetModel, and bounds adapter1011a030 are explicit mocks. The three helper bodies are fully read statically in the accompanying evidence, not executed by these fixtures and not credited as new reviews. Fixture success does not prove engine behavior, message delivery, visible text, resource availability/appearance, camera implementation, allocator/lifetime safety, or gameplay equivalence. There are no pixel checks or game tests.
+
+Run `python analysis/server-commentary-doorview/fixtures_doorview.py` from the repository root. No local scratch file is imported. `run()` returns counts, primary body hashes and explicit limits. Original PE path and expected whole-file SHA256 are fixed in the script. Do not edit the historical VM.

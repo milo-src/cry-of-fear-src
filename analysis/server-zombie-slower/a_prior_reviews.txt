@@ -1,0 +1,356 @@
+[REVIEW server:0x100fc9f0]
+  Предлагаемое имя: EmitSound_WithSentenceAndGlobalAttenuation
+  Подсистема: Звук / общая серверная обёртка
+  Назначение: Передаёт звук движку; для имён с ! предварительно разрешает sentence, а при глобальном флаге ослабляет громкость до четверти.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: При DAT_10226489 != 0 умножает param_4 на0.25, кроме указателя на литерал player/morphine_dream.wav. В псевдокоде сравниваются указатели, не содержимое строк: это различие важно перед переносом.
+  Разбор: Для !sentence вызывает100fe300 с32-байтовым local buffer; отрицательный результат печатает Unable to find ... in sentences.txt, иначе проигрывает разрешённый звук через DAT_10222fbc. Затем вызывается1011a220(originalName,param_1+0x88); назначение этого дополнительного действия здесь не восстановлено.
+  Разбор: Остальные звуки сразу передаются в DAT_10222fbc. Смысл параметров канала/затухания/флагов/тона следует типизировать отдельно, а глобальный флаг не называть конкретным режимом по одному имени исключения.
+  Основание: decompiled/server/partial-pass/functions/0x100fc9f0.c
+[/REVIEW]
+
+[REVIEW server:0x1008ac70]
+  Предлагаемое имя: Monster_GibDecision_AlwaysFalse
+  Подсистема: monsters
+  Назначение: Всегда возвращает EAX0 и снимает один stack DWORD, независимо от переданного gib policy.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Native XOR EAX,EAX; RET4. В Killed вызывается и при первом, и при повторном входе. Это точное свойство исследованного бинарника, не перенос типичной Half-Life ShouldGib логики и не утверждение о других версиях CoF.
+  Основание: decompiled/server/partial-pass/functions/0x100279c0.c
+  Основание: decompiled/server/partial-pass/functions/0x10027a80.c
+  Основание: decompiled/server/partial-pass/functions/0x10027b20.c
+  Основание: decompiled/server/partial-pass/functions/0x10027b30.c
+  Основание: decompiled/server/partial-pass/functions/0x10027b40.c
+  Основание: decompiled/server/partial-pass/functions/0x10027cc0.c
+  Основание: decompiled/server/partial-pass/functions/0x10027d30.c
+  Основание: decompiled/server/partial-pass/functions/0x10027ec0.c
+  Основание: decompiled/server/partial-pass/functions/0x10027f70.c
+  Основание: decompiled/server/partial-pass/functions/0x10027f80.c
+  Основание: decompiled/server/partial-pass/functions/0x10028070.c
+  Основание: decompiled/server/partial-pass/functions/0x100280b0.c
+  Основание: decompiled/server/partial-pass/functions/0x10028210.c
+  Основание: decompiled/server/partial-pass/functions/0x10028440.c
+  Основание: decompiled/server/partial-pass/functions/0x10028910.c
+  Основание: decompiled/server/partial-pass/functions/0x10087940.c
+  Основание: decompiled/server/partial-pass/functions/0x1008ac70.c
+  Основание: decompiled/server/partial-pass/functions/0x1011f900.c
+  Основание: decompiled/server/partial-pass/functions/0x10087da0.c
+  Основание: decompiled/server/partial-pass/functions/0x100bf880.c
+  Основание: decompiled/server/partial-pass/functions/0x1011b640.c
+  Основание: decompiled/server/partial-pass/functions/0x100af810.c
+  Основание: analysis/server-sawer-combat/100279c0-0.asm
+  Основание: analysis/server-sawer-combat/10027a80-0.asm
+  Основание: analysis/server-sawer-combat/10027b20-0.asm
+  Основание: analysis/server-sawer-combat/10027b30-0.asm
+  Основание: analysis/server-sawer-combat/10027b40-0.asm
+  Основание: analysis/server-sawer-combat/10027cc0-0.asm
+  Основание: analysis/server-sawer-combat/10027d30-0.asm
+  Основание: analysis/server-sawer-combat/10027ec0-0.asm
+  Основание: analysis/server-sawer-combat/10027f70-0.asm
+  Основание: analysis/server-sawer-combat/10027f80-0.asm
+  Основание: analysis/server-sawer-combat/10028070-0.asm
+  Основание: analysis/server-sawer-combat/100280b0-0.asm
+  Основание: analysis/server-sawer-combat/10028210-0.asm
+  Основание: analysis/server-sawer-combat/10028440-0.asm
+  Основание: analysis/server-sawer-combat/10028910-0.asm
+  Основание: analysis/server-sawer-combat/10087940-0.asm
+  Основание: analysis/server-sawer-combat/1008ac70-0.asm
+  Основание: analysis/server-sawer-combat/1011f900-0.asm
+  Основание: analysis/server-sawer-combat/10087da0-0.asm
+  Основание: analysis/server-sawer-combat/100bf880-0.asm
+  Основание: analysis/server-sawer-combat/1011b640-0.asm
+  Основание: analysis/server-sawer-combat/skill-write-0.asm
+  Основание: analysis/server-sawer-combat/skill-write-1.asm
+  Основание: analysis/server-sawer-combat/skill-write-2.asm
+  Основание: analysis/full-reverse-pass153-verification.json
+  Основание: analysis/server-thirdperson-interaction/contract.md
+  Основание: analysis/server-thirdperson-interaction/evidence.json
+  Основание: analysis/server-inventory-drop/evidence.json
+  Основание: analysis/server-monster-damage/contract.md
+  Основание: analysis/server-monster-death/contract.md
+  Основание: analysis/server-monster-initialization/contract.md
+  Основание: analysis/server-monster-state/contract.md
+  Основание: analysis/server-monster-controls/contract.md
+  Основание: analysis/server-monster-route-execution/contract.md
+  Основание: analysis/server-monster-melee-geometry/contract.md
+  Основание: analysis/server-radius-damage/contract.md
+  Основание: analysis/server-skill-refresh/contract.md
+  Основание: analysis/server-event-effects/contract.md
+  Основание: analysis/server-monster-events/contract.md
+  Основание: external/hlsdk-portable/engine/progdefs.h
+  Основание: external/hlsdk-portable/engine/eiface.h
+  Основание: external/hlsdk-portable/engine/studio.h
+  Основание: analysis/server-sawer-combat/contract.md
+  Основание: analysis/server-sawer-combat/evidence.json
+[/REVIEW]
+
+[REVIEW server:0x10087940]
+  Предлагаемое имя: Monster_GibAction_NoOp
+  Подсистема: monsters
+  Назначение: Пустой direct helper, на который ссылается gib branch CChainsawBoss_Killed.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Native RET0 без чтения аргументов и без записи EAX. Никаких gib particles, removal или sound в этом теле нет. Имя описывает роль call site, не найденный PDB symbol. В обычной ветви данного Killed helper не достигается, потому что его gate1008ac70 всегда0.
+  Основание: decompiled/server/partial-pass/functions/0x100279c0.c
+  Основание: decompiled/server/partial-pass/functions/0x10027a80.c
+  Основание: decompiled/server/partial-pass/functions/0x10027b20.c
+  Основание: decompiled/server/partial-pass/functions/0x10027b30.c
+  Основание: decompiled/server/partial-pass/functions/0x10027b40.c
+  Основание: decompiled/server/partial-pass/functions/0x10027cc0.c
+  Основание: decompiled/server/partial-pass/functions/0x10027d30.c
+  Основание: decompiled/server/partial-pass/functions/0x10027ec0.c
+  Основание: decompiled/server/partial-pass/functions/0x10027f70.c
+  Основание: decompiled/server/partial-pass/functions/0x10027f80.c
+  Основание: decompiled/server/partial-pass/functions/0x10028070.c
+  Основание: decompiled/server/partial-pass/functions/0x100280b0.c
+  Основание: decompiled/server/partial-pass/functions/0x10028210.c
+  Основание: decompiled/server/partial-pass/functions/0x10028440.c
+  Основание: decompiled/server/partial-pass/functions/0x10028910.c
+  Основание: decompiled/server/partial-pass/functions/0x10087940.c
+  Основание: decompiled/server/partial-pass/functions/0x1008ac70.c
+  Основание: decompiled/server/partial-pass/functions/0x1011f900.c
+  Основание: decompiled/server/partial-pass/functions/0x10087da0.c
+  Основание: decompiled/server/partial-pass/functions/0x100bf880.c
+  Основание: decompiled/server/partial-pass/functions/0x1011b640.c
+  Основание: decompiled/server/partial-pass/functions/0x100af810.c
+  Основание: analysis/server-sawer-combat/100279c0-0.asm
+  Основание: analysis/server-sawer-combat/10027a80-0.asm
+  Основание: analysis/server-sawer-combat/10027b20-0.asm
+  Основание: analysis/server-sawer-combat/10027b30-0.asm
+  Основание: analysis/server-sawer-combat/10027b40-0.asm
+  Основание: analysis/server-sawer-combat/10027cc0-0.asm
+  Основание: analysis/server-sawer-combat/10027d30-0.asm
+  Основание: analysis/server-sawer-combat/10027ec0-0.asm
+  Основание: analysis/server-sawer-combat/10027f70-0.asm
+  Основание: analysis/server-sawer-combat/10027f80-0.asm
+  Основание: analysis/server-sawer-combat/10028070-0.asm
+  Основание: analysis/server-sawer-combat/100280b0-0.asm
+  Основание: analysis/server-sawer-combat/10028210-0.asm
+  Основание: analysis/server-sawer-combat/10028440-0.asm
+  Основание: analysis/server-sawer-combat/10028910-0.asm
+  Основание: analysis/server-sawer-combat/10087940-0.asm
+  Основание: analysis/server-sawer-combat/1008ac70-0.asm
+  Основание: analysis/server-sawer-combat/1011f900-0.asm
+  Основание: analysis/server-sawer-combat/10087da0-0.asm
+  Основание: analysis/server-sawer-combat/100bf880-0.asm
+  Основание: analysis/server-sawer-combat/1011b640-0.asm
+  Основание: analysis/server-sawer-combat/skill-write-0.asm
+  Основание: analysis/server-sawer-combat/skill-write-1.asm
+  Основание: analysis/server-sawer-combat/skill-write-2.asm
+  Основание: analysis/full-reverse-pass153-verification.json
+  Основание: analysis/server-thirdperson-interaction/contract.md
+  Основание: analysis/server-thirdperson-interaction/evidence.json
+  Основание: analysis/server-inventory-drop/evidence.json
+  Основание: analysis/server-monster-damage/contract.md
+  Основание: analysis/server-monster-death/contract.md
+  Основание: analysis/server-monster-initialization/contract.md
+  Основание: analysis/server-monster-state/contract.md
+  Основание: analysis/server-monster-controls/contract.md
+  Основание: analysis/server-monster-route-execution/contract.md
+  Основание: analysis/server-monster-melee-geometry/contract.md
+  Основание: analysis/server-radius-damage/contract.md
+  Основание: analysis/server-skill-refresh/contract.md
+  Основание: analysis/server-event-effects/contract.md
+  Основание: analysis/server-monster-events/contract.md
+  Основание: external/hlsdk-portable/engine/progdefs.h
+  Основание: external/hlsdk-portable/engine/eiface.h
+  Основание: external/hlsdk-portable/engine/studio.h
+  Основание: analysis/server-sawer-combat/contract.md
+  Основание: analysis/server-sawer-combat/evidence.json
+[/REVIEW]
+
+[REVIEW server:0x100befc0]
+  Предлагаемое имя: Monster_AwardSurvivalDropAndTime
+  Подсистема: monsters
+  Назначение: Создаёт случайный предмет, начисляет награду и отправляет TimerPlus участникам.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Thiscall(unused DWORD,recipient*), RET8. Первый stack argument не читается; identity погибшего берёт из this.pev.edict→edict+80.classname, затем global stringbase. Весь путь разрешён только DWORD10222f14!=0 и10222f20==0. В начале angles=(0,this.pev.angles.y,0), RandomLong(1,6)==1 выбирает weapon_syringe. Иначе новый RandomLong(1,100): <=5 ещё RandomLong(0,1), равный1→ammo_rifle, иначеammo_g43;6..10 revolver;11..20 m16;21..40 shells;41..50 p345;51..70 vp70;>70 glock. Signed comparisons, диапазоны предполагают корректный engine RNG; uniform probabilities не доказаны телом.
+  Разбор: Вызывает CreateNamedAtTransform(name,&origin,&angles,NULL). Результат игнорирует: failure drop не отменяет награду. Затем exact case-sensitive classname даёт reward: default20, monster_nerd30, monster_taller50, monster_sawcrazy60, monster_booksimon120. Заново читает entity после Create callback, не использует переданный first argument. NULL edict ведёт к чтениюNULL, не безопасному default.
+  Разбор: Безусловно recipient+638 += reward (DWORD wrap), затем recipient.virtuald0. Приfalse заканчивает, уже создав drop и изменив поле. Приtrue ищет ПЕРВУЮ cof_survivalmode, разрешает private object через10090400; если есть и pev+24c DWORD!=0 и object+dd BYTE==1: +ec +=reward, +f4 +=reward. При signed newF4>=59 ставит f4=max(newF4-60,0), increments f8 ОДИН раз. Порог59 реальный; не while и не division, так что120 может оставить ещё>=60 после единственного increment. Называть эти offsets минутами/секундами без readers нельзя.
+  Разбор: Далее для indices1..свежий maxClients через10119680 каждый valid private recipient получает MSG_ONE TimerPlus(global102266a8,size3 из отдельного MP registration contract): BYTE reward, BYTE(pointer==recipient), BYTE0. Pointer equality вычисляется перед MessageBegin; оба пути передают edict адресата. Нет health/spectator/distance filter. Счётчики и сообщения не откатываются и не dedup: повторный caller может повторно начислить. Full killer/death lifecycle, field638 readers, survival manager counters и client TimerPlus handling — отдельные зависимости.
+  Основание: decompiled/server/partial-pass/functions/0x100befc0.c
+  Основание: analysis/server-monster-decisions/100befc0-0.asm
+  Основание: analysis/server-monster-decisions/contract.md
+  Основание: analysis/server-monster-decisions/evidence.json
+[/REVIEW]
+
+[REVIEW server:0x100876d0]
+  Предлагаемое имя: CBaseMonster_BecomeDead
+  Подсистема: monsters
+  Назначение: Готовит повреждаемый труп, заменяя HP и max_health, сохраняя исключение movetype для monster_spitter.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Native thiscall ECX=this, без stack аргументов, RET. Связь через CGenericMonster.virtual144 доказана native vtable; вызывается общим Killed при flags&20. Это не звуковая функция.
+  Разбор: Последовательно pev.takedamage(+170)=1.0; pev.health(+164)=float32(old max_health(+1b4)*0.5); max_health=5.0. Читает classname через pev.pContainingEntity(+20c)→edict+80→classname ID и global string pool(+98), затем точное case-sensitive сравнение с "monster_spitter". Нулевой edict приводит к чтению адреса0: нет безопасного NULL fallback.
+  Разбор: Если classname отличается, movetype(+108)=6. У monster_spitter прежний movetype остаётся. Затем teleport_time(+1b8)=float32(global time+20.0), pev.radsuit_finished(+208)=1.0. Названия полей подтверждены native ENTVARS descriptors; radsuit_finished здесь не friction и не автоматически таймер костюма по смыслу. Дальнейший consumer этого значения не раскрыт данным entry.
+  Разбор: Не устанавливает deadflag, solid, bounds, render mode или callback. Не проверяет sign/NaN/Inf max_health, не выполняет clamp и не уведомляет healthbar самостоятельно. Состояние определяется вызывающим Killed и дальнейшей AI логикой.
+  Основание: decompiled/server/partial-pass/functions/0x100876d0.c
+  Основание: analysis/server-monster-death/100876d0-0.asm
+  Основание: analysis/server-monster-death/evidence.json
+  Основание: analysis/server-monster-death/contract.md
+[/REVIEW]
+
+[REVIEW server:0x100c0430]
+  Предлагаемое имя: Monster_ThinkAnimationAndAIFrame
+  Подсистема: monsters
+  Назначение: Выполняет общий кадр монстра: camera freeze, flicker, специальные анимации, RunAI, FrameAdvance, idle refresh, studio events и условный movement callback.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: ECX=M, plain RET. Prologue PUSH EBP;MOV EBP,ESP;PUSH ECX резервирует local [EBP-4] и одновременно записывает туда исходные 32bits this. Если BYTE M9(m_bFrozenByCamera) уже ненулевой: дважды, с повторным V чтением, записать V.framerate13c=0; вызвать virtual8(float0.1) и вернуть управление. Это именно две записи framerate, не framerate плюс animtime; RunAI, flicker, frame events и movement на таком входе не выполняются.
+  Разбор: Иначе при BYTE M1f0(m_bIsFlickerAppearing)!=0 сравнить saved now с M1f4(m_flFlickerAppearTime). COMISS(deadline,now)/JBE завершает flicker при ordered deadline<=now И при unordered, если FP exceptions masked. Если V.rendermode14c==5, поставить rendermode0/renderamt150=255.0; при другом mode renderamt не менять. В любом случае завершения BYTE M1f0=0. Это не обычный NaN-reject deadline guard.
+  Разбор: Если deadline ordered>now, переключение разрешается только при ordered now>M1f8(m_flNextFlickerAppear); equality и NaN этого второго сравнения отклоняются. Mode5 становится0 и amount255.0; любой иной mode становится5 и amount0.0. После обоих переключений M1f8 получает свежий current time rawDWORD без прибавления периода. Если toggle guard не прошёл, полей не менять. Дальнейший Think выполняется независимо от результата flicker.
+  Разбор: Сохранить V и classname pointer, вычисленный через V+20c edict→edict+80 classname string_t плюс G.stringbase98. При NULL edict маскирование даётNULL, который затем разыменовывается: это не безопасный NULL guard. Полные comparisons case-sensitive до NUL. В special-animation путь перейти при exact"monster_bosschainsaw" и M214(m_Activity)==19h и Mf8(m_fSequenceFinished)==0, без проверки health; либо exact"monster_crazybitch", activity15h или16h, Mf8==0 и health НЕ ordered equal0. Последний native UCOMISS/LAHF/TEST44 допускает NaN и любое ненулевое значение, включая отрицательное; не равнозначен health>0/alive.
+  Разбор: Special-animation путь вызывает1000eda0(M,float0), отбрасывает ST0 через FSTP ST(0), затем virtual8(float0.1), затем100bda70(M) trigger check и возвращается. Он не вызывает virtual128 RunAI, DispatchAnimEvents, idle sequence replacement или virtual15c movement. Исходные classname/V snapshots взяты до этих callbacks; новые callback mutations не переводят исполнение в обычный путь в том же вызове.
+  Разбор: Обычный путь сначала virtual8(float0.1), затем свежий virtual128 (Generic100c2970 RunAI). После RunAI повторно читать BYTE M9. Если он ноль, вызвать1000eda0(M,float0), принять ST0 и округлить FSTP DWORD[EBP-4] в float32 interval. Если он теперь ненулевой, записать V.animtime138=0,V.framerate13c=0, НЕ присваивая interval. Следовательно, в этой ветке [EBP-4] сохраняет исходный this-bit pattern из prologue, а не float0 и не неопределённую ранее неинициализированную память. Это буквально memcpy-bits pointer→float argument, без числового pointer conversion.
+  Разбор: После этого, даже если freeze появился во время RunAI, при M224(m_MonsterState) не6 и не8, activity214==1 и Mf8!=0 выполняется idle sequence refresh. При Mfc(m_fSequenceLoops)==0 вызвать1000e980(M,1), иначе1000e950(M,1). Это два native model/activity lookup wrappers с RET4 и разными нижними селекторами. Только result!=-1 записывается в current V.sequence12c, затем1000e9e0 ResetSequenceInfo; result0 является допустимым. Reset может снова поставить framerate1 после только что выполненного freeze branch. Init local interval при этом не переписывается.
+  Разбор: Безусловно вызвать1000e5f0(M,interval DWORD), затем, если current M2b8 (route movement goal state)!=0, свежий virtual15c(M,тот же interval DWORD).1000e5f0 имеет RET4, однако не читает переданный [EBP+8]: его event window вычисляется из собственных animation fields и фиксированного0.1. Поэтому странный this-bit interval не меняет прямо этот event window. Event callbacks всё же могут менять M и последующий movement guard; между вызовами M2b8 перечитывается. Generic15c=100c0750 сразу проверяет camera-freeze byte и возвращается, если он всё ещё ненулевой, но другой override или callback, снявший freeze, может потребить переданный bit pattern. Полный нижний Move этим пакетом не объявлен разобранным.
+  Разбор: Обычный FrameAdvance1000eda0 принимает float0 как просьбу вычислить interval из current time и animtime; его ST0 округляется один раз при сохранении local. Idle ResetSequenceInfo идёт уже после FrameAdvance, а event dispatch после возможного reset, так что переставлять эти операции нельзя. На самом100c0430 нет общих alive/health/model/lifetime guards, защиты от callback reentrancy или гарантированного фиксированного0.1 interval:0.1 здесь scheduling delay и отдельная нижняя event-window константа, не результат FrameAdvance.
+  Основание: decompiled/server/partial-pass/functions/0x100c0200.c
+  Основание: decompiled/server/partial-pass/functions/0x100c0370.c
+  Основание: decompiled/server/partial-pass/functions/0x100c0430.c
+  Основание: decompiled/server/partial-pass/functions/0x100b4aa0.c
+  Основание: decompiled/server/partial-pass/functions/0x100c0420.c
+  Основание: decompiled/server/partial-pass/functions/0x100c0740.c
+  Основание: decompiled/server/partial-pass/functions/0x100c2450.c
+  Основание: decompiled/server/partial-pass/functions/0x100c2010.c
+  Основание: decompiled/server/partial-pass/functions/0x100876d0.c
+  Основание: decompiled/server/partial-pass/functions/0x100bd8e0.c
+  Основание: decompiled/server/partial-pass/functions/0x10001160.c
+  Основание: decompiled/server/partial-pass/functions/0x1000aad0.c
+  Основание: decompiled/server/partial-pass/functions/0x100c1a70.c
+  Основание: decompiled/server/partial-pass/functions/0x1000e8d0.c
+  Основание: decompiled/server/partial-pass/functions/0x10017740.c
+  Основание: decompiled/server/partial-pass/functions/0x1000e9e0.c
+  Основание: decompiled/server/partial-pass/functions/0x1011a030.c
+  Основание: decompiled/server/partial-pass/functions/0x10119fe0.c
+  Основание: decompiled/server/partial-pass/functions/0x1000eda0.c
+  Основание: decompiled/server/partial-pass/functions/0x1000e980.c
+  Основание: decompiled/server/partial-pass/functions/0x1000e950.c
+  Основание: decompiled/server/partial-pass/functions/0x1000e5f0.c
+  Основание: decompiled/server/partial-pass/functions/0x100bda70.c
+  Основание: decompiled/server/partial-pass/functions/0x100c2970.c
+  Основание: decompiled/server/partial-pass/functions/0x100c0750.c
+  Основание: decompiled/server/partial-pass/functions/0x1000e1f0.c
+  Основание: decompiled/server/partial-pass/functions/0x10017110.c
+  Основание: decompiled/server/partial-pass/functions/0x100b05e0.c
+  Основание: decompiled/server/partial-pass/functions/0x100b06a0.c
+  Основание: decompiled/server/partial-pass/functions/0x1000f230.c
+  Основание: decompiled/server/partial-pass/functions/0x100c86d0.c
+  Основание: decompiled/server/partial-pass/functions/0x100c90b0.c
+  Основание: decompiled/server/partial-pass/functions/0x100b0b50.c
+  Основание: analysis/server-monster-initialization/100c0200-0.asm
+  Основание: analysis/server-monster-initialization/100c0370-0.asm
+  Основание: analysis/server-monster-initialization/100c0430-0.asm
+  Основание: analysis/server-monster-initialization/100b4aa0-0.asm
+  Основание: analysis/server-monster-initialization/100c0420-0.asm
+  Основание: analysis/server-monster-initialization/100c0740-0.asm
+  Основание: analysis/server-monster-initialization/100c2450-0.asm
+  Основание: analysis/server-monster-initialization/100c2010-0.asm
+  Основание: analysis/server-monster-initialization/100876d0-0.asm
+  Основание: analysis/server-monster-initialization/100bd8e0-0.asm
+  Основание: analysis/server-monster-initialization/10001160-0.asm
+  Основание: analysis/server-monster-initialization/1000aad0-0.asm
+  Основание: analysis/server-monster-initialization/100c1a70-0.asm
+  Основание: analysis/server-monster-initialization/1000e8d0-0.asm
+  Основание: analysis/server-monster-initialization/10017740-0.asm
+  Основание: analysis/server-monster-initialization/1000e9e0-0.asm
+  Основание: analysis/server-monster-initialization/1011a030-0.asm
+  Основание: analysis/server-monster-initialization/10119fe0-0.asm
+  Основание: analysis/server-monster-initialization/1000eda0-0.asm
+  Основание: analysis/server-monster-initialization/1000e980-0.asm
+  Основание: analysis/server-monster-initialization/1000e950-0.asm
+  Основание: analysis/server-monster-initialization/1000e5f0-0.asm
+  Основание: analysis/server-monster-initialization/100bda70-0.asm
+  Основание: analysis/server-monster-initialization/100c2970-0.asm
+  Основание: analysis/server-monster-initialization/100c0750-0.asm
+  Основание: analysis/server-monster-initialization/1000e1f0-0.asm
+  Основание: analysis/server-monster-initialization/10017110-0.asm
+  Основание: analysis/server-monster-initialization/100b05e0-0.asm
+  Основание: analysis/server-monster-initialization/100b06a0-0.asm
+  Основание: analysis/server-monster-initialization/1000f230-0.asm
+  Основание: analysis/server-monster-initialization/100c86d0-0.asm
+  Основание: analysis/server-monster-initialization/100c90b0-0.asm
+  Основание: analysis/server-monster-initialization/100b0b50-0.asm
+  Основание: analysis/server-monster-hearing/contract.md
+  Основание: analysis/server-monster-sight/contract.md
+  Основание: analysis/server-animation-state/contract.md
+  Основание: analysis/server-studio-events/contract.md
+  Основание: analysis/server-monster-scheduler/contract.md
+  Основание: analysis/server-monster-controls/contract.md
+  Основание: analysis/server-monster-decisions/contract.md
+  Основание: analysis/server-monster-attack-dispatch/contract.md
+  Основание: analysis/server-entity-predicates/contract.md
+  Основание: analysis/exports/hl.csv
+  Основание: external/hlsdk-portable/engine/progdefs.h
+  Основание: analysis/server-monster-initialization/contract.md
+  Основание: analysis/server-monster-initialization/evidence.json
+  Основание: external/hlsdk-portable/engine/eiface.h
+[/REVIEW]
+
+[REVIEW server:0x1000eb70]
+  Предлагаемое имя: CBaseAnimating_SetBoneController
+  Подсистема: monsters
+  Назначение: Устанавливает controller coordinate и возвращает декодированное quantized значение через ST0.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Thiscall(intindex,floatvalue), RET8. GetModelPtr(pev.edict), cdecl1000f880(model,pev,index,value); ST0 сохраняется, FSTP вwrapper нет. Ghidra void неверен.
+  Разбор: Lowerhelper ищет первый descriptor с matchingindex; normalizes/quantizes и пишет BYTE[pev+140+index]. NULL model/missing descriptor→inputvalue без writes.
+  Разбор: Wrapper не ограничиваетindex0..3, не добавляетmouthhandling, не обновляет sequence/frame. Полный f880 angular/clamp/exception contract соседний; корректность modelтаблиц не гарантируется.
+  Основание: decompiled/server/partial-pass/functions/0x1000eb70.c
+  Основание: analysis/server-animation-state/1000eb70.asm
+  Основание: analysis/server-animation-state/contract.md
+  Основание: analysis/server-animation-state/evidence.json
+  Основание: decompiled/server/partial-pass/functions/0x1000f880.c
+  Основание: analysis/server-animation-state/1000f880.asm
+[/REVIEW]
+
+[REVIEW server:0x1000f880]
+  Предлагаемое имя: Studio_SetBoneController
+  Подсистема: monsters
+  Назначение: Кодирует значение первого совпавшего bone controller в pev.controller.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: cdecl(model,pev,controllerIndex,float value), RET/ST0. NULLmodel илинетrecord сindex+14==controllerIndex→исходныйvalue безwrites. Recordstride18, count=model+94,base=model+98; поиск signed. Приtype&38 иordered start>end XORинверсиязнака.
+  Разбор: Приordered double(start)+359>=end используетсятажеоднопроходнаяmidкоррекция что1000f670. Приend>start+359 ИЛИ unordered идётwideветка: ordered value>360→float32(double(value)-double(trunc_i32(double(value)/360))*360); иначеordered value<0→float32(double(trunc_i32(1-double(value)/360))*360+double(value)). Прочиеvalue оставляются. Поэтому360 остаётся360, -360 становится360,450→90,-450→270 приобычныхfinite данных; это неуниверсальный fmod.
+  Разбор: q=CVTTSS2SI(float32(float32(value-start)*255.0f)/float32(end-start)); затем signed clamp q в0..255 и записьодногоbyte. NaN/overflow приmasked invalid дают INT_MIN, затем0; немаскированныеFPexceptions отдельно. Возврат ST0 получаетсяFLD после float32 округления double(float32(end-start))*(double(q)*native_double(1/255))+double(start). Порядок SSE float/double нельзя бездоказательства заменить единымfloat выражением. Destination=pev+140+controllerIndex; записьиспользуетисходныйcontrollerIndex, а непорядковыйномер найденнойrecord. Индекснеограничен0..3/4 инулевойrangeнеотсекается; native type-bit8000 отдельнонепроверяется.
+  Основание: analysis/server-studio-controls/contract.md
+  Основание: analysis/server-studio-controls/evidence.json
+  Основание: decompiled/server/partial-pass/functions/0x1000f880.c
+  Основание: analysis/server-studio-controls/1000f880.asm
+[/REVIEW]
+
+[REVIEW server:0x100b4aa0]
+  Предлагаемое имя: GiveFnptrsToDll_CopyEngineTableAndGlobals
+  Подсистема: world
+  Назначение: Оригинальный PE export GiveFnptrsToDll, ordinal1. Native34 bytes, два stack DWORD `(engineFunctionTable*,globalvars*)`, RET8, сохраняет ESI/EDI/EBP. Загрузить второй argument в EAX ДО копирования, ECX=90h (144); ESI=arg1,EDI=10222f48; REP MOVSD; затем записать сохранённый arg2 в10223188. Таблица занимает240h bytes до10223187 включительно, globals pointer расположен сразу после неё. При стандартном ABI DF=0 это копия144 DWORD вперёд; инструкция CLD в теле отсутствует, поэтому нельзя приписывать функции нормализацию direction flag или memmove semantics.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Два arguments не проверяются на NULL/version/размер; указатели таблицы копируются как raw DWORD без validation и без вызовов callbacks. Global pointer сохраняется только после нормального окончания REP. Это первоначальная передача engine API, не регистрация game entity callbacks и не вызов Spawn. Возврат EAX случайно сохраняет bits arg2; meaningful int/bool результат интерфейсом не устанавливается. Функция не выделяет память, не очищает таблицу за пределами144 slots и не имеет блокировки/once guard.
+  Разбор: Evidence.engine_api_prefix фиксирует соответствие первых144 указателей порядку закреплённого enginefuncs_s: index0@10222f48=pfnPrecacheModel,index1@10222f4c=pfnPrecacheSound, последний index143@10223184=pfnGetPlayerAuthId. Это структурное сопоставление header prefix, не наблюдение конкретных runtime адресов engine callbacks и не доказательство ABI всей более новой версии SDK. Именно initializer обосновывает используемый другими пакетами base10222f48; никакие значения callbacks из работающего процесса не читались.
+  Основание: decompiled/server/partial-pass/functions/0x100b4aa0.c
+  Основание: decompiled/server/partial-pass/functions/0x100129d0.c
+  Основание: decompiled/server/partial-pass/functions/0x100132a0.c
+  Основание: decompiled/server/partial-pass/functions/0x10013520.c
+  Основание: decompiled/server/partial-pass/functions/0x100135a0.c
+  Основание: decompiled/server/partial-pass/functions/0x100135c0.c
+  Основание: decompiled/server/partial-pass/functions/0x100155b0.c
+  Основание: decompiled/server/partial-pass/functions/0x10015600.c
+  Основание: decompiled/server/partial-pass/functions/0x1000d4a0.c
+  Основание: decompiled/server/partial-pass/functions/0x10119810.c
+  Основание: decompiled/server/partial-pass/functions/0x10089d40.c
+  Основание: analysis/server-entity-small-methods/100b4aa0-0.asm
+  Основание: analysis/server-entity-small-methods/100129d0-0.asm
+  Основание: analysis/server-entity-small-methods/100132a0-0.asm
+  Основание: analysis/server-entity-small-methods/10013520-0.asm
+  Основание: analysis/server-entity-small-methods/100135a0-0.asm
+  Основание: analysis/server-entity-small-methods/100135c0-0.asm
+  Основание: analysis/server-entity-small-methods/100155b0-0.asm
+  Основание: analysis/server-entity-small-methods/10015600-0.asm
+  Основание: analysis/server-entity-small-methods/1000d4a0-0.asm
+  Основание: analysis/server-entity-small-methods/10119810-0.asm
+  Основание: analysis/server-entity-small-methods/10089d40-0.asm
+  Основание: analysis/server-monster-attack-policy/contract.md
+  Основание: analysis/server-monster-gib-policy/contract.md
+  Основание: analysis/server-squad-coordination/contract.md
+  Основание: analysis/server-subtitle-playback/contract.md
+  Основание: analysis/full-reverse-pass83-verification.json
+  Основание: external/hlsdk-portable/engine/eiface.h
+  Основание: external/hlsdk-portable/engine/progdefs.h
+  Основание: external/hlsdk-portable/dlls/player.h
+  Основание: external/hlsdk-portable/dlls/cbase.h
+  Основание: analysis/server-entity-small-methods/contract.md
+  Основание: analysis/server-entity-small-methods/evidence.json
+[/REVIEW]

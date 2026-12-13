@@ -1,0 +1,56 @@
+{
+  "scope": "Static reverse; saved corpus only, not whole-game completeness",
+  "target_executed": false,
+  "before_reviewed": 3952,
+  "new_reviewed": 17,
+  "updated_existing": [],
+  "after_reviewed": 3969,
+  "remaining_unreviewed": 4815,
+  "prior_reviews_exactly_preserved": 3952,
+  "all_catalog_evidence_references": 122434,
+  "packages": {
+    "server-inout-occupancy": {
+      "source_files": 17,
+      "client_support_source_files": 0,
+      "assembly_ranges": 17,
+      "verified_assembly_byte_rows": 501,
+      "raw_records": 83,
+      "decoded_save_fields": 6,
+      "pinned_paths": 101,
+      "standalone": "{\n  \"result\": \"PASS\",\n  \"target_executed\": false,\n  \"primary_bodies\": 17,\n  \"existing_source_c\": 17,\n  \"new_c\": 0,\n  \"primary_ranges\": 17,\n  \"primary_bytes\": 1413,\n  \"assembly_byte_rows\": 501,\n  \"raw_records\": 83,\n  \"rea_queries\": 17,\n  \"direct_calls\": 34,\n  \"direct_branches\": 44,\n  \"semantic_checkpoints\": 67,\n  \"native_subset_fixture\": {\n    \"result\": \"PASS\",\n    \"cases\": 213,\n    \"steps\": 6456,\n    \"covered_instructions\": 148,\n    \"body_sha256\": {\n      \"10110e70\": \"4b8ae8260b1ed71790356a7962d780bfc0783799b9175beadcbdbff1a18f4ce8\",\n      \"1010d190\": \"73acb1dd7db3a0a15f3b2747410a088af6a5b43cc4fbeec3bd1a0ace6d2fe9a6\",\n      \"1010b5e0\": \"e2f8420fcc06b70c4c7fe1ca92a3a4fa48e0ac5e796bedb2999474f5dabe4ce0\",\n      \"10112930\": \"2eecb656f16e13d75f63a3af1b7972458c2e794a4d1ba3f56f5b0ae6d4a64303\",\n      \"10113290\": \"30eb0925bbe9e3362b093b0d7bc127d0b7bd301acc754b4f71a6fdb6523fa58a\"\n    },\n    \"limits\": \"Five native control bodies interpreted; InitTrigger/factory/EHANDLE/AllocString/base KV/filter/register recursion/scheduler explicitly mocked. CancelThink tail ABI checked at external entry, not executed. No DLL execution or gameplay equivalence claim.\"\n  },\n  \"limits\": \"17 complete static bodies. Trigger control instruction fixtures have external mocks; register/lifecycle examined statically. No DLL/game execution or whole-game equivalence claim.\"\n}"
+    }
+  },
+  "original_server_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+  "other_originals_unchanged": {
+    "client": "e0d0ef0eac981bda321c834e7d73ad7a905cc66bcbed13706bc8e24eac284360",
+    "engine": "9dd34e536c4bb7cda3bc1bc4f0f5f6163687566a16f35c0ea0be59f93da62875"
+  },
+  "checks": {
+    "catalog_matches_all_canonical_notes": true,
+    "catalog_idempotent": true,
+    "catalog_tests": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.003s\n\nOK",
+    "main": true,
+    "no_commits": true,
+    "scope_only_analysis_decompiled_catalog": true,
+    "git_diff_check": true
+  },
+  "hashes": {
+    "decompiled/FUNCTION_CATALOG.txt": "e298fd89ef27c61d75e87e2d042818657679f115c68ea742258c9f1a85b07330",
+    "decompiled/PROGRESS.json": "088f369af59c2e2f7e669fe076078436789a389a4e79ee5bb386a1b7ed5d0856"
+  },
+  "file_accounting": {
+    "c_files": 8896,
+    "c_files_in_reviewed_records": 4081,
+    "c_files_in_unreviewed_records": 4815,
+    "definition": "Counts saved C files including repeated captures; REVIEW may be partial, not recovered compilable original sources."
+  },
+  "percentages": {
+    "reviewed_c_files_percent": 45.87,
+    "reviewed_address_records_percent": 45.18
+  },
+  "source_reconstruction": {
+    "percent": null,
+    "status": "not_assessed",
+    "reason": "No audited inventory of reconstructed compilable implementations and their verified equivalence to the original. Static REVIEW coverage cannot supply this percentage."
+  }
+}

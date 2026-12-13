@@ -1,0 +1,13 @@
+# PASS278 — bounded original-instruction fixtures
+
+Reproduce: `python -X utf8 analysis/server-lantern-flier-completion/fixtures_frame.py`. Final portable packet can rename this to fixtures_frame.py; ROOT=parents[2], ASM prefers sibling10050260.asm/10050700.asm then falls back to bounded objdump of pinned original PE. PE mapper independently matches every decoded byte before interpretation.
+
+PASS **596 cases /39 192 steps /401 of403 original instructions**. Frame496 cases, Melee100 cases, two full bodies1641B. Every case reaches native RET, then explicitly checks/pops sentinel, caller word, preserved ESP/EBP/EBX/ESI/EDI. The two uncovered CRTcalls100502bf and1005055f are statically audited ordered-negative sqrt fallbacks after sums of squares.
+
+Immutable interpreter: analysis/server-customdecal-senders/native_vm.py, SHA2567e129367c3fd53e9ed53002b17e176cb38bc59b14aa57cb221cfee16879a61f6. Local bounded interpreter extensions for JB, MULSD/ADDSD/CVTPD2PS, SQRTSD/UCOMISD, FADD and FSTP depth. No historical file changed. Original DLL only read and disassembled; never loaded/executed.
+
+Frame grids cover state0/1/2/5/7, jump, positive/zero/NaN speed,flag0x40000, deadlinebefore/equal/after/NaN, suicide0/1. Checks state2 resets beforedeadline while reload preventsreset, suicideignored inframe, exactanimations11/12/5/1/6 and halfdurationstart, commonframealways/EAX, freshvelocityloop, callbackowner/sequence/time, stagedmodel+sequenceABI and negative-duration sequences12→5→1. Meleegrid covers fractionnegative/hit/equal/miss/NaN, hullhit/miss/NaN, pHit/offsetfallback/private cases, anim3/7 anddeadlinecopy, schedulerbeforefreshplayer assignment, viewimpulse3DWORD/RET12 afteralltimerstores, freshplayer sound7DWORD/channel0, callbackowner/time changes withoutdeadline-recompute. Callback mocks assert every expected boundary and fail unknowncalls.
+
+Mocks intentionally mutate limited state to test callerreadorder; they do not prove actualcallees mutate it. The game algorithm is not reimplemented to drive control: originaldecodedinstructions drive branches, calls andstores. Grid expectations and exactevent/fieldassertions are independent simplified predictions. Explicitmocks cover scheduler, JustJumped, weaponanimation, GetModelPtr/duration, playeranimation, MakeVectors/origin, trace, offsetlookup, impulse,sound andsharedframe; theirnestedbodies are not interpreted.
+
+Numericmodel: masked FP flags, float32 SSE rounding and finite dyadic mockedST0durations. Not full x87extendedprecision/roundingmodes/MXCSR/FTZ/DAZ, unmasked exceptions, NaNpayload orCRT-equivalence. Existingnative durationhelper already narrowsfloat32 beforeFLD, but here remainsmocked. Literal0/1/32/double0.5 bytes arechecked. No visual/runtime/game-resource claim.

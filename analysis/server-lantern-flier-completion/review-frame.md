@@ -1,0 +1,15 @@
+# PASS278 — независимый review CLantern Frame / Melee
+
+Проверены audit-frame.md/.json, весь fixtures_frame.py и его описание. Полностью прочитаны оба canonical C и все 403 инструкции двух оригинальных тел: [10050260,10050693), 1075 байт /254 инструкции; [10050700,10050936), 566 байт /149 инструкций. Отдельное чтение PE с исходным SHA256751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641 подтвердило native_hex/native_sha256, C SHA, повторный objdump instruction list и все6 raw records. Исходная DLL не исполнялась; авторские файлы не изменялись.
+
+Смысловых расхождений между полными телами и отчётом не найдено. Особо перепроверены:
+
+- Frame: state2→0 при reload==0 записывается до вычисления скорости/таймерных guards; EDI сохраняет обновлённый snapshot. Guard W140 отсутствует. Saved XY speed вычисляется SSE squares/sum → double sqrt → float32; позднее повторное чтение speed не заменяет исходный local для stop.
+- Последовательность jump11/exit12, motion start5/loop1/stop6; start использует double0.5, primary deadline отдельно от W12c. Animation callbacks получают уже установленный state, а duration использует свежий owner sequence, сохранённый до GetModelPtr. GetModelPtr имеет один формальный аргумент: лежащий следом sequence предназначен следующему duration call.
+- В loop UCOMISS/LAHF/TESTAH44/JNP отклоняет только ordered zero; NaN проходит этот локальный gate. В stop COMISS(0,saved speed)/JB при установленном flag отклоняет positive и unordered. Strict now>deadline отбрасывает equality и NaN. Все пути после нормального prepass вызывают shared frame, полный EAX сохраняется.
+- Melee: оба JA timer gates допускают equality и unordered, но собственные state/suicide guards остаются. Scheduler вызывается до свежей записи Player.Think и до player animation. TraceLine NaN пропускает hull, затем выбирает miss; hull hit сохраняет BL и может выбрать hit animation даже без private. Edict fallback — PEntityOfEntOffset(0), не index lookup.
+- После preview animation идут fresh time и cached impulse receiver; три одинаковых deadline stores в порядке1d8→1d0→1cc предшествуют impulse(1,1,8), затем sound заново читает owner и edict. Sound channel0, pitch100 и семь аргументов соответствуют native. Impulse и swing sound не зависят от успеха preview hit. Body не равен Flashlight clone.
+
+Fixtures независимо запущены: **PASS596 cases /39 192 steps /401 of403 instructions**. Frame496 cases, Melee100 cases. Единственные недостигнутые инструкции — CRT calls100502bf и1005055f для отрицательного аргумента sqrt; они статически прочитаны. Все cases доходят до собственного RET, проверяют stack sentinel, следующий caller word, callee cleanup и nonvolatile registers. Внешние вызовы явно mocked; finite dyadic ST0 probes и masked FP branch model не заявляют аппаратную x87/MXCSR/NaN payload эквивалентность.
+
+Вывод: можно интегрировать в заявленном статическом scope. Нового REVIEW для shared helpers, engine calls или callbacks не требуется; runtime анимация/звук/renderer этими проверками не подтверждаются. Review frozen.

@@ -1,0 +1,75 @@
+{
+  "result": "PASS",
+  "primary_bodies": 10,
+  "primary_bytes": 836,
+  "cases": 1007,
+  "completed_cases": 1003,
+  "symbolic_faults": [
+    {
+      "entry": "0x100730c0",
+      "pc": "0x100730e1",
+      "address": "0x20c"
+    },
+    {
+      "entry": "0x100730c0",
+      "pc": "0x10073116",
+      "address": "0x4"
+    },
+    {
+      "entry": "0x10073e40",
+      "pc": "0x100730e1",
+      "address": "0x20c"
+    },
+    {
+      "entry": "0x10073e40",
+      "pc": "0x10073116",
+      "address": "0x4"
+    }
+  ],
+  "decoded_steps": 39037,
+  "covered_instructions": 246,
+  "total_instructions": 251,
+  "groups": {
+    "0x100730c0": 10,
+    "0x10073e40": 10,
+    "0x10073140": 9,
+    "0x10073240": 5,
+    "0x100738d0": 22,
+    "0x10073200": 3,
+    "0x10073210": 3,
+    "0x10073220": 5,
+    "0x10073290": 121,
+    "0x10073430": 819
+  },
+  "missing": [
+    {
+      "address": "0x1007344f",
+      "instruction": "mov ecx,esi"
+    },
+    {
+      "address": "0x10073451",
+      "instruction": "call 0x10087940"
+    },
+    {
+      "address": "0x10073456",
+      "instruction": "pop esi"
+    },
+    {
+      "address": "0x10073457",
+      "instruction": "pop ebp"
+    },
+    {
+      "address": "0x10073458",
+      "instruction": "ret 0x8"
+    }
+  ],
+  "target_executed": false,
+  "script_sha256": "63b9c25b4b25449d3d817484219245e6e1447983fb35b291ec5f9297a5197fa0",
+  "vm_sha256": "7e129367c3fd53e9ed53002b17e176cb38bc59b14aa57cb221cfee16879a61f6",
+  "limits": [
+    "External calls are explicit mocks; no original DLL or engine execution.",
+    "ShouldGib exact pinned XOR EAX EAX RET4 is applied; five dependent gib-path instructions remain static-only, not forced reachable.",
+    "Finite instruction/oracle coverage does not establish arbitrary floating-point environment or full inherited runtime behavior.",
+    "Factory NULL failures are symbolic faults, not real process exceptions; invalid object/index lifetime is not modeled."
+  ]
+}

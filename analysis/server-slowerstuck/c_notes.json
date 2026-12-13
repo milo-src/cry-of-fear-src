@@ -1,0 +1,67 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x10072e10",
+      "proposed_name": "CSlowerstuck_Precache_FixedModelAndFifteenSounds",
+      "subsystem": "monsters",
+      "summary_ru": "Предзагружает модель tenslower2 или custom model и15 звуков в исходном порядке.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные232 B/63 instructions, thiscall()/RET, vslot30. Nonzero V.model string_t+b8 складывается ADD32 сG.stringbase98; иначеliteral101ba01c models/tenslower2.mdl. Cdecl10116990,cleanup4; возврат игнорируется. Gorebyte/scale/health gates отсутствуют.",
+        "Затем15 cdecl10116a30 calls в шести loops: flesh10212d28×3,wall10212d3c×3,miss10212d34×2,attack10212d0c×2,alert10212d14×3,pain10212d20×2. Каждый pointer читается на своей итерации послеcallbacks; helper result не проверяется. Headgibs/headburst models здесь не запрашиваются.",
+        "17 decoded cases проверяют model selection, ignored results, signed/wrapped string_t ADD32 и свежие array pointers. Resources/engine остаются mocks; наличие и playback исходных файлов не заявлены."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10072e10.c",
+        "analysis/server-slowerstuck/c_contract.md",
+        "analysis/server-slowerstuck/native.json",
+        "analysis/server-slowerstuck/c_support.json",
+        "analysis/server-slowerstuck/c_fixtures.json",
+        "analysis/server-slowerstuck/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10072f00",
+      "proposed_name": "CSlowerstuck_SetYawSpeed_PositiveZero",
+      "subsystem": "monsters",
+      "summary_ru": "Безусловно устанавливает yaw_speed в положительный ноль.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные14 B/3 instructions, thiscall()/RET, vslot1c0. MOV EAX,[ECX+4]; MOV DWORD [EAX+b0],0; RET. Нет cvar, conversion, clamp, callback или изменения угла. NULL не защищён; EAXpev является incidental return.",
+        "Шесть decoded cases, включая отрицательный ноль иNaN, проверяют точный DWORD0 и сохранение остальной modeled memory. Spawn сам этот метод не вызывает; итоговый yaw после inherited init не подменяется предположением."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10072f00.c",
+        "analysis/server-slowerstuck/c_contract.md",
+        "analysis/server-slowerstuck/native.json",
+        "analysis/server-slowerstuck/c_support.json",
+        "analysis/server-slowerstuck/c_fixtures.json",
+        "analysis/server-slowerstuck/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10072f10",
+      "proposed_name": "CSlowerstuck_Spawn_FixedTwelveUnitBounds",
+      "subsystem": "monsters",
+      "summary_ru": "Устанавливает фиксированные bounds±12 и вызывает inherited MonsterInit после исходных defaults.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные304 B/74 instructions, alignedstack thiscall()/RET, vslot2c. Сначалаvirtual30Precache; freshpev/modelstring/G.stringbase послеcallback →engineSetModel10222f50(currentedict,name). ПослеSetModel freshpev передbounds1011a030.",
+        "Literal bounds mins(-12,-12,0),maxs(12,12,72); cvarscale не читается. XMMzero spill16B сохраняется черезhelper. Freshpev послеbounds:solid3,movetype4;M31c blood247. Только orderedhealth==±0 заменяетсяrawskill102267b0 sk_zombie_health; negative/nonzero/NaN сохраняются, skillнеclamp.",
+        "view_ofs(0,0,28),M208=.5 fieldOfView,M224=0 monsterstate,M304=340h capabilities, затемfreshvirtual13c actual100c0200. Defaults перечислены доinit; послеcallback нетcorrections. Собственныхyaw/Think/Touch assignments здесьнет.",
+        "68 bounded Spawn cases проверяютmodel/health/skill, literalbounds, XMMclobber protection, callbackpev/stringbase reloads и сохранение итоговыхinitmutations. Engine/model/bounds/inherited helpers mocked; исходнаяигра не запускалась."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10072f10.c",
+        "analysis/server-slowerstuck/c_contract.md",
+        "analysis/server-slowerstuck/native.json",
+        "analysis/server-slowerstuck/c_support.json",
+        "analysis/server-slowerstuck/c_fixtures.json",
+        "analysis/server-slowerstuck/contract.md"
+      ]
+    }
+  ]
+}

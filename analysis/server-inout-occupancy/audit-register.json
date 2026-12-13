@@ -1,0 +1,102 @@
+{
+  "binary": "D:/Steam/steamapps/common/Cry of Fear/cryoffear/cl_dlls/hl.dll",
+  "binary_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+  "target_executed": false,
+  "primary_bodies": 4,
+  "primary_bytes": 497,
+  "ranges": [
+    {
+      "entry": "0x10108d80",
+      "end_exclusive": "0x10108e0c",
+      "bytes": 140,
+      "role": "CInOutRegister_InsertUniqueBeforeSentinel",
+      "source": "decompiled/server/partial-pass/functions/0x10108d80.c",
+      "source_sha256": "0e2ef7e0101df62bd12ebe531b12bc42f07b561b72342273b5c58c0b27c50fcc",
+      "native_sha256": "8d38048749c5047abd9e6c55229ee3ed379e9748a427045a6b89a4849647ac35",
+      "native_hex": "558bec53578bf98d8fe4000000e8fee9f0ff8b5d083bc374168b8fe000000085c9741453e8d7ffffff8987e00000008bc75f5b5dc20400566a00e8b1ecffff83c4048bf0538d8ee4000000e870e9f0ff89bee00000008b8fdc000000898edc000000b954221e10a188312210532b88980000008b460489088b8fdc000000e83d2000008bc65e5f5b5dc20400",
+      "assembly": "\nD:\\Steam\\steamapps\\common\\Cry of Fear\\cryoffear\\cl_dlls\\hl.dll:     file format pei-i386\n\n\nDisassembly of section .text:\n\n10108d80 <.text+0x107d80>:\n10108d80:\t55                   \tpush   ebp\n10108d81:\t8b ec                \tmov    ebp,esp\n10108d83:\t53                   \tpush   ebx\n10108d84:\t57                   \tpush   edi\n10108d85:\t8b f9                \tmov    edi,ecx\n10108d87:\t8d 8f e4 00 00 00    \tlea    ecx,[edi+0xe4]\n10108d8d:\te8 fe e9 f0 ff       \tcall   0x10017790\n10108d92:\t8b 5d 08             \tmov    ebx,DWORD PTR [ebp+0x8]\n10108d95:\t3b c3                \tcmp    eax,ebx\n10108d97:\t74 16                \tje     0x10108daf\n10108d99:\t8b 8f e0 00 00 00    \tmov    ecx,DWORD PTR [edi+0xe0]\n10108d9f:\t85 c9                \ttest   ecx,ecx\n10108da1:\t74 14                \tje     0x10108db7\n10108da3:\t53                   \tpush   ebx\n10108da4:\te8 d7 ff ff ff       \tcall   0x10108d80\n10108da9:\t89 87 e0 00 00 00    \tmov    DWORD PTR [edi+0xe0],eax\n10108daf:\t8b c7                \tmov    eax,edi\n10108db1:\t5f                   \tpop    edi\n10108db2:\t5b                   \tpop    ebx\n10108db3:\t5d                   \tpop    ebp\n10108db4:\tc2 04 00             \tret    0x4\n10108db7:\t56                   \tpush   esi\n10108db8:\t6a 00                \tpush   0x0\n10108dba:\te8 b1 ec ff ff       \tcall   0x10107a70\n10108dbf:\t83 c4 04             \tadd    esp,0x4\n10108dc2:\t8b f0                \tmov    esi,eax\n10108dc4:\t53                   \tpush   ebx\n10108dc5:\t8d 8e e4 00 00 00    \tlea    ecx,[esi+0xe4]\n10108dcb:\te8 70 e9 f0 ff       \tcall   0x10017740\n10108dd0:\t89 be e0 00 00 00    \tmov    DWORD PTR [esi+0xe0],edi\n10108dd6:\t8b 8f dc 00 00 00    \tmov    ecx,DWORD PTR [edi+0xdc]\n10108ddc:\t89 8e dc 00 00 00    \tmov    DWORD PTR [esi+0xdc],ecx\n10108de2:\tb9 54 22 1e 10       \tmov    ecx,0x101e2254\n10108de7:\ta1 88 31 22 10       \tmov    eax,ds:0x10223188\n10108dec:\t53                   \tpush   ebx\n10108ded:\t2b 88 98 00 00 00    \tsub    ecx,DWORD PTR [eax+0x98]\n10108df3:\t8b 46 04             \tmov    eax,DWORD PTR [esi+0x4]\n10108df6:\t89 08                \tmov    DWORD PTR [eax],ecx\n10108df8:\t8b 8f dc 00 00 00    \tmov    ecx,DWORD PTR [edi+0xdc]\n10108dfe:\te8 3d 20 00 00       \tcall   0x1010ae40\n10108e03:\t8b c6                \tmov    eax,esi\n10108e05:\t5e                   \tpop    esi\n10108e06:\t5f                   \tpop    edi\n10108e07:\t5b                   \tpop    ebx\n10108e08:\t5d                   \tpop    ebp\n10108e09:\tc2 04 00             \tret    0x4\n",
+      "instructions": 46
+    },
+    {
+      "entry": "0x1010ae40",
+      "end_exclusive": "0x1010aeb1",
+      "bytes": 113,
+      "role": "CTriggerInOut_FireEntryTargets",
+      "source": "decompiled/server/partial-pass/functions/0x1010ae40.c",
+      "source_sha256": "a217fd9588695102fef5ff344e9715a2cef67a7f09b9e6d90de9c3e55efdab0b",
+      "native_sha256": "56f639fbca4a892032f6771a28e4f570c75f02f86df751ba97a2d906d9f15620",
+      "native_hex": "558bec56578b7d088bf157ffb67c010000e80ae2000083c40885c0744ea18831221051c70424000000006a018b8098000000038684010000565750e87071ffff8b460483c4108b88cc010000a188312210c70424000000006a03560388980000005751e84871ffff83c4145f5e5dc20400",
+      "assembly": "\nD:\\Steam\\steamapps\\common\\Cry of Fear\\cryoffear\\cl_dlls\\hl.dll:     file format pei-i386\n\n\nDisassembly of section .text:\n\n1010ae40 <.text+0x109e40>:\n1010ae40:\t55                   \tpush   ebp\n1010ae41:\t8b ec                \tmov    ebp,esp\n1010ae43:\t56                   \tpush   esi\n1010ae44:\t57                   \tpush   edi\n1010ae45:\t8b 7d 08             \tmov    edi,DWORD PTR [ebp+0x8]\n1010ae48:\t8b f1                \tmov    esi,ecx\n1010ae4a:\t57                   \tpush   edi\n1010ae4b:\tff b6 7c 01 00 00    \tpush   DWORD PTR [esi+0x17c]\n1010ae51:\te8 0a e2 00 00       \tcall   0x10119060\n1010ae56:\t83 c4 08             \tadd    esp,0x8\n1010ae59:\t85 c0                \ttest   eax,eax\n1010ae5b:\t74 4e                \tje     0x1010aeab\n1010ae5d:\ta1 88 31 22 10       \tmov    eax,ds:0x10223188\n1010ae62:\t51                   \tpush   ecx\n1010ae63:\tc7 04 24 00 00 00 00 \tmov    DWORD PTR [esp],0x0\n1010ae6a:\t6a 01                \tpush   0x1\n1010ae6c:\t8b 80 98 00 00 00    \tmov    eax,DWORD PTR [eax+0x98]\n1010ae72:\t03 86 84 01 00 00    \tadd    eax,DWORD PTR [esi+0x184]\n1010ae78:\t56                   \tpush   esi\n1010ae79:\t57                   \tpush   edi\n1010ae7a:\t50                   \tpush   eax\n1010ae7b:\te8 70 71 ff ff       \tcall   0x10101ff0\n1010ae80:\t8b 46 04             \tmov    eax,DWORD PTR [esi+0x4]\n1010ae83:\t83 c4 10             \tadd    esp,0x10\n1010ae86:\t8b 88 cc 01 00 00    \tmov    ecx,DWORD PTR [eax+0x1cc]\n1010ae8c:\ta1 88 31 22 10       \tmov    eax,ds:0x10223188\n1010ae91:\tc7 04 24 00 00 00 00 \tmov    DWORD PTR [esp],0x0\n1010ae98:\t6a 03                \tpush   0x3\n1010ae9a:\t56                   \tpush   esi\n1010ae9b:\t03 88 98 00 00 00    \tadd    ecx,DWORD PTR [eax+0x98]\n1010aea1:\t57                   \tpush   edi\n1010aea2:\t51                   \tpush   ecx\n1010aea3:\te8 48 71 ff ff       \tcall   0x10101ff0\n1010aea8:\t83 c4 14             \tadd    esp,0x14\n1010aeab:\t5f                   \tpop    edi\n1010aeac:\t5e                   \tpop    esi\n1010aead:\t5d                   \tpop    ebp\n1010aeae:\tc2 04 00             \tret    0x4\n",
+      "instructions": 38
+    },
+    {
+      "entry": "0x1010aec0",
+      "end_exclusive": "0x1010af2e",
+      "bytes": 110,
+      "role": "CTriggerInOut_FireExitTargets",
+      "source": "decompiled/server/partial-pass/functions/0x1010aec0.c",
+      "source_sha256": "2423a6df35906bf19419f38ad85ded9556b8511022f3677228c8036931ee5f56",
+      "native_sha256": "8dde7f06d41881e428dac0c2e4289c03f5118e516ef03bd075c4abcd3d03d2a8",
+      "native_hex": "558bec56578b7d088bf157ffb67c010000e88ae1000083c40885c0744ba18831221051c70424000000006a008b8098000000038684010000565750e8f070ffffa18831221083c4108b8098000000038680010000c70424000000006a03565750e8cb70ffff83c4145f5e5dc20400",
+      "assembly": "\nD:\\Steam\\steamapps\\common\\Cry of Fear\\cryoffear\\cl_dlls\\hl.dll:     file format pei-i386\n\n\nDisassembly of section .text:\n\n1010aec0 <.text+0x109ec0>:\n1010aec0:\t55                   \tpush   ebp\n1010aec1:\t8b ec                \tmov    ebp,esp\n1010aec3:\t56                   \tpush   esi\n1010aec4:\t57                   \tpush   edi\n1010aec5:\t8b 7d 08             \tmov    edi,DWORD PTR [ebp+0x8]\n1010aec8:\t8b f1                \tmov    esi,ecx\n1010aeca:\t57                   \tpush   edi\n1010aecb:\tff b6 7c 01 00 00    \tpush   DWORD PTR [esi+0x17c]\n1010aed1:\te8 8a e1 00 00       \tcall   0x10119060\n1010aed6:\t83 c4 08             \tadd    esp,0x8\n1010aed9:\t85 c0                \ttest   eax,eax\n1010aedb:\t74 4b                \tje     0x1010af28\n1010aedd:\ta1 88 31 22 10       \tmov    eax,ds:0x10223188\n1010aee2:\t51                   \tpush   ecx\n1010aee3:\tc7 04 24 00 00 00 00 \tmov    DWORD PTR [esp],0x0\n1010aeea:\t6a 00                \tpush   0x0\n1010aeec:\t8b 80 98 00 00 00    \tmov    eax,DWORD PTR [eax+0x98]\n1010aef2:\t03 86 84 01 00 00    \tadd    eax,DWORD PTR [esi+0x184]\n1010aef8:\t56                   \tpush   esi\n1010aef9:\t57                   \tpush   edi\n1010aefa:\t50                   \tpush   eax\n1010aefb:\te8 f0 70 ff ff       \tcall   0x10101ff0\n1010af00:\ta1 88 31 22 10       \tmov    eax,ds:0x10223188\n1010af05:\t83 c4 10             \tadd    esp,0x10\n1010af08:\t8b 80 98 00 00 00    \tmov    eax,DWORD PTR [eax+0x98]\n1010af0e:\t03 86 80 01 00 00    \tadd    eax,DWORD PTR [esi+0x180]\n1010af14:\tc7 04 24 00 00 00 00 \tmov    DWORD PTR [esp],0x0\n1010af1b:\t6a 03                \tpush   0x3\n1010af1d:\t56                   \tpush   esi\n1010af1e:\t57                   \tpush   edi\n1010af1f:\t50                   \tpush   eax\n1010af20:\te8 cb 70 ff ff       \tcall   0x10101ff0\n1010af25:\t83 c4 14             \tadd    esp,0x14\n1010af28:\t5f                   \tpop    edi\n1010af29:\t5e                   \tpop    esi\n1010af2a:\t5d                   \tpop    ebp\n1010af2b:\tc2 04 00             \tret    0x4\n",
+      "instructions": 37
+    },
+    {
+      "entry": "0x1010f070",
+      "end_exclusive": "0x1010f0f6",
+      "bytes": 134,
+      "role": "CInOutRegister_PruneOutsideAndInvalid",
+      "source": "decompiled/server/partial-pass/functions/0x1010f070.c",
+      "source_sha256": "df7772919ec15c62f9d2859bb06460b752b0c3af7897b8888f4b697203f0a84c",
+      "native_sha256": "eabddeecedcc804998b05b0ee741b87d278005220b8eb0581721921cb9106f3e",
+      "native_hex": "5356578bf18d8ee4000000e80087f0ff85c074508d8ee4000000e80187f0ff8b8edc00000050e8e58cf0ff85c075408d8ee4000000e8e686f0ff8b8edc00000050e80abeffff8b06518bcec74678e0281010c70424cdcccc3dff50088bb6e0000000eba183bee0000000007413ebd78b8ee0000000e886ffffff8986e00000005f8bc65e5bc3",
+      "assembly": "\nD:\\Steam\\steamapps\\common\\Cry of Fear\\cryoffear\\cl_dlls\\hl.dll:     file format pei-i386\n\n\nDisassembly of section .text:\n\n1010f070 <.text+0x10e070>:\n1010f070:\t53                   \tpush   ebx\n1010f071:\t56                   \tpush   esi\n1010f072:\t57                   \tpush   edi\n1010f073:\t8b f1                \tmov    esi,ecx\n1010f075:\t8d 8e e4 00 00 00    \tlea    ecx,[esi+0xe4]\n1010f07b:\te8 00 87 f0 ff       \tcall   0x10017780\n1010f080:\t85 c0                \ttest   eax,eax\n1010f082:\t74 50                \tje     0x1010f0d4\n1010f084:\t8d 8e e4 00 00 00    \tlea    ecx,[esi+0xe4]\n1010f08a:\te8 01 87 f0 ff       \tcall   0x10017790\n1010f08f:\t8b 8e dc 00 00 00    \tmov    ecx,DWORD PTR [esi+0xdc]\n1010f095:\t50                   \tpush   eax\n1010f096:\te8 e5 8c f0 ff       \tcall   0x10017d80\n1010f09b:\t85 c0                \ttest   eax,eax\n1010f09d:\t75 40                \tjne    0x1010f0df\n1010f09f:\t8d 8e e4 00 00 00    \tlea    ecx,[esi+0xe4]\n1010f0a5:\te8 e6 86 f0 ff       \tcall   0x10017790\n1010f0aa:\t8b 8e dc 00 00 00    \tmov    ecx,DWORD PTR [esi+0xdc]\n1010f0b0:\t50                   \tpush   eax\n1010f0b1:\te8 0a be ff ff       \tcall   0x1010aec0\n1010f0b6:\t8b 06                \tmov    eax,DWORD PTR [esi]\n1010f0b8:\t51                   \tpush   ecx\n1010f0b9:\t8b ce                \tmov    ecx,esi\n1010f0bb:\tc7 46 78 e0 28 10 10 \tmov    DWORD PTR [esi+0x78],0x101028e0\n1010f0c2:\tc7 04 24 cd cc cc 3d \tmov    DWORD PTR [esp],0x3dcccccd\n1010f0c9:\tff 50 08             \tcall   DWORD PTR [eax+0x8]\n1010f0cc:\t8b b6 e0 00 00 00    \tmov    esi,DWORD PTR [esi+0xe0]\n1010f0d2:\teb a1                \tjmp    0x1010f075\n1010f0d4:\t83 be e0 00 00 00 00 \tcmp    DWORD PTR [esi+0xe0],0x0\n1010f0db:\t74 13                \tje     0x1010f0f0\n1010f0dd:\teb d7                \tjmp    0x1010f0b6\n1010f0df:\t8b 8e e0 00 00 00    \tmov    ecx,DWORD PTR [esi+0xe0]\n1010f0e5:\te8 86 ff ff ff       \tcall   0x1010f070\n1010f0ea:\t89 86 e0 00 00 00    \tmov    DWORD PTR [esi+0xe0],eax\n1010f0f0:\t5f                   \tpop    edi\n1010f0f1:\t8b c6                \tmov    eax,esi\n1010f0f3:\t5e                   \tpop    esi\n1010f0f4:\t5b                   \tpop    ebx\n1010f0f5:\tc3                   \tret\n",
+      "instructions": 39
+    }
+  ],
+  "layout": {
+    "register_owner": "0xdc",
+    "register_next": "0xe0",
+    "register_ehandle_edict": "0xe4",
+    "register_ehandle_serial": "0xe8",
+    "register_allocation_size": "0xec",
+    "trigger_master": "0x17c",
+    "trigger_exit_target": "0x180",
+    "trigger_both_target": "0x184",
+    "trigger_head": "0x188"
+  },
+  "raw": [
+    {
+      "address": "0x101e2254",
+      "bytes_hex": "696e6f75745f726567697374657200",
+      "meaning": "inout_register NUL-terminated literal"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "analysis/server-handles/contract.md",
+      "sha256": "0f32d49080f3fbf3bfafb6903b824aa43f3d35df3743d9cc268a3d9eab2d58a7"
+    },
+    {
+      "path": "analysis/server-entity-use-bounds/contract.md",
+      "sha256": "7bc757b445e3ae86907a3feffdafc0d1df70c822982dc8c6e775038faa4162d4"
+    },
+    {
+      "path": "analysis/server-targets/contract.md",
+      "sha256": "51d515d6c3bcd33225f8878b7c59a0cf74bc6cf004c02c81a56dfba88914226f"
+    },
+    {
+      "path": "analysis/server-trigger-activation/contract.md",
+      "sha256": "90c3abe395956cb87c7afec81f8333a221dd4002b125d5c7c41c8465539fb3bf"
+    },
+    {
+      "path": "analysis/server-parent-tree/contract.md",
+      "sha256": "3d959dfa2037da266232a804c855ca6f0016cc3d6e674aed0056ea4c3e9d61ce"
+    }
+  ],
+  "limitations": [
+    "No target execution or runtime equivalence.",
+    "Known helper contracts reused; no new count for EHANDLE, AABB, target/master, scheduler, CanTouch, or removal support.",
+    "Factory and class metadata audited by lifecycle agent."
+  ]
+}

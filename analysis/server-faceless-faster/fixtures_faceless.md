@@ -1,0 +1,9 @@
+# PASS276 — bounded native fixtures CFaceless
+
+PASS: **867 случаев, 14 892 шага, 192 из 192 инструкций** выбранных девяти полных тел (640 байт): `10039440`, `100394a0`, `10039500`, `10039510`, `10039520`, `100397a0`, `10039980`, `100399f0`, `10039ac0`.
+
+`fixtures_faceless.py::run()` загружает оригинальные декодированные инструкции из `audit-faceless.json` (в portable packet — `audit-faceless.json`), использует SHA-pinned `server-customdecal-senders/native_vm.py` и добавляет точное исполнение native JB без изменения декодированных instructions. Исполняется также итоговый RET / RET 8: проверяются sentinel, stack cleanup, сохранность EBX/ESI/EDI/EBP. Никакая DLL не загружается и не исполняется.
+
+Проверены все допустимые комбинации pitch/sample AlertSound и AttackSound, все pain RNG gates и signed counterfactual отрицательные результаты, full-EAX constant-zero и Classify override, activity/deadline/base-mask матрица с equality, NaN и infinity, свежие чтения после callbacks, полный порядок двенадцати precache sounds и default/custom/wrapping model offsets, x87 → float32 → int32 → float32 yaw conversion с дробями и masked-invalid значениями. Adversarial mocks меняют pev/таблицы только для проверки порядка чтений; это не утверждение, что исходный engine действительно совершает такие изменения.
+
+Внешние RNG, EmitSound, parent IgnoreConditions, precache и cvar callbacks явно заменены mocks. Фикстуры не проверяют их реализацию, распределение RNG, x87 exception flags, другие rounding modes или runtime игры. Четыре крупных тела HandleAnimEvent (599), Killed (354), Spawn (331), TakeDamage (491), всего 1775 байт / 459 инструкций, здесь не исполняются; они полностью прочитаны статически в основном аудите. Coverage 192/192 относится только к выбранным девяти телам, а не ко всему классу.

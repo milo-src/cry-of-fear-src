@@ -1,0 +1,357 @@
+{
+  "binary": "D:\\Steam\\steamapps\\common\\Cry of Fear\\cryoffear\\cl_dlls\\hl.dll",
+  "binary_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+  "scope": "Full five lifecycle/persistence bodies; two controls metadata only, audited by another agent",
+  "classes": [
+    {
+      "name": "CTriggerChangeCVar",
+      "vptr": "0x101e4028",
+      "size": "0x1dc",
+      "col": "0x10202124",
+      "type_descriptor": "0x1021fd6c",
+      "rtti_name": ".?AVCTriggerChangeCVar@@",
+      "chd": "0x10202138",
+      "base_array": "0x10202148",
+      "base_count": 2,
+      "base_reference_vptr": "0x101a2360",
+      "comparison_slots": 71,
+      "overrides": [
+        {
+          "offset": "0x38",
+          "entry": "0x1010ff10",
+          "base_entry": "0x10018000"
+        },
+        {
+          "offset": "0x3c",
+          "entry": "0x1010f730",
+          "base_entry": "0x10017f30"
+        },
+        {
+          "offset": "0x40",
+          "entry": "0x1010e9f0",
+          "base_entry": "0x1000df20"
+        },
+        {
+          "offset": "0xe0",
+          "entry": "0x101128b0",
+          "base_entry": "0x1000e2a0"
+        },
+        {
+          "offset": "0xe8",
+          "entry": "0x10114550",
+          "base_entry": "0x1000e2e0"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "name": "?Think@CTriggerChangeCVar@@UAEXXZ",
+      "ordinal_decimal": 324,
+      "entry": "0x101128b0",
+      "name_address": "0x1020dce5"
+    },
+    {
+      "name": "trigger_changecvar",
+      "ordinal_decimal": 767,
+      "entry": "0x10115e10",
+      "name_address": "0x1020fb3e"
+    }
+  ],
+  "primary_total_bytes": 675,
+  "lifecycle_total_bytes": 256,
+  "source_index": {
+    "path": "decompiled/server/partial-pass/index.json",
+    "sha256": "26ee009f634397103deadcbdab5306eb2c63d9198079fc1cb9e503905364091e"
+  },
+  "ranges": [
+    {
+      "entry": "0x10108010",
+      "size": 92,
+      "pending": true,
+      "audited_here": true,
+      "role": "factory",
+      "source_path": "decompiled/server/partial-pass/functions/0x10108010.c",
+      "source_sha256": "17ec64562cc06888242b30784d8c0c259c80216e1d91835db55ac68eac3bd807",
+      "native_ranges": [
+        {
+          "start": "0x10108010",
+          "end_exclusive": "0x1010806c",
+          "size": 92,
+          "sha256": "80958db9d57ec13a09ff2a6a575adce5d67ce020a5132e3b0f12d1e22186186a"
+        }
+      ],
+      "native_hex": "558bec568b750889750885f67513ff159c2f221085c074068db0800000008975088b8e0c02000085c974078b417c85c0752768dc01000051ff154430221083c40889450885c0740cc70028401e108970045e5dc333c08970045e5dc3",
+      "assembly": "\nD:\\Steam\\steamapps\\common\\Cry of Fear\\cryoffear\\cl_dlls\\hl.dll:     file format pei-i386\n\n\nDisassembly of section .text:\n\n10108010 <.text+0x107010>:\n10108010:\t55                   \tpush   ebp\n10108011:\t8b ec                \tmov    ebp,esp\n10108013:\t56                   \tpush   esi\n10108014:\t8b 75 08             \tmov    esi,DWORD PTR [ebp+0x8]\n10108017:\t89 75 08             \tmov    DWORD PTR [ebp+0x8],esi\n1010801a:\t85 f6                \ttest   esi,esi\n1010801c:\t75 13                \tjne    0x10108031\n1010801e:\tff 15 9c 2f 22 10    \tcall   DWORD PTR ds:0x10222f9c\n10108024:\t85 c0                \ttest   eax,eax\n10108026:\t74 06                \tje     0x1010802e\n10108028:\t8d b0 80 00 00 00    \tlea    esi,[eax+0x80]\n1010802e:\t89 75 08             \tmov    DWORD PTR [ebp+0x8],esi\n10108031:\t8b 8e 0c 02 00 00    \tmov    ecx,DWORD PTR [esi+0x20c]\n10108037:\t85 c9                \ttest   ecx,ecx\n10108039:\t74 07                \tje     0x10108042\n1010803b:\t8b 41 7c             \tmov    eax,DWORD PTR [ecx+0x7c]\n1010803e:\t85 c0                \ttest   eax,eax\n10108040:\t75 27                \tjne    0x10108069\n10108042:\t68 dc 01 00 00       \tpush   0x1dc\n10108047:\t51                   \tpush   ecx\n10108048:\tff 15 44 30 22 10    \tcall   DWORD PTR ds:0x10223044\n1010804e:\t83 c4 08             \tadd    esp,0x8\n10108051:\t89 45 08             \tmov    DWORD PTR [ebp+0x8],eax\n10108054:\t85 c0                \ttest   eax,eax\n10108056:\t74 0c                \tje     0x10108064\n10108058:\tc7 00 28 40 1e 10    \tmov    DWORD PTR [eax],0x101e4028\n1010805e:\t89 70 04             \tmov    DWORD PTR [eax+0x4],esi\n10108061:\t5e                   \tpop    esi\n10108062:\t5d                   \tpop    ebp\n10108063:\tc3                   \tret\n10108064:\t33 c0                \txor    eax,eax\n10108066:\t89 70 04             \tmov    DWORD PTR [eax+0x4],esi\n10108069:\t5e                   \tpop    esi\n1010806a:\t5d                   \tpop    ebp\n1010806b:\tc3                   \tret\n"
+    },
+    {
+      "entry": "0x1010e9f0",
+      "size": 15,
+      "pending": true,
+      "audited_here": true,
+      "role": "ObjectCaps",
+      "source_path": "decompiled/server/partial-pass/functions/0x1010e9f0.c",
+      "source_sha256": "61f004faaf7bfc475fb227957af695ccc14c9b66f05c67ca0fb2590827472ff8",
+      "native_ranges": [
+        {
+          "start": "0x1010e9f0",
+          "end_exclusive": "0x1010e9ff",
+          "size": 15,
+          "sha256": "50de216315904afe007be250f8c2bffa6ec509c5eb7bf66621136a50c0e8e0d6"
+        }
+      ],
+      "native_hex": "8b491485c974058b01ff504033c0c3",
+      "assembly": "\nD:\\Steam\\steamapps\\common\\Cry of Fear\\cryoffear\\cl_dlls\\hl.dll:     file format pei-i386\n\n\nDisassembly of section .text:\n\n1010e9f0 <.text+0x10d9f0>:\n1010e9f0:\t8b 49 14             \tmov    ecx,DWORD PTR [ecx+0x14]\n1010e9f3:\t85 c9                \ttest   ecx,ecx\n1010e9f5:\t74 05                \tje     0x1010e9fc\n1010e9f7:\t8b 01                \tmov    eax,DWORD PTR [ecx]\n1010e9f9:\tff 50 40             \tcall   DWORD PTR [eax+0x40]\n1010e9fc:\t33 c0                \txor    eax,eax\n1010e9fe:\tc3                   \tret\n"
+    },
+    {
+      "entry": "0x1010f730",
+      "size": 49,
+      "pending": true,
+      "audited_here": true,
+      "role": "Restore",
+      "source_path": "decompiled/server/partial-pass/functions/0x1010f730.c",
+      "source_sha256": "47d33b7e6aff101ffd417a6b8fa358fdbd2b067203b4da81b3fd62ab855d4983",
+      "native_ranges": [
+        {
+          "start": "0x1010f730",
+          "end_exclusive": "0x1010f761",
+          "size": 49,
+          "sha256": "358d5a069e92dcb58f661835a57a6c815e2baceba43dff33316778131db885e3"
+        }
+      ],
+      "native_hex": "558bec56ff75088bf1e8f287f0ff85c075055e5dc204008b4d086a0168c0a32110566844411e10e8b47800005e5dc20400",
+      "assembly": "\nD:\\Steam\\steamapps\\common\\Cry of Fear\\cryoffear\\cl_dlls\\hl.dll:     file format pei-i386\n\n\nDisassembly of section .text:\n\n1010f730 <.text+0x10e730>:\n1010f730:\t55                   \tpush   ebp\n1010f731:\t8b ec                \tmov    ebp,esp\n1010f733:\t56                   \tpush   esi\n1010f734:\tff 75 08             \tpush   DWORD PTR [ebp+0x8]\n1010f737:\t8b f1                \tmov    esi,ecx\n1010f739:\te8 f2 87 f0 ff       \tcall   0x10017f30\n1010f73e:\t85 c0                \ttest   eax,eax\n1010f740:\t75 05                \tjne    0x1010f747\n1010f742:\t5e                   \tpop    esi\n1010f743:\t5d                   \tpop    ebp\n1010f744:\tc2 04 00             \tret    0x4\n1010f747:\t8b 4d 08             \tmov    ecx,DWORD PTR [ebp+0x8]\n1010f74a:\t6a 01                \tpush   0x1\n1010f74c:\t68 c0 a3 21 10       \tpush   0x1021a3c0\n1010f751:\t56                   \tpush   esi\n1010f752:\t68 44 41 1e 10       \tpush   0x101e4144\n1010f757:\te8 b4 78 00 00       \tcall   0x10117010\n1010f75c:\t5e                   \tpop    esi\n1010f75d:\t5d                   \tpop    ebp\n1010f75e:\tc2 04 00             \tret    0x4\n"
+    },
+    {
+      "entry": "0x1010ff10",
+      "size": 95,
+      "pending": true,
+      "audited_here": true,
+      "role": "Save",
+      "source_path": "decompiled/server/partial-pass/functions/0x1010ff10.c",
+      "source_sha256": "eb8ff709ee43c2f30e27a0dfad3697cc4200e70d69a04219b4fd628586d73c75",
+      "native_ranges": [
+        {
+          "start": "0x1010ff10",
+          "end_exclusive": "0x1010ff6f",
+          "size": 95,
+          "sha256": "eaa4f53770acd10a180f0896e1db3145855e3a2f83dc849e9f188fb6a7808428"
+        }
+      ],
+      "native_hex": "558bec56578b7d088bf157e8e080f0ff85c075065f5e5dc204008b4e04a1883122106a0168c0a321108b91d00100008b8098000000566844411e1085d2741003c28bcf50e867ae00005f5e5dc2040003018bcf50e857ae00005f5e5dc20400",
+      "assembly": "\nD:\\Steam\\steamapps\\common\\Cry of Fear\\cryoffear\\cl_dlls\\hl.dll:     file format pei-i386\n\n\nDisassembly of section .text:\n\n1010ff10 <.text+0x10ef10>:\n1010ff10:\t55                   \tpush   ebp\n1010ff11:\t8b ec                \tmov    ebp,esp\n1010ff13:\t56                   \tpush   esi\n1010ff14:\t57                   \tpush   edi\n1010ff15:\t8b 7d 08             \tmov    edi,DWORD PTR [ebp+0x8]\n1010ff18:\t8b f1                \tmov    esi,ecx\n1010ff1a:\t57                   \tpush   edi\n1010ff1b:\te8 e0 80 f0 ff       \tcall   0x10018000\n1010ff20:\t85 c0                \ttest   eax,eax\n1010ff22:\t75 06                \tjne    0x1010ff2a\n1010ff24:\t5f                   \tpop    edi\n1010ff25:\t5e                   \tpop    esi\n1010ff26:\t5d                   \tpop    ebp\n1010ff27:\tc2 04 00             \tret    0x4\n1010ff2a:\t8b 4e 04             \tmov    ecx,DWORD PTR [esi+0x4]\n1010ff2d:\ta1 88 31 22 10       \tmov    eax,ds:0x10223188\n1010ff32:\t6a 01                \tpush   0x1\n1010ff34:\t68 c0 a3 21 10       \tpush   0x1021a3c0\n1010ff39:\t8b 91 d0 01 00 00    \tmov    edx,DWORD PTR [ecx+0x1d0]\n1010ff3f:\t8b 80 98 00 00 00    \tmov    eax,DWORD PTR [eax+0x98]\n1010ff45:\t56                   \tpush   esi\n1010ff46:\t68 44 41 1e 10       \tpush   0x101e4144\n1010ff4b:\t85 d2                \ttest   edx,edx\n1010ff4d:\t74 10                \tje     0x1010ff5f\n1010ff4f:\t03 c2                \tadd    eax,edx\n1010ff51:\t8b cf                \tmov    ecx,edi\n1010ff53:\t50                   \tpush   eax\n1010ff54:\te8 67 ae 00 00       \tcall   0x1011adc0\n1010ff59:\t5f                   \tpop    edi\n1010ff5a:\t5e                   \tpop    esi\n1010ff5b:\t5d                   \tpop    ebp\n1010ff5c:\tc2 04 00             \tret    0x4\n1010ff5f:\t03 01                \tadd    eax,DWORD PTR [ecx]\n1010ff61:\t8b cf                \tmov    ecx,edi\n1010ff63:\t50                   \tpush   eax\n1010ff64:\te8 57 ae 00 00       \tcall   0x1011adc0\n1010ff69:\t5f                   \tpop    edi\n1010ff6a:\t5e                   \tpop    esi\n1010ff6b:\t5d                   \tpop    ebp\n1010ff6c:\tc2 04 00             \tret    0x4\n"
+    },
+    {
+      "entry": "0x10115e10",
+      "size": 5,
+      "pending": true,
+      "audited_here": true,
+      "role": "export",
+      "source_path": "decompiled/server/partial-pass/functions/0x10115e10.c",
+      "source_sha256": "2819ab6f8d2c4cfaaf3d53a807da20d8765d2e51b34537d0594ea566c3915ab8",
+      "native_ranges": [
+        {
+          "start": "0x10115e10",
+          "end_exclusive": "0x10115e15",
+          "size": 5,
+          "sha256": "b0fda14fe6fbf649d871a3c86890fcd1a2ca6031f6e2a503e18c0fbcbad90074"
+        }
+      ],
+      "native_hex": "e9fb21ffff",
+      "assembly": "\nD:\\Steam\\steamapps\\common\\Cry of Fear\\cryoffear\\cl_dlls\\hl.dll:     file format pei-i386\n\n\nDisassembly of section .text:\n\n10115e10 <.text+0x114e10>:\n10115e10:\te9 fb 21 ff ff       \tjmp    0x10108010\n"
+    },
+    {
+      "entry": "0x101128b0",
+      "size": 123,
+      "pending": true,
+      "audited_here": false,
+      "role": "controls separately audited",
+      "source_path": "decompiled/server/partial-pass/functions/0x101128b0.c",
+      "source_sha256": "07aad9ed0f95e3d11b77a929fc1c4b589469676a847cb23d7c230798a5e87f10",
+      "native_ranges": [
+        {
+          "start": "0x101128b0",
+          "end_exclusive": "0x1011292b",
+          "size": 123,
+          "sha256": "3af9e8ac8ab6e131cc78bc0e6417fa72676399d0bbe89cd495181c25c455a3f1"
+        }
+      ]
+    },
+    {
+      "entry": "0x10114550",
+      "size": 296,
+      "pending": true,
+      "audited_here": false,
+      "role": "controls separately audited",
+      "source_path": "decompiled/server/partial-pass/functions/0x10114550.c",
+      "source_sha256": "3ae62fe72cb516aa63125d8a3a0d934e0e68f012cf416a8d671ae7bc1eb0c33e",
+      "native_ranges": [
+        {
+          "start": "0x10114550",
+          "end_exclusive": "0x10114678",
+          "size": 296,
+          "sha256": "5f893c2b604e47aa62980422b9268929e8afa2621d2f4ffa46d406958310c155"
+        }
+      ]
+    }
+  ],
+  "raw": [
+    {
+      "label": "CTriggerChangeCVar_vtable_COL_and_71slots",
+      "address": "0x101e4024",
+      "size": 288,
+      "hex": "2421201090d5001010710110f0e10010b0710110b0d300101072011050d4001080d4001070d40010c0da001070d8001020e2001090df0010a0db001010ff101030f71010f0e910105072011080df0010a072011070d5001080d50010d0d90010e0d9001090c30810b0720110907501100076011020d40010e0c7081000df001010df001010da0010e0d30010f0d30010d0d30010e0df001020da001080d8001020db001070df00103076011010e2001070e2001080e2001060df001090db0010d0da001000db0010a0df001030da00106076011080db001070db001090e20010f0760110b0281110b0e200105045111000d40010f0df0010d0e2001040d60010a0d40010f0d50010a0d5001030d4001090da001050820810c0820810e0e10010",
+      "sha256": "b291feb3d312040eb15e800eba38f0e7e7164f0ae0e2c3cc825be2480fd707c5"
+    },
+    {
+      "label": "CBaseEntity_vtable_COL_and_71slots",
+      "address": "0x101a235c",
+      "size": 288,
+      "hex": "98831f1090d5001010710110f0e10010b0710110b0d300101072011050d4001080d4001070d40010c0da001070d8001020e2001090df0010a0db001000800110307f011020df00105072011080df0010a072011070d5001080d50010d0d90010e0d9001090c30810b0720110907501100076011020d40010e0c7081000df001010df001010da0010e0d30010f0d30010d0d30010e0df001020da001080d8001020db001070df00103076011010e2001070e2001080e2001060df001090db0010d0da001000db0010a0df001030da00106076011080db001070db001090e20010f0760110a0e20010b0e20010e0e2001000d40010f0df0010d0e2001040d60010a0d40010f0d50010a0d5001030d4001090da001050820810c0820810e0e10010",
+      "sha256": "3bf3a10b30f3ad5b988f69c3eb09397ae6b9e74f74bece3f3ca225deb09956c3"
+    },
+    {
+      "label": "CTriggerChangeCVar_COL",
+      "address": "0x10202124",
+      "size": 20,
+      "hex": "0000000000000000000000006cfd211038212010",
+      "sha256": "71d5a68e4a703052480c0efd3bca567cc30ca8472607cc6c4a703d92bda4e25a"
+    },
+    {
+      "label": "CTriggerChangeCVar_CHD",
+      "address": "0x10202138",
+      "size": 16,
+      "hex": "00000000000000000200000048212010",
+      "sha256": "8515430c17aa346efc79b7048f002fdfba0dc86b7adaa38783c859eae0fa483d"
+    },
+    {
+      "label": "CTriggerChangeCVar_BCA",
+      "address": "0x10202148",
+      "size": 8,
+      "hex": "54212010c4831f10",
+      "sha256": "8af937c35d077b3f4b9e8356ce00469fba0c52f38afaaf8c7c58e3c1185d0619"
+    },
+    {
+      "label": "stored_character_array_descriptor",
+      "address": "0x1021a3c0",
+      "size": 16,
+      "hex": "0e000000c4fe1d10dc00000000010000",
+      "sha256": "d356a5c7a01927389cb8b04bfab0bb35a5629210d8b78c292fe2784bea4af104"
+    },
+    {
+      "label": "serializer_CHARACTER_width",
+      "address": "0x1021b178",
+      "size": 4,
+      "hex": "01000000",
+      "sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450"
+    },
+    {
+      "label": "class_block_and_vtable_end",
+      "address": "0x101e4144",
+      "size": 19,
+      "hex": "43547269676765724368616e67654356617200",
+      "sha256": "4846f9171f16f317bf51dc0db9d286409d188060b19b907cbaa335da482babe4"
+    },
+    {
+      "label": "stored_character_array_name",
+      "address": "0x101dfec4",
+      "size": 17,
+      "hex": "6d5f737a53746f726564537472696e6700",
+      "sha256": "d1cb4bd644c2d6e41fb626725239bea6fe8ef798be67fc6e73d2a37b5c4b7479"
+    },
+    {
+      "label": "base_descriptor_0",
+      "address": "0x10202154",
+      "size": 28,
+      "hex": "6cfd21100100000000000000ffffffff000000004000000038212010",
+      "sha256": "8543ef624cea9da77cca13c08d422ffdeb327a0883b273cd7c079cacdf4120be"
+    },
+    {
+      "label": "base_type_descriptor_0",
+      "address": "0x1021fd6c",
+      "size": 33,
+      "hex": "40b51e10000000002e3f415643547269676765724368616e676543566172404000",
+      "sha256": "4ce60d96e0e717453087d3825fbe581a9b927c9c000709b1cdd1045882370953"
+    },
+    {
+      "label": "base_descriptor_1",
+      "address": "0x101f83c4",
+      "size": 28,
+      "hex": "9cc521100000000000000000ffffffff0000000040000000ac831f10",
+      "sha256": "d057c18994da7e89a9cb90858e59a555ff37b3936424fb42d398693e86ec762a"
+    },
+    {
+      "label": "base_type_descriptor_1",
+      "address": "0x1021c59c",
+      "size": 26,
+      "hex": "40b51e10000000002e3f41564342617365456e74697479404000",
+      "sha256": "4f33e2ae62d8df551c2f09960ec3da214f0217470b16f89be71c542aca51269f"
+    },
+    {
+      "label": "export_name_324",
+      "address": "0x1020dce5",
+      "size": 34,
+      "hex": "3f5468696e6b4043547269676765724368616e676543566172404055414558585a00",
+      "sha256": "22376080aa9fc939022cc81483e114b1fe63485376e70221db79408bfa3d5f94"
+    },
+    {
+      "label": "export_EAT_324",
+      "address": "0x10209024",
+      "size": 4,
+      "hex": "b0281100",
+      "sha256": "40bc6021a8d99daa56d87162bcb89f2f463c59f80336a90d798dfdc28e465548"
+    },
+    {
+      "label": "export_ordinal_index_324",
+      "address": "0x1020a80c",
+      "size": 2,
+      "hex": "4301",
+      "sha256": "22b4344368229a43687098401c9207fd9be7221fcd460d2da563e0b16e7d9058"
+    },
+    {
+      "label": "export_name_767",
+      "address": "0x1020fb3e",
+      "size": 19,
+      "hex": "747269676765725f6368616e67656376617200",
+      "sha256": "f444dd152f1ea4a3de09220759403c7f83005ec1d5895c12731414d7e922482f"
+    },
+    {
+      "label": "export_EAT_767",
+      "address": "0x10209710",
+      "size": 4,
+      "hex": "105e1100",
+      "sha256": "ae29d88928c10bef3ee69509a2b316045bab9f07d73c53cafef0abee6e8e8dda"
+    },
+    {
+      "label": "export_ordinal_index_767",
+      "address": "0x1020ab84",
+      "size": 2,
+      "hex": "fe02",
+      "sha256": "4ef4b42da5ac34a5e6bfbda8e8ab3a0b144d9e75463d1953070bc2f9ac95b016"
+    }
+  ],
+  "save_tables": [
+    {
+      "address": "0x1021a3c0",
+      "count": 1,
+      "entries": [
+        {
+          "type": 14,
+          "name": "m_szStoredString",
+          "name_address": "0x101dfec4",
+          "offset": "0xdc",
+          "count": 256,
+          "flags": 0,
+          "width": 1
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    "analysis/server-parent-tree/contract.md",
+    "analysis/server-serializer/contract.md",
+    "external/hlsdk-portable/dlls/saverestore.h",
+    "external/hlsdk-portable/engine/eiface.h"
+  ],
+  "pass": 268
+}

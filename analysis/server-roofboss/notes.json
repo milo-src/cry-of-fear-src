@@ -1,0 +1,685 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x100685d0",
+      "proposed_name": "Ensure_CInfoRoofBossTarget_PrivateData",
+      "subsystem": "monsters",
+      "summary_ru": "Возвращает существующий private object или выделяет его и записывает vptr/pev; ошибочные NULL-пути не защищены.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100685d0.c",
+        "analysis/server-roofboss/contract.md",
+        "analysis/server-roofboss/p287_root.md",
+        "analysis/server-roofboss/p287_root.json",
+        "analysis/server-roofboss/p287_root_fixtures.py",
+        "analysis/server-roofboss/p287_peer_root.md",
+        "analysis/server-roofboss/p287-candidates.json"
+      ],
+      "details_ru": [
+        "Полные92B. Cdecl(pev*), полный EAX, caller cleanup; сохраняет EBP/ESI, перезаписывает входной stack slot. NULL pev вызывает CreateEntity10222f9c(), nonNULL edict→pev=edict+80. Неудача создания оставляетNULL и приводит к чтению[20c], без безопасного возврата.",
+        "Прочитать edict=[pev+20c]; если edict и его private+7c ненулевые, вернуть существующий pointer без записи vptr/pev. Иначе AllocPrivateData10223044(edict,0xdc), cleanup8; nonNULL→vptr0x101b8184,object+4=pev; больше полей не инициализирует, Spawn/конструктор не вызывает.",
+        "NULL allocator result вызывает XOR EAX,EAX и запись[4]=pev, а не безопасныйNULL return. Ghidra void/iRam00000004 смешивает разные пути; ориентироваться на native. Аллокатор и поведение движка отдельно, проверки символически фиксируют опасные доступы без исполнения DLL."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10068630",
+      "proposed_name": "Ensure_CRoofBoss_PrivateData",
+      "subsystem": "monsters",
+      "summary_ru": "Возвращает существующий private object или выделяет его и записывает vptr/pev; ошибочные NULL-пути не защищены.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10068630.c",
+        "analysis/server-roofboss/contract.md",
+        "analysis/server-roofboss/p287_root.md",
+        "analysis/server-roofboss/p287_root.json",
+        "analysis/server-roofboss/p287_root_fixtures.py",
+        "analysis/server-roofboss/p287_peer_root.md",
+        "analysis/server-roofboss/p287-candidates.json"
+      ],
+      "details_ru": [
+        "Полные92B. Cdecl(pev*), полный EAX, caller cleanup; сохраняет EBP/ESI, перезаписывает входной stack slot. NULL pev вызывает CreateEntity10222f9c(), nonNULL edict→pev=edict+80. Неудача создания оставляетNULL и приводит к чтению[20c], без безопасного возврата.",
+        "Прочитать edict=[pev+20c]; если edict и его private+7c ненулевые, вернуть существующий pointer без записи vptr/pev. Иначе AllocPrivateData10223044(edict,0x3a0), cleanup8; nonNULL→vptr0x101b7e08,object+4=pev; больше полей не инициализирует, Spawn/конструктор не вызывает.",
+        "NULL allocator result вызывает XOR EAX,EAX и запись[4]=pev, а не безопасныйNULL return. Ghidra void/iRam00000004 смешивает разные пути; ориентироваться на native. Аллокатор и поведение движка отдельно, проверки символически фиксируют опасные доступы без исполнения DLL."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10068690",
+      "proposed_name": "Ensure_CRoofBossHead_PrivateData",
+      "subsystem": "monsters",
+      "summary_ru": "Возвращает существующий private object или выделяет его и записывает vptr/pev; ошибочные NULL-пути не защищены.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10068690.c",
+        "analysis/server-roofboss/contract.md",
+        "analysis/server-roofboss/p287_root.md",
+        "analysis/server-roofboss/p287_root.json",
+        "analysis/server-roofboss/p287_root_fixtures.py",
+        "analysis/server-roofboss/p287_peer_root.md",
+        "analysis/server-roofboss/p287-candidates.json"
+      ],
+      "details_ru": [
+        "Полные92B. Cdecl(pev*), полный EAX, caller cleanup; сохраняет EBP/ESI, перезаписывает входной stack slot. NULL pev вызывает CreateEntity10222f9c(), nonNULL edict→pev=edict+80. Неудача создания оставляетNULL и приводит к чтению[20c], без безопасного возврата.",
+        "Прочитать edict=[pev+20c]; если edict и его private+7c ненулевые, вернуть существующий pointer без записи vptr/pev. Иначе AllocPrivateData10223044(edict,0x370), cleanup8; nonNULL→vptr0x101b7adc,object+4=pev; больше полей не инициализирует, Spawn/конструктор не вызывает.",
+        "NULL allocator result вызывает XOR EAX,EAX и запись[4]=pev, а не безопасныйNULL return. Ghidra void/iRam00000004 смешивает разные пути; ориентироваться на native. Аллокатор и поведение движка отдельно, проверки символически фиксируют опасные доступы без исполнения DLL."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100686f0",
+      "proposed_name": "CRoofBoss_Classify",
+      "subsystem": "monsters",
+      "summary_ru": "Возвращает custom classification или значение7.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100686f0.c",
+        "analysis/server-roofboss/contract.md",
+        "analysis/server-roofboss/p287_root.md",
+        "analysis/server-roofboss/p287_root.json",
+        "analysis/server-roofboss/p287_root_fixtures.py",
+        "analysis/server-roofboss/p287_peer_root.md",
+        "analysis/server-roofboss/p287-candidates.json"
+      ],
+      "details_ru": [
+        "Полные17B, thiscall/RET. DWORD this+350 читается целиком; если ненулевой — полный EAX этого DWORD через CMOVNE, иначе7. Нет ограничения диапазона/знака или внешнего вызова."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10068710",
+      "proposed_name": "CRoofBossHead_Classify",
+      "subsystem": "monsters",
+      "summary_ru": "Выбирает классификацию12/13 по владельцу и его FL_CLIENT.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10068710.c",
+        "analysis/server-roofboss/contract.md",
+        "analysis/server-roofboss/p287_root.md",
+        "analysis/server-roofboss/p287_root.json",
+        "analysis/server-roofboss/p287_root_fixtures.py",
+        "analysis/server-roofboss/p287_peer_root.md",
+        "analysis/server-roofboss/p287-candidates.json"
+      ],
+      "details_ru": [
+        "Полные33B, thiscall/RET. pev=this+4, owneredict=pev+19c. NULL owner→13. Иначе test BYTE[owner+228],8: set→12,clear→13. Offset228=edict entvars80+flags1a8, FL_CLIENT bit3. Не обращается к owner private data и не проверяет serial/free. Числа12/13 соответствуют SDK player/alien bioweapon, native значения авторитетны."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10068740",
+      "proposed_name": "CRoofBossHead_DartTouch_TailDieTouch",
+      "subsystem": "monsters",
+      "summary_ru": "Передаёт DartTouch напрямую в обработчик разрушения головы DieTouch.",
+      "confidence": "high",
+      "details_ru": [
+        "Тело 9B: PUSH EBP/MOV EBP,ESP/POP EBP и tail JMP100687c0. ECX=Head и исходный stack privateEntity argument сохраняются; второго return address нет, аргумент заранее не снимается. Итоговый RET4 выполняет DieTouch.",
+        "Нет самостоятельных owner/model/health gates, звуков или damage stores. Decoded fixture проходит действительный tail jump и полное тело DieTouch, не семантическую замену. Collision scheduler остаётся внешней зависимостью."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10068740.c",
+        "analysis/server-roofboss/p287_b.md",
+        "analysis/server-roofboss/p287_b.json",
+        "analysis/server-roofboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10068750",
+      "proposed_name": "CRoofBoss_DeathSound_DeathThenNullSample",
+      "subsystem": "monsters",
+      "summary_ru": "Вызывает звук смерти на канале4, затем common/null.wav на канале2.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные97B; Boss vptr101b7e08, slot22c. ECX=M, без stack arguments, plain RET. V=[M+4], edict=[V+20c]. Сначала cdecl100fc9f0(edict,4,roofboss/rb_death.wav,float1,float0,flags0,pitch100); cleanup28.",
+        "После первого sound callback заново читает V и edict, затем100fc9f0(edict,2,common/null.wav,float1,float0,flags0,pitch100); cleanup28. Объект M удерживается в ESI. Сам метод не меняет поля и не проверяет health/state.",
+        "Второй вызов имеет flags0, не SND_STOP32. Нельзя заменять его общим прекращением всех звуков. Реальная громкость/engine channel semantics зависят от уже разобранного sound wrapper и движка; в этом пакете проверены аргументы, порядок, fresh edict и ABI, а не аудиовывод."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10068750.c",
+        "analysis/server-roofboss/p287_c.md",
+        "analysis/server-roofboss/p287_c.json",
+        "analysis/server-roofboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100687c0",
+      "proposed_name": "CRoofBossHead_DieTouch_BloodDamageAndDeferredRemove",
+      "subsystem": "monsters",
+      "summary_ru": "Создаёт кровь и звук, условно наносит цели урон, скрывает голову и планирует удаление через секунду.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall(Eprivate), RET4; сохраняет EBP/EBX/ESI/EDI. Сначала fresh V.health164=-1. MessageBegin(4,23,&freshV.origin,0), Byte115, CoordXYZ, Short signextend16(global10231f28), Short signextend16(10231f20), Byte247, Byte5, End. Каждый Coord перечитывает H4 после callback; Begin origin pointer и XYZ могут относиться к разным V. Модельные globals — signed WORD runtime indices, producer не доказан этим телом.",
+        "CVarGetFloat(sv_joebiden) возвращает ST0, округлённый FSTP до float32. Fresh V кэшируется для звука. UCOMISS0/LAHF/TEST44/CMOVP выбирает roofboss/rb_headhit.wav для ordered±0, roofboss/milkme.wav для nonzero или NaN.100fc9f0(savedV.edict,2,path,1,.8,0,100); окончательное звуковое воспроизведение остаётся зависимостью reviewed wrapper/engine.",
+        "E=NULL обходит damage. Иначе E.V.takedamage170 ordered±0 запрещает, nonzero или NaN допускает; E.virtuald0() должен вернуть полный nonzero EAX, включая high-only100. После predicate fresh H4 становится inflictor V, fresh E.vptr.virtual64(V,ownerAttacker,V.dmg1e4,2), четыре stack args/RET16. OwnerAttacker=owneredict?wrap32(owner+80):0, то есть entvars, не private; ownerNULL разрешён. Damage передаётся без положительного или finite guard. Конкретные d0/64 принадлежат классу E и не доказаны head vtable.",
+        "После damage/no-damage fresh V.modelindexb4=0, снова fresh V.solid10c=0; H78=SUB_Remove101028e0, fresh now+float1→fresh V.nextthink104. H7c Touch не очищается, мгновенного engine removal нет. Already-dead/reentrancy guard отсутствует: до scheduled remove возможны повторные effects/damage.",
+        "Native411B полностью прочитан. B fixtures исполняют decoded body, включая stack argument accumulation, RET4 и полный EAX=finalV; message/sound/damage явно mocked. Привязка model indices к конкретным blood assets, engine collision timing и реальный звук не проверены."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100687c0.c",
+        "analysis/server-roofboss/p287_b.md",
+        "analysis/server-roofboss/p287_b.json",
+        "analysis/server-roofboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10068960",
+      "proposed_name": "CRoofBoss_HandleAnimEvent_OpenForTwentySeconds",
+      "subsystem": "monsters",
+      "summary_ru": "Событие анимации 50 включает фазу атаки босса на 20 секунд; остальные события передаются базовому монстру.",
+      "confidence": "high",
+      "details_ru": [
+        "Boss vptr101b7e08+11c→10068960. Thiscall(event*), RET4. Только точный DWORD[event]==50 пишет BYTE W36c=1, затем свежий G.time+float32 20→W370 через ADDSS. Соседние байты, guard378, timer374 и travel-state не очищаются; звука здесь нет, NULL guard отсутствует.",
+        "Другие ID восстанавливают EBP и делают tail JMP100bf310 с исходным ECX и тем же stack argument. Итоговый RET4 принадлежит базовому HandleAnimationEvent; это не CALL с дополнительным cleanup. Все 56B/15 instructions разобраны и достигнуты bounded fixture; engine dispatch и игровое время события не проверялись исполнением DLL."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10068960.c",
+        "analysis/server-roofboss/p287_a.md",
+        "analysis/server-roofboss/p287_a.json",
+        "analysis/server-roofboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100689a0",
+      "proposed_name": "CRoofBossHead_Relationship_SameModelNeutral",
+      "subsystem": "monsters",
+      "summary_ru": "Возвращает отношение 0 для объектов с тем же modelindex, иначе сохраняет базовое отношение.",
+      "confidence": "high",
+      "details_ru": [
+        "Это Head, не Boss: Head vptr101b7adc+138→100689a0. Thiscall(targetPrivate), RET4. Сравнивает DWORD target.pev.modelindex+b4 с own.pev.modelindex. Равенство даёт полный EAX0 без helper; различие вызывает 100bf7f0(this,target) и возвращает весь EAX.",
+        "Нет classname, owner или class-identity проверки; NULL/lifetime guards отсутствуют. Все 45B/18 instructions прочитаны; fixture проверяет 32-bit сравнение, forwarding и RET. Конкретное inherited отношение остаётся зависимостью существующего REVIEW, нового credit за helper нет."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100689a0.c",
+        "analysis/server-roofboss/p287_a.md",
+        "analysis/server-roofboss/p287_a.json",
+        "analysis/server-roofboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100689d0",
+      "proposed_name": "CRoofBoss_Virtual1E8_ReturnZero",
+      "subsystem": "monsters",
+      "summary_ru": "Собственный виртуальный слот 1e8 босса безусловно возвращает 0.",
+      "confidence": "high",
+      "details_ru": [
+        "Boss vptr101b7e08+1e8→100689d0. Точное тело 3B: XOR EAX,EAX;RET. Нет stack args, чтения this, полей или побочных эффектов; возвращает полный EAX0.",
+        "Оригинальное исходное имя слота не доказано и намеренно оставлено числовым. Обе инструкции проверены bounded interpreter; это не утверждение о полном восстановлении класса или о недоказанном gameplay-смысле slot1e8."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100689d0.c",
+        "analysis/server-roofboss/p287_a.md",
+        "analysis/server-roofboss/p287_a.json",
+        "analysis/server-roofboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100689e0",
+      "proposed_name": "CRoofBoss_Killed_LatchAwardOwnerAndDeathState",
+      "subsystem": "monsters",
+      "summary_ru": "Обрабатывает первую смерть босса: award/counters, latch, прекращение звука, уведомление owner и death state.",
+      "confidence": "high",
+      "details_ru": [
+        "Boss vptr101b7e08+6c; thiscall(attackerEntvars*,gibPolicy), RET8. Test BYTE W2ec&80: при latch вызывает 1008ac70(this,policy), return при 0; nonzero ведёт к 10087940. Оригинальный pinned1008ac70=XOR EAX,EAX;RET4, а полный 10087940=C2 00 00, RET0. Поэтому gib-action ветка статически недостижима при оригинальном helper.",
+        "Без latch: attackerEntvars20c→edict, при NULL engine1022305c(0), затем edict.private7c и actor.virtuald0(). Полный nonzero EAX допускает DWORD actor670++ при W200&04000000, иначе actor674++; wrap32 без saturate. Затем 100befc0(this,current own classname pointer,actor); его первый переданный DWORD внутри helper не используется.",
+        "После award reread V; OR DWORD W2ec,80 до 100fc9f0(saved V.edict,1,common/null.wav,1,.8,0,100). После звука снова читать V; OR DWORD W180,100 и W228=8. Разрешить V.owner19c через fallback edict0, затем owner.private.virtual54(fresh W4), RET4, если private nonNULL.",
+        "Снова 1008ac70. На оригинальном zero path читать fresh V.flags lowBYTE&20 (FL_MONSTER); если установлен, обнулить DWORD W7c и вызвать own virtual144, затем reread V. Это поле 7c, не Think78. COMISS(-99,health164)/JBE очищает health только при ordered health<-99; equality и NaN сохраняются. W228=8 повторно перед return.",
+        "Нет общего health/deadflag reset, прямого nextthink store, вызова genericKilled1008a330 или HeadKilled10068b50. Полные 354B/97ins разобраны;5 gib-action ins остаются static-only из-за exact alwaysfalse dependency. Callback fixtures проверяют fresh V и порядок; игра/DLL не запускались, counter670/674 не получили недоказанных смысловых имён."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100689e0.c",
+        "analysis/server-roofboss/p287_a.md",
+        "analysis/server-roofboss/p287_a.json",
+        "analysis/server-roofboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10068cd0",
+      "proposed_name": "CRoofBoss_MonsterThink_TargetTravelStomachAndHeadSpawn",
+      "subsystem": "monsters",
+      "summary_ru": "Полный кадр босса: фиксированный Z, звуки, выбор и движение к target, открытие/закрытие атаки и создание летящих голов.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall(), plainRET; Boss vptr101b7e08+134. Virtualbc fullEAX0 пропускает весь body/commonThink до cookie. Иначе W368 — signed INT, CVTDQ2PS→float32 fixed Z. При unequal или NaN origin.z повторяет virtualbc; только свежий nonzero позволяет reread W368/V и Z-store. Это не float-field и не interpolation.",
+        "Ordered now>W384: RNG(0,1), mouthidle1/channel2 или mouthidle2; после sound fresh now+double7.49/9.43→float32 W384. Unexpected RNG output ничего не пишет. Travel BYTE398!=0: ordered now>W39c сбрасывает goal38c/390/394 глобальным zero-vector и BYTE398; exact ordered zero goal сразу идёт в attack-phase, NaN goal путешествует.",
+        "Nonzero goal:10119420(edict,&goal,14,1), fresh goal XYZ BY VALUE→100c00f0, virtual1c0(yaw_speed90), virtual130(CVTTSS2SI(fresh yaw_speed)), RET4/ST0 discarded. Sphere101186b0(start,&goal,80) повторяется до NULL. Каждый exact classname monster_roofboss вызывает RNG(2,7), optional aim к первому player без FVisible, deadline388=f32(f32(signedRNG)+freshnow), reset goal/BYTE398. Break отсутствует; следующая sphere-query видит обнулённый goal.",
+        "Nontravel сначала findplayer+virtual114(FVisible) и optional aim. Решение при COMISS(W388,now)/JBE: deadline<=now ИЛИ unordered, либо свежий BYTE398!=0. При future deadline/398zero native лишь пишет 0 уже нулевым BYTE36c/378; ненулевые значения не очищает. RNG(0,BYTE380?7:2): result1 требует fresh player, visibility и BYTE378==0; BYTE378=1 до RequestSequence(attack), затем BYTE380=1, RNG(-10,10), stomopen channel3/pitch100+RNG, после sound BYTE36c=1 и W370=f32(global102267a0+freshnow).",
+        "Иной RNG result при BYTE36c/378 оба 0 вызывает 1006a0c0(local EBP−84,96,&V.origin,4096). Chosen index изначально 1; лишь count>1 заменяет его RNG(1,count−1). Читает local[index] даже при count0/1. NonNULL target задаёт deadline39c=now+10, goal=target.origin, BYTE398=1/BYTE380=0; немедленного travel или изменения 388 нет.",
+        "Attack-phase: BYTE36c0→common100c0430. Ordered now>W370 сначала очищает BYTE36c/378, затем RNG и stomclose/channel3, RequestSequence(idle); reread BYTE36c допускает callback rearm. Fire требует ordered W370>now и now>W374; equality/NaN отвергаются. W374=now+1 ДО Attachment(0,outOrigin EBP−94,outAngles EBP−ac). При freshnow>W37c и RNG(0,1)==1 второй RNG выбирает attack1/attack2 channel4, freshnow+double1.66/2.93→W37c; creation от звука не зависит.",
+        "Staged owner edict принадлежит будущему Create, не третьему аргументу VectorAngles.1011a8d0(out EBP−c4,input EBP−b8) cdecl2args; returned pointer и attachment origin передаются 10017950(roofboss_head,origin,angles,owner). NULL check отсутствует. MakeVectors(new.pev.angles), fresh G.forward*float300→velocity; new.virtual78 и fresh findplayer при nonNULL→AssignHandle(monster+184,player). Последним common100c0430; затем security cookie. Прямого nextthink store здесь нет.",
+        "Сохранены оригинальные риски: local array32DWORD до cookie, capacity96 допускает 33rd-write в cookie; count0/1 читает неинициализированный local[1] на 100691e2; VecToAngles input EBP−b8 не инициализируется (Attachment пишет другой EBP−ac); CreateNULL разыменовывается на 10069403. Fixtures явно наблюдают ожидаемые faults/opaque angle input, не скрывают их zero-fill. Полные 1995B/514ins разобраны; decoded mocks не доказывают engine orientation, map population или gameplay parity."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10068cd0.c",
+        "analysis/server-roofboss/p287_a.md",
+        "analysis/server-roofboss/p287_a.json",
+        "analysis/server-roofboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100694a0",
+      "proposed_name": "CRoofBoss_PainSound_RandomThreeSamples",
+      "subsystem": "monsters",
+      "summary_ru": "Выбирает один из трёх звуков боли по RandomLong(0,2).",
+      "confidence": "high",
+      "details_ru": [
+        "Полные132B; Boss vptr101b7e08, slot238. Thiscall без аргументов, RET. Engine102230b0 получает два DWORD (0,2), caller cleanup8. Цепочка SUB/JE принимает только точный полный EAX0,1,2; любой другой результат возвращает без sound call.",
+        "0 выбирает roofboss/rb_hurt1.wav,1 — rb_hurt2.wav,2 — rb_hurt3.wav. После RNG свежие V=[M+4] и edict=[V+20c];100fc9f0(edict,4,sample,float1,float0,flags0,pitch100), cleanup28. Нет собственного pain cooldown, health gate или записи состояния.",
+        "Native ветви, exact sample strings, аргументы и ABI проверены bounded fixtures. Out-of-range RNG — синтетическая проверка ветви, не утверждение о реальном поведении engine RNG. Sound backend остаётся внешней зависимостью; DLL не выполнялась."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100694a0.c",
+        "analysis/server-roofboss/p287_c.md",
+        "analysis/server-roofboss/p287_c.json",
+        "analysis/server-roofboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10069530",
+      "proposed_name": "CInfoRoofBossTarget_Precache_OptionalNullSprite",
+      "subsystem": "monsters",
+      "summary_ru": "Предзагружает sprites/null.spr только при установленном bit0 spawnflags.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные24B; Target vptr101b8184, slot30. ECX=M, plain RET. TEST BYTE [V+1a4],1, где V=[M+4]. При clear немедленный return; при set cdecl10116990(sprites/null.spr), затем POP ECX снимает один аргумент.",
+        "Учитывается только low BYTE bit0: значение256 не проходит gate. Не устанавливает модель, не вызывает inherited Precache и не пишет поля. Return helper не проверяется; model wrapper может вернуть0. File existence и фактическая engine загрузка здесь не проверялись исполнением."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10069530.c",
+        "analysis/server-roofboss/p287_c.md",
+        "analysis/server-roofboss/p287_c.json",
+        "analysis/server-roofboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10069550",
+      "proposed_name": "CRoofBoss_Precache_ModelHeadAndElevenSounds",
+      "subsystem": "monsters",
+      "summary_ru": "Предзагружает модель босса, ресурсы сущности головы и одиннадцать звуков в фиксированном порядке.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные134B; Boss vptr101b7e08, slot30; no stack args, RET. Сначала10116990(models/carcassboss.mdl), затем10119790(roofboss_head). Последний helper по существующему REVIEW создаёт временную named entity, вызывает её virtual Precache и удаляет при штатном пути; Spawn не вызывает. Ошибочные пути helper остаются его отдельным контрактом.",
+        "Далее11 вызовов10116a30, все пути с префиксом roofboss/: rb_attack1.wav,rb_attack2.wav,rb_death.wav,rb_headshoot.wav,rb_hurt1.wav,rb_hurt2.wav,rb_hurt3.wav,rb_mouthidle1.wav,rb_mouthidle2.wav,rb_stomclose.wav,rb_stomopen.wav — именно в этом порядке.",
+        "Каждый helper получает один DWORD; все13 аргументов остаются на stack до ADD ESP,34h. Результаты не проверяются, model indices не сохраняются, локального cache flag/retry нет.10116a30 — tail forward к engine PrecacheSound. Fixtures подтверждают порядок и продолжение после mocked failure; вложенные engine/resource side effects не исполнялись."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10069550.c",
+        "analysis/server-roofboss/p287_c.md",
+        "analysis/server-roofboss/p287_c.json",
+        "analysis/server-roofboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100695e0",
+      "proposed_name": "CRoofBossHead_Precache_IndependentModelAndImpactCvarReads",
+      "subsystem": "monsters",
+      "summary_ru": "Дважды независимо читает sv_joebiden для выбора модели головы и звука попадания.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные117B; Head vptr101b7adc, slot30; no stack args, RET. Первый engine CVarGetFloat1022302c(sv_joebiden) возвращает ST0; FSTP округляет доfloat32. UCOMISS/LAHF/TEST AH,44h/CMOVP выбирает альтернативу при nonzero либо NaN; +0/−0 выбирают обычный ресурс.",
+        "Первый read выбирает10116990(models/hookedhead.mdl) или альтернативный models/biden_box.mdl. Затем безусловно10116a30(roofboss/rb_headdeath.wav). Второй независимый CVarGetFloat/FSTP/compare выбирает10116a30(roofboss/rb_headhit.wav) или альтернативный roofboss/milkme.wav.",
+        "Нельзя заменять два reads одним cached boolean: callback может изменить cvar между ними. Пять однопараметрических cdecl calls, общий ADD ESP,14h; результаты model/sound helpers не проверяются. Последующий Spawn читает cvar снова, поэтому при мутации его модель может отличаться от precached модели. Fixtures проверяют независимые выборы, float32 underflow и unordered case; реальная загрузка ресурсов не наблюдалась."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100695e0.c",
+        "analysis/server-roofboss/p287_c.md",
+        "analysis/server-roofboss/p287_c.json",
+        "analysis/server-roofboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10069660",
+      "proposed_name": "CRoofBoss_Restore",
+      "subsystem": "monsters",
+      "summary_ru": "Восстанавливает базового монстра, затем собственный именованный блок.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10069660.c",
+        "analysis/server-roofboss/contract.md",
+        "analysis/server-roofboss/p287_root.md",
+        "analysis/server-roofboss/p287_root.json",
+        "analysis/server-roofboss/p287_root_fixtures.py",
+        "analysis/server-roofboss/p287_peer_root.md",
+        "analysis/server-roofboss/p287-candidates.json"
+      ],
+      "details_ru": [
+        "Полные49B: ECX=this, reader*stack, RET4. BaseMonsterRestore100c19a0(this,reader)0→сразу0; любой nonzero→ECX=reader, ReadFields10117010(label0x101b804c,this,table0x10212b30,count12), calleeRET10hex. Полный EAX reader возвращается без нормализации.",
+        "Собственные14 descriptors двух классов закреплены в evidence. Унаследованный BaseMonster использует10216e08/count49, включая enemy184 и enemyLKP2f4. Ошибка derived reader не откатывает уже выполненные parent изменения. Reader status не гарантирует отсутствие всех ошибок; общая семантика в server-serializer."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100696a0",
+      "proposed_name": "CRoofBossHead_Restore",
+      "subsystem": "monsters",
+      "summary_ru": "Восстанавливает базового монстра, затем собственный именованный блок.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100696a0.c",
+        "analysis/server-roofboss/contract.md",
+        "analysis/server-roofboss/p287_root.md",
+        "analysis/server-roofboss/p287_root.json",
+        "analysis/server-roofboss/p287_root_fixtures.py",
+        "analysis/server-roofboss/p287_peer_root.md",
+        "analysis/server-roofboss/p287-candidates.json"
+      ],
+      "details_ru": [
+        "Полные49B: ECX=this, reader*stack, RET4. BaseMonsterRestore100c19a0(this,reader)0→сразу0; любой nonzero→ECX=reader, ReadFields10117010(label0x101b7d20,this,table0x10212b10,count2), calleeRET10hex. Полный EAX reader возвращается без нормализации.",
+        "Собственные14 descriptors двух классов закреплены в evidence. Унаследованный BaseMonster использует10216e08/count49, включая enemy184 и enemyLKP2f4. Ошибка derived reader не откатывает уже выполненные parent изменения. Reader status не гарантирует отсутствие всех ошибок; общая семантика в server-serializer."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100696e0",
+      "proposed_name": "CRoofBoss_Save",
+      "subsystem": "monsters",
+      "summary_ru": "Сохраняет базового монстра и собственные поля с диагностическим именем владельца.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100696e0.c",
+        "analysis/server-roofboss/contract.md",
+        "analysis/server-roofboss/p287_root.md",
+        "analysis/server-roofboss/p287_root.json",
+        "analysis/server-roofboss/p287_root_fixtures.py",
+        "analysis/server-roofboss/p287_peer_root.md",
+        "analysis/server-roofboss/p287-candidates.json"
+      ],
+      "details_ru": [
+        "Полные95B: ECX=this,writer*stack,RET4; сохранить ESI/EDI. BaseMonsterSave100c1ec0 result0→0. Иначе свежие this+4/globalvars10223188/stringBase+98; diagnosticOwner=base+targetname(pev1d0), еслиIDне0,иначе base+classname(pev0). Native32 wrap, без string bounds.",
+        "ECX=writer, WriteFields1011adc0(diagnosticOwner,label0x101b804c,this,table0x10212b30,count12),calleeRET14hex; вернуть полный EAX. DiagnosticOwner не дополнительное serializable field. Свежие чтения после parent наблюдают его side effects.",
+        "Все counts1/flags0. Head:368 type15 time,36c type0float. Boss368 type10int; bool fields type12 сериализуются DWORD даже когда gameplay меняет BYTE. Generic writer обычно возвращает1 даже при diagnostic/overflow: wrapper success не доказывает атомарность или целостность сохранения."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10069740",
+      "proposed_name": "CRoofBossHead_Save",
+      "subsystem": "monsters",
+      "summary_ru": "Сохраняет базового монстра и собственные поля с диагностическим именем владельца.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10069740.c",
+        "analysis/server-roofboss/contract.md",
+        "analysis/server-roofboss/p287_root.md",
+        "analysis/server-roofboss/p287_root.json",
+        "analysis/server-roofboss/p287_root_fixtures.py",
+        "analysis/server-roofboss/p287_peer_root.md",
+        "analysis/server-roofboss/p287-candidates.json"
+      ],
+      "details_ru": [
+        "Полные95B: ECX=this,writer*stack,RET4; сохранить ESI/EDI. BaseMonsterSave100c1ec0 result0→0. Иначе свежие this+4/globalvars10223188/stringBase+98; diagnosticOwner=base+targetname(pev1d0), еслиIDне0,иначе base+classname(pev0). Native32 wrap, без string bounds.",
+        "ECX=writer, WriteFields1011adc0(diagnosticOwner,label0x101b7d20,this,table0x10212b10,count2),calleeRET14hex; вернуть полный EAX. DiagnosticOwner не дополнительное serializable field. Свежие чтения после parent наблюдают его side effects.",
+        "Все counts1/flags0. Head:368 type15 time,36c type0float. Boss368 type10int; bool fields type12 сериализуются DWORD даже когда gameplay меняет BYTE. Generic writer обычно возвращает1 даже при diagnostic/overflow: wrapper success не доказывает атомарность или целостность сохранения."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100697a0",
+      "proposed_name": "CRoofBoss_SetYawSpeed",
+      "subsystem": "monsters",
+      "summary_ru": "Задаёт скорость поворота90.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100697a0.c",
+        "analysis/server-roofboss/contract.md",
+        "analysis/server-roofboss/p287_root.md",
+        "analysis/server-roofboss/p287_root.json",
+        "analysis/server-roofboss/p287_root_fixtures.py",
+        "analysis/server-roofboss/p287_peer_root.md",
+        "analysis/server-roofboss/p287-candidates.json"
+      ],
+      "details_ru": [
+        "Полные14B: загрузить pev изthis+4, DWORD[pev+b0]=42b40000(float90), RET. Не меняет сами углы, не использует frametime. EAX incidental pev, source-level return не утверждается."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100697b0",
+      "proposed_name": "CInfoRoofBossTarget_Spawn_OptionalSpriteAndSharedBounds",
+      "subsystem": "monsters",
+      "summary_ru": "Создаёт несолидную target-сущность, задаёт takedamage50 и условно подключает null sprite с общими границами.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные94B; Target vptr101b8184, slot2c. Thiscall(), RET; V=[M+4]. Всегда пишет DWORD V.solid10c=0 и V.takedamage170=42480000h, то есть float50. Это не health и не integer50. Затем TEST low BYTE V.spawnflags1a4 bit0; при clear заканчивает.",
+        "При set: прямой10116990(sprites/null.spr), затем свежие V/edict и engine SetModel10222f50(edict,sprites/null.spr), затем свежий V и1011a030(V,10222f34,10222f34). Оба min/max — один shared runtime pointer; caller не создаёт local zero vectors. Его содержимое не raw-backed PE bytes; фикстуры отдельно задают нулевой и ненулевой shared vector.",
+        "Общий cleanup24 bytes. Нет virtual Precache, inherited Spawn, movetype/health/timer/Think stores. Bounds helper передаёт edict/min/max движку; реальные spatial links и валидность runtime pointers не проверялись. Сохранять необычное takedamage50 и точный flag gate, а не нормализовать по ожидаемому SDK поведению."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100697b0.c",
+        "analysis/server-roofboss/p287_c.md",
+        "analysis/server-roofboss/p287_c.json",
+        "analysis/server-roofboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10069810",
+      "proposed_name": "CRoofBoss_Spawn_InitializeAndCaptureIntegerHeight",
+      "subsystem": "monsters",
+      "summary_ru": "Настраивает босса, вызывает базовую инициализацию и сохраняет текущую высоту как signed integer.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные316B; Boss vptr101b7e08, slot2c, thiscall()/RET. V=[M+4]. Порядок: virtual30 Precache (concrete10069550), engine SetModel(edict,models/carcassboss.mdl),1011a030(V,mins(−12,−12,0),maxs(12,12,72)). Local−2 записывается уже после bounds call и предназначен для view offset, не mins.z.",
+        "Свежие V: solid10c=3,movetype108=5,flags1a8 OR1; M31c m_bloodColor=247; health164 rawfloat из10226794, producer sk_roofboss_health через GetSkillCvar. V.view_ofs178/17c/180=(0,0,−2); M208 m_flFieldOfView=bf333333 (float≈−0.7), M224 m_MonsterState=0; V.renderfx160=101.",
+        "CVarGetFloat(sv_joebiden)→ST0→float32. Nonzero илиNaN задаёт V.rendermode14c=5 и renderamt150=0; ±0 сохраняет старые значения. Общий ADD ESP,18h снимает SetModel2+Bounds3+cvar1 аргументов. Нет проверки helper return codes.",
+        "Затем fresh vptr virtual13c(M), concrete100c0200 Monster_InitializeLiveState. После callback свежий V.origin.z10 преобразуется CVTTSS2SI и записывается в M368 m_iZHeight (native descriptor type10). Усечение к нулю; NaN/Inf/out-of-range даёт80000000h при modeled masked SSE. Это integer, не float bits; callback-origin mutation видна последнему read.",
+        "Настройки до virtual13c не являются гарантированным final state: inherited init может менять flags, damageability, view offsets, callbacks и scheduling либо пройти rules rejection. Spawn всё равно выполняет final Z capture. Init internals — существующий REVIEW, здесь explicit mock; нового credit за него нет. Native/fixtures проверяют caller writes, ABI и fresh reads, а не реальный игровой lifecycle."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10069810.c",
+        "analysis/server-roofboss/p287_c.md",
+        "analysis/server-roofboss/p287_c.json",
+        "analysis/server-roofboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10069950",
+      "proposed_name": "CRoofBossHead_Spawn_DieTouchStartTrackAndDeadlines",
+      "subsystem": "monsters",
+      "summary_ru": "Настраивает летящую голову, выбирает модель, назначает DieTouch/StartTrack и два независимых deadline.",
+      "confidence": "high",
+      "details_ru": [
+        "Полные362B; Head vptr101b7adc, slot2c, thiscall()/RET. Сначала virtual30 Precache concrete100695e0 (два cvar reads). Затем V.movetype108=5,solid10c=2,takedamage170=float2,flags1a8 OR20h; health164 rawfloat1022679c из producer sk_roofboss_headhealth. Проверок finite/positive/clamp нет.",
+        "После первого чтения G.time: M208=3f666666 (float≈0.9), M36c m_flFlySpeed=float400, M31c m_bloodColor=247. M368 m_flStopAttack=f32(f64(now1)+5.0), CVTPS2PD/ADDSD/CVTPD2PS/MOVSS. Здесь нет integer conversion, несмотря на cast в Ghidra C; это отличается от Boss M368.",
+        "Новый CVarGetFloat(sv_joebiden)→float32 независимо от обоих Precache reads: ±0 выбирает models/hookedhead.mdl, nonzero/NaN — models/biden_box.mdl. Fresh V/edict→SetModel; затем1011a030(V,mins(0,0,0),maxs(33,41,13)). Границы намеренно асимметричны; caller их не центрирует.",
+        "Установить DWORD M7c=100687c0 DieTouch и M78=10069af0 StartTrack. V.renderfx160=101; V.dmg1e4 rawfloat10226798 из producer sk_roofboss_headhit. После model/bounds callbacks заново читать global pointer10223188 и time now2; V.nextthink104=f32(f64(now2)+double0.1). StopAttack и nextthink могут использовать разные часы при callback mutation.",
+        "Затем direct thiscall1000e9e0 ResetSequenceInfo. Нет MonsterInit, scheduler call или reset frame/sequence в самом Spawn; inherited helper и его model callbacks имеют отдельный REVIEW. Caller не откатывает их записи. Fixtures исполняют decoded own Precache и проверяют exact writes/callback pointers/deadlines/ABI с explicit external mocks; движок, animation output и последующее tracking не запускались."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10069950.c",
+        "analysis/server-roofboss/p287_c.md",
+        "analysis/server-roofboss/p287_c.json",
+        "analysis/server-roofboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10069ac0",
+      "proposed_name": "CRoofBossHead_StartDart_SetTouchAndFourSecondRemoval",
+      "subsystem": "monsters",
+      "summary_ru": "Устанавливает DartTouch и удаление головы через четыре секунды.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall(), plain RET, EAX=V. Store H7c=10068740(DartTouch), затем H78=101028e0(SUB_Remove), затем fresh G.time+float32 4.0(ADDSS,constant101a1eb8)→fresh V.nextthink104. Порядок callback stores и deadline фиксирован native43B.",
+        "Сам метод не задаёт velocity, transform, health, solid, stopAttack368 или flySpeed36c. Название StartDart не означает самостоятельный throw impulse. Fixture проверяет actual instructions и float32 rounding; scheduler/removal execution вне пакета."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10069ac0.c",
+        "analysis/server-roofboss/p287_b.md",
+        "analysis/server-roofboss/p287_b.json",
+        "analysis/server-roofboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10069af0",
+      "proposed_name": "CRoofBossHead_StartTrack_SetCallbacksAndTenthSecondThink",
+      "subsystem": "monsters",
+      "summary_ru": "Включает TrackTouch и TrackTarget, назначая следующий кадр через double0.1 секунды.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall(), plain RET,EAX=V. H7c=1006a070(TrackTouch), H78=10069b60(TrackTarget), fresh now преобразуется CVTPS2PD, складывается с double0.1@101a1df8, округляется CVTPD2PS и пишется в V.nextthink104. Это не ADDSS float0.1: различие rounding проверено fixture при now=float32(-.1).",
+        "Ни H368 stopAttack, ни H36c flySpeed здесь не инициализируются; иных health/velocity/solid stores нет. Полные 50B разобраны; actual schedule и collision dispatch не выполнялись."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10069af0.c",
+        "analysis/server-roofboss/p287_b.md",
+        "analysis/server-roofboss/p287_b.json",
+        "analysis/server-roofboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10069b30",
+      "proposed_name": "CRoofBossHead_TakeDamage_ForceNeverGib",
+      "subsystem": "monsters",
+      "summary_ru": "Передаёт урон головы базовому монстру, принудительно запрещая gib.",
+      "confidence": "high",
+      "details_ru": [
+        "Head vptr101b7adc+64, не Boss. Thiscall(inflictorEntvars*,attackerEntvars*,floatdamage,bits), RET10h. Bits=(input&ffffdfff)|1000: clearDMG_ALWAYSGIB2000, setDMG_NEVERGIB1000. Остальные bits сохраняются.",
+        "MOVSS переносит damage32bits без арифметики/NaN clamp; this,inflictor,attacker сохраняются.1008bc50 получает четыре stack args, снимаемые его RET16; wrapper отдельно RET16 снимает собственные args и возвращает полный EAX. Полные 43B/14ins и raw-damage bits проверены; базовый damage flow — уже reviewed dependency."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10069b30.c",
+        "analysis/server-roofboss/p287_a.md",
+        "analysis/server-roofboss/p287_a.json",
+        "analysis/server-roofboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10069b60",
+      "proposed_name": "CRoofBossHead_TrackTarget_ExpiryEnemySteeringAndOwnerJitter",
+      "subsystem": "monsters",
+      "summary_ru": "Кадровое наведение головы: срок жизни, поиск/видимость цели, сохранённая позиция, нормализация направления, дрожание и скорость.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall(), plain RET, stack align8; полное тело 1284B. Сначала AdvanceFrame1000eda0(H,0), RET4/ST0 немедленно FSTP ST0, даже при expiry. Fresh now COMISS H368; лишь ordered now>expiry очищает H7c, H78=SUB_Remove и nextthink=f32(double(freshnow)+.1), затем return. Equality и NaN сохраняют активную ветку; health/model/solid/velocity expiry-path не трогает.",
+        "Активный путь проверяет EHANDLE H184: если HasMatching10017780==0, H.virtual124(0x200), fresh virtual14c и Assign10017740(handle,candidate), включая NULL. Повторный HasMatching всегда. При true H.vptr фиксируется до ResolvePrivate10017790, затем cached virtual114(resolvedprivate). Валидный edict+serial не гарантирует private!=NULL, защиты callsite нет. При visibility nonzero второй Resolve100177a0, target.virtual108(hiddenOut,&freshH.V.origin), RET8; LKP H2f4/2f8/2fc копируется из returned EAX pointer, не обязательно hiddenOut.",
+        "После BodyTarget H4 перечитывается и кэшируется для математики. При missing handle/visibility0 fallback также cached V и speed H36c: LKP[i]=f32(f32(f32(V.velocity[i]*speed)*float32(.1))+oldLKP[i]). Повторное умножение velocity на speed — оригинальное; нельзя заменять на vel*.1 или frametime.",
+        "Desired delta=f32(LKP−origin), длина=f32(sqrt(double(f32(f32(dy²+dx²)+dz²)))); ordered zero→(0,0,1), nonzero или NaN→delta*f32(1/length). Current velocity длина использует X²+Y²+Z² и double threshold .1: ordered length<.1 берёт desired, иначе/NaN нормализует current. Zero-current fallback присутствует статически, но доминируется предыдущим <.1 gate. Blend=f32(currentDir+desiredDir), нормализация с Y²+X²+Z² и zero→+Z; противоположные vectors дают +Z, не остановку.",
+        "Unit velocity записывается в cached V. Затем fresh H.V.owner!=NULL и BYTE[owneredict+228]&20(FL_MONSTER) включает 3 RandomFloat(-float32.1,+float32.1),ST0. Для каждой координаты V кэшируется ДО RNG, FADD читает этот V.velocity ПОСЛЕ callback, FSTP пишет туда же; H4 перечитывается перед Y/Z. Owner flag проверяется единожды. После третьего RNG H4 перечитывается; нормализации после jitter нет, модуль speed может измениться.",
+        "Fresh H36c масштабирует текущую velocityXYZ, включая 0/negative/NaN. Fresh now+double.1→fresh V.nextthink, затем VectorAngles1011a8d0(localOut,&freshV.velocity) cdecl2args. Из returned pointer копирует angles в fresh H4, ещё fresh H4.solid=2. Последний HasMatching(handle) после solid2 не управляет веткой, его EAX остаётся incidental return. Active path не переустанавливает Think/Touch.",
+        "B fixture977cases/138150decodedsteps покрывает 457/464instructions всех шести тел. Для этого тела static-only CRT sqrt calls10069d28/10069dc7/10069ed9 и dominated zero-current10069e05/0d/15/1d; forced-PC coverage нет. Все bytes прочитаны; engine RNG/handles/visibility/bodytarget/vectorangles явно mocked, float reference только oracle. Не объявляется доказанной trajectory between frames, engine orientation, scheduler/collision/network/audio или MXCSR/x87 80-bit exceptional behavior."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10069b60.c",
+        "analysis/server-roofboss/p287_b.md",
+        "analysis/server-roofboss/p287_b.json",
+        "analysis/server-roofboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006a070",
+      "proposed_name": "CRoofBossHead_TrackTouch_IgnoreOwnerOrSameModel",
+      "subsystem": "monsters",
+      "summary_ru": "При tracking игнорирует owner и объекты той же модели, иначе вызывает DieTouch.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall(Eprivate), RET4; сразу E+4, NULL E не защищён. Сохраняет исходный own V, сравнивает E.V.edict20c с own V.owner19c. Равенство→original V.solid10c=0 и return. Иначе сравнивает E.V.modelindexb4 с original V.modelindex; любое совпадение тоже solid0, без classname/class identity check.",
+        "При обоих несовпадениях настоящий CALL100687c0(Head,E), затем собственный RET4; не tailcall. Ignored branch не меняет Think/Touch,velocity,health или model. Active TrackTarget позднее восстанавливает solid2, поэтому это временное отключение collisions, не постоянный blacklist.",
+        "Полные 70B разобраны; decoded fixture исполняет nested DieTouch и ABI обоих уровней. Фактический collision scheduler, последующие касания и engine broadphase не подтверждаются статическим тестом."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006a070.c",
+        "analysis/server-roofboss/p287_b.md",
+        "analysis/server-roofboss/p287_b.json",
+        "analysis/server-roofboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006a0c0",
+      "proposed_name": "RoofBoss_CollectTargetsByClassDamageSentinelAndRadius",
+      "subsystem": "monsters",
+      "summary_ru": "Собирает private pointers info_roofboss_target с takedamage50 внутри радиуса, обходя массив edict напрямую.",
+      "confidence": "high",
+      "details_ru": [
+        "Cdecl(outArray,signedCapacity,centerVector*,floatRadius), plainRET/countEAX. Один engineIndexEnt10223068(1); radius2=MULSS(radius,radius). NULL firstedict→0; иначе перезаписывает caller stack-slot radius integer1 для индекса. Signed G.maxEntities94<=1→0. Edict stride32c, entvars+80, private+7c; старт index1, limit exclusive.",
+        "Требует edict.free DWORD0, V.takedamage170 ordered==50.0 (не frame), exact classname info_roofboss_target через двухбайтовый inline strcmp и G.stringbase98. NaN sentinel отклоняется. После dx² и dy²+dx² каждый COMISS/JA отбрасывает только ordered distance>radius². Z берётся из середины absmin.zcc/absmax.zd8: f32sum, затем double*.5 и double subtraction center.z, roundf32; square и finalsum снова float32.",
+        "NaN radius/координаты могут пройти distance JA gates; negative radius квадратируется. Требуется nonNULL private, затем write out[count], increment, только ПОСЛЕ signed count>=capacity завершает. Capacity0/negative всё равно допускает первый write. Знания реального размера out нет; actual collector fixture33 writes подтверждает отсутствие 32-entry limit. G перечитывается после принятого store припродолжении, иначе используется cachedG.",
+        "Это target collector, не damage function/engine sphere-query. Нет sort, wildcard, zero-initialization или NULL guard выходного array. Полные 343B/102ins разобраны; synthetic edicts проверяют signed limit, exact filters, NaN и stack radius-slot mutation. Переполнение вызывающего Bosslocal32 при capacity96 описано отдельно 10068cd0; реальное число target накартах не проверялось."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006a0c0.c",
+        "analysis/server-roofboss/p287_a.md",
+        "analysis/server-roofboss/p287_a.json",
+        "analysis/server-roofboss/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006a290",
+      "proposed_name": "info_roofboss_target",
+      "subsystem": "monsters",
+      "summary_ru": "Экспортная перемычка к фабрике соответствующей сущности.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006a290.c",
+        "analysis/server-roofboss/contract.md",
+        "analysis/server-roofboss/p287_root.md",
+        "analysis/server-roofboss/p287_root.json",
+        "analysis/server-roofboss/p287_root_fixtures.py",
+        "analysis/server-roofboss/p287_peer_root.md",
+        "analysis/server-roofboss/p287-candidates.json"
+      ],
+      "details_ru": [
+        "Ровно5B: tail JMP0x100685d0. Не создаёт дополнительный return address, не меняет stack arguments; ABI/EAX/failure behavior определяет фабрика. Развёрнутое C-тело декомпилятора не является отдельной реализацией."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006a2a0",
+      "proposed_name": "monster_roofboss",
+      "subsystem": "monsters",
+      "summary_ru": "Экспортная перемычка к фабрике соответствующей сущности.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006a2a0.c",
+        "analysis/server-roofboss/contract.md",
+        "analysis/server-roofboss/p287_root.md",
+        "analysis/server-roofboss/p287_root.json",
+        "analysis/server-roofboss/p287_root_fixtures.py",
+        "analysis/server-roofboss/p287_peer_root.md",
+        "analysis/server-roofboss/p287-candidates.json"
+      ],
+      "details_ru": [
+        "Ровно5B: tail JMP0x10068630. Не создаёт дополнительный return address, не меняет stack arguments; ABI/EAX/failure behavior определяет фабрика. Развёрнутое C-тело декомпилятора не является отдельной реализацией."
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1006a2b0",
+      "proposed_name": "roofboss_head",
+      "subsystem": "monsters",
+      "summary_ru": "Экспортная перемычка к фабрике соответствующей сущности.",
+      "confidence": "high",
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1006a2b0.c",
+        "analysis/server-roofboss/contract.md",
+        "analysis/server-roofboss/p287_root.md",
+        "analysis/server-roofboss/p287_root.json",
+        "analysis/server-roofboss/p287_root_fixtures.py",
+        "analysis/server-roofboss/p287_peer_root.md",
+        "analysis/server-roofboss/p287-candidates.json"
+      ],
+      "details_ru": [
+        "Ровно5B: tail JMP0x10068690. Не создаёт дополнительный return address, не меняет stack arguments; ABI/EAX/failure behavior определяет фабрика. Развёрнутое C-тело декомпилятора не является отдельной реализацией."
+      ]
+    }
+  ]
+}

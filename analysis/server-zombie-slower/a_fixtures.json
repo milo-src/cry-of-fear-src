@@ -1,0 +1,80 @@
+{
+  "result": "PASS",
+  "target_executed": false,
+  "primary_bodies": 11,
+  "primary_bytes": 827,
+  "cases": 634,
+  "completed_cases": 627,
+  "symbolic_faults": [
+    {
+      "entry": "0x10071950",
+      "pc": "0x10071971",
+      "address": "0x20c"
+    },
+    {
+      "entry": "0x10071950",
+      "pc": "0x100719a6",
+      "address": "0x4"
+    },
+    {
+      "entry": "0x100727a0",
+      "pc": "0x10071971",
+      "address": "0x20c"
+    },
+    {
+      "entry": "0x100727a0",
+      "pc": "0x100719a6",
+      "address": "0x4"
+    },
+    {
+      "entry": "0x100727b0",
+      "pc": "0x10071971",
+      "address": "0x20c"
+    },
+    {
+      "entry": "0x100727b0",
+      "pc": "0x100719a6",
+      "address": "0x4"
+    },
+    {
+      "entry": "0x10071dd0",
+      "pc": "0x10071dfe",
+      "address": "0x20c"
+    }
+  ],
+  "decoded_steps": 26699,
+  "covered_instructions": 251,
+  "total_instructions": 256,
+  "missing": [
+    "0x10071def",
+    "0x10071df1",
+    "0x10071df6",
+    "0x10071df7",
+    "0x10071df8"
+  ],
+  "groups": {
+    "factory": 24,
+    "factory-null-create": 3,
+    "factory-null-allocate": 3,
+    "alert-attack": 20,
+    "pain": 42,
+    "sound-fresh-pev": 3,
+    "0x10071a70": 3,
+    "0x10071a80": 3,
+    "0x10071a90": 5,
+    "0x10071dd0": 440,
+    "killed-null-attacker": 1,
+    "death-fresh-sound": 1,
+    "death-fresh-health": 1,
+    "death-fresh-award": 1,
+    "think-controllers": 84
+  },
+  "vm_sha256": "7e129367c3fd53e9ed53002b17e176cb38bc59b14aa57cb221cfee16879a61f6",
+  "script_sha256": "92b17691e936afdb1eb609844d670d26366a24da2934a6bbf403e208bee3fe75",
+  "limits": [
+    "Instruction-address coverage is not exhaustive state/path equivalence.",
+    "Five Killed gib-action instructions statically excluded by pinned original exactzero ShouldGib.",
+    "Calls are explicit mocks including exactzero sound gate; no target DLL execution.",
+    "Masked ordinary FP behavior; no arbitrary malformed-pointer/lifetime model."
+  ]
+}

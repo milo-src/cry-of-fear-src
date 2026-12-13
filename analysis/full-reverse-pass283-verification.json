@@ -1,0 +1,56 @@
+{
+  "scope": "Static reverse; saved corpus only, not whole-game completeness",
+  "target_executed": false,
+  "before_reviewed": 4230,
+  "new_reviewed": 20,
+  "updated_existing": [],
+  "after_reviewed": 4250,
+  "remaining_unreviewed": 4534,
+  "prior_reviews_exactly_preserved": 4230,
+  "all_catalog_evidence_references": 163830,
+  "packages": {
+    "server-shotgun-controls": {
+      "source_files": 20,
+      "client_support_source_files": 0,
+      "assembly_ranges": 20,
+      "verified_assembly_byte_rows": 1723,
+      "raw_records": 132,
+      "decoded_save_fields": 0,
+      "pinned_paths": 141,
+      "standalone": "{\n  \"result\": \"PASS\",\n  \"target_executed\": false,\n  \"primary_bodies\": 20,\n  \"new_reviewed\": 20,\n  \"existing_source_c\": 20,\n  \"new_c\": 0,\n  \"primary_bytes\": 6669,\n  \"decoded_instructions\": 1597,\n  \"assembly_byte_rows\": 1723,\n  \"raw_records\": 132,\n  \"rea_queries\": 20,\n  \"semantic_checkpoints\": 969,\n  \"vtable_slots\": 236,\n  \"native_subset_fixtures\": {\n    \"identity\": {\n      \"cases\": 112,\n      \"steps\": 2140,\n      \"null_pev_fault_cases\": 16,\n      \"bodies\": 4,\n      \"bytes\": 216,\n      \"covered_instructions\": 60,\n      \"total_instructions\": 60,\n      \"target_executed\": false,\n      \"limits\": \"Two explicit engine mocks for factory; sparse-memory missing reads fault; address4 stores symbolic. ItemInfo includes aliasing but not arbitrary invalid-pointer enumeration. No real DLL or engine execution.\"\n    },\n    \"a\": {\n      \"result\": \"PASS\",\n      \"cases\": 924,\n      \"steps\": 100821,\n      \"covered_instructions\": 549,\n      \"total_instructions\": 549,\n      \"per_body_cases\": {\n        \"0x1006cb70\": 289,\n        \"0x1006cd40\": 101,\n        \"0x1006ce20\": 209,\n        \"0x1006d0f0\": 210,\n        \"0x1006de40\": 49,\n        \"0x1006e720\": 66\n      },\n      \"bounded_loop_cases\": 1,\n      \"primary_bodies\": 6,\n      \"primary_bytes\": 2267,\n      \"target_executed\": false\n    },\n    \"b\": {\n      \"result\": \"PASS\",\n      \"cases\": 1758,\n      \"steps\": 99778,\n      \"covered_instructions\": 659,\n      \"total_instructions\": 661,\n      \"per_body_cases\": {\n        \"0x1006cc00\": 307,\n        \"0x1006d3e0\": 871,\n        \"0x1006eb70\": 66,\n        \"0x1006ec30\": 514\n      },\n      \"uncovered\": [\n        \"0x1006d888\",\n        \"0x1006db67\"\n      ],\n      \"primary_bodies\": 4,\n      \"primary_bytes\": 2776,\n      \"native_sha256\": {\n        \"1006cc00\": \"80a751c7950b5e81353865b769e45bd2adb9773ee46d1b0907d555b070b4f943\",\n        \"1006d3e0\": \"f0563cd1fb8cd2f7abaaebee421426d1c3b5158ac7af9ba3186a850d1c2b9af5\",\n        \"1006eb70\": \"1efb742cbc101b653a368970e9e08ce92cfc14f2da106095b5a1de41b8060afb\",\n        \"1006ec30\": \"ff89052e929477640988def370a45d664df712d91c47e6a9185a9db2c6b5dbe3\"\n      },\n      \"target_executed\": false\n    },\n    \"c\": {\n      \"cases\": 609,\n      \"steps\": 17556,\n      \"primary_bodies\": 6,\n      \"primary_bytes\": 1410,\n      \"covered_instructions\": 327,\n      \"total_instructions\": 327,\n      \"uncovered\": [],\n      \"per_body_cases\": {\n        \"0x1006dc90\": 45,\n        \"0x1006e620\": 401,\n        \"0x1006e6f0\": 65,\n        \"0x1006e870\": 40,\n        \"0x1006e9f0\": 50,\n        \"0x1006eae0\": 8\n      },\n      \"target_executed\": false\n    }\n  },\n  \"limits\": \"All20C/native bodies read; previously reviewed Primary/Reload and Save/Restore remain support-only. External fixture calls mocked. Two CRT sqrt callsites static-only. No DLL/game execution, full source reconstruction or whole-game/runtime equivalence claim.\"\n}"
+    }
+  },
+  "original_server_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+  "other_originals_unchanged": {
+    "client": "e0d0ef0eac981bda321c834e7d73ad7a905cc66bcbed13706bc8e24eac284360",
+    "engine": "9dd34e536c4bb7cda3bc1bc4f0f5f6163687566a16f35c0ea0be59f93da62875"
+  },
+  "checks": {
+    "catalog_matches_all_canonical_notes": true,
+    "catalog_idempotent": true,
+    "catalog_tests": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.003s\n\nOK",
+    "main": true,
+    "no_commits": true,
+    "scope_only_analysis_decompiled_catalog": true,
+    "git_diff_check": true
+  },
+  "hashes": {
+    "decompiled/FUNCTION_CATALOG.txt": "9bb18f25c2c19de38809ed0801f36dadbbc55df90394970134ee9007fda00caf",
+    "decompiled/PROGRESS.json": "678900d9e8631a48427fc229837aab7b1e5b741aabf411df06686a9299b31ee3"
+  },
+  "file_accounting": {
+    "c_files": 8896,
+    "c_files_in_reviewed_records": 4362,
+    "c_files_in_unreviewed_records": 4534,
+    "definition": "Counts saved C files including repeated captures; REVIEW may be partial, not recovered compilable original sources."
+  },
+  "percentages": {
+    "reviewed_c_files_percent": 49.03,
+    "reviewed_address_records_percent": 48.38
+  },
+  "source_reconstruction": {
+    "percent": null,
+    "status": "not_assessed",
+    "reason": "No audited inventory of reconstructed compilable implementations and their verified equivalence to the original. Static REVIEW coverage cannot supply this percentage."
+  }
+}

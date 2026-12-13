@@ -1,0 +1,9 @@
+# PASS275 commentary native fixtures
+
+Run `python -X utf8 analysis/server-commentary-doorview/fixtures_commentary.py` from repository root. Portable copy in final packet may be named fixtures_commentary.py; ROOT=parents[2], adjacent per-address ASM preferred, otherwise bounded objdump. SHA-pinned original PE is independently mapped and every disassembly byte checked. DLL never loaded/executed.
+
+Result:187 cases /9803 steps /87 of87 primary instructions,3 bodies310bytes. Nested Precache runs actual captured instructions and its plainRET is applied/counts. Top-level plainRET checks return sentinel, nextcaller word, ESP and preserved EBP/EBX/ESI/EDI.
+
+Covers parent NULL/nonNULL and all relevant capmask patterns; receiver remains parent across pointer mutation; custom/default model, wraparound string_t additions and helper return0; Spawn calls and bounds(-13,-13,0)/(13,13,19); delayedcleanup/reused scheduler argument; Think-before/Use-after scheduler; raw time±0/finite/Inf/NaN; callbacks changingpev/model/vptr/time/Think/Use at precache,SetModel,SetOrigin,SetSize,scheduler andResetSequenceInfo. Engine precache return is ignored by Spawn and does not prevent SetModel. Unwritten movetype/effects remain sentinel under these mocks.
+
+Shared read-only native_vm.py SHA2567e129367c3fd53e9ed53002b17e176cb38bc59b14aa57cb221cfee16879a61f6. No historical changes or new interpreter extensions. Explicit external mocks: parentcaps,10116990 model precache wrapper,engine SetModel,SetOrigin,SetSize,scheduler,ResetSequenceInfo. Parent recursion/lifetime/real engine allocation/resource existence/spatial updates/clock selection/actual animation/audio are not executed. Callback mutation fixtures prove local ordering, not actual reentrancy of each dependency. No game/build/resources/commits. Full instruction coverage does not claim full branch/input/runtime equivalence.

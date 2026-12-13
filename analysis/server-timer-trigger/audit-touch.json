@@ -1,0 +1,345 @@
+{
+  "binary": "D:/Steam/steamapps/common/Cry of Fear/cryoffear/cl_dlls/hl.dll",
+  "binary_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+  "target_executed": false,
+  "primary_bodies": 1,
+  "primary_bytes": 200,
+  "ranges": [
+    {
+      "entry": "0x1010eb90",
+      "end_exclusive": "0x1010ec58",
+      "bytes": 200,
+      "source": "decompiled/server/partial-pass/functions/0x1010eb90.c",
+      "source_sha256": "b2c75d0d19f5aed597015fef1c41e88d2aea80f8e385f6cee59faafdb95dbcf5",
+      "native_sha256": "46c1f15a3756a3822421ff8bf599581a2cca4be0e0f86cd9ef903119f900b611",
+      "native_hex": "558bec81ec90000000a1f4ba211033c58945fc568b7508578bf985f60f84940000008b068bceff90d000000085c00f84820000008d45f050e84e6306008b470483c40483b848020000008d45f0508d8570ffffff752768a44b1e1050e86f05f1ff6a006a028d8570ffffff5056e80eac00008d45f05068cc4b1e10eb2568e04b1e1050e84805f1ff6a006a028d8570ffffff5056e8e7ab00008d45f05068084c1e106a01ff153c30221083c42857e8bdac000083c4048b4dfc5f33cd5ee861ef02008be55dc20400",
+      "assembly": "\nD:\\Steam\\steamapps\\common\\Cry of Fear\\cryoffear\\cl_dlls\\hl.dll:     file format pei-i386\n\n\nDisassembly of section .text:\n\n1010eb90 <.text+0x10db90>:\n1010eb90:\t55                   \tpush   ebp\n1010eb91:\t8b ec                \tmov    ebp,esp\n1010eb93:\t81 ec 90 00 00 00    \tsub    esp,0x90\n1010eb99:\ta1 f4 ba 21 10       \tmov    eax,ds:0x1021baf4\n1010eb9e:\t33 c5                \txor    eax,ebp\n1010eba0:\t89 45 fc             \tmov    DWORD PTR [ebp-0x4],eax\n1010eba3:\t56                   \tpush   esi\n1010eba4:\t8b 75 08             \tmov    esi,DWORD PTR [ebp+0x8]\n1010eba7:\t57                   \tpush   edi\n1010eba8:\t8b f9                \tmov    edi,ecx\n1010ebaa:\t85 f6                \ttest   esi,esi\n1010ebac:\t0f 84 94 00 00 00    \tje     0x1010ec46\n1010ebb2:\t8b 06                \tmov    eax,DWORD PTR [esi]\n1010ebb4:\t8b ce                \tmov    ecx,esi\n1010ebb6:\tff 90 d0 00 00 00    \tcall   DWORD PTR [eax+0xd0]\n1010ebbc:\t85 c0                \ttest   eax,eax\n1010ebbe:\t0f 84 82 00 00 00    \tje     0x1010ec46\n1010ebc4:\t8d 45 f0             \tlea    eax,[ebp-0x10]\n1010ebc7:\t50                   \tpush   eax\n1010ebc8:\te8 4e 63 06 00       \tcall   0x10174f1b\n1010ebcd:\t8b 47 04             \tmov    eax,DWORD PTR [edi+0x4]\n1010ebd0:\t83 c4 04             \tadd    esp,0x4\n1010ebd3:\t83 b8 48 02 00 00 00 \tcmp    DWORD PTR [eax+0x248],0x0\n1010ebda:\t8d 45 f0             \tlea    eax,[ebp-0x10]\n1010ebdd:\t50                   \tpush   eax\n1010ebde:\t8d 85 70 ff ff ff    \tlea    eax,[ebp-0x90]\n1010ebe4:\t75 27                \tjne    0x1010ec0d\n1010ebe6:\t68 a4 4b 1e 10       \tpush   0x101e4ba4\n1010ebeb:\t50                   \tpush   eax\n1010ebec:\te8 6f 05 f1 ff       \tcall   0x1001f160\n1010ebf1:\t6a 00                \tpush   0x0\n1010ebf3:\t6a 02                \tpush   0x2\n1010ebf5:\t8d 85 70 ff ff ff    \tlea    eax,[ebp-0x90]\n1010ebfb:\t50                   \tpush   eax\n1010ebfc:\t56                   \tpush   esi\n1010ebfd:\te8 0e ac 00 00       \tcall   0x10119810\n1010ec02:\t8d 45 f0             \tlea    eax,[ebp-0x10]\n1010ec05:\t50                   \tpush   eax\n1010ec06:\t68 cc 4b 1e 10       \tpush   0x101e4bcc\n1010ec0b:\teb 25                \tjmp    0x1010ec32\n1010ec0d:\t68 e0 4b 1e 10       \tpush   0x101e4be0\n1010ec12:\t50                   \tpush   eax\n1010ec13:\te8 48 05 f1 ff       \tcall   0x1001f160\n1010ec18:\t6a 00                \tpush   0x0\n1010ec1a:\t6a 02                \tpush   0x2\n1010ec1c:\t8d 85 70 ff ff ff    \tlea    eax,[ebp-0x90]\n1010ec22:\t50                   \tpush   eax\n1010ec23:\t56                   \tpush   esi\n1010ec24:\te8 e7 ab 00 00       \tcall   0x10119810\n1010ec29:\t8d 45 f0             \tlea    eax,[ebp-0x10]\n1010ec2c:\t50                   \tpush   eax\n1010ec2d:\t68 08 4c 1e 10       \tpush   0x101e4c08\n1010ec32:\t6a 01                \tpush   0x1\n1010ec34:\tff 15 3c 30 22 10    \tcall   DWORD PTR ds:0x1022303c\n1010ec3a:\t83 c4 28             \tadd    esp,0x28\n1010ec3d:\t57                   \tpush   edi\n1010ec3e:\te8 bd ac 00 00       \tcall   0x10119900\n1010ec43:\t83 c4 04             \tadd    esp,0x4\n1010ec46:\t8b 4d fc             \tmov    ecx,DWORD PTR [ebp-0x4]\n1010ec49:\t5f                   \tpop    edi\n1010ec4a:\t33 cd                \txor    ecx,ebp\n1010ec4c:\t5e                   \tpop    esi\n1010ec4d:\te8 61 ef 02 00       \tcall   0x1013dbb3\n1010ec52:\t8b e5                \tmov    esp,ebp\n1010ec54:\t5d                   \tpop    ebp\n1010ec55:\tc2 04 00             \tret    0x4\n",
+      "instructions": [
+        {
+          "address": "0x1010eb90",
+          "instruction": "push ebp"
+        },
+        {
+          "address": "0x1010eb91",
+          "instruction": "mov ebp,esp"
+        },
+        {
+          "address": "0x1010eb93",
+          "instruction": "sub esp,0x90"
+        },
+        {
+          "address": "0x1010eb99",
+          "instruction": "mov eax,ds:0x1021baf4"
+        },
+        {
+          "address": "0x1010eb9e",
+          "instruction": "xor eax,ebp"
+        },
+        {
+          "address": "0x1010eba0",
+          "instruction": "mov DWORD PTR [ebp-0x4],eax"
+        },
+        {
+          "address": "0x1010eba3",
+          "instruction": "push esi"
+        },
+        {
+          "address": "0x1010eba4",
+          "instruction": "mov esi,DWORD PTR [ebp+0x8]"
+        },
+        {
+          "address": "0x1010eba7",
+          "instruction": "push edi"
+        },
+        {
+          "address": "0x1010eba8",
+          "instruction": "mov edi,ecx"
+        },
+        {
+          "address": "0x1010ebaa",
+          "instruction": "test esi,esi"
+        },
+        {
+          "address": "0x1010ebac",
+          "instruction": "je 0x1010ec46"
+        },
+        {
+          "address": "0x1010ebb2",
+          "instruction": "mov eax,DWORD PTR [esi]"
+        },
+        {
+          "address": "0x1010ebb4",
+          "instruction": "mov ecx,esi"
+        },
+        {
+          "address": "0x1010ebb6",
+          "instruction": "call DWORD PTR [eax+0xd0]"
+        },
+        {
+          "address": "0x1010ebbc",
+          "instruction": "test eax,eax"
+        },
+        {
+          "address": "0x1010ebbe",
+          "instruction": "je 0x1010ec46"
+        },
+        {
+          "address": "0x1010ebc4",
+          "instruction": "lea eax,[ebp-0x10]"
+        },
+        {
+          "address": "0x1010ebc7",
+          "instruction": "push eax"
+        },
+        {
+          "address": "0x1010ebc8",
+          "instruction": "call 0x10174f1b"
+        },
+        {
+          "address": "0x1010ebcd",
+          "instruction": "mov eax,DWORD PTR [edi+0x4]"
+        },
+        {
+          "address": "0x1010ebd0",
+          "instruction": "add esp,0x4"
+        },
+        {
+          "address": "0x1010ebd3",
+          "instruction": "cmp DWORD PTR [eax+0x248],0x0"
+        },
+        {
+          "address": "0x1010ebda",
+          "instruction": "lea eax,[ebp-0x10]"
+        },
+        {
+          "address": "0x1010ebdd",
+          "instruction": "push eax"
+        },
+        {
+          "address": "0x1010ebde",
+          "instruction": "lea eax,[ebp-0x90]"
+        },
+        {
+          "address": "0x1010ebe4",
+          "instruction": "jne 0x1010ec0d"
+        },
+        {
+          "address": "0x1010ebe6",
+          "instruction": "push 0x101e4ba4"
+        },
+        {
+          "address": "0x1010ebeb",
+          "instruction": "push eax"
+        },
+        {
+          "address": "0x1010ebec",
+          "instruction": "call 0x1001f160"
+        },
+        {
+          "address": "0x1010ebf1",
+          "instruction": "push 0x0"
+        },
+        {
+          "address": "0x1010ebf3",
+          "instruction": "push 0x2"
+        },
+        {
+          "address": "0x1010ebf5",
+          "instruction": "lea eax,[ebp-0x90]"
+        },
+        {
+          "address": "0x1010ebfb",
+          "instruction": "push eax"
+        },
+        {
+          "address": "0x1010ebfc",
+          "instruction": "push esi"
+        },
+        {
+          "address": "0x1010ebfd",
+          "instruction": "call 0x10119810"
+        },
+        {
+          "address": "0x1010ec02",
+          "instruction": "lea eax,[ebp-0x10]"
+        },
+        {
+          "address": "0x1010ec05",
+          "instruction": "push eax"
+        },
+        {
+          "address": "0x1010ec06",
+          "instruction": "push 0x101e4bcc"
+        },
+        {
+          "address": "0x1010ec0b",
+          "instruction": "jmp 0x1010ec32"
+        },
+        {
+          "address": "0x1010ec0d",
+          "instruction": "push 0x101e4be0"
+        },
+        {
+          "address": "0x1010ec12",
+          "instruction": "push eax"
+        },
+        {
+          "address": "0x1010ec13",
+          "instruction": "call 0x1001f160"
+        },
+        {
+          "address": "0x1010ec18",
+          "instruction": "push 0x0"
+        },
+        {
+          "address": "0x1010ec1a",
+          "instruction": "push 0x2"
+        },
+        {
+          "address": "0x1010ec1c",
+          "instruction": "lea eax,[ebp-0x90]"
+        },
+        {
+          "address": "0x1010ec22",
+          "instruction": "push eax"
+        },
+        {
+          "address": "0x1010ec23",
+          "instruction": "push esi"
+        },
+        {
+          "address": "0x1010ec24",
+          "instruction": "call 0x10119810"
+        },
+        {
+          "address": "0x1010ec29",
+          "instruction": "lea eax,[ebp-0x10]"
+        },
+        {
+          "address": "0x1010ec2c",
+          "instruction": "push eax"
+        },
+        {
+          "address": "0x1010ec2d",
+          "instruction": "push 0x101e4c08"
+        },
+        {
+          "address": "0x1010ec32",
+          "instruction": "push 0x1"
+        },
+        {
+          "address": "0x1010ec34",
+          "instruction": "call DWORD PTR ds:0x1022303c"
+        },
+        {
+          "address": "0x1010ec3a",
+          "instruction": "add esp,0x28"
+        },
+        {
+          "address": "0x1010ec3d",
+          "instruction": "push edi"
+        },
+        {
+          "address": "0x1010ec3e",
+          "instruction": "call 0x10119900"
+        },
+        {
+          "address": "0x1010ec43",
+          "instruction": "add esp,0x4"
+        },
+        {
+          "address": "0x1010ec46",
+          "instruction": "mov ecx,DWORD PTR [ebp-0x4]"
+        },
+        {
+          "address": "0x1010ec49",
+          "instruction": "pop edi"
+        },
+        {
+          "address": "0x1010ec4a",
+          "instruction": "xor ecx,ebp"
+        },
+        {
+          "address": "0x1010ec4c",
+          "instruction": "pop esi"
+        },
+        {
+          "address": "0x1010ec4d",
+          "instruction": "call 0x1013dbb3"
+        },
+        {
+          "address": "0x1010ec52",
+          "instruction": "mov esp,ebp"
+        },
+        {
+          "address": "0x1010ec54",
+          "instruction": "pop ebp"
+        },
+        {
+          "address": "0x1010ec55",
+          "instruction": "ret 0x4"
+        }
+      ]
+    }
+  ],
+  "raw": [
+    {
+      "address": "0x101e4ba4",
+      "bytes_hex": "5354415254494e472054494d4552204154202573202d20534156454420494e20434f4e534f4c4500",
+      "literal": "STARTING TIMER AT %s - SAVED IN CONSOLE"
+    },
+    {
+      "address": "0x101e4bcc",
+      "bytes_hex": "53746172742074696d65207761732025730a00",
+      "literal": "Start time was %s\n"
+    },
+    {
+      "address": "0x101e4be0",
+      "bytes_hex": "454e44494e472054494d4552204154202573202d20534156454420494e20434f4e534f4c4500",
+      "literal": "ENDING TIMER AT %s - SAVED IN CONSOLE"
+    },
+    {
+      "address": "0x101e4c08",
+      "bytes_hex": "456e642074696d65207761732025730a00",
+      "literal": "End time was %s\n"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "analysis/server-client-effects/contract.md",
+      "sha256": "ebd2946547b6f47aad4527236447870be1770998b174994431038340912f41ad"
+    },
+    {
+      "path": "analysis/server-client-effects/evidence.json",
+      "sha256": "5f61458cf1f26ab1fc288b3360d2f35606d2e67541b5df1eb625254d26d07d63"
+    },
+    {
+      "path": "analysis/server-skill-refresh/contract.md",
+      "sha256": "73f8b95f36277f43369377d97971762ddaab936deca486c8fd48628881ce3ac1"
+    },
+    {
+      "path": "analysis/server-booksimon-trigger/contract.md",
+      "sha256": "341b1139f7c055ee5c141ea7f6ee614be657019d9112c09fd7787a219e1461bb"
+    },
+    {
+      "path": "decompiled/server/partial-pass/functions/0x10119810.c",
+      "sha256": "8be8e524b47556b5c0081b7529596a5a8035234660727feab89a3663a8924130"
+    },
+    {
+      "path": "decompiled/server/partial-pass/functions/0x10119900.c",
+      "sha256": "b0096375a65ae14c76dd55cd17986fee89eeae0f1282cde15b86794ada4e1ac7"
+    },
+    {
+      "path": "decompiled/server/partial-pass/functions/0x1001f160.c",
+      "sha256": "1cda07d3d30e01007e925e6ed24449fd14e199cac777f1b565174e7c5ad7594b"
+    }
+  ],
+  "crt_call": {
+    "at": "0x1010ebc8",
+    "target": "0x10174f1b",
+    "argument": "char* EBP-10h",
+    "caller_cleanup": 4,
+    "return_ignored": true,
+    "scope": "separate clock helper audit"
+  }
+}

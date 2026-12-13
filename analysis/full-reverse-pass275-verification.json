@@ -1,0 +1,59 @@
+{
+  "scope": "Static reverse; saved corpus only, not whole-game completeness",
+  "target_executed": false,
+  "before_reviewed": 4051,
+  "new_reviewed": 11,
+  "updated_existing": [
+    "server:0x1002c2a0",
+    "server:0x1002c4b0"
+  ],
+  "after_reviewed": 4062,
+  "remaining_unreviewed": 4722,
+  "prior_reviews_exactly_preserved": 4049,
+  "all_catalog_evidence_references": 133929,
+  "packages": {
+    "server-commentary-doorview": {
+      "source_files": 13,
+      "client_support_source_files": 0,
+      "assembly_ranges": 13,
+      "verified_assembly_byte_rows": 538,
+      "raw_records": 71,
+      "decoded_save_fields": 0,
+      "pinned_paths": 108,
+      "standalone": "{\n  \"result\": \"PASS\",\n  \"target_executed\": false,\n  \"primary_bodies\": 13,\n  \"existing_source_c\": 13,\n  \"new_reviewed\": 11,\n  \"refined_existing\": 2,\n  \"new_c\": 0,\n  \"primary_ranges\": 13,\n  \"primary_bytes\": 1924,\n  \"assembly_byte_rows\": 538,\n  \"decoded_instructions\": 513,\n  \"raw_records\": 71,\n  \"rea_queries\": 13,\n  \"direct_calls\": 14,\n  \"direct_branches\": 53,\n  \"semantic_checkpoints\": 113,\n  \"derived_vtable_slots\": 217,\n  \"all_compared_vtable_slots\": 434,\n  \"class_local_save_fields\": 0,\n  \"native_subset_fixtures\": {\n    \"fixtures_commentary.py\": {\n      \"result\": \"PASS\",\n      \"cases\": 187,\n      \"steps\": 9803,\n      \"covered_instructions\": 87,\n      \"total_instructions\": 87,\n      \"primary_bodies\": 3,\n      \"primary_bytes\": 310,\n      \"body_sha256\": {\n        \"1002c780\": \"357a9d5b826f37eb0551b8cc0e78d6ddbdc9222f3aa204af6978d9e99c5f33a5\",\n        \"1002c7a0\": \"d563f968e8d7143125ca62110c1295cf62356cc990b18b7056a7baf5a1d088b0\",\n        \"1002c850\": \"6cc93cc2dcea38f6c877be2f591ff70f9a0475d871f527ead4ccea11bf46d8b1\"\n      },\n      \"limits\": \"Original instructions of three bodies, nested actual Precache; explicit parentcaps, precache wrapper, SetModel/SetOrigin/SetSize/scheduler/ResetSequenceInfo mocks. No DLL execution or actual spatial/audio/scheduler/animation/lifetime behavior; instruction coverage not runtime equivalence.\"\n    },\n    \"fixtures_doorview.py\": {\n      \"result\": \"PASS\",\n      \"cases\": 81,\n      \"steps\": 1832,\n      \"covered_instructions\": 61,\n      \"total_instructions\": 61,\n      \"body_sha256\": {\n        \"1002f080\": \"74cab9ef827cf0cc9eca04b4ebb5fec4d6c0a1a01280f5fac051e3034c32ab53\",\n        \"1002f0b0\": \"4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e\",\n        \"1002f0c0\": \"dd512838872260e5ed5adc1a62ccb004f5b373d2c9f7f1fffe4c467330ab4a40\",\n        \"1002f0d0\": \"1a79dec59868774645ae86b8fe944ad914d9bbd0d8182eb48b5119ec5e051df2\"\n      },\n      \"limits\": \"Four complete native bodies219B, nested actual Precache; external virtuald0/ProFont/precache-model/SetModel/SetBounds mocks. Tests verify ABI, full EAX, callback ordering/fresh pev and combined stack cleanup. No engine implementation, resources, camera/display or lifetime proof; no native execution.\"\n    }\n  },\n  \"limits\": \"Thirteen full static original bodies; eleven newly REVIEW, two older music-only reviews refined. Fixtures interpret seven small method bodies with explicit external mocks; two full commentary callbacks static-only. Support is not additional review credit. No DLL/game execution, reconstructed source or whole-game equivalence claim.\"\n}"
+    }
+  },
+  "original_server_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+  "other_originals_unchanged": {
+    "client": "e0d0ef0eac981bda321c834e7d73ad7a905cc66bcbed13706bc8e24eac284360",
+    "engine": "9dd34e536c4bb7cda3bc1bc4f0f5f6163687566a16f35c0ea0be59f93da62875"
+  },
+  "checks": {
+    "catalog_matches_all_canonical_notes": true,
+    "catalog_idempotent": true,
+    "catalog_tests": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.003s\n\nOK",
+    "main": true,
+    "no_commits": true,
+    "scope_only_analysis_decompiled_catalog": true,
+    "git_diff_check": true
+  },
+  "hashes": {
+    "decompiled/FUNCTION_CATALOG.txt": "1ca893d67f7027f491cba82f7567cf88aaad0d288963c8d9b41e11bb5dae18e8",
+    "decompiled/PROGRESS.json": "84391e4cf79879e89ee0b155ac3b58450716c43c16da2ff8c7c38ce4b4930727"
+  },
+  "file_accounting": {
+    "c_files": 8896,
+    "c_files_in_reviewed_records": 4174,
+    "c_files_in_unreviewed_records": 4722,
+    "definition": "Counts saved C files including repeated captures; REVIEW may be partial, not recovered compilable original sources."
+  },
+  "percentages": {
+    "reviewed_c_files_percent": 46.92,
+    "reviewed_address_records_percent": 46.24
+  },
+  "source_reconstruction": {
+    "percent": null,
+    "status": "not_assessed",
+    "reason": "No audited inventory of reconstructed compilable implementations and their verified equivalence to the original. Static REVIEW coverage cannot supply this percentage."
+  }
+}

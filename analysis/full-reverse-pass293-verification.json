@@ -1,0 +1,67 @@
+{
+  "result": "PASS",
+  "scope": "Static saved-corpus reverse analysis; no compiling-source or runtime-parity claim",
+  "target_executed": false,
+  "before_reviewed": 4438,
+  "new_reviewed": 13,
+  "after_reviewed": 4451,
+  "remaining_unreviewed": 4333,
+  "prior_reviews_exactly_preserved": 4438,
+  "historical_hashes_preserved": 890,
+  "all_catalog_evidence_references": 170867,
+  "file_accounting": {
+    "c_files": 8896,
+    "unique_address_records": 8784,
+    "c_files_in_reviewed_records": 4563,
+    "c_files_in_unreviewed_records": 4333
+  },
+  "percentages": {
+    "reviewed_c_files_percent": 51.29,
+    "reviewed_address_records_percent": 50.67
+  },
+  "source_reconstruction": {
+    "percent": null,
+    "status": "not_assessed",
+    "reason": "No audited inventory of reconstructed compilable implementations and their verified equivalence to the original. Static REVIEW coverage cannot supply this percentage."
+  },
+  "packet_proof": {
+    "result": "PASS",
+    "target_executed": false,
+    "primary_bodies": 13,
+    "primary_bytes": 1855,
+    "primary_instructions": 506,
+    "raw_pins": 168,
+    "dependencies": 38,
+    "fresh_rea_bodies": 13,
+    "notes": 13,
+    "replays": {
+      "capture.py": "PASS",
+      "a_support_capture.py": "PASS",
+      "b_support_capture.py": "PASS",
+      "c_capture.py": "PASS",
+      "a_fixtures.py": "PASS",
+      "b_fixtures.py": "PASS",
+      "c_fixtures.py": "PASS"
+    },
+    "limitations": "Static analysis and decoded instructions with external mocks; no source/runtime equivalence."
+  },
+  "original_binaries_unchanged": {
+    "server": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+    "client": "e0d0ef0eac981bda321c834e7d73ad7a905cc66bcbed13706bc8e24eac284360",
+    "engine": "9dd34e536c4bb7cda3bc1bc4f0f5f6163687566a16f35c0ea0be59f93da62875"
+  },
+  "checks": {
+    "catalog_tests": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.004s\n\nOK",
+    "catalog_idempotent": true,
+    "canonical_notes_match": true,
+    "main": true,
+    "no_commits": true,
+    "scope_only_analysis": true,
+    "git_diff_check": true
+  },
+  "hashes": {
+    "decompiled/FUNCTION_CATALOG.txt": "c2c87f43f298b97505dd0218b18dfec17fa733fa5b0cbee79ee26e1464bc5e37",
+    "decompiled/PROGRESS.json": "1831ed95d0b38be2d2091d4e712d31ebe824fb588f3f422b8be38d4d23b8b4b8",
+    "tools/catalog_decompiled.py": "9134c790c1b9aa50c7e9079c5958e5ea145364fa3d02793ffde36e69d80e30b8"
+  }
+}

@@ -1,0 +1,11 @@
+# PASS278 — bounded original-instruction fixtures
+
+`fixtures_nerd.py`: PASS **1 528 cases / 42 069 steps / 242 of 242 instructions**, пять полных тел, 867 байт. Оригинальный hl.dll не загружается и не исполняется. Инструкции взяты из exact-byte capture; shared interpreter SHA pinned. Локальные расширения реализуют JB, lower-lane ANDPS и конкретные DWORD x87 FMUL/FSUBR/FLDZ. Все return sites включены в coverage; native RET cleanup применяется и проверяется.
+
+Cases: AttackSound18; speed delta1000; desired speed80; directional sequence388; impact sound42. Проверены RNG order/семь аргументов EmitSound/оба sample entries/четыре jump-table arms/unsigned reject/fresh pev, все арифметические ветви/NaN/Inf/±0/переиспользование caller slots/ignored input, strict tie sequence selection и fresh globals/private reads после mock callback. Отсутствие чтения direction в zero/NaN delta и near-distance paths проверяется нулевым немаппированным указателем. Полный EAX lookup проверен для0,1,80000000,ffffffff.
+
+External RandomLong, EmitSound, MakeVectors и LookupSequence явно mocked: это проверка native caller logic и ABI, не реального engine RNG, тригонометрии, моделей или звука. Adversarial callback mutations и out-of-contract RNG values используются как граничные probes и не объявляются штатным engine поведением. Sound table чтение вне обычного диапазона проверяется искусственно отображённой памятью.
+
+SSE lower-lane arithmetic округляется после каждой инструкции. Для x87 finite probes выбраны значения, где умножение float32 z на100/600 и вычитание400 точно представимы в binary64; среди них z=1.0000001192092896 демонстрирует сохранение результата шире float32. Модель не заявляет полной эквивалентности 80-bit x87, всех rounding modes, exception flags, signaling NaN payload, FTZ/DAZ или аппаратных fault paths. NaN probes проверяют masked unordered branch behavior. Все 242 адреса достигнуты, но это не исчерпывает пространство входов и не доказывает runtime/game parity.
+
+Native-byte binding проверяется capture и общим packet verifier: сама fixture доверяет уже проверенному JSON instructions и не сверяет PE при каждом запуске. Return sentinel, callee cleanup, сохранность nonvolatile registers и следующего caller DWORD проверяются для каждого case.

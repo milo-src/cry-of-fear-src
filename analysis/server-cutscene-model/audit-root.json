@@ -1,0 +1,189 @@
+{
+  "target_executed": false,
+  "scope": "Four full native lifecycle bodies, static only",
+  "functions": [
+    {
+      "address": "0x1002bee0",
+      "instructions": 16
+    },
+    {
+      "address": "0x1002bf10",
+      "instructions": 20
+    },
+    {
+      "address": "0x1002bf50",
+      "instructions": 40
+    },
+    {
+      "address": "0x1002c030",
+      "instructions": 49
+    }
+  ],
+  "semantic_points": [
+    {
+      "address": "0x1002beeb",
+      "instruction": "je 0x1002bf02",
+      "meaning": "zero model selects fallback"
+    },
+    {
+      "address": "0x1002befb",
+      "instruction": "call 0x10116990",
+      "meaning": "custom model helper"
+    },
+    {
+      "address": "0x1002bf02",
+      "instruction": "mov eax,0x101a9af4",
+      "meaning": "fallback literal"
+    },
+    {
+      "address": "0x1002bf08",
+      "instruction": "call 0x10116990",
+      "meaning": "fallback model helper"
+    },
+    {
+      "address": "0x1002bf19",
+      "instruction": "call 0x1000ea60",
+      "meaning": "inherited restore"
+    },
+    {
+      "address": "0x1002bf20",
+      "instruction": "jne 0x1002bf27",
+      "meaning": "base full EAX gate"
+    },
+    {
+      "address": "0x1002bf27",
+      "instruction": "mov ecx,DWORD PTR [ebp+0x8]",
+      "meaning": "reread reader after parent"
+    },
+    {
+      "address": "0x1002bf2a",
+      "instruction": "push 0x4",
+      "meaning": "four descriptors"
+    },
+    {
+      "address": "0x1002bf37",
+      "instruction": "call 0x10117010",
+      "meaning": "own reader"
+    },
+    {
+      "address": "0x1002bf55",
+      "instruction": "mov edi,DWORD PTR [ebp+0x8]",
+      "meaning": "cached writer"
+    },
+    {
+      "address": "0x1002bf5b",
+      "instruction": "call 0x1000eaa0",
+      "meaning": "inherited save"
+    },
+    {
+      "address": "0x1002bf62",
+      "instruction": "jne 0x1002bf6a",
+      "meaning": "base full EAX gate"
+    },
+    {
+      "address": "0x1002bf79",
+      "instruction": "mov edx,DWORD PTR [ecx+0x1d0]",
+      "meaning": "targetname diagnostic"
+    },
+    {
+      "address": "0x1002bf8d",
+      "instruction": "je 0x1002bf9f",
+      "meaning": "fallback owner label"
+    },
+    {
+      "address": "0x1002bf94",
+      "instruction": "call 0x1011adc0",
+      "meaning": "own writer"
+    },
+    {
+      "address": "0x1002bf9f",
+      "instruction": "add eax,DWORD PTR [ecx]",
+      "meaning": "classname diagnostic"
+    },
+    {
+      "address": "0x1002bfa4",
+      "instruction": "call 0x1011adc0",
+      "meaning": "own writer fallback"
+    },
+    {
+      "address": "0x1002c03b",
+      "instruction": "call DWORD PTR [eax+0x30]",
+      "meaning": "virtual Precache"
+    },
+    {
+      "address": "0x1002c049",
+      "instruction": "je 0x1002c05b",
+      "meaning": "null model fallback"
+    },
+    {
+      "address": "0x1002c066",
+      "instruction": "call DWORD PTR ds:0x10222f50",
+      "meaning": "SetModel"
+    },
+    {
+      "address": "0x1002c06f",
+      "instruction": "mov DWORD PTR [ebp-0xc],0x41800000",
+      "meaning": "max x16"
+    },
+    {
+      "address": "0x1002c080",
+      "instruction": "mov DWORD PTR [ebp-0x4],0x42100000",
+      "meaning": "max z36"
+    },
+    {
+      "address": "0x1002c087",
+      "instruction": "mov DWORD PTR [ebp-0x18],0xc1800000",
+      "meaning": "min x-16"
+    },
+    {
+      "address": "0x1002c09d",
+      "instruction": "mov DWORD PTR [ebp-0x10],0xc2100000",
+      "meaning": "min z-36"
+    },
+    {
+      "address": "0x1002c0a4",
+      "instruction": "call 0x1011a030",
+      "meaning": "SetSize fixed bounds"
+    },
+    {
+      "address": "0x1002c0af",
+      "instruction": "mov DWORD PTR [eax+0x10c],0x0",
+      "meaning": "solid not"
+    },
+    {
+      "address": "0x1002c0bc",
+      "instruction": "mov DWORD PTR [eax+0x108],0x8",
+      "meaning": "movetype noclip"
+    },
+    {
+      "address": "0x1002c0c9",
+      "instruction": "test BYTE PTR [eax+0x1a4],0x1",
+      "meaning": "spawnflag1"
+    },
+    {
+      "address": "0x1002c0d2",
+      "instruction": "or DWORD PTR [eax+0x118],0x20",
+      "meaning": "OR nointerp"
+    },
+    {
+      "address": "0x1002c0d9",
+      "instruction": "cmp DWORD PTR [esi+0x18c],0x1",
+      "meaning": "signed compare before callback store"
+    },
+    {
+      "address": "0x1002c0e0",
+      "instruction": "mov DWORD PTR [esi+0x80],0x1002beb0",
+      "meaning": "mutable Use binding"
+    },
+    {
+      "address": "0x1002c0ea",
+      "instruction": "jge 0x1002c0f6",
+      "meaning": "signed >=1 preserves index"
+    },
+    {
+      "address": "0x1002c0ec",
+      "instruction": "mov DWORD PTR [esi+0x18c],0x1",
+      "meaning": "minimum current1"
+    }
+  ]
+}

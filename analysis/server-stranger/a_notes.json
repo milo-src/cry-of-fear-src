@@ -1,0 +1,132 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x10075f30",
+      "proposed_name": "CStranger_Factory_ReuseOrAllocate36C",
+      "subsystem": "monsters",
+      "summary_ru": "Возвращает существующий объект CStranger либо выделяет приватные36ch байт.",
+      "confidence": "high",
+      "details_ru": [
+        "cdecl(pev*),92B/35 instructions; preserves EBP/ESI, plain RET, full EAX pointer result. NULL input calls engine CreateEntity10222f9c; nonNULL returned edict yields pev=edict+80. It reads pev+20c; nonNULL edict.private+7c returns unchanged with no reset/constructor/Spawn.",
+        "Otherwise AllocEntPrivateData10223044(edict,36c), including NULL edict if supplied by input, caller cleanup8. NonNULL allocation receives exactly two DWORD stores: vptr101bac60 and pev+4; remaining bytes untouched by this body. Incoming argument stack slot is overwritten first with pev and later allocation on that path.",
+        "Original hazards remain: NULL input with failed creation reads address20c at10075f51; failed allocation takes XOR EAX,EAX then writes[4]=pev at10075f86. Existing-private path does not execute this low-address write. Ghidra void/iRam00000004 rendering is not a valid replacement for the native ABI/control flow. Fixtures cover both symbolic faults and A5 allocation preservation after first8 bytes; real allocator behavior stays external."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10075f30.c",
+        "analysis/server-stranger/a_contract.md",
+        "analysis/server-stranger/native.json",
+        "analysis/server-stranger/a_support.json",
+        "analysis/server-stranger/a_fixtures.json",
+        "analysis/server-stranger/c_support.json",
+        "analysis/server-stranger/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10075f90",
+      "proposed_name": "CStranger_AlertSound_FixedPitchVoiceLoopSample",
+      "subsystem": "monsters",
+      "summary_ru": "Передаёт st_voiceloop.wav в звук с фиксированным pitch100 и channel1.",
+      "confidence": "high",
+      "details_ru": [
+        "Actual slot230 is AlertSound, not IdleSound. Complete67B/20 instructions, thiscall()/RET, preserves ESI=W. Stage pitch100,flags0,attenuation0.8f,volume1.0f; then one RNG102230b0(0,0), cleanup8. Indexes table10212df0 containing stranger/st_voiceloop.wav. Do not remove the degenerate RNG call; it is an actual callback.",
+        "After RNG reload W+4 then V+20c; EmitSound100fc9f0(fresh edict,1,sample,1,.8,0,100), cleanup1c. Four pre-staged sound arguments are not extra RNG arguments despite misleading pseudocode. No randomized pitch, pre-gate, timer/state write or index clamp. Incidental EAX is not a success contract. Sample filename does not prove a repeat scheduler or runtime looping; this body emits once per invocation. Fixtures check exact arguments/order and pev replaced by RNG."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10075f90.c",
+        "analysis/server-stranger/a_contract.md",
+        "analysis/server-stranger/native.json",
+        "analysis/server-stranger/a_support.json",
+        "analysis/server-stranger/a_fixtures.json",
+        "analysis/server-stranger/c_support.json",
+        "analysis/server-stranger/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10075fe0",
+      "proposed_name": "CStranger_Classify_OverrideOr7",
+      "subsystem": "monsters",
+      "summary_ru": "Возвращает ненулевой override класса, иначе числовой default7.",
+      "confidence": "high",
+      "details_ru": [
+        "Slot50,17B/5 instructions, thiscall()/plainRET. Exactly one DWORD[W+350] read into ECX, EAX=7, TEST ECX, CMOVNE EAX,ECX. Every nonzero bit pattern including negative/high-bit values passes through without validation.",
+        "No callbacks, writes or second field load. Full EAX result, not AL. Fixtures exercise0/1/7/ffffffff/80000000 and unchanged object bytes. Default is numeric7; no unsupported enum name is introduced."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10075fe0.c",
+        "analysis/server-stranger/a_contract.md",
+        "analysis/server-stranger/native.json",
+        "analysis/server-stranger/a_support.json",
+        "analysis/server-stranger/a_fixtures.json",
+        "analysis/server-stranger/c_support.json",
+        "analysis/server-stranger/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10076000",
+      "proposed_name": "CStranger_DeathSound_SingleSampleRandomPitch",
+      "subsystem": "monsters",
+      "summary_ru": "Передаёт st_death.wav с pitch=RNG(-5,5)+100.",
+      "confidence": "high",
+      "details_ru": [
+        "Actual slot22c DeathSound;82B/25 instructions, thiscall()/RET, preserves ESI=W. RNG(-5,5), cleanup8, DWORD wrapping add100 decimal. Stage sound tail; second RNG(0,0), cleanup8; table10212df4 contains stranger/st_death.wav. The second RNG must remain despite one sample.",
+        "After callbacks fresh W+4/V+20c, EmitSound100fc9f0(edict,2,sample,1,.8,0,pitch), cleanup1c. Literal float bits3f800000 and3f4ccccd; no conversion from approximate text during original execution. No health/timer/cooldown write or local index guard. Fixtures check both pitch endpoints, zero, signed/high-bit wrap and fresh pev. This method alone does not establish when the full death lifecycle invokes it or actual sound playback."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10076000.c",
+        "analysis/server-stranger/a_contract.md",
+        "analysis/server-stranger/native.json",
+        "analysis/server-stranger/a_support.json",
+        "analysis/server-stranger/a_fixtures.json",
+        "analysis/server-stranger/c_support.json",
+        "analysis/server-stranger/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100760d0",
+      "proposed_name": "CStranger_IgnoreConditions_MeleeCooldown368",
+      "subsystem": "monsters",
+      "summary_ru": "Расширяет inherited condition mask и обновляет float deadline+368.",
+      "confidence": "high",
+      "details_ru": [
+        "Slot1dc,98B/28 instructions, thiscall()/RET, full DWORD EAX. First100bf880 BaseIgnoreConditions, preserve result in EDX; then read fresh activityW214, timerW368 and G.time. Decimal activity30: COMISS(timer,now)/JB skips less and unordered. Only ordered timer>=now returns baseMask OR300h; there is no timer write in that branch.",
+        "Decimal activities26/27: COMISS(now,timer)/JBE skips <= and unordered; only ordered now>timer stores float32(now+2.0f) atW368. Equality does not extend, NaN excludes writes, signed zeros compare equal. Other activities do not change mask/timer. After BaseIgnoreConditions there are no further callbacks. Do not copy previous class offset36c into this body.",
+        "Fixtures526 cases cover timer/time ordering, NaN/±Inf/±0, high-bit masks and a base callback changing activity/deadline/global pointer. +368 remains a numeric float consumer, not an asserted own save-descriptor name. Inherited cinematic/schedule mask behavior is a bounded external dependency."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100760d0.c",
+        "analysis/server-stranger/a_contract.md",
+        "analysis/server-stranger/native.json",
+        "analysis/server-stranger/a_support.json",
+        "analysis/server-stranger/a_fixtures.json",
+        "analysis/server-stranger/c_support.json",
+        "analysis/server-stranger/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100766e0",
+      "proposed_name": "monster_stranger_FactoryTailThunk",
+      "subsystem": "monsters",
+      "summary_ru": "Экспорт monster_stranger передаёт управление фабрике CStranger.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete5B/1 instruction: JMP10075f30. Original cdecl frame and full factory pointer result preserved. Export identity is confirmed in c_support.json; expanded decompiler pseudocode is not another implementation.",
+        "Fixture interprets the thunk together with its factory across reuse/allocation and original NULL create read20c / allocation write4. No separate constructor or Spawn is introduced. This is a local export contract, not restoration of the entire class."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100766e0.c",
+        "analysis/server-stranger/a_contract.md",
+        "analysis/server-stranger/native.json",
+        "analysis/server-stranger/a_support.json",
+        "analysis/server-stranger/a_fixtures.json",
+        "analysis/server-stranger/c_support.json",
+        "analysis/server-stranger/contract.md"
+      ]
+    }
+  ]
+}

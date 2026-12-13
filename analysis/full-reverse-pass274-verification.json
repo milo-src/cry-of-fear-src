@@ -1,0 +1,56 @@
+{
+  "scope": "Static reverse; saved corpus only, not whole-game completeness",
+  "target_executed": false,
+  "before_reviewed": 4040,
+  "new_reviewed": 11,
+  "updated_existing": [],
+  "after_reviewed": 4051,
+  "remaining_unreviewed": 4733,
+  "prior_reviews_exactly_preserved": 4040,
+  "all_catalog_evidence_references": 132505,
+  "packages": {
+    "server-cutscene-model": {
+      "source_files": 11,
+      "client_support_source_files": 0,
+      "assembly_ranges": 11,
+      "verified_assembly_byte_rows": 878,
+      "raw_records": 68,
+      "decoded_save_fields": 4,
+      "pinned_paths": 79,
+      "standalone": "{\n  \"result\": \"PASS\",\n  \"target_executed\": false,\n  \"primary_bodies\": 11,\n  \"existing_source_c\": 11,\n  \"new_c\": 0,\n  \"primary_ranges\": 11,\n  \"primary_bytes\": 2751,\n  \"assembly_byte_rows\": 878,\n  \"decoded_instructions\": 870,\n  \"raw_records\": 68,\n  \"rea_queries\": 11,\n  \"direct_calls\": 40,\n  \"direct_branches\": 72,\n  \"semantic_checkpoints\": 159,\n  \"derived_vtable_slots\": 72,\n  \"all_compared_vtable_slots\": 144,\n  \"save_fields\": 4,\n  \"native_subset_fixtures\": {\n    \"fixtures_behavior.py\": {\n      \"result\": \"PASS\",\n      \"cases\": 609,\n      \"steps\": 52941,\n      \"covered_instructions\": 139,\n      \"total_instructions\": 139,\n      \"body_sha256\": {\n        \"1002beb0\": \"b9a3f3eb6c84eed87b612a7f60d292abe3a63376b8d9ae431fb7d83af23b36c7\",\n        \"1002bfb0\": \"cdb016f817c3d2f094162c4e6b5059a4682044b3c33cf9b17a1764f46e75b73c\",\n        \"1002c100\": \"c04ae73a7afab5eac6362d2e9fbe9395ce33bee816610891a5fa6421b81ce1ef\"\n      },\n      \"limits\": \"Three complete native bodies459B, including nested SelectAnimation. Lookup/reset/model/duration/alert/scheduler mocked explicitly. Signed/out-of-range indices use provisioned synthetic memory, not proof of safe arrays. No native execution, engine timing, callback lifetime or FP exception proof.\"\n    },\n    \"fixtures_keys.py\": {\n      \"result\": \"PASS\",\n      \"cases\": 802,\n      \"steps\": 226784,\n      \"covered_instructions\": 568,\n      \"total_instructions\": 568,\n      \"primary_bodies\": 1,\n      \"primary_bytes\": 1798,\n      \"body_sha256\": {\n        \"1002b7a0\": \"80d53ce1c33c255e1068ba1d010a8cc44959e9d0581d34586bbe5857a5cbbac9\"\n      },\n      \"limits\": \"Original instructions interpreted with explicit StringEqualsBytes, AllocString and inherited KeyValue mocks. All30 slots,13 counter omission, repeated/out-of-order/sparse keys, wrap, write order, callback mutation, ABI and aliasing exercised. No target execution, actual allocator/parser failure semantics, runtime equivalence or downstream animation playback tested.\"\n    }\n  },\n  \"limits\": \"Eleven full static original bodies. Fixtures interpret a bounded instruction subset with explicit external mocks; support is not additional review credit. No DLL/game execution, reconstructed source or whole-game equivalence claim.\"\n}"
+    }
+  },
+  "original_server_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+  "other_originals_unchanged": {
+    "client": "e0d0ef0eac981bda321c834e7d73ad7a905cc66bcbed13706bc8e24eac284360",
+    "engine": "9dd34e536c4bb7cda3bc1bc4f0f5f6163687566a16f35c0ea0be59f93da62875"
+  },
+  "checks": {
+    "catalog_matches_all_canonical_notes": true,
+    "catalog_idempotent": true,
+    "catalog_tests": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.003s\n\nOK",
+    "main": true,
+    "no_commits": true,
+    "scope_only_analysis_decompiled_catalog": true,
+    "git_diff_check": true
+  },
+  "hashes": {
+    "decompiled/FUNCTION_CATALOG.txt": "11b6ae127ae753861f64b4da54a6f2c41b2cb5120e979ebbf4780d4ad5c42036",
+    "decompiled/PROGRESS.json": "6cfebe7b5d22316314f9834640158551c281a245e8d7f72266b72bc286e4b53e"
+  },
+  "file_accounting": {
+    "c_files": 8896,
+    "c_files_in_reviewed_records": 4163,
+    "c_files_in_unreviewed_records": 4733,
+    "definition": "Counts saved C files including repeated captures; REVIEW may be partial, not recovered compilable original sources."
+  },
+  "percentages": {
+    "reviewed_c_files_percent": 46.8,
+    "reviewed_address_records_percent": 46.12
+  },
+  "source_reconstruction": {
+    "percent": null,
+    "status": "not_assessed",
+    "reason": "No audited inventory of reconstructed compilable implementations and their verified equivalence to the original. Static REVIEW coverage cannot supply this percentage."
+  }
+}

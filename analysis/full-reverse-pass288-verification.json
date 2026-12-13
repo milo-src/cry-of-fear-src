@@ -1,0 +1,132 @@
+{
+  "result": "PASS",
+  "scope": "Static saved-corpus reverse analysis; no compiling-source or runtime-parity claim",
+  "target_executed": false,
+  "before_reviewed": 4323,
+  "new_reviewed": 44,
+  "after_reviewed": 4367,
+  "remaining_unreviewed": 4417,
+  "prior_reviews_exactly_preserved": 4323,
+  "historical_hashes_preserved": 880,
+  "all_catalog_evidence_references": 170341,
+  "file_accounting": {
+    "c_files": 8896,
+    "unique_address_records": 8784,
+    "c_files_in_reviewed_records": 4479,
+    "c_files_in_unreviewed_records": 4417
+  },
+  "percentages": {
+    "reviewed_c_files_percent": 50.35,
+    "reviewed_address_records_percent": 49.72
+  },
+  "source_reconstruction": {
+    "percent": null,
+    "status": "not_assessed",
+    "reason": "No audited inventory of reconstructed compilable implementations and their verified equivalence to the original. Static REVIEW coverage cannot supply this percentage."
+  },
+  "packet_proof": {
+    "result": "PASS",
+    "target_executed": false,
+    "counts": {
+      "primary_bodies": 44,
+      "primary_bytes": 7179,
+      "primary_instructions": 1932,
+      "raw_pins": 305,
+      "dependencies": 83
+    },
+    "prior_review_count": 27,
+    "fresh_rea_bodies": 44,
+    "note_count": 44,
+    "replays": {
+      "p288_a_capture.py": {
+        "result": "PASS",
+        "unchanged_outputs": [
+          "p288_a.json"
+        ],
+        "suppressed_writes": 1,
+        "child_replays": [],
+        "stdout": "{'bodies': 13, 'bytes': 2262, 'instructions': 610}\n"
+      },
+      "p288_a_fixtures.py": {
+        "result": "PASS",
+        "unchanged_outputs": [
+          "p288_a_fixtures.md"
+        ],
+        "suppressed_writes": 1,
+        "child_replays": [],
+        "stdout": "{\n  \"cases\": 718,\n  \"completed_cases\": 714,\n  \"expected_fault_cases\": 4,\n  \"decoded_instruction_steps\": 31446,\n  \"covered_instructions\": 604,\n  \"total_instructions\": 610,\n  \"uncovered\": [\n    {\n      \"address\": \"0x1006a6cf\",\n      \"instruction\": \"mov ecx,esi\"\n    },\n    {\n      \"address\": \"0x1006a6d1\",\n      \"instruction\": \"call 0x10087940\"\n    },\n    {\n      \"address\": \"0x1006a6d6\",\n      \"instruction\": \"pop esi\"\n    },\n    {\n      \"address\": \"0x1006a6d7\",\n      \"instruction\": \"pop ebp\"\n    },\n    {\n      \"address\": \"0x1006a6d8\",\n      \"instruction\": \"ret 0x8\"\n    },\n    {\n      \"address\": \"0x1006aacc\",\n      \"instruction\": \"call 0x1016be90\"\n    }\n  ],\n  \"groups\": {\n    \"factory\": 16,\n    \"factory-create-null\": 2,\n    \"factory-allocate-null\": 2,\n    \"alert\": 6,\n    \"zero-overrides\": 2,\n    \"classify\": 5,\n    \"animation-events\": 400,\n    \"ignore-conditions\": 40,\n    \"rcrazy-death\": 36,\n    \"rcrazy-death-actors\": 8,\n    \"precache\": 2,\n    \"yaw-cvar\": 8,\n    \"spawn\": 40,\n    \"damage\": 144,\n    \"event-callback-reloads\": 3,\n    \"mask-callback-reloads\": 1,\n    \"yaw-callback-reloads\": 1,\n    \"spawn-callback-reloads\": 1,\n    \"damage-callback-reloads\": 1\n  },\n  \"expected_native_hazards\": [\n    {\n      \"group\": \"factory-create-null\",\n      \"pc\": \"0x1006a2e1\",\n      \"fault\": \"524\"\n    },\n    {\n      \"group\": \"factory-allocate-null\",\n      \"pc\": \"0x1006a316\",\n      \"fault\": \"('invalid-write', 4, 4)\"\n    },\n    {\n      \"group\": \"factory-create-null\",\n      \"pc\": \"0x1006a2e1\",\n      \"fault\": \"524\"\n    },\n    {\n      \"group\": \"factory-allocate-null\",\n      \"pc\": \"0x1006a316\",\n      \"fault\": \"('invalid-write', 4, 4)\"\n    }\n  ],\n  \"vm_sha256\": \"7e129367c3fd53e9ed53002b17e176cb38bc59b14aa57cb221cfee16879a61f6\",\n  \"script_sha256\": \"4bc03a376f51d3317a66aea548989c3c7963a0c19565b48279b8d9e895922467\",\n  \"target_executed\": false\n}\n"
+      },
+      "p288_b_capture.py": {
+        "result": "PASS",
+        "unchanged_outputs": [
+          "p288_b.json"
+        ],
+        "suppressed_writes": 1,
+        "child_replays": [],
+        "stdout": "{'bodies': 16, 'bytes': 2337, 'instructions': 621}\n"
+      },
+      "p288_b_fixtures.py": {
+        "result": "PASS",
+        "unchanged_outputs": [
+          "p288_b_fixtures.md"
+        ],
+        "suppressed_writes": 1,
+        "child_replays": [],
+        "stdout": "{\"binary_sha256\": \"751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641\", \"cases\": 955, \"covered_instructions\": 615, \"decoded_steps\": 38651, \"evidence_sha256\": \"4665fc0bfb82adf3b883f63ef11c2a7034dcbfa7a0e9ce835b0d06537f0197e5\", \"expected_faults\": [{\"address\": \"0x4\", \"entry\": \"0x1006ac10\", \"pc\": \"0x1006ac66\"}, {\"address\": \"0x4\", \"entry\": \"0x1006ac10\", \"pc\": \"0x1006ac66\"}, {\"address\": \"0x4\", \"entry\": \"0x1006ac10\", \"pc\": \"0x1006ac66\"}, {\"address\": \"0x4\", \"entry\": \"0x1006ac10\", \"pc\": \"0x1006ac66\"}, {\"address\": \"0x4\", \"entry\": \"0x1006b5b0\", \"pc\": \"0x1006ac66\"}, {\"address\": \"0x4\", \"entry\": \"0x1006b5b0\", \"pc\": \"0x1006ac66\"}, {\"address\": \"0x4\", \"entry\": \"0x1006b5b0\", \"pc\": \"0x1006ac66\"}, {\"address\": \"0x4\", \"entry\": \"0x1006b5b0\", \"pc\": \"0x1006ac66\"}, {\"address\": \"0x20c\", \"entry\": \"0x1006ac10\", \"pc\": \"0x1006ac31\"}, {\"address\": \"0x20c\", \"entry\": \"0x1006b5b0\", \"pc\": \"0x1006ac31\"}], \"groups\": {\"0x1006ac70\": 4, \"0x1006ac80\": 4, \"0x1006ac90\": 4, \"0x1006aca0\": 4, \"0x1006acb0\": 5, \"0x1006acd0\": 1, \"0x1006ad00\": 121, \"0x1006ad70\": 222, \"0x1006af00\": 205, \"0x1006b160\": 2, \"0x1006b1c0\": 16, \"0x1006b200\": 11, \"0x1006b240\": 51, \"0x1006b3c0\": 279, \"factory\": 24, \"factory-null-create\": 2}, \"limits\": [\"External calls explicitly mocked; only selected Precache executes nested decoded instructions.\", \"Original direct gib predicate returns zero; dominated branch is static-only.\", \"CRT negative-sqrt fallback is static-only; no PC forcing.\", \"No original DLL/game execution or full runtime equivalence.\"], \"missing\": [{\"address\": \"0x1006ad8f\", \"instruction\": \"mov ecx,esi\"}, {\"address\": \"0x1006ad91\", \"instruction\": \"call 0x10087940\"}, {\"address\": \"0x1006ad96\", \"instruction\": \"pop esi\"}, {\"address\": \"0x1006ad97\", \"instruction\": \"pop ebp\"}, {\"address\": \"0x1006ad98\", \"instruction\": \"ret 0x8\"}, {\"address\": \"0x1006b47c\", \"instruction\": \"call 0x1016be90\"}], \"result\": \"PASS\", \"script_sha256\": \"ed38926cf532831df31645ceffc4b1416614e997df03483a6fcc437afbb6afd1\", \"target_executed\": false, \"total_instructions\": 621, \"vm_sha256\": \"7e129367c3fd53e9ed53002b17e176cb38bc59b14aa57cb221cfee16879a61f6\"}\n"
+      },
+      "p288_c_capture.py": {
+        "result": "PASS",
+        "unchanged_outputs": [
+          "p288_c.json"
+        ],
+        "suppressed_writes": 2,
+        "child_replays": [
+          {
+            "result": "PASS",
+            "unchanged_outputs": [],
+            "suppressed_writes": 0,
+            "child_replays": [],
+            "stdout": "{\"cases\": 828, \"cases_by_entry\": {\"0x1006b5c0\": 7, \"0x1006b620\": 13, \"0x1006b6b0\": 6, \"0x1006b710\": 3, \"0x1006b720\": 3, \"0x1006b730\": 5, \"0x1006b750\": 68, \"0x1006b9b0\": 65, \"0x1006ba20\": 149, \"0x1006bbb0\": 24, \"0x1006bc20\": 2, \"0x1006bcd0\": 11, \"0x1006bd10\": 100, \"0x1006be60\": 365, \"0x1006c050\": 7}, \"covered_instructions\": 695, \"decoded_steps\": 49516, \"missing\": [\"0x1006ba3f\", \"0x1006ba41\", \"0x1006ba46\", \"0x1006ba47\", \"0x1006ba48\", \"0x1006bf1c\"], \"result\": \"PASS\", \"static_only\": \"Five gib-action instructions ruled out by exact zero helper; one negative squared-norm CRTsqrt call unreachable under modeled ordinary FP.\", \"symbolic_faults\": [{\"access\": [\"read\", \"0x20c\", 4], \"entry\": \"0x1006b5c0\", \"pc\": \"0x1006b5e1\"}, {\"access\": [\"write\", \"0x4\", 4], \"entry\": \"0x1006b5c0\", \"pc\": \"0x1006b616\"}, {\"access\": [\"read\", \"0x20c\", 4], \"entry\": \"0x1006c050\", \"pc\": \"0x1006b5e1\"}, {\"access\": [\"write\", \"0x4\", 4], \"entry\": \"0x1006c050\", \"pc\": \"0x1006b616\"}], \"target_executed\": false, \"total_instructions\": 701}\n"
+          }
+        ],
+        "stdout": "{\"result\": \"PASS\", \"bytes\": 2580, \"instructions\": 701, \"raw\": 65, \"dependencies\": 32}\n"
+      },
+      "p288_c_fixtures.py": {
+        "result": "PASS",
+        "unchanged_outputs": [],
+        "suppressed_writes": 0,
+        "child_replays": [],
+        "stdout": "{\"cases\": 828, \"cases_by_entry\": {\"0x1006b5c0\": 7, \"0x1006b620\": 13, \"0x1006b6b0\": 6, \"0x1006b710\": 3, \"0x1006b720\": 3, \"0x1006b730\": 5, \"0x1006b750\": 68, \"0x1006b9b0\": 65, \"0x1006ba20\": 149, \"0x1006bbb0\": 24, \"0x1006bc20\": 2, \"0x1006bcd0\": 11, \"0x1006bd10\": 100, \"0x1006be60\": 365, \"0x1006c050\": 7}, \"covered_instructions\": 695, \"decoded_steps\": 49516, \"missing\": [\"0x1006ba3f\", \"0x1006ba41\", \"0x1006ba46\", \"0x1006ba47\", \"0x1006ba48\", \"0x1006bf1c\"], \"result\": \"PASS\", \"static_only\": \"Five gib-action instructions ruled out by exact zero helper; one negative squared-norm CRTsqrt call unreachable under modeled ordinary FP.\", \"symbolic_faults\": [{\"access\": [\"read\", \"0x20c\", 4], \"entry\": \"0x1006b5c0\", \"pc\": \"0x1006b5e1\"}, {\"access\": [\"write\", \"0x4\", 4], \"entry\": \"0x1006b5c0\", \"pc\": \"0x1006b616\"}, {\"access\": [\"read\", \"0x20c\", 4], \"entry\": \"0x1006c050\", \"pc\": \"0x1006b5e1\"}, {\"access\": [\"write\", \"0x4\", 4], \"entry\": \"0x1006c050\", \"pc\": \"0x1006b616\"}], \"target_executed\": false, \"total_instructions\": 701}\n"
+      },
+      "p288_identity_capture.py": {
+        "result": "PASS",
+        "unchanged_outputs": [
+          "p288_identity.json"
+        ],
+        "suppressed_writes": 1,
+        "child_replays": [],
+        "stdout": "{\"classes\": [{\"name\": \"CRCrazy\", \"slots\": 145, \"overrides\": 11, \"following\": \"models/runningcrazy.mdl\"}, {\"name\": \"CSawCrazy\", \"slots\": 145, \"overrides\": 13, \"following\": \"sawcrazy/death.wav\"}, {\"name\": \"CSawrunner\", \"slots\": 145, \"overrides\": 12, \"following\": \"models/sawrunner.mdl\"}], \"exports\": 4, \"nonpadding_gaps\": [], \"pins\": 183, \"deps\": 8}\n"
+      }
+    },
+    "limits": "Static saved-corpus analysis and decoded-instruction mocks only; no original DLL execution or source/runtime equivalence."
+  },
+  "original_binaries_unchanged": {
+    "server": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+    "client": "e0d0ef0eac981bda321c834e7d73ad7a905cc66bcbed13706bc8e24eac284360",
+    "engine": "9dd34e536c4bb7cda3bc1bc4f0f5f6163687566a16f35c0ea0be59f93da62875"
+  },
+  "checks": {
+    "catalog_tests": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.016s\n\nOK",
+    "catalog_idempotent": true,
+    "canonical_notes_match": true,
+    "main": true,
+    "no_commits": true,
+    "scope_only_analysis": true,
+    "git_diff_check": true
+  },
+  "hashes": {
+    "decompiled/FUNCTION_CATALOG.txt": "b56ebe75e64fa115b8eb55130d5e3cea00ed20bc7f36479949f5c508eacfb587",
+    "decompiled/PROGRESS.json": "1fccddd74760037c2126f0575b2f199e95a82a0c84d62ebfbce3d575f8b69476",
+    "tools/catalog_decompiled.py": "e46da1a79121e75210a6e100fb22698ec9eca54b442f13cad48b4bcaad7be294"
+  }
+}

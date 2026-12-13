@@ -1,0 +1,100 @@
+{
+  "binary": "D:/Steam/steamapps/common/Cry of Fear/cryoffear/cl_dlls/hl.dll",
+  "binary_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+  "target_executed": false,
+  "new_review_credit": 0,
+  "raw": [
+    {
+      "address": "0x10212df0",
+      "size": 8,
+      "bytes_hex": "28ac1b1044ac1b10",
+      "sha256": "2b4c63d0213337f62615b6c6ae8c24e130865b991666f4a31afc588931f3fdfe",
+      "label": "one voice-loop and one death sample pointer"
+    },
+    {
+      "address": "0x101bac28",
+      "size": 26,
+      "bytes_hex": "737472616e6765722f73745f766f6963656c6f6f702e77617600",
+      "sha256": "8da9778ea6632026d6f84ebd0be223368463f8aebc093815b8872bfd51edc968",
+      "label": "NUL string stranger/st_voiceloop.wav"
+    },
+    {
+      "address": "0x101bac44",
+      "size": 22,
+      "bytes_hex": "737472616e6765722f73745f64656174682e77617600",
+      "sha256": "4ca66267f247cb4415ab7e2057d2ea6739dba11660d58a450b0cb2d87fa5ee51",
+      "label": "NUL string stranger/st_death.wav"
+    },
+    {
+      "address": "0x100b4aa0",
+      "size": 34,
+      "bytes_hex": "558bec8b450cb990000000568b750857bf482f2210f3a55fa3883122105e5dc20800",
+      "sha256": "00dcba5c35371689824d0501163044c51b9696901a81b165141b5141d0a418bf",
+      "label": "original engine function table initializer"
+    },
+    {
+      "address": "0x101a1380",
+      "size": 4,
+      "bytes_hex": "00000040",
+      "sha256": "d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d",
+      "label": "float2 deadline increment"
+    },
+    {
+      "address": "0x101bacb0",
+      "size": 4,
+      "bytes_hex": "e05f0710",
+      "sha256": "74d8a19bbf6d79480295e619a3d8758a42a126365a6ed9140588ca0a369eace1",
+      "label": "CStranger vslot 0x50"
+    },
+    {
+      "address": "0x101bae3c",
+      "size": 4,
+      "bytes_hex": "d0600710",
+      "sha256": "78264553c0732e5230e6d3c263bf617b8ee5fcf4949d5612d38437b2f744a048",
+      "label": "CStranger vslot 0x1dc"
+    },
+    {
+      "address": "0x101bae8c",
+      "size": 4,
+      "bytes_hex": "00600710",
+      "sha256": "d5d4811e31740d35021b952c85f1bfe7c7a76d8e2c1a9543253bc9f5ec592d8e",
+      "label": "CStranger vslot 0x22c"
+    },
+    {
+      "address": "0x101bae90",
+      "size": 4,
+      "bytes_hex": "905f0710",
+      "sha256": "5e0b32802602d715e50ac5069cf58b19afd184d1bfe094054715a89d4b2ef685",
+      "label": "CStranger vslot 0x230"
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "decompiled/server/partial-pass/functions/0x100fc9f0.c",
+      "source_sha256": "256478e12487aa123d5546d9d267f8d07b5ae3604b222ff98f5e0ba2d52b2f51",
+      "review": "[REVIEW server:0x100fc9f0]\n  Предлагаемое имя: EmitSound_WithSentenceAndGlobalAttenuation\n  Подсистема: Звук / общая серверная обёртка\n  Назначение: Передаёт звук движку; для имён с ! предварительно разрешает sentence, а при глобальном флаге ослабляет громкость до четверти.\n  Уверенность: высокая для описанного статического поведения\n  Разбор: При DAT_10226489 != 0 умножает param_4 на0.25, кроме указателя на литерал player/morphine_dream.wav. В псевдокоде сравниваются указатели, не содержимое строк: это различие важно перед переносом.\n  Разбор: Для !sentence вызывает100fe300 с32-байтовым local buffer; отрицательный результат печатает Unable to find ... in sentences.txt, иначе проигрывает разрешённый звук через DAT_10222fbc. Затем вызывается1011a220(originalName,param_1+0x88); назначение этого дополнительного действия здесь не восстановлено.\n  Разбор: Остальные звуки сразу передаются в DAT_10222fbc. Смысл параметров канала/затухания/флагов/тона следует типизировать отдельно, а глобальный флаг не называть конкретным режимом по одному имени исключения.\n  Основание: decompiled/server/partial-pass/functions/0x100fc9f0.c\n[/REVIEW]"
+    },
+    {
+      "source": "decompiled/server/partial-pass/functions/0x100b4aa0.c",
+      "source_sha256": "e2bf7a43a37bf66561f8a88da81d14cf0b31098d5914c5c082328ae55d78381a",
+      "review": "[REVIEW server:0x100b4aa0]\n  Предлагаемое имя: GiveFnptrsToDll_CopyEngineTableAndGlobals\n  Подсистема: world\n  Назначение: Оригинальный PE export GiveFnptrsToDll, ordinal1. Native34 bytes, два stack DWORD `(engineFunctionTable*,globalvars*)`, RET8, сохраняет ESI/EDI/EBP. Загрузить второй argument в EAX ДО копирования, ECX=90h (144); ESI=arg1,EDI=10222f48; REP MOVSD; затем записать сохранённый arg2 в10223188. Таблица занимает240h bytes до10223187 включительно, globals pointer расположен сразу после неё. При стандартном ABI DF=0 это копия144 DWORD вперёд; инструкция CLD в теле отсутствует, поэтому нельзя приписывать функции нормализацию direction flag или memmove semantics.\n  Уверенность: высокая для описанного статического поведения\n  Разбор: Два arguments не проверяются на NULL/version/размер; указатели таблицы копируются как raw DWORD без validation и без вызовов callbacks. Global pointer сохраняется только после нормального окончания REP. Это первоначальная передача engine API, не регистрация game entity callbacks и не вызов Spawn. Возврат EAX случайно сохраняет bits arg2; meaningful int/bool результат интерфейсом не устанавливается. Функция не выделяет память, не очищает таблицу за пределами144 slots и не имеет блокировки/once guard.\n  Разбор: Evidence.engine_api_prefix фиксирует соответствие первых144 указателей порядку закреплённого enginefuncs_s: index0@10222f48=pfnPrecacheModel,index1@10222f4c=pfnPrecacheSound, последний index143@10223184=pfnGetPlayerAuthId. Это структурное сопоставление header prefix, не наблюдение конкретных runtime адресов engine callbacks и не доказательство ABI всей более новой версии SDK. Именно initializer обосновывает используемый другими пакетами base10222f48; никакие значения callbacks из работающего процесса не читались.\n  Основание: decompiled/server/partial-pass/functions/0x100b4aa0.c\n  Основание: decompiled/server/partial-pass/functions/0x100129d0.c\n  Основание: decompiled/server/partial-pass/functions/0x100132a0.c\n  Основание: decompiled/server/partial-pass/functions/0x10013520.c\n  Основание: decompiled/server/partial-pass/functions/0x100135a0.c\n  Основание: decompiled/server/partial-pass/functions/0x100135c0.c\n  Основание: decompiled/server/partial-pass/functions/0x100155b0.c\n  Основание: decompiled/server/partial-pass/functions/0x10015600.c\n  Основание: decompiled/server/partial-pass/functions/0x1000d4a0.c\n  Основание: decompiled/server/partial-pass/functions/0x10119810.c\n  Основание: decompiled/server/partial-pass/functions/0x10089d40.c\n  Основание: analysis/server-entity-small-methods/100b4aa0-0.asm\n  Основание: analysis/server-entity-small-methods/100129d0-0.asm\n  Основание: analysis/server-entity-small-methods/100132a0-0.asm\n  Основание: analysis/server-entity-small-methods/10013520-0.asm\n  Основание: analysis/server-entity-small-methods/100135a0-0.asm\n  Основание: analysis/server-entity-small-methods/100135c0-0.asm\n  Основание: analysis/server-entity-small-methods/100155b0-0.asm\n  Основание: analysis/server-entity-small-methods/10015600-0.asm\n  Основание: analysis/server-entity-small-methods/1000d4a0-0.asm\n  Основание: analysis/server-entity-small-methods/10119810-0.asm\n  Основание: analysis/server-entity-small-methods/10089d40-0.asm\n  Основание: analysis/server-monster-attack-policy/contract.md\n  Основание: analysis/server-monster-gib-policy/contract.md\n  Основание: analysis/server-squad-coordination/contract.md\n  Основание: analysis/server-subtitle-playback/contract.md\n  Основание: analysis/full-reverse-pass83-verification.json\n  Основание: external/hlsdk-portable/engine/eiface.h\n  Основание: external/hlsdk-portable/engine/progdefs.h\n  Основание: external/hlsdk-portable/dlls/player.h\n  Основание: external/hlsdk-portable/dlls/cbase.h\n  Основание: analysis/server-entity-small-methods/contract.md\n  Основание: analysis/server-entity-small-methods/evidence.json\n[/REVIEW]"
+    },
+    {
+      "source": "decompiled/server/partial-pass/functions/0x100bf880.c",
+      "source_sha256": "8ad30768fab381de8c061b260ac11afabc57194717909b6d1f138b9abdff2ec0",
+      "review": "[REVIEW server:0x100bf880]\n  Предлагаемое имя: Monster_IgnoreConditionsMask\n  Подсистема: monsters\n  Назначение: Собирает маску игнорирования условий из hunger deadline и cinematic callback.\n  Уверенность: высокая для описанного статического поведения\n  Разбор: Thiscall, RET, DWORD EAX. Сначала100bdf60: при ненулевом результате baseMask0, при0 baseMask40h. NEG/SBB/AND/ADD используют весь EAX. Поэтому NaN deadline/time при продолжающемся COMISS даёт baseMask0, а не40h.\n  Разбор: Только при state+224==6 и nonNULL m_pCine+34c вызывает cinematic.virtual1dc с ECX=cinematic и возвращает callbackResult OR baseMask. Иначе возвращает только baseMask. Маска вычислена до callback и не пересчитывается после его побочных действий. GenericMonster virtual1dc связан с этим телом; cinematic100fb030 имеет отдельный контракт (0 либо300h), но произвольный override здесь не подменяется им.\n  Разбор: Нет локальных записей conditions/state и нет проверки lifetime m_pCine после загрузки. Это маска, не boolean. Имя каждого condition bit и полная политика конкретных monster overrides не выводятся только из арифметики.\n  Основание: decompiled/server/partial-pass/functions/0x100bf880.c\n  Основание: analysis/server-monster-controls/100bf880-0.asm\n  Основание: analysis/server-monster-controls/evidence.json\n  Основание: analysis/server-monster-controls/contract.md\n[/REVIEW]"
+    },
+    {
+      "source": "analysis/server-customdecal-senders/native_vm.py",
+      "source_sha256": "7e129367c3fd53e9ed53002b17e176cb38bc59b14aa57cb221cfee16879a61f6"
+    },
+    {
+      "source": "external/hlsdk-portable/engine/progdefs.h",
+      "source_sha256": "0bd81e4cdea857c5dbeba32590613621916d87413d1acc4aab0a2e78f5af7cf8"
+    },
+    {
+      "source": "external/hlsdk-portable/engine/eiface.h",
+      "source_sha256": "5a2b1a37d25364b173d312cdb26cf11e8b6dae3e0a3d495cde735fc025e910a5"
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x10071950",
+      "proposed_name": "CZombie_Factory_ReuseOrAllocate36C",
+      "subsystem": "monsters",
+      "summary_ru": "Возвращает существующий объект CZombie либо выделяет приватные36ch байт.",
+      "confidence": "high",
+      "details_ru": [
+        "cdecl(pev*), 92B, full EAX pointer, RET. NULL pev вызывает CreateEntity 10222f9c; edict+80 становится pev. Existing edict.private7c возвращается без переписывания. Иначе AllocEntPrivateData 10223044(edict,36c) пишет только vptr101b9b74 и pev+4; constructor, memset и Spawn отсутствуют.",
+        "NULL create с NULL input → read[20c] at10071971; NULL allocation → write[4] at100719a6. Это исходные ошибки, а не безопасные NULL returns. Оба экспорта используют эту фабрику. Fixture проверяет неизменность allocation bytes после первых8; allocator остаётся mock."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10071950.c",
+        "analysis/server-zombie-slower/a_contract.md",
+        "analysis/server-zombie-slower/native.json",
+        "analysis/server-zombie-slower/a_support.json",
+        "analysis/server-zombie-slower/c_support.json",
+        "analysis/server-zombie-slower/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100719b0",
+      "proposed_name": "CZombie_AlertSound_ThreeSlowerVariants",
+      "subsystem": "monsters",
+      "summary_ru": "Выбирает один из трёх alert-звуков slower после фиксированного нулевого helper.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot230; thiscall()/RET. Direct10071dc0 exact bytes33c0c3 возвращает EAX0: nonzero suppression невозможен в данном оригинале. RNG(0,9)+95 pitch, затем RNG(0,2); table10212cd8 содержит slower_alert10/20/30.wav.",
+        "100fc9f0(fresh ownV.edict,2,sample,1,.8,0,pitch), cdecl cleanup28. Четыре staged sound args не являются параметрами RNG. Нет cooldown/state writes или index clamp. Fixtures проверяют варианты, pitch wrap и fresh pev после callback; реальное audio не исполнялось."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100719b0.c",
+        "analysis/server-zombie-slower/a_contract.md",
+        "analysis/server-zombie-slower/native.json",
+        "analysis/server-zombie-slower/a_support.json",
+        "analysis/server-zombie-slower/c_support.json",
+        "analysis/server-zombie-slower/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10071a10",
+      "proposed_name": "CZombie_AttackSound_TwoSlowerVariants",
+      "subsystem": "monsters",
+      "summary_ru": "Выбирает один из двух attack-звуков slower.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall()/RET; собственного vslot нет. Fixed-zero10071dc0 gate, RNG(-5,5)+100 pitch, RNG(0,1); table10212cd0 slower_attack1/2.wav. Fresh ownV.edict, channel2, volume1, attenuation.8, flags0, cleanup28.",
+        "Подтверждён direct caller10071d38 внутри HandleAnimEvent10071ab0: RNG(0,1), zero skip, nonzero CALL. Window10071d25/24B независимо pinned; это не утверждение обо всех AI attacks. Audio, gate и RNG явно mocked; zero gate подтверждён native bytes."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10071a10.c",
+        "analysis/server-zombie-slower/a_contract.md",
+        "analysis/server-zombie-slower/native.json",
+        "analysis/server-zombie-slower/a_support.json",
+        "analysis/server-zombie-slower/c_support.json",
+        "analysis/server-zombie-slower/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10071a70",
+      "proposed_name": "CZombie_CheckRangeAttack1_ReturnFalse",
+      "subsystem": "monsters",
+      "summary_ru": "Всегда возвращает false для первого range-attack predicate.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot170. Полные5B: XOR EAX,EAX; RET8. Два DWORD stack args и ECX игнорируются; full EAX0, без memory effects.",
+        "Fixtures включают произвольные high bits/NaN encodings и точный cleanup. Это локальный predicate, не утверждение об отсутствии всех способов ranged damage."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10071a70.c",
+        "analysis/server-zombie-slower/a_contract.md",
+        "analysis/server-zombie-slower/native.json",
+        "analysis/server-zombie-slower/a_support.json",
+        "analysis/server-zombie-slower/c_support.json",
+        "analysis/server-zombie-slower/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10071a80",
+      "proposed_name": "CZombie_CheckRangeAttack2_ReturnFalse",
+      "subsystem": "monsters",
+      "summary_ru": "Всегда возвращает false для второго range-attack predicate.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot174. Полные5B: XOR EAX,EAX; RET8. Нет state/callbacks или argument reads; возвращается full EAX0, не только AL.",
+        "Проверен независимо от первого predicate; точная роль следует из vtable evidence. Это не runtime-проверка всей системы атак."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10071a80.c",
+        "analysis/server-zombie-slower/a_contract.md",
+        "analysis/server-zombie-slower/native.json",
+        "analysis/server-zombie-slower/a_support.json",
+        "analysis/server-zombie-slower/c_support.json",
+        "analysis/server-zombie-slower/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10071a90",
+      "proposed_name": "CZombie_Classify_CustomOrSeven",
+      "subsystem": "monsters",
+      "summary_ru": "Возвращает custom classification либо число7.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot50; thiscall()/RET; 17B. Один full DWORD W350 load, EAX7, CMOVNE выбирает любой nonzero custom value без изменений. High-bit/negative значения не нормализуются.",
+        "Пять decoded cases: 0,1,7,ffffffff,80000000. Default7 оставлен числом; provenance общего поля подтверждается identity, semantic enum не выдумывается."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10071a90.c",
+        "analysis/server-zombie-slower/a_contract.md",
+        "analysis/server-zombie-slower/native.json",
+        "analysis/server-zombie-slower/a_support.json",
+        "analysis/server-zombie-slower/c_support.json",
+        "analysis/server-zombie-slower/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10071dd0",
+      "proposed_name": "CZombie_Killed_LatchCountersOwnerAndDeath",
+      "subsystem": "monsters",
+      "summary_ru": "Обрабатывает первую смерть, обновляет счётчики и уведомляет owner.",
+      "confidence": "high",
+      "details_ru": [
+        "Thiscall(attackerV*,policy), RET8, 354B, vslot6c. Initial BYTE W2ec&80 latch; repeated death вызывает1008ac70 exact EAX0/RET4 и выходит. Пять gib-action instructions10071def/df1/df6/df7/df8 статически недостижимы;10087940 сам RET0. Для покрытия не применяется искусственный true mock.",
+        "Первая смерть: attackerV20c или engine1022305c(0) fallback → private7c → virtuald0 full nonzero. W200&04000000 выбирает actor DWORD670++, иначе674++, с wrap32. Далее100befc0(W,own classname,actor). NULL attackerV не защищён перед20c; проверен как symbolic fault.",
+        "Fresh ownV после award; OR DWORD W2ec80 ПЕРЕД100fc9f0(edict,1,common/null.wav,1,.8,0,100). После audio freshV, W180|100h, W228=8; ownerV19c/fallback/private virtual54(fresh ownV), RET4. Flags0 не является SND_STOP.",
+        "После exact-zero ShouldGib low BYTE V.flags1a8&20 очищает W7c callback, затем virtual144100876d0; freshV перечитывается. Только ordered health164<-99 становится+0; equality/NaN сохраняется; W228=8 повторно. Fixture покрывает low/high byte, wrap, lookup и callback order; inherited death internals остаются mock."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10071dd0.c",
+        "analysis/server-zombie-slower/a_contract.md",
+        "analysis/server-zombie-slower/native.json",
+        "analysis/server-zombie-slower/a_support.json",
+        "analysis/server-zombie-slower/c_support.json",
+        "analysis/server-zombie-slower/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10071f40",
+      "proposed_name": "CZombie_MonsterThink_ThreeRandomControllersThenBase",
+      "subsystem": "monsters",
+      "summary_ru": "Перед базовым Think задаёт три случайных bone controller значения.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot134; thiscall сохраняет ESI/EDI. Ровно индексы0,1,2: RNG(-10,10) signed DWORD → MOVD/CVTDQ2PS float32;1000eb70(W,index,value), RET8/ST0. ADD ESP4 позволяет переиспользовать второй RNG argument slot под float. Каждый return отбрасывается через FSTP ST0, три balanced pops.",
+        "Полный51B wrapper1000eb70 и prior REVIEW подтверждают GetModelPtr →1000f880 quantization helper; apparent void в Ghidra является артефактом. Caller не пишет controller bytes напрямую. Восстанавливает ECX и tail JMP100c0430 с original return address; собственного scheduling нет.",
+        "84 loop cases включают все27 сочетаний-10/0/10, extreme signed-int sequence и helper ST0=0/NaN/Inf. Проверены conversion и discard. Реальные models, quantization и base AI находятся за границей mocks."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10071f40.c",
+        "analysis/server-zombie-slower/a_contract.md",
+        "analysis/server-zombie-slower/native.json",
+        "analysis/server-zombie-slower/a_support.json",
+        "analysis/server-zombie-slower/c_support.json",
+        "analysis/server-zombie-slower/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10071f80",
+      "proposed_name": "CZombie_PainSound_SignedRandomGate",
+      "subsystem": "monsters",
+      "summary_ru": "Условно проигрывает pain-звук slower после отдельного случайного gate.",
+      "confidence": "high",
+      "details_ru": [
+        "Vslot238; thiscall()/RET, 107B. Fixed-zero10071dc0, затем всегда RNG(0,9)+95 pitch и RNG(0,5). Signed CMP EAX,2/JGE подавляет>=2; оба RNG уже потреблены. Passing path: RNG(0,1), table10212ce4 pain1/2, fresh own edict, channel2,1,.8,flags0.",
+        "Отрицательный out-of-contract gate проходит. Fixture проверяет signed boundary и pitch wrap. Нет health/cooldown writes; normal gate0/1 разрешён, но вероятность зависит от внешнего RNG. Engine audio/helper calls являются явными mocks."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10071f80.c",
+        "analysis/server-zombie-slower/a_contract.md",
+        "analysis/server-zombie-slower/native.json",
+        "analysis/server-zombie-slower/a_support.json",
+        "analysis/server-zombie-slower/c_support.json",
+        "analysis/server-zombie-slower/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100727a0",
+      "proposed_name": "monster_slower_ExportTailCZombieFactory",
+      "subsystem": "monsters",
+      "summary_ru": "Экспорт monster_slower передаёт исходный frame фабрике CZombie.",
+      "confidence": "high",
+      "details_ru": [
+        "Ровно5B, единственный JMP10071950, тот же cdecl(pev*) frame/full EAX. Это не отдельный class и не повторное native тело factory.",
+        "Fixtures проходят JMP через reuse/allocation36c/vptr101b9b74 и обе NULL faults; дополнительной инициализации нет. Expanded decompiler C не доказывает duplication оригинального source."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100727a0.c",
+        "analysis/server-zombie-slower/a_contract.md",
+        "analysis/server-zombie-slower/native.json",
+        "analysis/server-zombie-slower/a_support.json",
+        "analysis/server-zombie-slower/c_support.json",
+        "analysis/server-zombie-slower/contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100727b0",
+      "proposed_name": "monster_zombie_ExportTailCZombieFactory",
+      "subsystem": "monsters",
+      "summary_ru": "Экспорт monster_zombie использует ту же фабрику, что monster_slower.",
+      "confidence": "high",
+      "details_ru": [
+        "Ровно5B, единственный JMP10071950; original cdecl(pev*) frame сохраняется. Те же vptr101b9b74/size36c, без отдельного constructor.",
+        "Decoded fixtures отдельно проверяют этот alias, normal и два fault paths. Имя экспорта не доказывает различие subclasses; последующая настройка в Spawn и остальной логике разбирается другими группами."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100727b0.c",
+        "analysis/server-zombie-slower/a_contract.md",
+        "analysis/server-zombie-slower/native.json",
+        "analysis/server-zombie-slower/a_support.json",
+        "analysis/server-zombie-slower/c_support.json",
+        "analysis/server-zombie-slower/contract.md"
+      ]
+    }
+  ]
+}
