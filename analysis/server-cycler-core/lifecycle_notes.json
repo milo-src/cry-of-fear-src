@@ -1,0 +1,119 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x100b41f0",
+      "proposed_name": "CCycler_Spawn",
+      "subsystem": "entity-cycler",
+      "summary_ru": "Инициализация костей и физических полей, callbacks, ResetSequenceInfo и выбор m_animate.",
+      "confidence": "high",
+      "details_ru": [
+        "Тело 243 байта. Получатель в ECX, стековых аргументов нет, ESI сохраняется, обычный RET. После InitBoneControllers (1000e8d0) свежие чтения pev сопровождают записи: solid=3, movetype=0, takedamage=1, effects=0, health=80000, yaw_speed=5, ideal_yaw=angles.y. Вызов virtual+130(168h) возвращает x87-значение, которое отбрасывается. Float из this+58 расширяется до double, складывается с double 1.0 и округляется до float для virtual+10; перед вызовом this+ec=75.0 и this+f0=0. После ResetSequenceInfo (1000e9e0), если sequence=0 и frame упорядоченно равен нулю, m_animate по this+368 становится 1; иначе m_animate=0 и framerate=0. NaN в frame не проходит проверку.",
+        "Оригинальный descriptor по 10216a18 содержит имя m_animate, смещение 368, тип 10, count=1 и flags=0. Три оригинальные vtable и ранее проверенный RTTI подтверждают классы. Неполные сигнатуры сохранённого C исправлены в явно описанных местах.",
+        "Полное локальное тело разобрано статически; точный захват воспроизводится. Оригинальная DLL не исполнялась, интерпретируемые сценарии не запускались, интеграции в игру нет. Поведение внешних callback и движка не доказывается одним локальным телом.",
+        "В закреплённых таблицах virtual+130 указывает на 100bcdc0, ранее разобранный Monster_ChangeYawWithIntegerSpeedAndOptionalController: аргумент — знаковое целое 360, результат ST0 отбрасывается. Virtual+10 указывает на 1000d3b0, Entity_SetNextThink_DefaultFlag из server-entity-defaults. При подменённом runtime vptr цели могут отличаться. This+58 — float состояния планировщика, а не свежепрочитанное глобальное время."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b41f0.c",
+        "analysis/server-cycler-core/lifecycle_native.json",
+        "analysis/server-cycler-core/lifecycle_capture.py",
+        "analysis/server-cycler-core/lifecycle_contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100b4010",
+      "proposed_name": "CCycler_Save",
+      "subsystem": "entity-cycler",
+      "summary_ru": "Base Save и сериализация m_animate с выбором targetname/classname.",
+      "confidence": "high",
+      "details_ru": [
+        "Тело 95 байт. Получатель в ECX и один стековый аргумент context; EBP, ESI и EDI сохраняются, RET4. Нулевой полный EAX от базового Save (100c1ec0) сразу возвращается. Иначе читается свежий pev: ненулевое смещение targetname по +1d0 выбирает targetname, нулевое — classname по +0; добавляется глобальная база строк. Контекст передаётся в ECX при вызове 1011adc0(selectedName, CCycler, this, 10216a18, 1). Возвращается полный EAX вызванной функции.",
+        "Оригинальный descriptor по 10216a18 содержит имя m_animate, смещение 368, тип 10, count=1 и flags=0. Три оригинальные vtable и ранее проверенный RTTI подтверждают классы. Неполные сигнатуры сохранённого C исправлены в явно описанных местах.",
+        "Полное локальное тело разобрано статически; точный захват воспроизводится. Оригинальная DLL не исполнялась, интерпретируемые сценарии не запускались, интеграции в игру нет. Поведение внешних callback и движка не доказывается одним локальным телом."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b4010.c",
+        "analysis/server-cycler-core/lifecycle_native.json",
+        "analysis/server-cycler-core/lifecycle_capture.py",
+        "analysis/server-cycler-core/lifecycle_contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100b3f50",
+      "proposed_name": "CCycler_Restore",
+      "subsystem": "entity-cycler",
+      "summary_ru": "Base Restore и чтение m_animate без дополнительного запуска анимации.",
+      "confidence": "high",
+      "details_ru": [
+        "Тело 49 байт. Получатель в ECX и один стековый аргумент context; EBP и ESI сохраняются, RET4. Нулевой полный EAX от базового Restore (100c19a0) сразу возвращается. Иначе контекст передаётся в ECX при вызове 10117010(CCycler, this, 10216a18, 1); его EAX возвращается без изменения. Собственного вызова Spawn или перезапуска анимации нет.",
+        "Оригинальный descriptor по 10216a18 содержит имя m_animate, смещение 368, тип 10, count=1 и flags=0. Три оригинальные vtable и ранее проверенный RTTI подтверждают классы. Неполные сигнатуры сохранённого C исправлены в явно описанных местах.",
+        "Полное локальное тело разобрано статически; точный захват воспроизводится. Оригинальная DLL не исполнялась, интерпретируемые сценарии не запускались, интеграции в игру нет. Поведение внешних callback и движка не доказывается одним локальным телом."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b3f50.c",
+        "analysis/server-cycler-core/lifecycle_native.json",
+        "analysis/server-cycler-core/lifecycle_capture.py",
+        "analysis/server-cycler-core/lifecycle_contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100b4440",
+      "proposed_name": "CGenericCycler_Spawn",
+      "subsystem": "entity-cycler",
+      "summary_ru": "Текущая модель и границы(-16,-16,0)..(16,16,72) в общий initializer.",
+      "confidence": "high",
+      "details_ru": [
+        "Тело 81 байт. Получатель в ECX, стековых аргументов нет, обычный RET. На стеке создаются два передаваемых по значению вектора по 12 байт: mins=(-16,-16,0), maxs=(16,16,72). Текущий pev.model по +b8 разрешается через глобальную базу строк по +98. Вызов 100b3d90 получает 28 байт стековых аргументов и сам очищает их. Резервной модели и собственной проверки null нет.",
+        "Оригинальный descriptor по 10216a18 содержит имя m_animate, смещение 368, тип 10, count=1 и flags=0. Три оригинальные vtable и ранее проверенный RTTI подтверждают классы. Неполные сигнатуры сохранённого C исправлены в явно описанных местах.",
+        "Полное локальное тело разобрано статически; точный захват воспроизводится. Оригинальная DLL не исполнялась, интерпретируемые сценарии не запускались, интеграции в игру нет. Поведение внешних callback и движка не доказывается одним локальным телом."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b4440.c",
+        "analysis/server-cycler-core/lifecycle_native.json",
+        "analysis/server-cycler-core/lifecycle_capture.py",
+        "analysis/server-cycler-core/lifecycle_contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100b42f0",
+      "proposed_name": "CCyclerProbe_Spawn",
+      "subsystem": "entity-cycler",
+      "summary_ru": "SSE origin+=(0,0,16), модель prdroid и кубические границы±16.",
+      "confidence": "high",
+      "details_ru": [
+        "Тело 126 байт. Получатель в ECX, стековых аргументов нет, EBP сохраняется, обычный RET. После одного чтения pev инструкции ADDSS прибавляют +0 к x/y и float 16 к z; затем записываются QWORD x/y и DWORD z. Нужно сохранять особенности арифметики для знакового нуля, NaN и исключений. Общий initializer 100b3d90 получает models/prdroid.mdl и векторы (-16,-16,-16), (16,16,16) по значению; всего 28 байт аргументов.",
+        "Оригинальный descriptor по 10216a18 содержит имя m_animate, смещение 368, тип 10, count=1 и flags=0. Три оригинальные vtable и ранее проверенный RTTI подтверждают классы. Неполные сигнатуры сохранённого C исправлены в явно описанных местах.",
+        "Полное локальное тело разобрано статически; точный захват воспроизводится. Оригинальная DLL не исполнялась, интерпретируемые сценарии не запускались, интеграции в игру нет. Поведение внешних callback и движка не доказывается одним локальным телом."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b42f0.c",
+        "analysis/server-cycler-core/lifecycle_native.json",
+        "analysis/server-cycler-core/lifecycle_capture.py",
+        "analysis/server-cycler-core/lifecycle_contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100b3d90",
+      "proposed_name": "CCycler_CommonSpawn",
+      "subsystem": "entity-cycler",
+      "summary_ru": "Общий initializer: model precache/SetModel, прямой CCycler Spawn и SetSize; без модели diagnostic+RemoveEntity.",
+      "confidence": "high",
+      "details_ru": [
+        "Тело 181 байт. Получатель в ECX; стек содержит указатель модели и два вектора по 12 байт, передаваемых по значению. EBP, ESI и EDI сохраняются, RET1c. Для ненулевой непустой модели: classname получает literal cycler минус stringbase; вызываются 10116990(model), engine 10222f50(свежий pev.edict, model), напрямую 100b41f0(this), затем 1011a030(свежий pev, адрес mins на стеке, адрес maxs на стеке). При отсутствующей модели выводится точный diagnostic format с третьим спецификатором %0.f и координатами double xyz; затем после свежего чтения pev вызывается RemoveEntity через 10222fa0. Вызовы успешной ветки при этом не выполняются.",
+        "Оригинальный descriptor по 10216a18 содержит имя m_animate, смещение 368, тип 10, count=1 и flags=0. Три оригинальные vtable и ранее проверенный RTTI подтверждают классы. Неполные сигнатуры сохранённого C исправлены в явно описанных местах.",
+        "Полное локальное тело разобрано статически; точный захват воспроизводится. Оригинальная DLL не исполнялась, интерпретируемые сценарии не запускались, интеграции в игру нет. Поведение внешних callback и движка не доказывается одним локальным телом."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b3d90.c",
+        "analysis/server-cycler-core/lifecycle_native.json",
+        "analysis/server-cycler-core/lifecycle_capture.py",
+        "analysis/server-cycler-core/lifecycle_contract.md"
+      ]
+    }
+  ]
+}

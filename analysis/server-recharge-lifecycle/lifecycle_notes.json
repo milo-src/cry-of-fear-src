@@ -1,0 +1,156 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x100b2b00",
+      "proposed_name": "CRecharge_factory",
+      "subsystem": "entity-recharge",
+      "summary_ru": "Фабрика CRecharge: существующий private data или allocation194h, vptr101cebb8 и entvars; Spawn не вызывает.",
+      "confidence": "high",
+      "details_ru": [
+        "92B cdecl stack argument, EBP/ESI, plain RET. Null entvars may call10222f9c; allocation10223044(edict,194h). Failure path still stores at[EAX+4] after zero; no invented safe recovery.",
+        "Native save descriptors102169c8: m_flNextCharge180(type15),m_iReactivate184(type10),m_iJuice188(type10),m_iOn18c(type10),m_flSoundTime190(type15),count1/flags0. Native vtable/RTTI identifies CRecharge.",
+        "Complete local static body; exact capture replay, no DLL execution/interpreted fixtures/game integration. Dependency behavior and full mechanic remain outside lifecycle-only claims."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b2b00.c",
+        "analysis/server-recharge-lifecycle/lifecycle_native.json",
+        "analysis/server-recharge-lifecycle/lifecycle_capture.py",
+        "analysis/server-recharge-lifecycle/lifecycle_contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100b2b60",
+      "proposed_name": "CRecharge_state_slot5c",
+      "subsystem": "entity-recharge",
+      "summary_ru": "Состояние: m_iOn==2 возвращает4, иначе любой ненулевой juice возвращает2, нулевой0.",
+      "confidence": "high",
+      "details_ru": [
+        "29B ECX no args plain RET. Full EAX defined4/2/0, not merely AL. Nonzero juice includes negative; no writes/calls.",
+        "Native save descriptors102169c8: m_flNextCharge180(type15),m_iReactivate184(type10),m_iJuice188(type10),m_iOn18c(type10),m_flSoundTime190(type15),count1/flags0. Native vtable/RTTI identifies CRecharge.",
+        "Complete local static body; exact capture replay, no DLL execution/interpreted fixtures/game integration. Dependency behavior and full mechanic remain outside lifecycle-only claims."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b2b60.c",
+        "analysis/server-recharge-lifecycle/lifecycle_native.json",
+        "analysis/server-recharge-lifecycle/lifecycle_capture.py",
+        "analysis/server-recharge-lifecycle/lifecycle_contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100b2b80",
+      "proposed_name": "CRecharge_KeyValue",
+      "subsystem": "entity-recharge",
+      "summary_ru": "Принимает style/height/value1/2/3 без значения; dmdelay через atoi в m_iReactivate; прочие ключи базовому обработчику.",
+      "confidence": "high",
+      "details_ru": [
+        "269B ECX+K, preserves EBP/EBX/ESI/EDI RET4. Key pointer read once, exactcase comparisons. HandledK+c=1 only accepted paths. dmdelay freshly readsK+8 then1016b55e result into184. Unknown10102480(this,K), no own handled write. No clamp/validation.",
+        "Native save descriptors102169c8: m_flNextCharge180(type15),m_iReactivate184(type10),m_iJuice188(type10),m_iOn18c(type10),m_flSoundTime190(type15),count1/flags0. Native vtable/RTTI identifies CRecharge.",
+        "Complete local static body; exact capture replay, no DLL execution/interpreted fixtures/game integration. Dependency behavior and full mechanic remain outside lifecycle-only claims."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b2b80.c",
+        "analysis/server-recharge-lifecycle/lifecycle_native.json",
+        "analysis/server-recharge-lifecycle/lifecycle_capture.py",
+        "analysis/server-recharge-lifecycle/lifecycle_contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100b2d50",
+      "proposed_name": "CRecharge_Precache",
+      "subsystem": "entity-recharge",
+      "summary_ru": "Последовательно запрашивает три suitcharge звука, без воспроизведения.",
+      "confidence": "high",
+      "details_ru": [
+        "34B calls10116a30 for items/suitcharge1.wav,suitchargeno1.wav,suitchargeok1.wav, cleanup12 plain RET. Bridge tailjumps10222f4c; engine loading behavior external.",
+        "Native save descriptors102169c8: m_flNextCharge180(type15),m_iReactivate184(type10),m_iJuice188(type10),m_iOn18c(type10),m_flSoundTime190(type15),count1/flags0. Native vtable/RTTI identifies CRecharge.",
+        "Complete local static body; exact capture replay, no DLL execution/interpreted fixtures/game integration. Dependency behavior and full mechanic remain outside lifecycle-only claims."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b2d50.c",
+        "analysis/server-recharge-lifecycle/lifecycle_native.json",
+        "analysis/server-recharge-lifecycle/lifecycle_capture.py",
+        "analysis/server-recharge-lifecycle/lifecycle_contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100b2db0",
+      "proposed_name": "CRecharge_Restore",
+      "subsystem": "entity-recharge",
+      "summary_ru": "После успешного base Restore читает пять полей CRecharge и сохраняет возврат reader.",
+      "confidence": "high",
+      "details_ru": [
+        "49B ECX+context EBP/ESI RET4. 10017f30(this,ctx) fullEAX zero short-circuit; else10117010 context receiver (CRecharge,this,102169c8,5); returns callee EAX unchanged.",
+        "Native save descriptors102169c8: m_flNextCharge180(type15),m_iReactivate184(type10),m_iJuice188(type10),m_iOn18c(type10),m_flSoundTime190(type15),count1/flags0. Native vtable/RTTI identifies CRecharge.",
+        "Complete local static body; exact capture replay, no DLL execution/interpreted fixtures/game integration. Dependency behavior and full mechanic remain outside lifecycle-only claims."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b2db0.c",
+        "analysis/server-recharge-lifecycle/lifecycle_native.json",
+        "analysis/server-recharge-lifecycle/lifecycle_capture.py",
+        "analysis/server-recharge-lifecycle/lifecycle_contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100b2df0",
+      "proposed_name": "CRecharge_Save",
+      "subsystem": "entity-recharge",
+      "summary_ru": "После base Save выбирает targetname или classname и передаёт пять полей сериализатору.",
+      "confidence": "high",
+      "details_ru": [
+        "95B ECX+context EBP/ESI/EDI RET4. 10018000 base zero short-circuit; freshpev+1d0 nonzero selects targetname elsepev+0classname, global stringbase+98. 1011adc0 context receiver(selectedName,CRecharge,this,102169c8,5), callee EAX propagated; not unconditional success.",
+        "Native save descriptors102169c8: m_flNextCharge180(type15),m_iReactivate184(type10),m_iJuice188(type10),m_iOn18c(type10),m_flSoundTime190(type15),count1/flags0. Native vtable/RTTI identifies CRecharge.",
+        "Complete local static body; exact capture replay, no DLL execution/interpreted fixtures/game integration. Dependency behavior and full mechanic remain outside lifecycle-only claims."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b2df0.c",
+        "analysis/server-recharge-lifecycle/lifecycle_native.json",
+        "analysis/server-recharge-lifecycle/lifecycle_capture.py",
+        "analysis/server-recharge-lifecycle/lifecycle_contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100b2e50",
+      "proposed_name": "CRecharge_Spawn",
+      "subsystem": "entity-recharge",
+      "summary_ru": "Precache, solid4/movetype7, origin/size/model callbacks, trunc float juice и frame0.",
+      "confidence": "high",
+      "details_ru": [
+        "135B ECX ESI plainRET. Freshpev reloads between stages; 10119fe0(this,pev+8),1011a030(pev,pev+dc,pev+e8),engine10222f50(edict,stringbase+model). Aftercallback CVTTSS2SI global10226870 to188; no clamp, masked invalid produces80000000. Freshpev frame134=0; other savefields not locally initialized.",
+        "Native save descriptors102169c8: m_flNextCharge180(type15),m_iReactivate184(type10),m_iJuice188(type10),m_iOn18c(type10),m_flSoundTime190(type15),count1/flags0. Native vtable/RTTI identifies CRecharge.",
+        "Complete local static body; exact capture replay, no DLL execution/interpreted fixtures/game integration. Dependency behavior and full mechanic remain outside lifecycle-only claims."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b2e50.c",
+        "analysis/server-recharge-lifecycle/lifecycle_native.json",
+        "analysis/server-recharge-lifecycle/lifecycle_capture.py",
+        "analysis/server-recharge-lifecycle/lifecycle_contract.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100b3170",
+      "proposed_name": "func_recharge",
+      "subsystem": "entity-recharge",
+      "summary_ru": "Экспорт func_recharge напрямую переходит в фабрику CRecharge.",
+      "confidence": "high",
+      "details_ru": [
+        "5B tailJMP100b2b00, no own frame or argument changes. Original export name/ordinal/RVA pinned; factory returns to original caller. No Spawn call here.",
+        "Native save descriptors102169c8: m_flNextCharge180(type15),m_iReactivate184(type10),m_iJuice188(type10),m_iOn18c(type10),m_flSoundTime190(type15),count1/flags0. Native vtable/RTTI identifies CRecharge.",
+        "Complete local static body; exact capture replay, no DLL execution/interpreted fixtures/game integration. Dependency behavior and full mechanic remain outside lifecycle-only claims."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b3170.c",
+        "analysis/server-recharge-lifecycle/lifecycle_native.json",
+        "analysis/server-recharge-lifecycle/lifecycle_capture.py",
+        "analysis/server-recharge-lifecycle/lifecycle_contract.md"
+      ]
+    }
+  ]
+}

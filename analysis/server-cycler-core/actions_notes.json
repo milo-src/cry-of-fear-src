@@ -1,0 +1,87 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x100b4620",
+      "proposed_name": "CyclerShared_TakeDamageAnimationControl",
+      "subsystem": "entity-core",
+      "summary_ru": "Обработчик damage-слота переключает sequence либо делает одиночный шаг анимации; возвращает ноль.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100b4620..0x100b46cd exclusive: 173 bytes/42 instructions; SHA256 dc1b28a21f8e6b23801eba15f3e79c9533b13c9b401441d574627b21823583d9. Canonical saved C compared with native ABI authoritative.",
+        "Thiscall receiver, ESI saved; both exits RET10h consume four ignored damage arguments. Full EAX is explicitly zero. No attacker/damage/bits reads, health subtraction or base-damage call. Shared slot64 in CCycler, CGenericCycler and CCyclerProbe tables.",
+        "If m_animate+368 is nonzero, native INC increments pev.sequence+12c, then calls ResetSequenceInfo1000e9e0. Reads private frame rate+ec afterwards. UCOMISS/LAHF/TEST AH,44h/JP selects fallback only for ordered equality with zero, including -0; unordered skips under masked exceptions. Fallback sets fresh pev.sequence=0 and calls ResetSequenceInfo again. Afterwards fresh pev.frame=0; returns0.",
+        "If m_animate is zero, writes pev.framerate=1.0, calls1000eda0 with explicit float32 interval3dcccccd (~0.1), discards ST0 by FSTP, reloads pev and sets framerate=0. Reloads pev, promotes frame to double and calls engine1022303c(1, sequence diagnostic, sequence, double frame), cleaning20 bytes. Does not add an unconditional frame reset on this branch.",
+        "Callbacks can mutate pev/model/animation state; native rereads and second ResetSequenceInfo must remain distinct. No local maximum-sequence validation. The diagnostic format is sequence: %d, frame %.0f followed by newline. Animation helper internals remain dependencies.",
+        "Original SHA-pinned hl.dll read as data; exact replay retains complete bodies, native RTTI/shared-slot bindings and dependency hashes. Companion lifecycle descriptor proves m_animate at+368. No original DLL execution, interpreted instruction fixtures, gameplay tests, game code or deployment changes."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b4620.c",
+        "analysis/server-cycler-core/actions_native.json",
+        "analysis/server-cycler-core/actions_contract.md",
+        "analysis/server-cycler-core/actions_capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100b4700",
+      "proposed_name": "CyclerShared_Think",
+      "subsystem": "entity-core",
+      "summary_ru": "Планирует следующий шаг, продвигает активную анимацию и перезапускает завершённую незацикленную sequence.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100b4700..0x100b4795 exclusive: 149 bytes/35 instructions; SHA256 079402c5b5fdb6a6f07a47bf3ad016429a0faa9803d49647b6efbbee031d6351. Canonical saved C compared with native ABI authoritative.",
+        "Thiscall receiver, ESI saved, plain RET. Always calls current virtual+8(float32 ~0.1) before rereading m_animate. Enabled state calls1000eda0 with +0.0 interval for elapsed-time fallback, then discards ST0. Disabled state skips advancement but still performs finished/loop checks.",
+        "Only post-callback private finished+f8 != 0 and loops+fc == 0 enter restart. Writes in order: fresh global time to pev.animtime+138; fresh pev.framerate=1; finished=0; separately reread global time to last-event-check+f4; fresh pev.frame=0. Finally rereads m_animate and, if zero, sets fresh pev.framerate=0.",
+        "Two global time reads are distinct raw DWORD copies. No ResetSequenceInfo, sequence change, loop-state change, private frame-rate write or diagnostic in this body. Restart can occur while animation is disabled. Scheduling and animation callbacks are not replaced with cached state.",
+        "Original SHA-pinned hl.dll read as data; exact replay retains complete bodies, native RTTI/shared-slot bindings and dependency hashes. Companion lifecycle descriptor proves m_animate at+368. No original DLL execution, interpreted instruction fixtures, gameplay tests, game code or deployment changes."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b4700.c",
+        "analysis/server-cycler-core/actions_native.json",
+        "analysis/server-cycler-core/actions_contract.md",
+        "analysis/server-cycler-core/actions_capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100b49c0",
+      "proposed_name": "CyclerShared_UseToggleAnimation",
+      "subsystem": "entity-core",
+      "summary_ru": "Логически переключает m_animate и ставит framerate в единицу или ноль.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100b49c0..0x100b49f4 exclusive: 52 bytes/12 instructions; SHA256 836902f7a25738c45798a55dd44da5e90a8a2da7fac793a37dbfa97b3c023014. Canonical saved C compared with native ABI authoritative.",
+        "Thiscall receiver; four ignored incoming arguments consumed by RET10h; no callbacks. Cache old full DWORD m_animate+368, store normalized old==0 ? 1 : 0. Old2 and oldffffffff become0; this is not bitwise inversion or XOR1.",
+        "Load pev after state store; branch on cached old value. Old0 writes framerate+13c=1.0f; any nonzero old writes0. Caller use-type/value/activator/caller ignored, no USE_ON/USE_OFF handling. No own frame/sequence/timer reset, scheduling or advancement. EAX contains loaded pev incidentally, not a deliberate boolean result.",
+        "Original SHA-pinned hl.dll read as data; exact replay retains complete bodies, native RTTI/shared-slot bindings and dependency hashes. Companion lifecycle descriptor proves m_animate at+368. No original DLL execution, interpreted instruction fixtures, gameplay tests, game code or deployment changes."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b49c0.c",
+        "analysis/server-cycler-core/actions_native.json",
+        "analysis/server-cycler-core/actions_contract.md",
+        "analysis/server-cycler-core/actions_capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100b3e90",
+      "proposed_name": "CyclerShared_IsAliveFalse",
+      "subsystem": "entity-core",
+      "summary_ru": "Общий slotbc возвращает ноль без чтения состояния сущности.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100b3e90..0x100b3e93 exclusive: 3 bytes/2 instructions; SHA256 4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e. Canonical saved C compared with native ABI authoritative.",
+        "Exactly XOR EAX,EAX; RET. Full zero without receiver/health/state reads, callbacks or object stores. Plain RET, no explicit argument access or immediate cleanup. XOR changes flags.",
+        "Native slotbc binds this body in CCycler101d03f4, CGenericCycler101d0644 and CCyclerProbe101d088c. IsAlive is the established role name, not recovered private symbol text. Constant0 does not imply removal, object invalidity or absence of TakeDamage animation side effects. Additional owners are not asserted.",
+        "Original SHA-pinned hl.dll read as data; exact replay retains complete bodies, native RTTI/shared-slot bindings and dependency hashes. Companion lifecycle descriptor proves m_animate at+368. No original DLL execution, interpreted instruction fixtures, gameplay tests, game code or deployment changes."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b3e90.c",
+        "analysis/server-cycler-core/actions_native.json",
+        "analysis/server-cycler-core/actions_contract.md",
+        "analysis/server-cycler-core/actions_capture.py"
+      ]
+    }
+  ]
+}

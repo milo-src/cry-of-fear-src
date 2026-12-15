@@ -1,0 +1,82 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x10078510",
+      "proposed_name": "CSuicider_ObjectCaps",
+      "subsystem": "entity-core",
+      "summary_ru": "Вызывает slot40 связанного объекта и возвращает (результат & 2) | 8; без связанного объекта — 10.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x10078510..0x1007852c exclusive: 28 bytes/11 instructions; nativeSHA256 357a9d5b826f37eb0551b8cc0e78d6ddbdc9222f3aa204af6978d9e99c5f33a5. Exact complete saved range byte-matches already reviewed anchor; that anchor receives no new credit.",
+        "Read DWORD[this+14] once intoECX. NULL link skips callback; otherwise load linked.vptr and call slot40 with ECX=link, no explicit arguments. No link/vptr/slot checks; callback sideeffects/faults/nonreturn preserved. No receiver/link reread or own object/global write; CALL still uses stack.",
+        "NonNULL resultEAX=(callbackEAX&2)|8, exactly8 or10; NULL result10 via MOV2/OR8. Callback0 gives8, differs from missinglink10. Not truthiness; all otherbits discarded. Final AND/OR change flags. Two plainRET exits, no immediatecleanup.",
+        "Class bindings are established separately by RTTI/vtables in links.json, never by code equality. ObjectCaps and CyclerFamily are analytical labels; original field names, symbolic bits and dynamic callers remain separate questions. No own allocation/free/rollback/second callback, no own nonvolatile-register writes.",
+        "Frozen preintegration4516-review catalog selection scans8000 canonicalfiles:maskgroup10matches2pending,constantgroup5matches1pending. Perentry source/native hashes and capture replay. No new indirect target body credit, DLL execution/interpreter fixtures/game implementation.",
+        "Native owner binding: CSuicider vtable0x101bb570 slot40 factory0x10077c30 vptr-store0x10077c78. These are concrete static bindings, not live dispatch or full class reconstruction. Supporting factory bodies receive no new REVIEW credit."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10078510.c",
+        "analysis/server-linked-capability-variants/native.json",
+        "analysis/server-linked-capability-variants/scope.json",
+        "analysis/server-linked-capability-variants/contract.md",
+        "analysis/server-linked-capability-variants/capture.py",
+        "analysis/server-linked-capability-variants/links.json",
+        "analysis/server-linked-capability-variants/links.md",
+        "analysis/server-linked-capability-variants/links_capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100b3ea0",
+      "proposed_name": "CyclerFamily_ObjectCaps",
+      "subsystem": "entity-core",
+      "summary_ru": "Вызывает slot40 связанного объекта и возвращает (результат & 2) | 8; без связанного объекта — 10.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100b3ea0..0x100b3ebc exclusive: 28 bytes/11 instructions; nativeSHA256 357a9d5b826f37eb0551b8cc0e78d6ddbdc9222f3aa204af6978d9e99c5f33a5. Exact complete saved range byte-matches already reviewed anchor; that anchor receives no new credit.",
+        "Read DWORD[this+14] once intoECX. NULL link skips callback; otherwise load linked.vptr and call slot40 with ECX=link, no explicit arguments. No link/vptr/slot checks; callback sideeffects/faults/nonreturn preserved. No receiver/link reread or own object/global write; CALL still uses stack.",
+        "NonNULL resultEAX=(callbackEAX&2)|8, exactly8 or10; NULL result10 via MOV2/OR8. Callback0 gives8, differs from missinglink10. Not truthiness; all otherbits discarded. Final AND/OR change flags. Two plainRET exits, no immediatecleanup.",
+        "Class bindings are established separately by RTTI/vtables in links.json, never by code equality. ObjectCaps and CyclerFamily are analytical labels; original field names, symbolic bits and dynamic callers remain separate questions. No own allocation/free/rollback/second callback, no own nonvolatile-register writes.",
+        "Frozen preintegration4516-review catalog selection scans8000 canonicalfiles:maskgroup10matches2pending,constantgroup5matches1pending. Perentry source/native hashes and capture replay. No new indirect target body credit, DLL execution/interpreter fixtures/game implementation.",
+        "Native owner binding: CCycler vtable0x101d03f4 slot40 (no direct vtable-pointer occurrence in bounded raw scan; no factory claim); CGenericCycler vtable0x101d0644 slot40 factory0x100b3b90 vptr-store0x100b3bd8; CCyclerProbe vtable0x101d088c slot40 factory0x100b3ad0 vptr-store0x100b3b18. These are concrete static bindings, not live dispatch or full class reconstruction. Supporting factory bodies receive no new REVIEW credit."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b3ea0.c",
+        "analysis/server-linked-capability-variants/native.json",
+        "analysis/server-linked-capability-variants/scope.json",
+        "analysis/server-linked-capability-variants/contract.md",
+        "analysis/server-linked-capability-variants/capture.py",
+        "analysis/server-linked-capability-variants/links.json",
+        "analysis/server-linked-capability-variants/links.md",
+        "analysis/server-linked-capability-variants/links_capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100b2c90",
+      "proposed_name": "CRecharge_ObjectCaps",
+      "subsystem": "entity-core",
+      "summary_ru": "Вызывает slot40 связанного объекта при его наличии, затем возвращает 16, сохраняя побочные эффекты вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100b2c90..0x100b2ca2 exclusive: 18 bytes/7 instructions; nativeSHA256 f6bdb081c19d371369c94f5daf683e3877af01e9f782a29585a5f8c4f99d0c2e. Exact complete saved range byte-matches already reviewed anchor; that anchor receives no new credit.",
+        "Read DWORD[this+14] once intoECX. NULL link skips callback; otherwise load linked.vptr and call slot40 with ECX=link, no explicit arguments. No link/vptr/slot checks; callback sideeffects/faults/nonreturn preserved. No receiver/link reread or own object/global write; CALL still uses stack.",
+        "After normal callback or NULL link, MOV EAX,10h/RET returns16; callback result ignored but call cannot be removed. MOV does not change flags:NULL path keeps TEST flags, nonNULL keeps callback flags, not original caller flags. PlainRET,no immediatecleanup.",
+        "Class bindings are established separately by RTTI/vtables in links.json, never by code equality. ObjectCaps and CyclerFamily are analytical labels; original field names, symbolic bits and dynamic callers remain separate questions. No own allocation/free/rollback/second callback, no own nonvolatile-register writes.",
+        "Frozen preintegration4516-review catalog selection scans8000 canonicalfiles:maskgroup10matches2pending,constantgroup5matches1pending. Perentry source/native hashes and capture replay. No new indirect target body credit, DLL execution/interpreter fixtures/game implementation.",
+        "Native owner binding: CRecharge vtable0x101cebb8 slot40 factory0x100b2b00 vptr-store0x100b2b48. These are concrete static bindings, not live dispatch or full class reconstruction. Supporting factory bodies receive no new REVIEW credit."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b2c90.c",
+        "analysis/server-linked-capability-variants/native.json",
+        "analysis/server-linked-capability-variants/scope.json",
+        "analysis/server-linked-capability-variants/contract.md",
+        "analysis/server-linked-capability-variants/capture.py",
+        "analysis/server-linked-capability-variants/links.json",
+        "analysis/server-linked-capability-variants/links.md",
+        "analysis/server-linked-capability-variants/links_capture.py"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x10076f80",
+      "proposed_name": "CSubtitleChange_GetOrCreatePrivateObject",
+      "subsystem": "subtitles",
+      "summary_ru": "Получает существующий private object либо выделяет CSubtitleChange размером e0h.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x10076f80..0x10076fdc exclusive: 92 bytes/35 instructions; SHA256 52134918646f74d57b88569dd8440fcf6bbe14b8833d15d2300eb6dfcdfa5b67; saved C flow checked with native ABI authoritative.",
+        "Native cdecl(entvars V), EBP/ESI saved, plain RET; meaningful private pointer in full EAX despite Ghidra void. V==NULL calls engine10222f9c(); nonNULL edict givesV=edict+80. CreateEntityNULL leavesVNULL then readsV+20c: no safe early return.",
+        "D=DWORD[V+20c]; existing nonNULL DWORD[D+7c] returns unchanged with no type/vptr check, pev write or initialization. Missing D/private calls10223044(D,e0h). Success writes only[A]=101bb148,[A+4]=V then returnsA. Failure XOR EAX,EAX then writes[EAX+4]=V; unsafe address4 write, not safeNULL return.",
+        "RTTI .?AVCSubtitleChange@@ identifies concrete vptr101bb148. LineToChange+dc is not initialized locally; no allocation-zeroing claim, Spawn/free/destructor. Export100772d0 delegates here.",
+        "Original SHA-pinned hl.dll read-only capture and exact replay; no DLL execution, interpreted instruction fixtures, gameplay tests or game deployment. Class RTTI/export identity proven; private method names analytical. Prior KeyValue/Spawn/Use packet completes local configuration→dispatch link, not all dynamic behavior."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10076f80.c",
+        "analysis/server-subtitle-change-lifecycle/native.json",
+        "analysis/server-subtitle-change-lifecycle/contract.md",
+        "analysis/server-subtitle-change-lifecycle/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10077150",
+      "proposed_name": "CSubtitleChange_Restore",
+      "subsystem": "subtitles",
+      "summary_ru": "После базового восстановления читает собственный блок integer LineToChange.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x10077150..0x10077181 exclusive: 49 bytes/20 instructions; SHA256 43553bf2487970c707c7cdb03a76f89d8b1065e26444ad0b6765bdc873596d54; saved C flow checked with native ABI authoritative.",
+        "Thiscall entity ECX, stack reader R, EBP/ESI saved, RET4. First10017f30(entity,R); fullEAX0 returns immediately. Nonzero calls10117010 with ECX=R and arguments(CSubtitleChange,entity,10212e18,1). Returns full coreEAX unchanged, not normalizedbool/void.",
+        "Descriptor10212e18: type10 integer, nameLineToChange, offsetdc,count1,flags0. No own clamp/reset/float conversion/Spawn/playback. Parent model fixup can have effects even after failed reads; no rollback. Reader token/clearing/errors remain dependency;1 does not certify every record.",
+        "Factory/vptr101bb148 slot3c identifies entry. Integer field differs from float CSubtitle.CurrentLine at same offset in another class.",
+        "Original SHA-pinned hl.dll read-only capture and exact replay; no DLL execution, interpreted instruction fixtures, gameplay tests or game deployment. Class RTTI/export identity proven; private method names analytical. Prior KeyValue/Spawn/Use packet completes local configuration→dispatch link, not all dynamic behavior."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10077150.c",
+        "analysis/server-subtitle-change-lifecycle/native.json",
+        "analysis/server-subtitle-change-lifecycle/contract.md",
+        "analysis/server-subtitle-change-lifecycle/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10077190",
+      "proposed_name": "CSubtitleChange_Save",
+      "subsystem": "subtitles",
+      "summary_ru": "После базового сохранения пишет собственный блок LineToChange с диагностическим именем сущности.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x10077190..0x100771ef exclusive: 95 bytes/40 instructions; SHA256 9634ef6fc58608b04f20511157068875217fe0ea30239a5faa8c741cb042f0be; saved C flow checked with native ABI authoritative.",
+        "Thiscall entity ECX, stack writerW, EBP/ESI/EDI saved, RET4. Call10018000(entity,W); fullEAX0 returns without own writer. Nonzero rereads pev/globalvars; chooses stringbase+pev.targetname1d0 if numeric offsetnonzero, else stringbase+pev.classname0. Empty-stringcontents not tested.",
+        "Calls1011adc0 with ECX=W and five args(ownerDiagnosticName,CSubtitleChange,entity,10212e18,1), returns fullEAX. Owner name is diagnostic only, not block/filename. Own type10 integer+dc is rawDWORD, not float; serializer zero-omission/reader-clearing external.",
+        "Native vtable101bb148 slot38 identifies entry. Parent callbacks/data writes may already occur before failure. Writer normal1 can accompany diagnostics; no atomicity/capacity validation/rollback/retry or whole-savegame file handling here.",
+        "Original SHA-pinned hl.dll read-only capture and exact replay; no DLL execution, interpreted instruction fixtures, gameplay tests or game deployment. Class RTTI/export identity proven; private method names analytical. Prior KeyValue/Spawn/Use packet completes local configuration→dispatch link, not all dynamic behavior."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10077190.c",
+        "analysis/server-subtitle-change-lifecycle/native.json",
+        "analysis/server-subtitle-change-lifecycle/contract.md",
+        "analysis/server-subtitle-change-lifecycle/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100772d0",
+      "proposed_name": "subtitle_linechange",
+      "subsystem": "subtitles",
+      "summary_ru": "Экспорт создания subtitle_linechange: точный tail jump в фабрику CSubtitleChange.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100772d0..0x100772d5 exclusive: 5 bytes/1 instructions; SHA256 2d3b8317f81d98fb6f49e8a0b9ac08c673e816147b2d443db1ddbf86a84d20b6; saved C flow checked with native ABI authoritative.",
+        "Actual original PE export table maps ordinal751 name subtitle_linechange to entry;846 functionslots/846 namedentries scanned. Code export, not forwarded-export string. Other3 packet entries have no direct export.",
+        "Exactly5-byte E9rel32 tailJMP10076f80. Preserves incoming registers/flags/stack/return address, no own CALL/RET/writes/frame. Inherits factory pointer EAX, cdecl cleanup, callbacks and unsafe failure behavior.",
+        "Saved C expands factory but local body has only jump; entry and target retain separate addresses without claiming two allocation implementations.",
+        "Original SHA-pinned hl.dll read-only capture and exact replay; no DLL execution, interpreted instruction fixtures, gameplay tests or game deployment. Class RTTI/export identity proven; private method names analytical. Prior KeyValue/Spawn/Use packet completes local configuration→dispatch link, not all dynamic behavior."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100772d0.c",
+        "analysis/server-subtitle-change-lifecycle/native.json",
+        "analysis/server-subtitle-change-lifecycle/contract.md",
+        "analysis/server-subtitle-change-lifecycle/capture.py"
+      ]
+    }
+  ]
+}

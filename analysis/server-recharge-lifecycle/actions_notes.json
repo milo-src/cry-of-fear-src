@@ -1,0 +1,70 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x100b2ee0",
+      "proposed_name": "CRecharge_Use",
+      "subsystem": "entity-core",
+      "summary_ru": "Проверяет игрока, заряд и таймер; переключает звук, добавляет броню и расходует заряд.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100b2ee0..0x100b316b exclusive: 651 bytes/162 instructions; SHA256 611baecedfbaa0d15086cfd42ba7d49693357527e14c7ae8bcc3f5718e76d1e5. Canonical saved C compared with native ABI/float branches authoritative.",
+        "Thiscall receiver; four stack arguments consumed by RET 10h, only the first activator is read. Exact classname comparison with player through pev/string pool; no NULL guard. Signed m_iJuice <= 0 sets frame = 1, calls Off, then rereads juice. Still-empty juice or signed activator.pev+16c >= 0 enters denial. This is a high-bit condition, not arbitrary nonzero inventory.",
+        "Success first calls receiver virtual+8(0.25f), then writes think = Off. COMISS(next, now) / JAE returns for ordered next >= now; equality throttles, but unordered proceeds if invalid exceptions are masked. Assigns embedded EHANDLE at this+e4, resolves it and calls resolved virtual+d0 with no NULL guard. Full EAX == 0 returns. No own alive/HP check.",
+        "Sound state 0 becomes 1 before calling wrapper100fc9f0(edict, 3, items/suitchargeok1.wav, 0.85f, 0.8f, 0, 100). After the callback, reloads time/state and stores float32(double(now) + 0.56) into m_flSoundTime. State 1 and ordered now >= sound deadline becomes 2 before channel6 items/suitcharge1.wav with the same volume/attenuation. COMISS/JB rejects unordered at this gate.",
+        "Resolves the handle afresh for ordered armor < 100; unordered rejects. If true, decrements current juice without a fresh positivity guard, resolves again for ADDSS armor + 1 and store, resolves again to test ordered armor > 100, and only then resolves again to clamp to 100. No NULL checks or stable-pointer guarantee. Callback mutations of handle/juice remain observable; no lower armor clamp.",
+        "Success always stores m_flNextCharge = float32(double(fresh time) + 0.1), even for full armor without charge consumption. No immediate Off after depletion. Denial requires ordered now >= shared sound deadline, updates it with double 0.62 before channel3 items/suitchargeno1.wav (0.85f, 0.8f, 0, 100). It does not update next-charge time. All COMISS instructions can trap with unmasked invalid exceptions.",
+        "RTTI/vtable101cebb8+e8 binds CRecharge. Handle helpers operate on this+e4, not global selection. Descriptor names m_flNextCharge/m_iReactivate/m_iJuice/m_iOn/m_flSoundTime are proved by the companion lifecycle packet. Sound arguments are wrapper requests; final engine audio is external.",
+        "Original SHA-pinned hl.dll read-only capture, exact replay and constants/literal/export/RTTI pins; no DLL execution, interpreted instruction fixtures, gameplay/visual verification or deployment. Complete local actions, indirect helper/runtime effects remain dependencies."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b2ee0.c",
+        "analysis/server-recharge-lifecycle/actions_native.json",
+        "analysis/server-recharge-lifecycle/actions_contract.md",
+        "analysis/server-recharge-lifecycle/actions_capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100b2cb0",
+      "proposed_name": "CRecharge_Off",
+      "subsystem": "entity-core",
+      "summary_ru": "Останавливает циклический звук; при ровно нулевом заряде запрашивает задержку и назначает Recharge.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100b2cb0..0x100b2d46 exclusive: 150 bytes/41 instructions; SHA256 ec9b56291097645a05bd230dafce09d56d3419e1ed7453368357af629618e36f. Canonical saved C compared with native ABI/float branches authoritative.",
+        "Actual PE export ?Off@CRecharge@@QAEXXZ, ordinal217. Thiscall, no explicit arguments, ESI saved, plain RET. Signed m_iOn > 1 calls sound wrapper100fc9f0(edict, 6, items/suitcharge1.wav, 0, 0, flags20h, pitch100). State1 and negative states skip it. Afterwards unconditionally writes m_iOn = 0, overriding callback writes.",
+        "Loads rules pointer10222ee4. Only nonNULL rules and exact m_iJuice == 0 invoke rules virtual+c0 without arguments, then ST0 conversion1013df50 and full integer store to m_iReactivate. Negative juice does not qualify. No juice recheck after the rules callback. A positive delay is converted by signed CVTDQ2PS and passed to fresh receiver virtual+8; think is then assigned Recharge after that callback. Otherwise think becomes101028d0. Skipped rules leave m_iReactivate unchanged.",
+        "Support helper1013df50 has 124 bytes/49 instructions and consumes ST0. Feature level >= 2 uses FISTTP truncation. Fallback examines the 80-bit representation for ordinary finite truncation, returns zero for magnitude < 1 and 80000000 for invalid/overflow cases. Its FCOMP operand ffffffff is a quiet NaN, affecting invalid exceptions. Do not model all modes as a side-effect-free portable cast. Helper receives no new REVIEW credit.",
+        "No own refill, frame reset, sound-deadline reset, next-charge reset or rollback. Fallback think assignment is not proved scheduler cancellation. Returned EAX is incidental, not a success boolean.",
+        "Original SHA-pinned hl.dll read-only capture, exact replay and constants/literal/export/RTTI pins; no DLL execution, interpreted instruction fixtures, gameplay/visual verification or deployment. Complete local actions, indirect helper/runtime effects remain dependencies."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b2cb0.c",
+        "analysis/server-recharge-lifecycle/actions_native.json",
+        "analysis/server-recharge-lifecycle/actions_contract.md",
+        "analysis/server-recharge-lifecycle/actions_capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100b2d80",
+      "proposed_name": "CRecharge_Recharge",
+      "subsystem": "entity-core",
+      "summary_ru": "Пополняет заряд из float-глобала с усечением, сбрасывает кадр и назначает SUB_DoNothing.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100b2d80..0x100b2da3 exclusive: 35 bytes/6 instructions; SHA256 7396b12dcd5f1925dbeb5408fb26a97e1ac0996b439161c47966860669b633e2. Canonical saved C compared with native ABI/float branches authoritative.",
+        "Actual PE export ?Recharge@CRecharge@@QAEXXZ, ordinal236. Thiscall, no explicit arguments, plain RET, no callbacks. CVTTSS2SI converts current float global10226870 to signed integer and stores m_iJuice; then fresh pev.frame = 0 and think =101028d0.",
+        "Conversion truncates toward zero independently of MXCSR rounding selection; exceptions still apply. Negative capacity is not clamped; masked NaN/overflow yields80000000 and is stored. No hardcoded refill amount, sound, sound-state reset or deadline reset. Skill producer and lifetime remain external dependencies.",
+        "Original SHA-pinned hl.dll read-only capture, exact replay and constants/literal/export/RTTI pins; no DLL execution, interpreted instruction fixtures, gameplay/visual verification or deployment. Complete local actions, indirect helper/runtime effects remain dependencies."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b2d80.c",
+        "analysis/server-recharge-lifecycle/actions_native.json",
+        "analysis/server-recharge-lifecycle/actions_contract.md",
+        "analysis/server-recharge-lifecycle/actions_capture.py"
+      ]
+    }
+  ]
+}
