@@ -1,0 +1,176 @@
+{
+  "binary": "D:\\Steam\\steamapps\\common\\Cry of Fear\\cryoffear\\cl_dlls\\hl.dll",
+  "binary_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+  "target_executed": false,
+  "body": {
+    "entry": "0x1001f0f0",
+    "start": "0x1001f0f0",
+    "end_exclusive": "0x1001f160",
+    "bytes": 112,
+    "native_hex": "558beca188312210b964841a10568b75088b80980000000386b80000000f1f008a103a11751a84d274128a50013a5101750e83c00283c10284d275e433c0eb051bc083c80185c0752489860c010000c7860801000006000000c7867401000002000000c78604010000000080bf5e5dc3",
+    "native_sha256": "98524676349cfbcef4375fbe417a85bfc7fbfc2e03d7c91d65338810547fa524",
+    "assembly": "\nD:\\Steam\\steamapps\\common\\Cry of Fear\\cryoffear\\cl_dlls\\hl.dll:     file format pei-i386\n\n\nDisassembly of section .text:\n\n1001f0f0 <.text+0x1e0f0>:\n1001f0f0:\t55                   \tpush   ebp\n1001f0f1:\t8b ec                \tmov    ebp,esp\n1001f0f3:\ta1 88 31 22 10       \tmov    eax,ds:0x10223188\n1001f0f8:\tb9 64 84 1a 10       \tmov    ecx,0x101a8464\n1001f0fd:\t56                   \tpush   esi\n1001f0fe:\t8b 75 08             \tmov    esi,DWORD PTR [ebp+0x8]\n1001f101:\t8b 80 98 00 00 00    \tmov    eax,DWORD PTR [eax+0x98]\n1001f107:\t03 86 b8 00 00 00    \tadd    eax,DWORD PTR [esi+0xb8]\n1001f10d:\t0f 1f 00             \tnop    DWORD PTR [eax]\n1001f110:\t8a 10                \tmov    dl,BYTE PTR [eax]\n1001f112:\t3a 11                \tcmp    dl,BYTE PTR [ecx]\n1001f114:\t75 1a                \tjne    0x1001f130\n1001f116:\t84 d2                \ttest   dl,dl\n1001f118:\t74 12                \tje     0x1001f12c\n1001f11a:\t8a 50 01             \tmov    dl,BYTE PTR [eax+0x1]\n1001f11d:\t3a 51 01             \tcmp    dl,BYTE PTR [ecx+0x1]\n1001f120:\t75 0e                \tjne    0x1001f130\n1001f122:\t83 c0 02             \tadd    eax,0x2\n1001f125:\t83 c1 02             \tadd    ecx,0x2\n1001f128:\t84 d2                \ttest   dl,dl\n1001f12a:\t75 e4                \tjne    0x1001f110\n1001f12c:\t33 c0                \txor    eax,eax\n1001f12e:\teb 05                \tjmp    0x1001f135\n1001f130:\t1b c0                \tsbb    eax,eax\n1001f132:\t83 c8 01             \tor     eax,0x1\n1001f135:\t85 c0                \ttest   eax,eax\n1001f137:\t75 24                \tjne    0x1001f15d\n1001f139:\t89 86 0c 01 00 00    \tmov    DWORD PTR [esi+0x10c],eax\n1001f13f:\tc7 86 08 01 00 00 06 \tmov    DWORD PTR [esi+0x108],0x6\n1001f146:\t00 00 00 \n1001f149:\tc7 86 74 01 00 00 02 \tmov    DWORD PTR [esi+0x174],0x2\n1001f150:\t00 00 00 \n1001f153:\tc7 86 04 01 00 00 00 \tmov    DWORD PTR [esi+0x104],0xbf800000\n1001f15a:\t00 80 bf \n1001f15d:\t5e                   \tpop    esi\n1001f15e:\t5d                   \tpop    ebp\n1001f15f:\tc3                   \tret\n",
+    "instructions": [
+      {
+        "address": "0x1001f0f0",
+        "instruction": "push ebp"
+      },
+      {
+        "address": "0x1001f0f1",
+        "instruction": "mov ebp,esp"
+      },
+      {
+        "address": "0x1001f0f3",
+        "instruction": "mov eax,ds:0x10223188"
+      },
+      {
+        "address": "0x1001f0f8",
+        "instruction": "mov ecx,0x101a8464"
+      },
+      {
+        "address": "0x1001f0fd",
+        "instruction": "push esi"
+      },
+      {
+        "address": "0x1001f0fe",
+        "instruction": "mov esi,DWORD PTR [ebp+0x8]"
+      },
+      {
+        "address": "0x1001f101",
+        "instruction": "mov eax,DWORD PTR [eax+0x98]"
+      },
+      {
+        "address": "0x1001f107",
+        "instruction": "add eax,DWORD PTR [esi+0xb8]"
+      },
+      {
+        "address": "0x1001f10d",
+        "instruction": "nop DWORD PTR [eax]"
+      },
+      {
+        "address": "0x1001f110",
+        "instruction": "mov dl,BYTE PTR [eax]"
+      },
+      {
+        "address": "0x1001f112",
+        "instruction": "cmp dl,BYTE PTR [ecx]"
+      },
+      {
+        "address": "0x1001f114",
+        "instruction": "jne 0x1001f130"
+      },
+      {
+        "address": "0x1001f116",
+        "instruction": "test dl,dl"
+      },
+      {
+        "address": "0x1001f118",
+        "instruction": "je 0x1001f12c"
+      },
+      {
+        "address": "0x1001f11a",
+        "instruction": "mov dl,BYTE PTR [eax+0x1]"
+      },
+      {
+        "address": "0x1001f11d",
+        "instruction": "cmp dl,BYTE PTR [ecx+0x1]"
+      },
+      {
+        "address": "0x1001f120",
+        "instruction": "jne 0x1001f130"
+      },
+      {
+        "address": "0x1001f122",
+        "instruction": "add eax,0x2"
+      },
+      {
+        "address": "0x1001f125",
+        "instruction": "add ecx,0x2"
+      },
+      {
+        "address": "0x1001f128",
+        "instruction": "test dl,dl"
+      },
+      {
+        "address": "0x1001f12a",
+        "instruction": "jne 0x1001f110"
+      },
+      {
+        "address": "0x1001f12c",
+        "instruction": "xor eax,eax"
+      },
+      {
+        "address": "0x1001f12e",
+        "instruction": "jmp 0x1001f135"
+      },
+      {
+        "address": "0x1001f130",
+        "instruction": "sbb eax,eax"
+      },
+      {
+        "address": "0x1001f132",
+        "instruction": "or eax,0x1"
+      },
+      {
+        "address": "0x1001f135",
+        "instruction": "test eax,eax"
+      },
+      {
+        "address": "0x1001f137",
+        "instruction": "jne 0x1001f15d"
+      },
+      {
+        "address": "0x1001f139",
+        "instruction": "mov DWORD PTR [esi+0x10c],eax"
+      },
+      {
+        "address": "0x1001f13f",
+        "instruction": "mov DWORD PTR [esi+0x108],0x6"
+      },
+      {
+        "address": "0x1001f149",
+        "instruction": "mov DWORD PTR [esi+0x174],0x2"
+      },
+      {
+        "address": "0x1001f153",
+        "instruction": "mov DWORD PTR [esi+0x104],0xbf800000"
+      },
+      {
+        "address": "0x1001f15d",
+        "instruction": "pop esi"
+      },
+      {
+        "address": "0x1001f15e",
+        "instruction": "pop ebp"
+      },
+      {
+        "address": "0x1001f15f",
+        "instruction": "ret"
+      }
+    ]
+  },
+  "literal": {
+    "address": "0x101a8464",
+    "size": 18,
+    "bytes_hex": "6d6f64656c732f706c617965722e6d646c00",
+    "sha256": "7c8f7ddf05ad8ed0bf65f467b42e1fa4430afac31ba8716485357ee573554ddb",
+    "label": "models/player.mdl with NUL"
+  },
+  "source_hashes": {
+    "decompiled/server/partial-pass/functions/0x1001f0f0.c": "ddbdfd6e3c7b38d3b0674b6a72f9a6ca1489d92ed7410cf35eff82708f5170a5",
+    "external/hlsdk-portable/dlls/client.cpp": "355442a659ffc704a083be0d8ae494ebbb7b14a0cd93e692d26f24b0457e36a5",
+    "external/hlsdk-portable/engine/progdefs.h": "0bd81e4cdea857c5dbeba32590613621916d87413d1acc4aab0a2e78f5af7cf8",
+    "external/hlsdk-portable/common/const.h": "a2e3bcd0b233f975616110febe6dcf231fda619cff6843f833aa1aeda5c88fbc"
+  },
+  "references": {
+    "raw_rel32_candidates": [],
+    "raw_absolute_pointer_candidates": [],
+    "matching_exports": [],
+    "export_functions_examined": 846,
+    "export_names_examined": 846
+  },
+  "limitations": [
+    "Read-only static capture; raw reference scan does not prove exhaustive dynamic reachability.",
+    "SDK names are source analogues, not recovered private symbols."
+  ]
+}

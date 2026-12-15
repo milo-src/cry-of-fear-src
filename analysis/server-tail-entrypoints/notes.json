@@ -1,0 +1,620 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x10020000",
+      "proposed_name": "cof_keypadnew",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x1001f1a0 (CKeypadNew_GetOrCreatePrivateObject), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x10020000..0x10020005 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-3685; target=(entry+5+rel32) modulo2^32=0x1001f1a0. Bytes e99bf1ffff; native SHA256 89dea91a8b712a5e56542a6cde62e0c645c3559b45ba3ef451c912ed2fd8afe8.",
+        "Original PE named export cof_keypadnew; ordinal 457. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x1001f1a0 (CKeypadNew_GetOrCreatePrivateObject); frozen target REVIEW SHA256 e1b66506b3fc061ea67dcce22335e8aff4db31fd42e78788f84e4e874302e5f0 in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10020000.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10020fd0",
+      "proposed_name": "camera",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x10020600 (CAnimatedCamera_GetOrCreatePrivateObject), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x10020fd0..0x10020fd5 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-2517; target=(entry+5+rel32) modulo2^32=0x10020600. Bytes e92bf6ffff; native SHA256 e6b89215b30889f1a0448ec1fe435d144c671603d9817e4065e02eb50c780270.",
+        "Original PE named export camera; ordinal 403. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x10020600 (CAnimatedCamera_GetOrCreatePrivateObject); frozen target REVIEW SHA256 610336a0b71bdc03298b8ca1059e2e40e63b44323bb3fa78c7f596727678c879 in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10020fd0.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10020fe0",
+      "proposed_name": "camera_model",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x10020660 (CAnimatedCameraModel_GetOrCreatePrivateObject), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x10020fe0..0x10020fe5 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-2437; target=(entry+5+rel32) modulo2^32=0x10020660. Bytes e97bf6ffff; native SHA256 d39f5e16a7d6321a925081ffa31e649d950e0ff32f2f5bd8f9c7071faa1da226.",
+        "Original PE named export camera_model; ordinal 404. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x10020660 (CAnimatedCameraModel_GetOrCreatePrivateObject); frozen target REVIEW SHA256 9edc304b24000c125f03791740f92e3da1191a1fda0bbbea3cf451ac969e1a58 in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10020fe0.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100235e0",
+      "proposed_name": "boat",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x100184a0 (CBoat_GetOrCreatePrivateData), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100235e0..0x100235e5 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-45381; target=(entry+5+rel32) modulo2^32=0x100184a0. Bytes e9bb4effff; native SHA256 a6fc9704e8e73f19db81ee8ed84224c82996fc2127087f2ac01cb10c5fa62c42.",
+        "Original PE named export boat; ordinal 392. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x100184a0 (CBoat_GetOrCreatePrivateData); frozen target REVIEW SHA256 e0a20d43897ca04b6dcb9428c9672cf96c97888901261a2d6c82a20399ea00dc in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100235e0.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100393d0",
+      "proposed_name": "dualwield",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x10038d60 (CDualWeaponRight_GetOrCreatePrivate), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100393d0..0x100393d5 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-1653; target=(entry+5+rel32) modulo2^32=0x10038d60. Bytes e98bf9ffff; native SHA256 b67e53120e56f20dc2c4bb13b91556778f7cb711e2ab33a8401088dce6631b38.",
+        "Original PE named export dualwield; ordinal 530. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x10038d60 (CDualWeaponRight_GetOrCreatePrivate); frozen target REVIEW SHA256 17fc1bc832686c54070575ccd14d66e656f71b2f0433c3d4db33b14fffe21832 in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100393d0.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10047e90",
+      "proposed_name": "weapon_beretta",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x10045580 (CGlock_PrivateDataFactory), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x10047e90..0x10047e95 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-10517; target=(entry+5+rel32) modulo2^32=0x10045580. Bytes e9ebd6ffff; native SHA256 1b80ba8ebe65dfdcce24a4c4e48e0b63c5aca5b7a7cffe4f84b44128601513a2.",
+        "Original PE named export weapon_beretta; ordinal 811. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x10045580 (CGlock_PrivateDataFactory); frozen target REVIEW SHA256 166fbbfe477217c08fe348f5df5442594b5089c9009cbcda049c5f23dba575ed in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10047e90.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10047ea0",
+      "proposed_name": "weapon_glock",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x10045580 (CGlock_PrivateDataFactory), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x10047ea0..0x10047ea5 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-10533; target=(entry+5+rel32) modulo2^32=0x10045580. Bytes e9dbd6ffff; native SHA256 f666a7fec42bd06da5485f0e3c753000febaa5d5712991ded717821249fc4339.",
+        "Original PE named export weapon_glock; ordinal 821. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x10045580 (CGlock_PrivateDataFactory); frozen target REVIEW SHA256 166fbbfe477217c08fe348f5df5442594b5089c9009cbcda049c5f23dba575ed in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10047ea0.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1004e340",
+      "proposed_name": "item_key",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x1004db90 (CKeyitemModel_Factory), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x1004e340..0x1004e345 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-1973; target=(entry+5+rel32) modulo2^32=0x1004db90. Bytes e94bf8ffff; native SHA256 057f977320a83d66e3ca1b9f3c2b4317c7e4fe83cb8b4fdc5b1f79dc65ab32d6.",
+        "Original PE named export item_key; ordinal 649. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x1004db90 (CKeyitemModel_Factory); frozen target REVIEW SHA256 6ad37b4bac59cd9ce501fbbae0a45dc1ea45d423ffdec65e048d54034391a078 in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1004e340.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1008f580",
+      "proposed_name": "func_door",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x1008ce10 (CBaseDoor_InstanceOrAllocate), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x1008f580..0x1008f585 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-10101; target=(entry+5+rel32) modulo2^32=0x1008ce10. Bytes e98bd8ffff; native SHA256 5ed4f46524a54bfcfbb342d18dee7ac6f6aafe1bb7ea16b1d753427b39ed72cc.",
+        "Original PE named export func_door; ordinal 576. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x1008ce10 (CBaseDoor_InstanceOrAllocate); frozen target REVIEW SHA256 c5b8276ac24cc378e25e90700b71f8de876244523a8682a41dd56cb00251299e in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1008f580.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1008f590",
+      "proposed_name": "func_door_rotating",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x1008ced0 (CRotDoor_InstanceOrAllocate), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x1008f590..0x1008f595 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-9925; target=(entry+5+rel32) modulo2^32=0x1008ced0. Bytes e93bd9ffff; native SHA256 9c0e838af19c373095122f6565f00faf3ce94b9a6baace2444b3bd19c9be794b.",
+        "Original PE named export func_door_rotating; ordinal 577. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x1008ced0 (CRotDoor_InstanceOrAllocate); frozen target REVIEW SHA256 c9ba54761d083ff2088f114d108ab344a91e59adb2ec5c8ef4a6c242eb06dd7c in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1008f590.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1008f5a0",
+      "proposed_name": "func_water",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x1008ce10 (CBaseDoor_InstanceOrAllocate), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x1008f5a0..0x1008f5a5 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-10133; target=(entry+5+rel32) modulo2^32=0x1008ce10. Bytes e96bd8ffff; native SHA256 87822a4b7e60e755ab01eb22885befc606799c7f35f07124694462bb26a58ccd.",
+        "Original PE named export func_water; ordinal 605. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x1008ce10 (CBaseDoor_InstanceOrAllocate); frozen target REVIEW SHA256 c5b8276ac24cc378e25e90700b71f8de876244523a8682a41dd56cb00251299e in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1008f5a0.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1008f5b0",
+      "proposed_name": "momentary_door",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x1008ce70 (CMomentaryDoor_InstanceOrAllocate), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x1008f5b0..0x1008f5b5 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-10053; target=(entry+5+rel32) modulo2^32=0x1008ce70. Bytes e9bbd8ffff; native SHA256 513d1f857f9c90a48182f6072d32d7ce39344572cbf90df4d09e7eaa286c9bb9.",
+        "Original PE named export momentary_door; ordinal 666. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x1008ce70 (CMomentaryDoor_InstanceOrAllocate); frozen target REVIEW SHA256 406458dad153d6c5296ca1943babc9f9e4ef455f6868df68be27eb376e30bff4 in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1008f5b0.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100aa2f0",
+      "proposed_name": "cof_gamemenu",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x100908e0 (CCofGameMenu_Factory), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100aa2f0..0x100aa2f5 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-104981; target=(entry+5+rel32) modulo2^32=0x100908e0. Bytes e9eb65feff; native SHA256 6795b6430c79f0444ec09d9c74c88a53b9c46ac754c37e5e335ce2e49ccb3fbf.",
+        "Original PE named export cof_gamemenu; ordinal 443. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x100908e0 (CCofGameMenu_Factory); frozen target REVIEW SHA256 973e4a3423c43d2faab049bf2c403789b886a8abb3f0502df5f51e178ff493bb in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100aa2f0.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100aa790",
+      "proposed_name": "env_particle",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x10092020 (CParticle_ResolveOrAllocatePrivateData), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100aa790..0x100aa795 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-100213; target=(entry+5+rel32) modulo2^32=0x10092020. Bytes e98b78feff; native SHA256 045fdfcbdc36b92875b5f1c60d0abdd619cd5fb150e503a152444377563ad92a.",
+        "Original PE named export env_particle; ordinal 554. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x10092020 (CParticle_ResolveOrAllocatePrivateData); frozen target REVIEW SHA256 c845b5e8ff177da0ea79dff165a440a6c4dcdfb67705e1849d0a4142a40504d5 in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100aa790.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100aa7e0",
+      "proposed_name": "env_shooter",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x10091ba0 (CEnvShooter_Factory), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100aa7e0..0x100aa7e5 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-101445; target=(entry+5+rel32) modulo2^32=0x10091ba0. Bytes e9bb73feff; native SHA256 c460d5e18ce762ee3f864c79b89a4b6dd0b5a2e0b39071b9318a55a7f36e2da6.",
+        "Original PE named export env_shooter; ordinal 560. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x10091ba0 (CEnvShooter_Factory); frozen target REVIEW SHA256 1c81bbcc497e140a1e2d4fdba654da756190393d6147937d96f90ee4c3ced9df in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100aa7e0.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100aa850",
+      "proposed_name": "gibshooter",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x10091d20 (CGibShooter_Factory), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100aa850..0x100aa855 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-101173; target=(entry+5+rel32) modulo2^32=0x10091d20. Bytes e9cb74feff; native SHA256 9cbfe2d91f5ed89cda4216507d0e1c84dde1ffcfa579ababa26fd99ee0f3df39.",
+        "Original PE named export gibshooter; ordinal 617. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x10091d20 (CGibShooter_Factory); frozen target REVIEW SHA256 0beee90c5a9f049bb7d9d2714352b6bdac888c719ceb61786143c5bc2d1d3fda in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100aa850.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100b2390",
+      "proposed_name": "grenade",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x100b0f50 (CGrenade_GetOrAllocatePrivateObject), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100b2390..0x100b2395 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-5189; target=(entry+5+rel32) modulo2^32=0x100b0f50. Bytes e9bbebffff; native SHA256 0725102b19802fcc3aed0970e0b20e8b97ff71536a77d70271dea70624741cf1.",
+        "Original PE named export grenade; ordinal 618. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x100b0f50 (CGrenade_GetOrAllocatePrivateObject); frozen target REVIEW SHA256 911967acbf8eb96a299d360d0fb5e27836896853a1a5b8879b366594d6338b3d in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b2390.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100b9980",
+      "proposed_name": "TailJump_CBaseEntity_SUB_Remove",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x101028e0 (CBaseEntity_SUB_Remove), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100b9980..0x100b9985 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=298843; target=(entry+5+rel32) modulo2^32=0x101028e0. Bytes e95b8f0400; native SHA256 12ad9b447b313ddc2bdff546ee71540c86784e097d7d514c963e1b91aa3ca836.",
+        "No direct exported entry in the complete PE table (846 function slots/846 named entries). Proposed TailJump name is behavioral, not a recovered private symbol; absence of export does not prove absence of callers.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x101028e0 (CBaseEntity_SUB_Remove); frozen target REVIEW SHA256 50d2c8416de9c402b371e980174715ffc6c5c005b40f92a397d00b9ac43ab1a3 in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100b9980.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100baf30",
+      "proposed_name": "TailJump_CRulePointEntity_Spawn",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x100bafb0 (CRulePointEntity_Spawn), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100baf30..0x100baf35 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=123; target=(entry+5+rel32) modulo2^32=0x100bafb0. Bytes e97b000000; native SHA256 dfcfdd9f5f26a4c932c53d2f7c504955fe166a7ce32c8661a9cfcb9248b67e15.",
+        "No direct exported entry in the complete PE table (846 function slots/846 named entries). Proposed TailJump name is behavioral, not a recovered private symbol; absence of export does not prove absence of callers.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x100bafb0 (CRulePointEntity_Spawn); frozen target REVIEW SHA256 38f3795922856385b8447de72d1d782b3788fb807fa607a6a0aeec9896243d8f in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100baf30.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100fa160",
+      "proposed_name": "player",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x100125e0 (GetClassPtr_CBasePlayer_ReuseOrAllocate281c), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100fa160..0x100fa165 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-949125; target=(entry+5+rel32) modulo2^32=0x100125e0. Bytes e97b84f1ff; native SHA256 2b6d8a17289b5c8081e1dce312a4f07d1b69da4bd486b0324e627bc9c123d86d.",
+        "Original PE named export player; ordinal 729. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x100125e0 (GetClassPtr_CBasePlayer_ReuseOrAllocate281c); frozen target REVIEW SHA256 f70bf6dd98ce13fa21cf9e9664f6f5b85396da740b3715c840ab4998bc9a2e4c in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100fa160.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100fc0a0",
+      "proposed_name": "aiscripted_sequence",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x100fa1a0 (CCineMonster_ResolveOrAllocatePrivateData), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100fc0a0..0x100fc0a5 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-7941; target=(entry+5+rel32) modulo2^32=0x100fa1a0. Bytes e9fbe0ffff; native SHA256 c32250fe8c03b86be9474d8b5ae87df3814eff475dbb31535096059e20ec9ec4.",
+        "Original PE named export aiscripted_sequence; ordinal 376. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x100fa1a0 (CCineMonster_ResolveOrAllocatePrivateData); frozen target REVIEW SHA256 6e0008ba729c47aaa973cc4f14fc226abd6e7faa9a27f4ab8ba3536abfeb3db1 in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100fc0a0.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100fc0c0",
+      "proposed_name": "scripted_action",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x100fa1a0 (CCineMonster_ResolveOrAllocatePrivateData), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100fc0c0..0x100fc0c5 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-7973; target=(entry+5+rel32) modulo2^32=0x100fa1a0. Bytes e9dbe0ffff; native SHA256 75896f773c4713a7f03a36adff07f3dc246b56393e33f1e9c53108d49ccb404c.",
+        "Original PE named export scripted_action; ordinal 738. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x100fa1a0 (CCineMonster_ResolveOrAllocatePrivateData); frozen target REVIEW SHA256 6e0008ba729c47aaa973cc4f14fc226abd6e7faa9a27f4ab8ba3536abfeb3db1 in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100fc0c0.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x100fc0e0",
+      "proposed_name": "scripted_sequence",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x100fa1a0 (CCineMonster_ResolveOrAllocatePrivateData), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x100fc0e0..0x100fc0e5 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-8005; target=(entry+5+rel32) modulo2^32=0x100fa1a0. Bytes e9bbe0ffff; native SHA256 5d0c55d6354b3c3599b00c66d3459bff4de41f92e5c3eee809a63ede1ce25146.",
+        "Original PE named export scripted_sequence; ordinal 740. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x100fa1a0 (CCineMonster_ResolveOrAllocatePrivateData); frozen target REVIEW SHA256 6e0008ba729c47aaa973cc4f14fc226abd6e7faa9a27f4ab8ba3536abfeb3db1 in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100fc0e0.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10102f80",
+      "proposed_name": "info_landmark",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x10047fd0 (CPointEntity_Factory), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x10102f80..0x10102f85 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-765877; target=(entry+5+rel32) modulo2^32=0x10047fd0. Bytes e94b50f4ff; native SHA256 a1412d97253107e6ecb3811ca45a1d6c9360fd4f1ee32687598b9ed7a559bcec.",
+        "Original PE named export info_landmark; ordinal 624. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x10047fd0 (CPointEntity_Factory); frozen target REVIEW SHA256 c7172496009831a994f98079a275b6b40a2cf6667f2d6273961547054f65e577 in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10102f80.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10102f90",
+      "proposed_name": "info_movewith",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x10101a90 (InfoMoveWith_FactoryBody), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x10102f90..0x10102f95 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-5381; target=(entry+5+rel32) modulo2^32=0x10101a90. Bytes e9fbeaffff; native SHA256 dbf1e2c659f95abfb1a50389b0336fa85f175743b4efb2e280c380054d45f923.",
+        "Original PE named export info_movewith; ordinal 625. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x10101a90 (InfoMoveWith_FactoryBody); frozen target REVIEW SHA256 42eaa32c4daadf05e26082524f09c1bc8962ad44df6a5ebd723241f20cafd84f in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10102f90.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10115cc0",
+      "proposed_name": "fireanddie",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x10107890 (CFireAndDie_GetClassPtr_factory), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x10115cc0..0x10115cc5 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-58421; target=(entry+5+rel32) modulo2^32=0x10107890. Bytes e9cb1bffff; native SHA256 79998b0231892353c8dc946f896a570613a9a5594668f865a5a0e0785f8099ec.",
+        "Original PE named export fireanddie; ordinal 570. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x10107890 (CFireAndDie_GetClassPtr_factory); frozen target REVIEW SHA256 11b63bf3e3e2acac5875cce16d9d84185a8f900882812320d2131c1274419731 in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10115cc0.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10115d20",
+      "proposed_name": "info_teleport_destination",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x10047fd0 (CPointEntity_Factory), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x10115d20..0x10115d25 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-843093; target=(entry+5+rel32) modulo2^32=0x10047fd0. Bytes e9ab22f3ff; native SHA256 5545f2b68fd8ef22ff44d3f08ca10d35bb35a419337b1d5e48950f2c2dcb4555.",
+        "Original PE named export info_teleport_destination; ordinal 634. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x10047fd0 (CPointEntity_Factory); frozen target REVIEW SHA256 c7172496009831a994f98079a275b6b40a2cf6667f2d6273961547054f65e577 in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10115d20.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x10115e20",
+      "proposed_name": "trigger_changelevel",
+      "subsystem": "entity-core",
+      "summary_ru": "Безусловно передаёт управление в 0x10107770 (CChangeLevel_Factory_ReuseOrAllocate1C8), сохраняя входное состояние вызова.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 0x10115e20..0x10115e25 exclusive: exactly5 bytes/1 instruction, E9 signed rel32=-59061; target=(entry+5+rel32) modulo2^32=0x10107770. Bytes e94b19ffff; native SHA256 ab92c02c75f4a26bddaff1f7fabaa51fc89ff97c5fc51586c5ff97e4b15e250c.",
+        "Original PE named export trigger_changelevel; ordinal 768. This is executable code, not a PE forwarded export.",
+        "Unconditional near tail jump changes instruction pointer only: preserves general-purpose registers including ECX/ESP, arithmetic flags, caller return address and argument stack. No own CALL, RET, prologue, stack adjustment, memory write or validation. It creates no additional return frame. Return value, stack cleanup, callback side effects, faults and nonreturn are inherited from the target; no universal cdecl/thiscall/void signature is asserted.",
+        "Delegates to separately reviewed server:0x10107770 (CChangeLevel_Factory_ReuseOrAllocate1C8); frozen target REVIEW SHA256 af711efbfa45564ed57e334566d45d2ab43d0b1333656d8f640cb98516028a4d in target_reviews.txt. This entry adds an address/alias link, not a fresh full-body review of the target or proof that all target behavior is restored.",
+        "Saved Ghidra C expands the delegated body and must not be interpreted as instructions resident in this five-byte entry. Original export spelling is retained where PE-verified; multiple entries sharing a target stay separate. Original hl.dll SHA-pinned read-only byte mapping plus independent objdump decode; no native DLL execution, interpreted execution fixture, game modification or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x10115e20.c",
+        "analysis/server-tail-entrypoints/native.json",
+        "analysis/server-tail-entrypoints/body_contract.md",
+        "analysis/server-tail-entrypoints/target_reviews.txt",
+        "analysis/server-tail-entrypoints/capture.py"
+      ]
+    }
+  ]
+}

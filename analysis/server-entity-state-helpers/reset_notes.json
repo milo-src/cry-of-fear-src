@@ -1,0 +1,24 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x100278b0",
+      "proposed_name": "Entity_RelinkHideAndResetViewAngles",
+      "subsystem": "entity-core",
+      "summary_ru": "Перелинковывает текущий origin через helper, задаёт solid=0 и effects=128, копирует общий runtime vector в v_angle; класс не установлен.",
+      "confidence": "high",
+      "details_ru": [
+        "Полное native тело71байт/19инструкций: ECX receiver, no stack args, сохранение ESI, plain RET. PUSH в100278b9/ba восстанавливают потерянные C-аргументы10119fe0(M,initial pev+8). После callback свежее pev для solid10c=0, новое чтение для effects118=0x80 (полная замена), затем одно новое pev для raw QWORD/DWORD копии shared10222f34/3c в v_angle74/7c. EAX побочный raw z, не status.",
+        "Поддерживающий helper10119fe0 полностью проверен67байт/22инструкции: virtual+d0 full EAX, при nonzero raw vector в M618/620, затем engine SetOrigin10222fb8(fresh pev.edict20c, исходный vector pointer). Класс primary неизвестен, поэтому нельзя утверждать zero-return binding или исключать условную cache copy. Origin pointer захвачен до callbacks, pev после них перечитывается.",
+        "Native save descriptors подтверждают origin/solid/effects/v_angle/angles. Shared vector в zero-fill virtual tail .data; runtime неизменность не доказана. Копия не заменяется константой zero. V.angles50 не сбрасывается собственными stores. Нет собственных model/size/movetype/timer/Think/Touch/Use writes; побочные эффекты callbacks вне этих исключений.",
+        "Class identity и reachability не установлены: PE-backed absolute DWORD scan и .text E8/E9 pattern scan не нашли ссылок, но это не доказательство dead code или отсутствия computed dispatch. Behavioral name не оригинальный symbol/Spawn identity. Static-only, no DLL execution/fixture coverage; helper support не новый primary REVIEW."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x100278b0.c",
+        "analysis/server-entity-state-helpers/reset_capture.py",
+        "analysis/server-entity-state-helpers/reset_native.json",
+        "analysis/server-entity-state-helpers/reset_contract.md"
+      ]
+    }
+  ]
+}

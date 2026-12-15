@@ -1,0 +1,24 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x1001f0f0",
+      "proposed_name": "set_suicide_frame_player_model_guard",
+      "subsystem": "entity-core",
+      "summary_ru": "Только при точном имени модели models/player.mdl устанавливает несолидное тело, toss, deadflag2 и nextthink-1; кадр анимации не меняет.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body1001f0f0..1001f160 exclusive:112bytes/34instructions. Cdecl-shaped stack entvars argument, EBP/ESI preserved, plainRET, no calls/globalwrites. Reads global10223188->stringbase+98 and argument.model+b8 once; exact unsigned case-sensitive NUL comparison against101a8464 models/player.mdl. Invalid pointers unguarded. Internal EAX strcmp result is not established semantic return.",
+        "Exact-match stores in order: DWORD[arg+10c]=0, DWORD[arg+108]=6, DWORD[arg+174]=2, DWORD[arg+104]=bf800000(-1.0f). Mismatch performs no writes. No animation frame/sequence/health/velocity write, no damage/sound/network callback. SDK set_suicide_frame analogue supports solid SOLID_NOT, movetype MOVETYPE_TOSS, deadflag DEAD_DEAD, nextthink names; native offsets/values authoritative.",
+        "Original SHA-pinned DLL export scan846functions/846names finds no direct export; all mapped raw sections have no E8/E9 rel32 byte candidates or absolute32-bit pointer occurrences to entry. Does not prove unreachable or recover CoF kill/disconnect caller. SDK comment is analogue only; do not infer integration.",
+        "Complete static body agrees saved C. model_capture.py --verify reproduces byte/assembly/literal/source-hash/reference evidence. No native DLL execution, interpreted fixtures, gameplay tests, game code changes or deployment."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1001f0f0.c",
+        "analysis/server-entity-state-helpers/model_capture.json",
+        "analysis/server-entity-state-helpers/model_capture.py",
+        "analysis/server-entity-state-helpers/model_contract.md"
+      ]
+    }
+  ]
+}

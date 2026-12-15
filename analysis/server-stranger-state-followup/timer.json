@@ -1,0 +1,1520 @@
+{
+  "binary_sha256": "751a68831e4fe3541bbbb24da3c785fb9f6cd3d7e6dcd92125fe1e18f0fce641",
+  "helper_sha256": "192e7954c68f9259220b45eae808b6a0d186318a3e50e1a3a027436e6dd10193",
+  "target_executed": false,
+  "new_review_credit": 0,
+  "command": [
+    "objdump",
+    "-d",
+    "-Mintel",
+    "D:\\Steam\\steamapps\\common\\Cry of Fear\\cryoffear\\cl_dlls\\hl.dll"
+  ],
+  "objdump_version": "GNU objdump (Binutils for MinGW-W64 x86_64, built by Brecht Sanders, r2) 2.46.0.20260210",
+  "decoded_displacement_matches": [
+    {
+      "address": "0x100762f7",
+      "instruction": "cmp    BYTE PTR [eax+0x1f04],0x0",
+      "displayed_bytes": "80b8041f000000"
+    },
+    {
+      "address": "0x10076300",
+      "instruction": "mov    BYTE PTR [eax+0x1f04],0x1",
+      "displayed_bytes": "c680041f000001"
+    },
+    {
+      "address": "0x100e2582",
+      "instruction": "cmp    BYTE PTR [esi+0x1f04],bl",
+      "displayed_bytes": "389e041f0000"
+    },
+    {
+      "address": "0x100e26f2",
+      "instruction": "comiss xmm0,DWORD PTR [esi+0x1f00]",
+      "displayed_bytes": "0f2f86001f0000"
+    },
+    {
+      "address": "0x100e271d",
+      "instruction": "movss  DWORD PTR [esi+0x1f00],xmm0",
+      "displayed_bytes": "f30f1186001f00"
+    },
+    {
+      "address": "0x100e2792",
+      "instruction": "comiss xmm0,DWORD PTR [esi+0x1f00]",
+      "displayed_bytes": "0f2f86001f0000"
+    },
+    {
+      "address": "0x100e27c4",
+      "instruction": "movss  DWORD PTR [esi+0x1f00],xmm0",
+      "displayed_bytes": "f30f1186001f00"
+    },
+    {
+      "address": "0x100e2839",
+      "instruction": "comiss xmm0,DWORD PTR [esi+0x1f00]",
+      "displayed_bytes": "0f2f86001f0000"
+    },
+    {
+      "address": "0x100e2860",
+      "instruction": "movss  DWORD PTR [esi+0x1f00],xmm0",
+      "displayed_bytes": "f30f1186001f00"
+    },
+    {
+      "address": "0x100e28d6",
+      "instruction": "comiss xmm0,DWORD PTR [esi+0x1f00]",
+      "displayed_bytes": "0f2f86001f0000"
+    },
+    {
+      "address": "0x100e28fd",
+      "instruction": "movss  DWORD PTR [esi+0x1f00],xmm0",
+      "displayed_bytes": "f30f1186001f00"
+    },
+    {
+      "address": "0x100e2979",
+      "instruction": "mov    BYTE PTR [esi+0x1f04],0x0",
+      "displayed_bytes": "c686041f000000"
+    },
+    {
+      "address": "0x100e2989",
+      "instruction": "comiss xmm0,DWORD PTR [esi+0x1f00]",
+      "displayed_bytes": "0f2f86001f0000"
+    }
+  ],
+  "source_files_searched": 8000,
+  "source_matches": [
+    {
+      "path": "decompiled/server/partial-pass/functions/0x100280b0.c",
+      "sha256": "693325efebf0b55568465846f301b87b0b110591531af0436300eea04ae07937",
+      "matches": [
+        [
+          56,
+          "  in_ECX[0xc1] = 0x7c0;"
+        ]
+      ]
+    },
+    {
+      "path": "decompiled/server/partial-pass/functions/0x100762b0.c",
+      "sha256": "9cbe0aef3553a329a39106ab75823ac2e2012386073dd53fc7ac54a2958ce983",
+      "matches": [
+        [
+          26,
+          "      if ((iVar1 != 0) && (*(char *)(iVar1 + 0x1f04) == '\\0')) {"
+        ],
+        [
+          27,
+          "        *(undefined1 *)(iVar1 + 0x1f04) = 1;"
+        ]
+      ]
+    },
+    {
+      "path": "decompiled/server/partial-pass/functions/0x100e2560.c",
+      "sha256": "61202facb53a5c2ff6c2c32114c5d3f673b718e31d2e2f95f3505756f6cfbd33",
+      "matches": [
+        [
+          39,
+          "  if ((char)in_ECX[0x7c1] == '\\0') {"
+        ],
+        [
+          87,
+          "            if (((float)in_ECX[0x7c0] <= *DAT_10223188 && *DAT_10223188 != (float)in_ECX[0x7c0]) &&"
+        ],
+        [
+          91,
+          "              in_ECX[0x7c0] = (int)(*DAT_10223188 + 1.0);"
+        ],
+        [
+          97,
+          "            if (((float)in_ECX[0x7c0] <= *DAT_10223188 && *DAT_10223188 != (float)in_ECX[0x7c0]) &&"
+        ],
+        [
+          101,
+          "              in_ECX[0x7c0] = (int)(*DAT_10223188 + 0.75);"
+        ],
+        [
+          107,
+          "            if (((float)in_ECX[0x7c0] <= fVar14 && fVar14 != (float)in_ECX[0x7c0]) &&"
+        ],
+        [
+          110,
+          "              in_ECX[0x7c0] = (int)(fVar14 + 0.5);"
+        ],
+        [
+          117,
+          "            if (((float)in_ECX[0x7c0] <= fVar12 && fVar12 != (float)in_ECX[0x7c0]) &&"
+        ],
+        [
+          120,
+          "              in_ECX[0x7c0] = (int)(fVar12 + 0.25);"
+        ],
+        [
+          131,
+          "  *(undefined1 *)(in_ECX + 0x7c1) = 0;"
+        ],
+        [
+          133,
+          "  if (((float)in_ECX[0x7c0] <= *DAT_10223188 && *DAT_10223188 != (float)in_ECX[0x7c0]) &&"
+        ]
+      ]
+    }
+  ],
+  "validated_existing_bodies": [
+    {
+      "entry": "0x100762b0",
+      "start": "0x100762b0",
+      "end_exclusive": "0x10076310",
+      "bytes": 96,
+      "native_hex": "56578bf98d8f84010000e8c114faff85c074448d8f84010000e8d214faff8bc88b10ff92d000000085c0742b8d8f84010000e8b914faff8b400450e8f0c2f9ff83c40485c0741080b8041f0000007507c680041f0000018bcf5f5ee920a10400",
+      "native_sha256": "a685cb07c31e3739e27aa60ae92e28d75e5250a9761a0ff20a57a2dab8dbf476",
+      "assembly": "\nD:\\Steam\\steamapps\\common\\Cry of Fear\\cryoffear\\cl_dlls\\hl.dll:     file format pei-i386\n\n\nDisassembly of section .text:\n\n100762b0 <.text+0x752b0>:\n100762b0:\t56                   \tpush   esi\n100762b1:\t57                   \tpush   edi\n100762b2:\t8b f9                \tmov    edi,ecx\n100762b4:\t8d 8f 84 01 00 00    \tlea    ecx,[edi+0x184]\n100762ba:\te8 c1 14 fa ff       \tcall   0x10017780\n100762bf:\t85 c0                \ttest   eax,eax\n100762c1:\t74 44                \tje     0x10076307\n100762c3:\t8d 8f 84 01 00 00    \tlea    ecx,[edi+0x184]\n100762c9:\te8 d2 14 fa ff       \tcall   0x100177a0\n100762ce:\t8b c8                \tmov    ecx,eax\n100762d0:\t8b 10                \tmov    edx,DWORD PTR [eax]\n100762d2:\tff 92 d0 00 00 00    \tcall   DWORD PTR [edx+0xd0]\n100762d8:\t85 c0                \ttest   eax,eax\n100762da:\t74 2b                \tje     0x10076307\n100762dc:\t8d 8f 84 01 00 00    \tlea    ecx,[edi+0x184]\n100762e2:\te8 b9 14 fa ff       \tcall   0x100177a0\n100762e7:\t8b 40 04             \tmov    eax,DWORD PTR [eax+0x4]\n100762ea:\t50                   \tpush   eax\n100762eb:\te8 f0 c2 f9 ff       \tcall   0x100125e0\n100762f0:\t83 c4 04             \tadd    esp,0x4\n100762f3:\t85 c0                \ttest   eax,eax\n100762f5:\t74 10                \tje     0x10076307\n100762f7:\t80 b8 04 1f 00 00 00 \tcmp    BYTE PTR [eax+0x1f04],0x0\n100762fe:\t75 07                \tjne    0x10076307\n10076300:\tc6 80 04 1f 00 00 01 \tmov    BYTE PTR [eax+0x1f04],0x1\n10076307:\t8b cf                \tmov    ecx,edi\n10076309:\t5f                   \tpop    edi\n1007630a:\t5e                   \tpop    esi\n1007630b:\te9 20 a1 04 00       \tjmp    0x100c0430\n",
+      "instructions": [
+        {
+          "address": "0x100762b0",
+          "instruction": "push esi"
+        },
+        {
+          "address": "0x100762b1",
+          "instruction": "push edi"
+        },
+        {
+          "address": "0x100762b2",
+          "instruction": "mov edi,ecx"
+        },
+        {
+          "address": "0x100762b4",
+          "instruction": "lea ecx,[edi+0x184]"
+        },
+        {
+          "address": "0x100762ba",
+          "instruction": "call 0x10017780"
+        },
+        {
+          "address": "0x100762bf",
+          "instruction": "test eax,eax"
+        },
+        {
+          "address": "0x100762c1",
+          "instruction": "je 0x10076307"
+        },
+        {
+          "address": "0x100762c3",
+          "instruction": "lea ecx,[edi+0x184]"
+        },
+        {
+          "address": "0x100762c9",
+          "instruction": "call 0x100177a0"
+        },
+        {
+          "address": "0x100762ce",
+          "instruction": "mov ecx,eax"
+        },
+        {
+          "address": "0x100762d0",
+          "instruction": "mov edx,DWORD PTR [eax]"
+        },
+        {
+          "address": "0x100762d2",
+          "instruction": "call DWORD PTR [edx+0xd0]"
+        },
+        {
+          "address": "0x100762d8",
+          "instruction": "test eax,eax"
+        },
+        {
+          "address": "0x100762da",
+          "instruction": "je 0x10076307"
+        },
+        {
+          "address": "0x100762dc",
+          "instruction": "lea ecx,[edi+0x184]"
+        },
+        {
+          "address": "0x100762e2",
+          "instruction": "call 0x100177a0"
+        },
+        {
+          "address": "0x100762e7",
+          "instruction": "mov eax,DWORD PTR [eax+0x4]"
+        },
+        {
+          "address": "0x100762ea",
+          "instruction": "push eax"
+        },
+        {
+          "address": "0x100762eb",
+          "instruction": "call 0x100125e0"
+        },
+        {
+          "address": "0x100762f0",
+          "instruction": "add esp,0x4"
+        },
+        {
+          "address": "0x100762f3",
+          "instruction": "test eax,eax"
+        },
+        {
+          "address": "0x100762f5",
+          "instruction": "je 0x10076307"
+        },
+        {
+          "address": "0x100762f7",
+          "instruction": "cmp BYTE PTR [eax+0x1f04],0x0"
+        },
+        {
+          "address": "0x100762fe",
+          "instruction": "jne 0x10076307"
+        },
+        {
+          "address": "0x10076300",
+          "instruction": "mov BYTE PTR [eax+0x1f04],0x1"
+        },
+        {
+          "address": "0x10076307",
+          "instruction": "mov ecx,edi"
+        },
+        {
+          "address": "0x10076309",
+          "instruction": "pop edi"
+        },
+        {
+          "address": "0x1007630a",
+          "instruction": "pop esi"
+        },
+        {
+          "address": "0x1007630b",
+          "instruction": "jmp 0x100c0430"
+        }
+      ]
+    },
+    {
+      "entry": "0x100e2560",
+      "start": "0x100e2560",
+      "end_exclusive": "0x100e2a26",
+      "bytes": 1222,
+      "native_hex": "558bec83e4f883ec3c53568bf132ff5732db8b06ff90bc00000085c00f849d040000389e041f00000f8491040000389ea41e00000f85850400008b46045183c008c7042400007a43506a00e8006103008bc883c40c894c241085c90f84b80300008b01ff90bc0000008b7c241085c00f847a0300008b4704baa8b31d108b880c0200008d8180000000f7d91bc923c8a1883122108b090388980000000f1f40008a013a02751a84c074128a41013a4201750e83c10283c20284c075e433c0eb051bc083c80185c00f85220300008b4c24108b01ff50788bf885ff0f840b0300008d8f84010000e84551f3ff3bc60f85f8020000f68780010000200f85eb020000807f09000f85e10200008b4704b7018b4e0483c108f30f104808f30f10500cf30f5c5104f30f5c09f30f104010f30f5c4108f30f59d2f30f59c9f30f59c0f30f58d10f57c9f30f58d00f5ac2660f2ec87706f20f51c0eb05e8d3970800f30f1015281f1a10f20f5ac00f2fc2f30f114424140f8697000000f30f100d30971a100f2fc80f8286000000a188312210f30f10000f2f86001f0000762a803d7464221000752184db751dc6057464221001b301f30f1000f30f580590131a10f30f1186001f00006a006a4083ec08c7442428000000008d442428c744242c00000000c744243000000000c74424040000803fc704240000003f5056e8a2740300f30f1044242c83c418f30f1015281f1a10f30f100d1c1f1a100f2fc10f86960000000f2fd00f828d000000a188312210f30f10000f2f86001f00007631803d7464221000752884db7524c6057464221001b301f30f10000f5ac0f20f5805601e1a10660f5ac0f30f1186001f00006a006a6083ec08c7442434000000008d442434c744243800000000c744243c00000000c74424040000803fc704240000003f5056e8fb730300f30f1044242c83c418f30f100d1c1f1a10f30f101538ac1c100f2fc20f86950000000f2fc80f828c000000a188312210f30f10000f2f86001f0000762d803d7464221000752484db75200f5ac0b301f20f5805481e1a10660f5ac0f30f1186001f0000c60574642210016a00688000000083ec08c7442440000000008d442440c744244400000000c744244800000000c74424040000803fc704240000003f5056e855730300f30f1044242c83c418f30f101538ac1c100f57c90f2fc10f86830000000f2fd0727ea188312210f30f10000f2f86001f0000762d803d7464221000752484db75200f5ac0b301f20f5805181e1a10660f5ac0f30f1186001f0000c60574642210016a0068c000000083ec08c744244c000000008d44244cc744245000000000c744245400000000c74424040000803fc704240000003f5056e8b872030083c4188b7c24108b46045183c008c7042400007a435057e84c5d03008bc88944241c83c40c85c90f854cfcffff84ff7507c686041f000000a188312210f30f10000f2f86001f0000763e803d746422100074358b46046a646a0083ec08c7442404cdcc4c3fc704240000803f68bc8f1a106a00ffb00c020000e82aa0010083c41cc605746422100084db744b6a00ff155c30221083c40485c0750433ffeb068db8800000006a00ff155c30221083c40485c0750433c9eb068d8880000000f30f1005306822108b066a0051f30f11042457518bceff50645f5e5b8be55dc3",
+      "native_sha256": "b43b37fe81c66825c7748ae8f6072d576995c137b2471b60f5558077390e06f1",
+      "assembly": "\nD:\\Steam\\steamapps\\common\\Cry of Fear\\cryoffear\\cl_dlls\\hl.dll:     file format pei-i386\n\n\nDisassembly of section .text:\n\n100e2560 <.text+0xe1560>:\n100e2560:\t55                   \tpush   ebp\n100e2561:\t8b ec                \tmov    ebp,esp\n100e2563:\t83 e4 f8             \tand    esp,0xfffffff8\n100e2566:\t83 ec 3c             \tsub    esp,0x3c\n100e2569:\t53                   \tpush   ebx\n100e256a:\t56                   \tpush   esi\n100e256b:\t8b f1                \tmov    esi,ecx\n100e256d:\t32 ff                \txor    bh,bh\n100e256f:\t57                   \tpush   edi\n100e2570:\t32 db                \txor    bl,bl\n100e2572:\t8b 06                \tmov    eax,DWORD PTR [esi]\n100e2574:\tff 90 bc 00 00 00    \tcall   DWORD PTR [eax+0xbc]\n100e257a:\t85 c0                \ttest   eax,eax\n100e257c:\t0f 84 9d 04 00 00    \tje     0x100e2a1f\n100e2582:\t38 9e 04 1f 00 00    \tcmp    BYTE PTR [esi+0x1f04],bl\n100e2588:\t0f 84 91 04 00 00    \tje     0x100e2a1f\n100e258e:\t38 9e a4 1e 00 00    \tcmp    BYTE PTR [esi+0x1ea4],bl\n100e2594:\t0f 85 85 04 00 00    \tjne    0x100e2a1f\n100e259a:\t8b 46 04             \tmov    eax,DWORD PTR [esi+0x4]\n100e259d:\t51                   \tpush   ecx\n100e259e:\t83 c0 08             \tadd    eax,0x8\n100e25a1:\tc7 04 24 00 00 7a 43 \tmov    DWORD PTR [esp],0x437a0000\n100e25a8:\t50                   \tpush   eax\n100e25a9:\t6a 00                \tpush   0x0\n100e25ab:\te8 00 61 03 00       \tcall   0x101186b0\n100e25b0:\t8b c8                \tmov    ecx,eax\n100e25b2:\t83 c4 0c             \tadd    esp,0xc\n100e25b5:\t89 4c 24 10          \tmov    DWORD PTR [esp+0x10],ecx\n100e25b9:\t85 c9                \ttest   ecx,ecx\n100e25bb:\t0f 84 b8 03 00 00    \tje     0x100e2979\n100e25c1:\t8b 01                \tmov    eax,DWORD PTR [ecx]\n100e25c3:\tff 90 bc 00 00 00    \tcall   DWORD PTR [eax+0xbc]\n100e25c9:\t8b 7c 24 10          \tmov    edi,DWORD PTR [esp+0x10]\n100e25cd:\t85 c0                \ttest   eax,eax\n100e25cf:\t0f 84 7a 03 00 00    \tje     0x100e294f\n100e25d5:\t8b 47 04             \tmov    eax,DWORD PTR [edi+0x4]\n100e25d8:\tba a8 b3 1d 10       \tmov    edx,0x101db3a8\n100e25dd:\t8b 88 0c 02 00 00    \tmov    ecx,DWORD PTR [eax+0x20c]\n100e25e3:\t8d 81 80 00 00 00    \tlea    eax,[ecx+0x80]\n100e25e9:\tf7 d9                \tneg    ecx\n100e25eb:\t1b c9                \tsbb    ecx,ecx\n100e25ed:\t23 c8                \tand    ecx,eax\n100e25ef:\ta1 88 31 22 10       \tmov    eax,ds:0x10223188\n100e25f4:\t8b 09                \tmov    ecx,DWORD PTR [ecx]\n100e25f6:\t03 88 98 00 00 00    \tadd    ecx,DWORD PTR [eax+0x98]\n100e25fc:\t0f 1f 40 00          \tnop    DWORD PTR [eax+0x0]\n100e2600:\t8a 01                \tmov    al,BYTE PTR [ecx]\n100e2602:\t3a 02                \tcmp    al,BYTE PTR [edx]\n100e2604:\t75 1a                \tjne    0x100e2620\n100e2606:\t84 c0                \ttest   al,al\n100e2608:\t74 12                \tje     0x100e261c\n100e260a:\t8a 41 01             \tmov    al,BYTE PTR [ecx+0x1]\n100e260d:\t3a 42 01             \tcmp    al,BYTE PTR [edx+0x1]\n100e2610:\t75 0e                \tjne    0x100e2620\n100e2612:\t83 c1 02             \tadd    ecx,0x2\n100e2615:\t83 c2 02             \tadd    edx,0x2\n100e2618:\t84 c0                \ttest   al,al\n100e261a:\t75 e4                \tjne    0x100e2600\n100e261c:\t33 c0                \txor    eax,eax\n100e261e:\teb 05                \tjmp    0x100e2625\n100e2620:\t1b c0                \tsbb    eax,eax\n100e2622:\t83 c8 01             \tor     eax,0x1\n100e2625:\t85 c0                \ttest   eax,eax\n100e2627:\t0f 85 22 03 00 00    \tjne    0x100e294f\n100e262d:\t8b 4c 24 10          \tmov    ecx,DWORD PTR [esp+0x10]\n100e2631:\t8b 01                \tmov    eax,DWORD PTR [ecx]\n100e2633:\tff 50 78             \tcall   DWORD PTR [eax+0x78]\n100e2636:\t8b f8                \tmov    edi,eax\n100e2638:\t85 ff                \ttest   edi,edi\n100e263a:\t0f 84 0b 03 00 00    \tje     0x100e294b\n100e2640:\t8d 8f 84 01 00 00    \tlea    ecx,[edi+0x184]\n100e2646:\te8 45 51 f3 ff       \tcall   0x10017790\n100e264b:\t3b c6                \tcmp    eax,esi\n100e264d:\t0f 85 f8 02 00 00    \tjne    0x100e294b\n100e2653:\tf6 87 80 01 00 00 20 \ttest   BYTE PTR [edi+0x180],0x20\n100e265a:\t0f 85 eb 02 00 00    \tjne    0x100e294b\n100e2660:\t80 7f 09 00          \tcmp    BYTE PTR [edi+0x9],0x0\n100e2664:\t0f 85 e1 02 00 00    \tjne    0x100e294b\n100e266a:\t8b 47 04             \tmov    eax,DWORD PTR [edi+0x4]\n100e266d:\tb7 01                \tmov    bh,0x1\n100e266f:\t8b 4e 04             \tmov    ecx,DWORD PTR [esi+0x4]\n100e2672:\t83 c1 08             \tadd    ecx,0x8\n100e2675:\tf3 0f 10 48 08       \tmovss  xmm1,DWORD PTR [eax+0x8]\n100e267a:\tf3 0f 10 50 0c       \tmovss  xmm2,DWORD PTR [eax+0xc]\n100e267f:\tf3 0f 5c 51 04       \tsubss  xmm2,DWORD PTR [ecx+0x4]\n100e2684:\tf3 0f 5c 09          \tsubss  xmm1,DWORD PTR [ecx]\n100e2688:\tf3 0f 10 40 10       \tmovss  xmm0,DWORD PTR [eax+0x10]\n100e268d:\tf3 0f 5c 41 08       \tsubss  xmm0,DWORD PTR [ecx+0x8]\n100e2692:\tf3 0f 59 d2          \tmulss  xmm2,xmm2\n100e2696:\tf3 0f 59 c9          \tmulss  xmm1,xmm1\n100e269a:\tf3 0f 59 c0          \tmulss  xmm0,xmm0\n100e269e:\tf3 0f 58 d1          \taddss  xmm2,xmm1\n100e26a2:\t0f 57 c9             \txorps  xmm1,xmm1\n100e26a5:\tf3 0f 58 d0          \taddss  xmm2,xmm0\n100e26a9:\t0f 5a c2             \tcvtps2pd xmm0,xmm2\n100e26ac:\t66 0f 2e c8          \tucomisd xmm1,xmm0\n100e26b0:\t77 06                \tja     0x100e26b8\n100e26b2:\tf2 0f 51 c0          \tsqrtsd xmm0,xmm0\n100e26b6:\teb 05                \tjmp    0x100e26bd\n100e26b8:\te8 d3 97 08 00       \tcall   0x1016be90\n100e26bd:\tf3 0f 10 15 28 1f 1a \tmovss  xmm2,DWORD PTR ds:0x101a1f28\n100e26c4:\t10 \n100e26c5:\tf2 0f 5a c0          \tcvtsd2ss xmm0,xmm0\n100e26c9:\t0f 2f c2             \tcomiss xmm0,xmm2\n100e26cc:\tf3 0f 11 44 24 14    \tmovss  DWORD PTR [esp+0x14],xmm0\n100e26d2:\t0f 86 97 00 00 00    \tjbe    0x100e276f\n100e26d8:\tf3 0f 10 0d 30 97 1a \tmovss  xmm1,DWORD PTR ds:0x101a9730\n100e26df:\t10 \n100e26e0:\t0f 2f c8             \tcomiss xmm1,xmm0\n100e26e3:\t0f 82 86 00 00 00    \tjb     0x100e276f\n100e26e9:\ta1 88 31 22 10       \tmov    eax,ds:0x10223188\n100e26ee:\tf3 0f 10 00          \tmovss  xmm0,DWORD PTR [eax]\n100e26f2:\t0f 2f 86 00 1f 00 00 \tcomiss xmm0,DWORD PTR [esi+0x1f00]\n100e26f9:\t76 2a                \tjbe    0x100e2725\n100e26fb:\t80 3d 74 64 22 10 00 \tcmp    BYTE PTR ds:0x10226474,0x0\n100e2702:\t75 21                \tjne    0x100e2725\n100e2704:\t84 db                \ttest   bl,bl\n100e2706:\t75 1d                \tjne    0x100e2725\n100e2708:\tc6 05 74 64 22 10 01 \tmov    BYTE PTR ds:0x10226474,0x1\n100e270f:\tb3 01                \tmov    bl,0x1\n100e2711:\tf3 0f 10 00          \tmovss  xmm0,DWORD PTR [eax]\n100e2715:\tf3 0f 58 05 90 13 1a \taddss  xmm0,DWORD PTR ds:0x101a1390\n100e271c:\t10 \n100e271d:\tf3 0f 11 86 00 1f 00 \tmovss  DWORD PTR [esi+0x1f00],xmm0\n100e2724:\t00 \n100e2725:\t6a 00                \tpush   0x0\n100e2727:\t6a 40                \tpush   0x40\n100e2729:\t83 ec 08             \tsub    esp,0x8\n100e272c:\tc7 44 24 28 00 00 00 \tmov    DWORD PTR [esp+0x28],0x0\n100e2733:\t00 \n100e2734:\t8d 44 24 28          \tlea    eax,[esp+0x28]\n100e2738:\tc7 44 24 2c 00 00 00 \tmov    DWORD PTR [esp+0x2c],0x0\n100e273f:\t00 \n100e2740:\tc7 44 24 30 00 00 00 \tmov    DWORD PTR [esp+0x30],0x0\n100e2747:\t00 \n100e2748:\tc7 44 24 04 00 00 80 \tmov    DWORD PTR [esp+0x4],0x3f800000\n100e274f:\t3f \n100e2750:\tc7 04 24 00 00 00 3f \tmov    DWORD PTR [esp],0x3f000000\n100e2757:\t50                   \tpush   eax\n100e2758:\t56                   \tpush   esi\n100e2759:\te8 a2 74 03 00       \tcall   0x10119c00\n100e275e:\tf3 0f 10 44 24 2c    \tmovss  xmm0,DWORD PTR [esp+0x2c]\n100e2764:\t83 c4 18             \tadd    esp,0x18\n100e2767:\tf3 0f 10 15 28 1f 1a \tmovss  xmm2,DWORD PTR ds:0x101a1f28\n100e276e:\t10 \n100e276f:\tf3 0f 10 0d 1c 1f 1a \tmovss  xmm1,DWORD PTR ds:0x101a1f1c\n100e2776:\t10 \n100e2777:\t0f 2f c1             \tcomiss xmm0,xmm1\n100e277a:\t0f 86 96 00 00 00    \tjbe    0x100e2816\n100e2780:\t0f 2f d0             \tcomiss xmm2,xmm0\n100e2783:\t0f 82 8d 00 00 00    \tjb     0x100e2816\n100e2789:\ta1 88 31 22 10       \tmov    eax,ds:0x10223188\n100e278e:\tf3 0f 10 00          \tmovss  xmm0,DWORD PTR [eax]\n100e2792:\t0f 2f 86 00 1f 00 00 \tcomiss xmm0,DWORD PTR [esi+0x1f00]\n100e2799:\t76 31                \tjbe    0x100e27cc\n100e279b:\t80 3d 74 64 22 10 00 \tcmp    BYTE PTR ds:0x10226474,0x0\n100e27a2:\t75 28                \tjne    0x100e27cc\n100e27a4:\t84 db                \ttest   bl,bl\n100e27a6:\t75 24                \tjne    0x100e27cc\n100e27a8:\tc6 05 74 64 22 10 01 \tmov    BYTE PTR ds:0x10226474,0x1\n100e27af:\tb3 01                \tmov    bl,0x1\n100e27b1:\tf3 0f 10 00          \tmovss  xmm0,DWORD PTR [eax]\n100e27b5:\t0f 5a c0             \tcvtps2pd xmm0,xmm0\n100e27b8:\tf2 0f 58 05 60 1e 1a \taddsd  xmm0,QWORD PTR ds:0x101a1e60\n100e27bf:\t10 \n100e27c0:\t66 0f 5a c0          \tcvtpd2ps xmm0,xmm0\n100e27c4:\tf3 0f 11 86 00 1f 00 \tmovss  DWORD PTR [esi+0x1f00],xmm0\n100e27cb:\t00 \n100e27cc:\t6a 00                \tpush   0x0\n100e27ce:\t6a 60                \tpush   0x60\n100e27d0:\t83 ec 08             \tsub    esp,0x8\n100e27d3:\tc7 44 24 34 00 00 00 \tmov    DWORD PTR [esp+0x34],0x0\n100e27da:\t00 \n100e27db:\t8d 44 24 34          \tlea    eax,[esp+0x34]\n100e27df:\tc7 44 24 38 00 00 00 \tmov    DWORD PTR [esp+0x38],0x0\n100e27e6:\t00 \n100e27e7:\tc7 44 24 3c 00 00 00 \tmov    DWORD PTR [esp+0x3c],0x0\n100e27ee:\t00 \n100e27ef:\tc7 44 24 04 00 00 80 \tmov    DWORD PTR [esp+0x4],0x3f800000\n100e27f6:\t3f \n100e27f7:\tc7 04 24 00 00 00 3f \tmov    DWORD PTR [esp],0x3f000000\n100e27fe:\t50                   \tpush   eax\n100e27ff:\t56                   \tpush   esi\n100e2800:\te8 fb 73 03 00       \tcall   0x10119c00\n100e2805:\tf3 0f 10 44 24 2c    \tmovss  xmm0,DWORD PTR [esp+0x2c]\n100e280b:\t83 c4 18             \tadd    esp,0x18\n100e280e:\tf3 0f 10 0d 1c 1f 1a \tmovss  xmm1,DWORD PTR ds:0x101a1f1c\n100e2815:\t10 \n100e2816:\tf3 0f 10 15 38 ac 1c \tmovss  xmm2,DWORD PTR ds:0x101cac38\n100e281d:\t10 \n100e281e:\t0f 2f c2             \tcomiss xmm0,xmm2\n100e2821:\t0f 86 95 00 00 00    \tjbe    0x100e28bc\n100e2827:\t0f 2f c8             \tcomiss xmm1,xmm0\n100e282a:\t0f 82 8c 00 00 00    \tjb     0x100e28bc\n100e2830:\ta1 88 31 22 10       \tmov    eax,ds:0x10223188\n100e2835:\tf3 0f 10 00          \tmovss  xmm0,DWORD PTR [eax]\n100e2839:\t0f 2f 86 00 1f 00 00 \tcomiss xmm0,DWORD PTR [esi+0x1f00]\n100e2840:\t76 2d                \tjbe    0x100e286f\n100e2842:\t80 3d 74 64 22 10 00 \tcmp    BYTE PTR ds:0x10226474,0x0\n100e2849:\t75 24                \tjne    0x100e286f\n100e284b:\t84 db                \ttest   bl,bl\n100e284d:\t75 20                \tjne    0x100e286f\n100e284f:\t0f 5a c0             \tcvtps2pd xmm0,xmm0\n100e2852:\tb3 01                \tmov    bl,0x1\n100e2854:\tf2 0f 58 05 48 1e 1a \taddsd  xmm0,QWORD PTR ds:0x101a1e48\n100e285b:\t10 \n100e285c:\t66 0f 5a c0          \tcvtpd2ps xmm0,xmm0\n100e2860:\tf3 0f 11 86 00 1f 00 \tmovss  DWORD PTR [esi+0x1f00],xmm0\n100e2867:\t00 \n100e2868:\tc6 05 74 64 22 10 01 \tmov    BYTE PTR ds:0x10226474,0x1\n100e286f:\t6a 00                \tpush   0x0\n100e2871:\t68 80 00 00 00       \tpush   0x80\n100e2876:\t83 ec 08             \tsub    esp,0x8\n100e2879:\tc7 44 24 40 00 00 00 \tmov    DWORD PTR [esp+0x40],0x0\n100e2880:\t00 \n100e2881:\t8d 44 24 40          \tlea    eax,[esp+0x40]\n100e2885:\tc7 44 24 44 00 00 00 \tmov    DWORD PTR [esp+0x44],0x0\n100e288c:\t00 \n100e288d:\tc7 44 24 48 00 00 00 \tmov    DWORD PTR [esp+0x48],0x0\n100e2894:\t00 \n100e2895:\tc7 44 24 04 00 00 80 \tmov    DWORD PTR [esp+0x4],0x3f800000\n100e289c:\t3f \n100e289d:\tc7 04 24 00 00 00 3f \tmov    DWORD PTR [esp],0x3f000000\n100e28a4:\t50                   \tpush   eax\n100e28a5:\t56                   \tpush   esi\n100e28a6:\te8 55 73 03 00       \tcall   0x10119c00\n100e28ab:\tf3 0f 10 44 24 2c    \tmovss  xmm0,DWORD PTR [esp+0x2c]\n100e28b1:\t83 c4 18             \tadd    esp,0x18\n100e28b4:\tf3 0f 10 15 38 ac 1c \tmovss  xmm2,DWORD PTR ds:0x101cac38\n100e28bb:\t10 \n100e28bc:\t0f 57 c9             \txorps  xmm1,xmm1\n100e28bf:\t0f 2f c1             \tcomiss xmm0,xmm1\n100e28c2:\t0f 86 83 00 00 00    \tjbe    0x100e294b\n100e28c8:\t0f 2f d0             \tcomiss xmm2,xmm0\n100e28cb:\t72 7e                \tjb     0x100e294b\n100e28cd:\ta1 88 31 22 10       \tmov    eax,ds:0x10223188\n100e28d2:\tf3 0f 10 00          \tmovss  xmm0,DWORD PTR [eax]\n100e28d6:\t0f 2f 86 00 1f 00 00 \tcomiss xmm0,DWORD PTR [esi+0x1f00]\n100e28dd:\t76 2d                \tjbe    0x100e290c\n100e28df:\t80 3d 74 64 22 10 00 \tcmp    BYTE PTR ds:0x10226474,0x0\n100e28e6:\t75 24                \tjne    0x100e290c\n100e28e8:\t84 db                \ttest   bl,bl\n100e28ea:\t75 20                \tjne    0x100e290c\n100e28ec:\t0f 5a c0             \tcvtps2pd xmm0,xmm0\n100e28ef:\tb3 01                \tmov    bl,0x1\n100e28f1:\tf2 0f 58 05 18 1e 1a \taddsd  xmm0,QWORD PTR ds:0x101a1e18\n100e28f8:\t10 \n100e28f9:\t66 0f 5a c0          \tcvtpd2ps xmm0,xmm0\n100e28fd:\tf3 0f 11 86 00 1f 00 \tmovss  DWORD PTR [esi+0x1f00],xmm0\n100e2904:\t00 \n100e2905:\tc6 05 74 64 22 10 01 \tmov    BYTE PTR ds:0x10226474,0x1\n100e290c:\t6a 00                \tpush   0x0\n100e290e:\t68 c0 00 00 00       \tpush   0xc0\n100e2913:\t83 ec 08             \tsub    esp,0x8\n100e2916:\tc7 44 24 4c 00 00 00 \tmov    DWORD PTR [esp+0x4c],0x0\n100e291d:\t00 \n100e291e:\t8d 44 24 4c          \tlea    eax,[esp+0x4c]\n100e2922:\tc7 44 24 50 00 00 00 \tmov    DWORD PTR [esp+0x50],0x0\n100e2929:\t00 \n100e292a:\tc7 44 24 54 00 00 00 \tmov    DWORD PTR [esp+0x54],0x0\n100e2931:\t00 \n100e2932:\tc7 44 24 04 00 00 80 \tmov    DWORD PTR [esp+0x4],0x3f800000\n100e2939:\t3f \n100e293a:\tc7 04 24 00 00 00 3f \tmov    DWORD PTR [esp],0x3f000000\n100e2941:\t50                   \tpush   eax\n100e2942:\t56                   \tpush   esi\n100e2943:\te8 b8 72 03 00       \tcall   0x10119c00\n100e2948:\t83 c4 18             \tadd    esp,0x18\n100e294b:\t8b 7c 24 10          \tmov    edi,DWORD PTR [esp+0x10]\n100e294f:\t8b 46 04             \tmov    eax,DWORD PTR [esi+0x4]\n100e2952:\t51                   \tpush   ecx\n100e2953:\t83 c0 08             \tadd    eax,0x8\n100e2956:\tc7 04 24 00 00 7a 43 \tmov    DWORD PTR [esp],0x437a0000\n100e295d:\t50                   \tpush   eax\n100e295e:\t57                   \tpush   edi\n100e295f:\te8 4c 5d 03 00       \tcall   0x101186b0\n100e2964:\t8b c8                \tmov    ecx,eax\n100e2966:\t89 44 24 1c          \tmov    DWORD PTR [esp+0x1c],eax\n100e296a:\t83 c4 0c             \tadd    esp,0xc\n100e296d:\t85 c9                \ttest   ecx,ecx\n100e296f:\t0f 85 4c fc ff ff    \tjne    0x100e25c1\n100e2975:\t84 ff                \ttest   bh,bh\n100e2977:\t75 07                \tjne    0x100e2980\n100e2979:\tc6 86 04 1f 00 00 00 \tmov    BYTE PTR [esi+0x1f04],0x0\n100e2980:\ta1 88 31 22 10       \tmov    eax,ds:0x10223188\n100e2985:\tf3 0f 10 00          \tmovss  xmm0,DWORD PTR [eax]\n100e2989:\t0f 2f 86 00 1f 00 00 \tcomiss xmm0,DWORD PTR [esi+0x1f00]\n100e2990:\t76 3e                \tjbe    0x100e29d0\n100e2992:\t80 3d 74 64 22 10 00 \tcmp    BYTE PTR ds:0x10226474,0x0\n100e2999:\t74 35                \tje     0x100e29d0\n100e299b:\t8b 46 04             \tmov    eax,DWORD PTR [esi+0x4]\n100e299e:\t6a 64                \tpush   0x64\n100e29a0:\t6a 00                \tpush   0x0\n100e29a2:\t83 ec 08             \tsub    esp,0x8\n100e29a5:\tc7 44 24 04 cd cc 4c \tmov    DWORD PTR [esp+0x4],0x3f4ccccd\n100e29ac:\t3f \n100e29ad:\tc7 04 24 00 00 80 3f \tmov    DWORD PTR [esp],0x3f800000\n100e29b4:\t68 bc 8f 1a 10       \tpush   0x101a8fbc\n100e29b9:\t6a 00                \tpush   0x0\n100e29bb:\tff b0 0c 02 00 00    \tpush   DWORD PTR [eax+0x20c]\n100e29c1:\te8 2a a0 01 00       \tcall   0x100fc9f0\n100e29c6:\t83 c4 1c             \tadd    esp,0x1c\n100e29c9:\tc6 05 74 64 22 10 00 \tmov    BYTE PTR ds:0x10226474,0x0\n100e29d0:\t84 db                \ttest   bl,bl\n100e29d2:\t74 4b                \tje     0x100e2a1f\n100e29d4:\t6a 00                \tpush   0x0\n100e29d6:\tff 15 5c 30 22 10    \tcall   DWORD PTR ds:0x1022305c\n100e29dc:\t83 c4 04             \tadd    esp,0x4\n100e29df:\t85 c0                \ttest   eax,eax\n100e29e1:\t75 04                \tjne    0x100e29e7\n100e29e3:\t33 ff                \txor    edi,edi\n100e29e5:\teb 06                \tjmp    0x100e29ed\n100e29e7:\t8d b8 80 00 00 00    \tlea    edi,[eax+0x80]\n100e29ed:\t6a 00                \tpush   0x0\n100e29ef:\tff 15 5c 30 22 10    \tcall   DWORD PTR ds:0x1022305c\n100e29f5:\t83 c4 04             \tadd    esp,0x4\n100e29f8:\t85 c0                \ttest   eax,eax\n100e29fa:\t75 04                \tjne    0x100e2a00\n100e29fc:\t33 c9                \txor    ecx,ecx\n100e29fe:\teb 06                \tjmp    0x100e2a06\n100e2a00:\t8d 88 80 00 00 00    \tlea    ecx,[eax+0x80]\n100e2a06:\tf3 0f 10 05 30 68 22 \tmovss  xmm0,DWORD PTR ds:0x10226830\n100e2a0d:\t10 \n100e2a0e:\t8b 06                \tmov    eax,DWORD PTR [esi]\n100e2a10:\t6a 00                \tpush   0x0\n100e2a12:\t51                   \tpush   ecx\n100e2a13:\tf3 0f 11 04 24       \tmovss  DWORD PTR [esp],xmm0\n100e2a18:\t57                   \tpush   edi\n100e2a19:\t51                   \tpush   ecx\n100e2a1a:\t8b ce                \tmov    ecx,esi\n100e2a1c:\tff 50 64             \tcall   DWORD PTR [eax+0x64]\n100e2a1f:\t5f                   \tpop    edi\n100e2a20:\t5e                   \tpop    esi\n100e2a21:\t5b                   \tpop    ebx\n100e2a22:\t8b e5                \tmov    esp,ebp\n100e2a24:\t5d                   \tpop    ebp\n100e2a25:\tc3                   \tret\n",
+      "instructions": [
+        {
+          "address": "0x100e2560",
+          "instruction": "push ebp"
+        },
+        {
+          "address": "0x100e2561",
+          "instruction": "mov ebp,esp"
+        },
+        {
+          "address": "0x100e2563",
+          "instruction": "and esp,0xfffffff8"
+        },
+        {
+          "address": "0x100e2566",
+          "instruction": "sub esp,0x3c"
+        },
+        {
+          "address": "0x100e2569",
+          "instruction": "push ebx"
+        },
+        {
+          "address": "0x100e256a",
+          "instruction": "push esi"
+        },
+        {
+          "address": "0x100e256b",
+          "instruction": "mov esi,ecx"
+        },
+        {
+          "address": "0x100e256d",
+          "instruction": "xor bh,bh"
+        },
+        {
+          "address": "0x100e256f",
+          "instruction": "push edi"
+        },
+        {
+          "address": "0x100e2570",
+          "instruction": "xor bl,bl"
+        },
+        {
+          "address": "0x100e2572",
+          "instruction": "mov eax,DWORD PTR [esi]"
+        },
+        {
+          "address": "0x100e2574",
+          "instruction": "call DWORD PTR [eax+0xbc]"
+        },
+        {
+          "address": "0x100e257a",
+          "instruction": "test eax,eax"
+        },
+        {
+          "address": "0x100e257c",
+          "instruction": "je 0x100e2a1f"
+        },
+        {
+          "address": "0x100e2582",
+          "instruction": "cmp BYTE PTR [esi+0x1f04],bl"
+        },
+        {
+          "address": "0x100e2588",
+          "instruction": "je 0x100e2a1f"
+        },
+        {
+          "address": "0x100e258e",
+          "instruction": "cmp BYTE PTR [esi+0x1ea4],bl"
+        },
+        {
+          "address": "0x100e2594",
+          "instruction": "jne 0x100e2a1f"
+        },
+        {
+          "address": "0x100e259a",
+          "instruction": "mov eax,DWORD PTR [esi+0x4]"
+        },
+        {
+          "address": "0x100e259d",
+          "instruction": "push ecx"
+        },
+        {
+          "address": "0x100e259e",
+          "instruction": "add eax,0x8"
+        },
+        {
+          "address": "0x100e25a1",
+          "instruction": "mov DWORD PTR [esp],0x437a0000"
+        },
+        {
+          "address": "0x100e25a8",
+          "instruction": "push eax"
+        },
+        {
+          "address": "0x100e25a9",
+          "instruction": "push 0x0"
+        },
+        {
+          "address": "0x100e25ab",
+          "instruction": "call 0x101186b0"
+        },
+        {
+          "address": "0x100e25b0",
+          "instruction": "mov ecx,eax"
+        },
+        {
+          "address": "0x100e25b2",
+          "instruction": "add esp,0xc"
+        },
+        {
+          "address": "0x100e25b5",
+          "instruction": "mov DWORD PTR [esp+0x10],ecx"
+        },
+        {
+          "address": "0x100e25b9",
+          "instruction": "test ecx,ecx"
+        },
+        {
+          "address": "0x100e25bb",
+          "instruction": "je 0x100e2979"
+        },
+        {
+          "address": "0x100e25c1",
+          "instruction": "mov eax,DWORD PTR [ecx]"
+        },
+        {
+          "address": "0x100e25c3",
+          "instruction": "call DWORD PTR [eax+0xbc]"
+        },
+        {
+          "address": "0x100e25c9",
+          "instruction": "mov edi,DWORD PTR [esp+0x10]"
+        },
+        {
+          "address": "0x100e25cd",
+          "instruction": "test eax,eax"
+        },
+        {
+          "address": "0x100e25cf",
+          "instruction": "je 0x100e294f"
+        },
+        {
+          "address": "0x100e25d5",
+          "instruction": "mov eax,DWORD PTR [edi+0x4]"
+        },
+        {
+          "address": "0x100e25d8",
+          "instruction": "mov edx,0x101db3a8"
+        },
+        {
+          "address": "0x100e25dd",
+          "instruction": "mov ecx,DWORD PTR [eax+0x20c]"
+        },
+        {
+          "address": "0x100e25e3",
+          "instruction": "lea eax,[ecx+0x80]"
+        },
+        {
+          "address": "0x100e25e9",
+          "instruction": "neg ecx"
+        },
+        {
+          "address": "0x100e25eb",
+          "instruction": "sbb ecx,ecx"
+        },
+        {
+          "address": "0x100e25ed",
+          "instruction": "and ecx,eax"
+        },
+        {
+          "address": "0x100e25ef",
+          "instruction": "mov eax,ds:0x10223188"
+        },
+        {
+          "address": "0x100e25f4",
+          "instruction": "mov ecx,DWORD PTR [ecx]"
+        },
+        {
+          "address": "0x100e25f6",
+          "instruction": "add ecx,DWORD PTR [eax+0x98]"
+        },
+        {
+          "address": "0x100e25fc",
+          "instruction": "nop DWORD PTR [eax+0x0]"
+        },
+        {
+          "address": "0x100e2600",
+          "instruction": "mov al,BYTE PTR [ecx]"
+        },
+        {
+          "address": "0x100e2602",
+          "instruction": "cmp al,BYTE PTR [edx]"
+        },
+        {
+          "address": "0x100e2604",
+          "instruction": "jne 0x100e2620"
+        },
+        {
+          "address": "0x100e2606",
+          "instruction": "test al,al"
+        },
+        {
+          "address": "0x100e2608",
+          "instruction": "je 0x100e261c"
+        },
+        {
+          "address": "0x100e260a",
+          "instruction": "mov al,BYTE PTR [ecx+0x1]"
+        },
+        {
+          "address": "0x100e260d",
+          "instruction": "cmp al,BYTE PTR [edx+0x1]"
+        },
+        {
+          "address": "0x100e2610",
+          "instruction": "jne 0x100e2620"
+        },
+        {
+          "address": "0x100e2612",
+          "instruction": "add ecx,0x2"
+        },
+        {
+          "address": "0x100e2615",
+          "instruction": "add edx,0x2"
+        },
+        {
+          "address": "0x100e2618",
+          "instruction": "test al,al"
+        },
+        {
+          "address": "0x100e261a",
+          "instruction": "jne 0x100e2600"
+        },
+        {
+          "address": "0x100e261c",
+          "instruction": "xor eax,eax"
+        },
+        {
+          "address": "0x100e261e",
+          "instruction": "jmp 0x100e2625"
+        },
+        {
+          "address": "0x100e2620",
+          "instruction": "sbb eax,eax"
+        },
+        {
+          "address": "0x100e2622",
+          "instruction": "or eax,0x1"
+        },
+        {
+          "address": "0x100e2625",
+          "instruction": "test eax,eax"
+        },
+        {
+          "address": "0x100e2627",
+          "instruction": "jne 0x100e294f"
+        },
+        {
+          "address": "0x100e262d",
+          "instruction": "mov ecx,DWORD PTR [esp+0x10]"
+        },
+        {
+          "address": "0x100e2631",
+          "instruction": "mov eax,DWORD PTR [ecx]"
+        },
+        {
+          "address": "0x100e2633",
+          "instruction": "call DWORD PTR [eax+0x78]"
+        },
+        {
+          "address": "0x100e2636",
+          "instruction": "mov edi,eax"
+        },
+        {
+          "address": "0x100e2638",
+          "instruction": "test edi,edi"
+        },
+        {
+          "address": "0x100e263a",
+          "instruction": "je 0x100e294b"
+        },
+        {
+          "address": "0x100e2640",
+          "instruction": "lea ecx,[edi+0x184]"
+        },
+        {
+          "address": "0x100e2646",
+          "instruction": "call 0x10017790"
+        },
+        {
+          "address": "0x100e264b",
+          "instruction": "cmp eax,esi"
+        },
+        {
+          "address": "0x100e264d",
+          "instruction": "jne 0x100e294b"
+        },
+        {
+          "address": "0x100e2653",
+          "instruction": "test BYTE PTR [edi+0x180],0x20"
+        },
+        {
+          "address": "0x100e265a",
+          "instruction": "jne 0x100e294b"
+        },
+        {
+          "address": "0x100e2660",
+          "instruction": "cmp BYTE PTR [edi+0x9],0x0"
+        },
+        {
+          "address": "0x100e2664",
+          "instruction": "jne 0x100e294b"
+        },
+        {
+          "address": "0x100e266a",
+          "instruction": "mov eax,DWORD PTR [edi+0x4]"
+        },
+        {
+          "address": "0x100e266d",
+          "instruction": "mov bh,0x1"
+        },
+        {
+          "address": "0x100e266f",
+          "instruction": "mov ecx,DWORD PTR [esi+0x4]"
+        },
+        {
+          "address": "0x100e2672",
+          "instruction": "add ecx,0x8"
+        },
+        {
+          "address": "0x100e2675",
+          "instruction": "movss xmm1,DWORD PTR [eax+0x8]"
+        },
+        {
+          "address": "0x100e267a",
+          "instruction": "movss xmm2,DWORD PTR [eax+0xc]"
+        },
+        {
+          "address": "0x100e267f",
+          "instruction": "subss xmm2,DWORD PTR [ecx+0x4]"
+        },
+        {
+          "address": "0x100e2684",
+          "instruction": "subss xmm1,DWORD PTR [ecx]"
+        },
+        {
+          "address": "0x100e2688",
+          "instruction": "movss xmm0,DWORD PTR [eax+0x10]"
+        },
+        {
+          "address": "0x100e268d",
+          "instruction": "subss xmm0,DWORD PTR [ecx+0x8]"
+        },
+        {
+          "address": "0x100e2692",
+          "instruction": "mulss xmm2,xmm2"
+        },
+        {
+          "address": "0x100e2696",
+          "instruction": "mulss xmm1,xmm1"
+        },
+        {
+          "address": "0x100e269a",
+          "instruction": "mulss xmm0,xmm0"
+        },
+        {
+          "address": "0x100e269e",
+          "instruction": "addss xmm2,xmm1"
+        },
+        {
+          "address": "0x100e26a2",
+          "instruction": "xorps xmm1,xmm1"
+        },
+        {
+          "address": "0x100e26a5",
+          "instruction": "addss xmm2,xmm0"
+        },
+        {
+          "address": "0x100e26a9",
+          "instruction": "cvtps2pd xmm0,xmm2"
+        },
+        {
+          "address": "0x100e26ac",
+          "instruction": "ucomisd xmm1,xmm0"
+        },
+        {
+          "address": "0x100e26b0",
+          "instruction": "ja 0x100e26b8"
+        },
+        {
+          "address": "0x100e26b2",
+          "instruction": "sqrtsd xmm0,xmm0"
+        },
+        {
+          "address": "0x100e26b6",
+          "instruction": "jmp 0x100e26bd"
+        },
+        {
+          "address": "0x100e26b8",
+          "instruction": "call 0x1016be90"
+        },
+        {
+          "address": "0x100e26bd",
+          "instruction": "movss xmm2,DWORD PTR ds:0x101a1f28"
+        },
+        {
+          "address": "0x100e26c5",
+          "instruction": "cvtsd2ss xmm0,xmm0"
+        },
+        {
+          "address": "0x100e26c9",
+          "instruction": "comiss xmm0,xmm2"
+        },
+        {
+          "address": "0x100e26cc",
+          "instruction": "movss DWORD PTR [esp+0x14],xmm0"
+        },
+        {
+          "address": "0x100e26d2",
+          "instruction": "jbe 0x100e276f"
+        },
+        {
+          "address": "0x100e26d8",
+          "instruction": "movss xmm1,DWORD PTR ds:0x101a9730"
+        },
+        {
+          "address": "0x100e26e0",
+          "instruction": "comiss xmm1,xmm0"
+        },
+        {
+          "address": "0x100e26e3",
+          "instruction": "jb 0x100e276f"
+        },
+        {
+          "address": "0x100e26e9",
+          "instruction": "mov eax,ds:0x10223188"
+        },
+        {
+          "address": "0x100e26ee",
+          "instruction": "movss xmm0,DWORD PTR [eax]"
+        },
+        {
+          "address": "0x100e26f2",
+          "instruction": "comiss xmm0,DWORD PTR [esi+0x1f00]"
+        },
+        {
+          "address": "0x100e26f9",
+          "instruction": "jbe 0x100e2725"
+        },
+        {
+          "address": "0x100e26fb",
+          "instruction": "cmp BYTE PTR ds:0x10226474,0x0"
+        },
+        {
+          "address": "0x100e2702",
+          "instruction": "jne 0x100e2725"
+        },
+        {
+          "address": "0x100e2704",
+          "instruction": "test bl,bl"
+        },
+        {
+          "address": "0x100e2706",
+          "instruction": "jne 0x100e2725"
+        },
+        {
+          "address": "0x100e2708",
+          "instruction": "mov BYTE PTR ds:0x10226474,0x1"
+        },
+        {
+          "address": "0x100e270f",
+          "instruction": "mov bl,0x1"
+        },
+        {
+          "address": "0x100e2711",
+          "instruction": "movss xmm0,DWORD PTR [eax]"
+        },
+        {
+          "address": "0x100e2715",
+          "instruction": "addss xmm0,DWORD PTR ds:0x101a1390"
+        },
+        {
+          "address": "0x100e271d",
+          "instruction": "movss DWORD PTR [esi+0x1f00],xmm0"
+        },
+        {
+          "address": "0x100e2725",
+          "instruction": "push 0x0"
+        },
+        {
+          "address": "0x100e2727",
+          "instruction": "push 0x40"
+        },
+        {
+          "address": "0x100e2729",
+          "instruction": "sub esp,0x8"
+        },
+        {
+          "address": "0x100e272c",
+          "instruction": "mov DWORD PTR [esp+0x28],0x0"
+        },
+        {
+          "address": "0x100e2734",
+          "instruction": "lea eax,[esp+0x28]"
+        },
+        {
+          "address": "0x100e2738",
+          "instruction": "mov DWORD PTR [esp+0x2c],0x0"
+        },
+        {
+          "address": "0x100e2740",
+          "instruction": "mov DWORD PTR [esp+0x30],0x0"
+        },
+        {
+          "address": "0x100e2748",
+          "instruction": "mov DWORD PTR [esp+0x4],0x3f800000"
+        },
+        {
+          "address": "0x100e2750",
+          "instruction": "mov DWORD PTR [esp],0x3f000000"
+        },
+        {
+          "address": "0x100e2757",
+          "instruction": "push eax"
+        },
+        {
+          "address": "0x100e2758",
+          "instruction": "push esi"
+        },
+        {
+          "address": "0x100e2759",
+          "instruction": "call 0x10119c00"
+        },
+        {
+          "address": "0x100e275e",
+          "instruction": "movss xmm0,DWORD PTR [esp+0x2c]"
+        },
+        {
+          "address": "0x100e2764",
+          "instruction": "add esp,0x18"
+        },
+        {
+          "address": "0x100e2767",
+          "instruction": "movss xmm2,DWORD PTR ds:0x101a1f28"
+        },
+        {
+          "address": "0x100e276f",
+          "instruction": "movss xmm1,DWORD PTR ds:0x101a1f1c"
+        },
+        {
+          "address": "0x100e2777",
+          "instruction": "comiss xmm0,xmm1"
+        },
+        {
+          "address": "0x100e277a",
+          "instruction": "jbe 0x100e2816"
+        },
+        {
+          "address": "0x100e2780",
+          "instruction": "comiss xmm2,xmm0"
+        },
+        {
+          "address": "0x100e2783",
+          "instruction": "jb 0x100e2816"
+        },
+        {
+          "address": "0x100e2789",
+          "instruction": "mov eax,ds:0x10223188"
+        },
+        {
+          "address": "0x100e278e",
+          "instruction": "movss xmm0,DWORD PTR [eax]"
+        },
+        {
+          "address": "0x100e2792",
+          "instruction": "comiss xmm0,DWORD PTR [esi+0x1f00]"
+        },
+        {
+          "address": "0x100e2799",
+          "instruction": "jbe 0x100e27cc"
+        },
+        {
+          "address": "0x100e279b",
+          "instruction": "cmp BYTE PTR ds:0x10226474,0x0"
+        },
+        {
+          "address": "0x100e27a2",
+          "instruction": "jne 0x100e27cc"
+        },
+        {
+          "address": "0x100e27a4",
+          "instruction": "test bl,bl"
+        },
+        {
+          "address": "0x100e27a6",
+          "instruction": "jne 0x100e27cc"
+        },
+        {
+          "address": "0x100e27a8",
+          "instruction": "mov BYTE PTR ds:0x10226474,0x1"
+        },
+        {
+          "address": "0x100e27af",
+          "instruction": "mov bl,0x1"
+        },
+        {
+          "address": "0x100e27b1",
+          "instruction": "movss xmm0,DWORD PTR [eax]"
+        },
+        {
+          "address": "0x100e27b5",
+          "instruction": "cvtps2pd xmm0,xmm0"
+        },
+        {
+          "address": "0x100e27b8",
+          "instruction": "addsd xmm0,QWORD PTR ds:0x101a1e60"
+        },
+        {
+          "address": "0x100e27c0",
+          "instruction": "cvtpd2ps xmm0,xmm0"
+        },
+        {
+          "address": "0x100e27c4",
+          "instruction": "movss DWORD PTR [esi+0x1f00],xmm0"
+        },
+        {
+          "address": "0x100e27cc",
+          "instruction": "push 0x0"
+        },
+        {
+          "address": "0x100e27ce",
+          "instruction": "push 0x60"
+        },
+        {
+          "address": "0x100e27d0",
+          "instruction": "sub esp,0x8"
+        },
+        {
+          "address": "0x100e27d3",
+          "instruction": "mov DWORD PTR [esp+0x34],0x0"
+        },
+        {
+          "address": "0x100e27db",
+          "instruction": "lea eax,[esp+0x34]"
+        },
+        {
+          "address": "0x100e27df",
+          "instruction": "mov DWORD PTR [esp+0x38],0x0"
+        },
+        {
+          "address": "0x100e27e7",
+          "instruction": "mov DWORD PTR [esp+0x3c],0x0"
+        },
+        {
+          "address": "0x100e27ef",
+          "instruction": "mov DWORD PTR [esp+0x4],0x3f800000"
+        },
+        {
+          "address": "0x100e27f7",
+          "instruction": "mov DWORD PTR [esp],0x3f000000"
+        },
+        {
+          "address": "0x100e27fe",
+          "instruction": "push eax"
+        },
+        {
+          "address": "0x100e27ff",
+          "instruction": "push esi"
+        },
+        {
+          "address": "0x100e2800",
+          "instruction": "call 0x10119c00"
+        },
+        {
+          "address": "0x100e2805",
+          "instruction": "movss xmm0,DWORD PTR [esp+0x2c]"
+        },
+        {
+          "address": "0x100e280b",
+          "instruction": "add esp,0x18"
+        },
+        {
+          "address": "0x100e280e",
+          "instruction": "movss xmm1,DWORD PTR ds:0x101a1f1c"
+        },
+        {
+          "address": "0x100e2816",
+          "instruction": "movss xmm2,DWORD PTR ds:0x101cac38"
+        },
+        {
+          "address": "0x100e281e",
+          "instruction": "comiss xmm0,xmm2"
+        },
+        {
+          "address": "0x100e2821",
+          "instruction": "jbe 0x100e28bc"
+        },
+        {
+          "address": "0x100e2827",
+          "instruction": "comiss xmm1,xmm0"
+        },
+        {
+          "address": "0x100e282a",
+          "instruction": "jb 0x100e28bc"
+        },
+        {
+          "address": "0x100e2830",
+          "instruction": "mov eax,ds:0x10223188"
+        },
+        {
+          "address": "0x100e2835",
+          "instruction": "movss xmm0,DWORD PTR [eax]"
+        },
+        {
+          "address": "0x100e2839",
+          "instruction": "comiss xmm0,DWORD PTR [esi+0x1f00]"
+        },
+        {
+          "address": "0x100e2840",
+          "instruction": "jbe 0x100e286f"
+        },
+        {
+          "address": "0x100e2842",
+          "instruction": "cmp BYTE PTR ds:0x10226474,0x0"
+        },
+        {
+          "address": "0x100e2849",
+          "instruction": "jne 0x100e286f"
+        },
+        {
+          "address": "0x100e284b",
+          "instruction": "test bl,bl"
+        },
+        {
+          "address": "0x100e284d",
+          "instruction": "jne 0x100e286f"
+        },
+        {
+          "address": "0x100e284f",
+          "instruction": "cvtps2pd xmm0,xmm0"
+        },
+        {
+          "address": "0x100e2852",
+          "instruction": "mov bl,0x1"
+        },
+        {
+          "address": "0x100e2854",
+          "instruction": "addsd xmm0,QWORD PTR ds:0x101a1e48"
+        },
+        {
+          "address": "0x100e285c",
+          "instruction": "cvtpd2ps xmm0,xmm0"
+        },
+        {
+          "address": "0x100e2860",
+          "instruction": "movss DWORD PTR [esi+0x1f00],xmm0"
+        },
+        {
+          "address": "0x100e2868",
+          "instruction": "mov BYTE PTR ds:0x10226474,0x1"
+        },
+        {
+          "address": "0x100e286f",
+          "instruction": "push 0x0"
+        },
+        {
+          "address": "0x100e2871",
+          "instruction": "push 0x80"
+        },
+        {
+          "address": "0x100e2876",
+          "instruction": "sub esp,0x8"
+        },
+        {
+          "address": "0x100e2879",
+          "instruction": "mov DWORD PTR [esp+0x40],0x0"
+        },
+        {
+          "address": "0x100e2881",
+          "instruction": "lea eax,[esp+0x40]"
+        },
+        {
+          "address": "0x100e2885",
+          "instruction": "mov DWORD PTR [esp+0x44],0x0"
+        },
+        {
+          "address": "0x100e288d",
+          "instruction": "mov DWORD PTR [esp+0x48],0x0"
+        },
+        {
+          "address": "0x100e2895",
+          "instruction": "mov DWORD PTR [esp+0x4],0x3f800000"
+        },
+        {
+          "address": "0x100e289d",
+          "instruction": "mov DWORD PTR [esp],0x3f000000"
+        },
+        {
+          "address": "0x100e28a4",
+          "instruction": "push eax"
+        },
+        {
+          "address": "0x100e28a5",
+          "instruction": "push esi"
+        },
+        {
+          "address": "0x100e28a6",
+          "instruction": "call 0x10119c00"
+        },
+        {
+          "address": "0x100e28ab",
+          "instruction": "movss xmm0,DWORD PTR [esp+0x2c]"
+        },
+        {
+          "address": "0x100e28b1",
+          "instruction": "add esp,0x18"
+        },
+        {
+          "address": "0x100e28b4",
+          "instruction": "movss xmm2,DWORD PTR ds:0x101cac38"
+        },
+        {
+          "address": "0x100e28bc",
+          "instruction": "xorps xmm1,xmm1"
+        },
+        {
+          "address": "0x100e28bf",
+          "instruction": "comiss xmm0,xmm1"
+        },
+        {
+          "address": "0x100e28c2",
+          "instruction": "jbe 0x100e294b"
+        },
+        {
+          "address": "0x100e28c8",
+          "instruction": "comiss xmm2,xmm0"
+        },
+        {
+          "address": "0x100e28cb",
+          "instruction": "jb 0x100e294b"
+        },
+        {
+          "address": "0x100e28cd",
+          "instruction": "mov eax,ds:0x10223188"
+        },
+        {
+          "address": "0x100e28d2",
+          "instruction": "movss xmm0,DWORD PTR [eax]"
+        },
+        {
+          "address": "0x100e28d6",
+          "instruction": "comiss xmm0,DWORD PTR [esi+0x1f00]"
+        },
+        {
+          "address": "0x100e28dd",
+          "instruction": "jbe 0x100e290c"
+        },
+        {
+          "address": "0x100e28df",
+          "instruction": "cmp BYTE PTR ds:0x10226474,0x0"
+        },
+        {
+          "address": "0x100e28e6",
+          "instruction": "jne 0x100e290c"
+        },
+        {
+          "address": "0x100e28e8",
+          "instruction": "test bl,bl"
+        },
+        {
+          "address": "0x100e28ea",
+          "instruction": "jne 0x100e290c"
+        },
+        {
+          "address": "0x100e28ec",
+          "instruction": "cvtps2pd xmm0,xmm0"
+        },
+        {
+          "address": "0x100e28ef",
+          "instruction": "mov bl,0x1"
+        },
+        {
+          "address": "0x100e28f1",
+          "instruction": "addsd xmm0,QWORD PTR ds:0x101a1e18"
+        },
+        {
+          "address": "0x100e28f9",
+          "instruction": "cvtpd2ps xmm0,xmm0"
+        },
+        {
+          "address": "0x100e28fd",
+          "instruction": "movss DWORD PTR [esi+0x1f00],xmm0"
+        },
+        {
+          "address": "0x100e2905",
+          "instruction": "mov BYTE PTR ds:0x10226474,0x1"
+        },
+        {
+          "address": "0x100e290c",
+          "instruction": "push 0x0"
+        },
+        {
+          "address": "0x100e290e",
+          "instruction": "push 0xc0"
+        },
+        {
+          "address": "0x100e2913",
+          "instruction": "sub esp,0x8"
+        },
+        {
+          "address": "0x100e2916",
+          "instruction": "mov DWORD PTR [esp+0x4c],0x0"
+        },
+        {
+          "address": "0x100e291e",
+          "instruction": "lea eax,[esp+0x4c]"
+        },
+        {
+          "address": "0x100e2922",
+          "instruction": "mov DWORD PTR [esp+0x50],0x0"
+        },
+        {
+          "address": "0x100e292a",
+          "instruction": "mov DWORD PTR [esp+0x54],0x0"
+        },
+        {
+          "address": "0x100e2932",
+          "instruction": "mov DWORD PTR [esp+0x4],0x3f800000"
+        },
+        {
+          "address": "0x100e293a",
+          "instruction": "mov DWORD PTR [esp],0x3f000000"
+        },
+        {
+          "address": "0x100e2941",
+          "instruction": "push eax"
+        },
+        {
+          "address": "0x100e2942",
+          "instruction": "push esi"
+        },
+        {
+          "address": "0x100e2943",
+          "instruction": "call 0x10119c00"
+        },
+        {
+          "address": "0x100e2948",
+          "instruction": "add esp,0x18"
+        },
+        {
+          "address": "0x100e294b",
+          "instruction": "mov edi,DWORD PTR [esp+0x10]"
+        },
+        {
+          "address": "0x100e294f",
+          "instruction": "mov eax,DWORD PTR [esi+0x4]"
+        },
+        {
+          "address": "0x100e2952",
+          "instruction": "push ecx"
+        },
+        {
+          "address": "0x100e2953",
+          "instruction": "add eax,0x8"
+        },
+        {
+          "address": "0x100e2956",
+          "instruction": "mov DWORD PTR [esp],0x437a0000"
+        },
+        {
+          "address": "0x100e295d",
+          "instruction": "push eax"
+        },
+        {
+          "address": "0x100e295e",
+          "instruction": "push edi"
+        },
+        {
+          "address": "0x100e295f",
+          "instruction": "call 0x101186b0"
+        },
+        {
+          "address": "0x100e2964",
+          "instruction": "mov ecx,eax"
+        },
+        {
+          "address": "0x100e2966",
+          "instruction": "mov DWORD PTR [esp+0x1c],eax"
+        },
+        {
+          "address": "0x100e296a",
+          "instruction": "add esp,0xc"
+        },
+        {
+          "address": "0x100e296d",
+          "instruction": "test ecx,ecx"
+        },
+        {
+          "address": "0x100e296f",
+          "instruction": "jne 0x100e25c1"
+        },
+        {
+          "address": "0x100e2975",
+          "instruction": "test bh,bh"
+        },
+        {
+          "address": "0x100e2977",
+          "instruction": "jne 0x100e2980"
+        },
+        {
+          "address": "0x100e2979",
+          "instruction": "mov BYTE PTR [esi+0x1f04],0x0"
+        },
+        {
+          "address": "0x100e2980",
+          "instruction": "mov eax,ds:0x10223188"
+        },
+        {
+          "address": "0x100e2985",
+          "instruction": "movss xmm0,DWORD PTR [eax]"
+        },
+        {
+          "address": "0x100e2989",
+          "instruction": "comiss xmm0,DWORD PTR [esi+0x1f00]"
+        },
+        {
+          "address": "0x100e2990",
+          "instruction": "jbe 0x100e29d0"
+        },
+        {
+          "address": "0x100e2992",
+          "instruction": "cmp BYTE PTR ds:0x10226474,0x0"
+        },
+        {
+          "address": "0x100e2999",
+          "instruction": "je 0x100e29d0"
+        },
+        {
+          "address": "0x100e299b",
+          "instruction": "mov eax,DWORD PTR [esi+0x4]"
+        },
+        {
+          "address": "0x100e299e",
+          "instruction": "push 0x64"
+        },
+        {
+          "address": "0x100e29a0",
+          "instruction": "push 0x0"
+        },
+        {
+          "address": "0x100e29a2",
+          "instruction": "sub esp,0x8"
+        },
+        {
+          "address": "0x100e29a5",
+          "instruction": "mov DWORD PTR [esp+0x4],0x3f4ccccd"
+        },
+        {
+          "address": "0x100e29ad",
+          "instruction": "mov DWORD PTR [esp],0x3f800000"
+        },
+        {
+          "address": "0x100e29b4",
+          "instruction": "push 0x101a8fbc"
+        },
+        {
+          "address": "0x100e29b9",
+          "instruction": "push 0x0"
+        },
+        {
+          "address": "0x100e29bb",
+          "instruction": "push DWORD PTR [eax+0x20c]"
+        },
+        {
+          "address": "0x100e29c1",
+          "instruction": "call 0x100fc9f0"
+        },
+        {
+          "address": "0x100e29c6",
+          "instruction": "add esp,0x1c"
+        },
+        {
+          "address": "0x100e29c9",
+          "instruction": "mov BYTE PTR ds:0x10226474,0x0"
+        },
+        {
+          "address": "0x100e29d0",
+          "instruction": "test bl,bl"
+        },
+        {
+          "address": "0x100e29d2",
+          "instruction": "je 0x100e2a1f"
+        },
+        {
+          "address": "0x100e29d4",
+          "instruction": "push 0x0"
+        },
+        {
+          "address": "0x100e29d6",
+          "instruction": "call DWORD PTR ds:0x1022305c"
+        },
+        {
+          "address": "0x100e29dc",
+          "instruction": "add esp,0x4"
+        },
+        {
+          "address": "0x100e29df",
+          "instruction": "test eax,eax"
+        },
+        {
+          "address": "0x100e29e1",
+          "instruction": "jne 0x100e29e7"
+        },
+        {
+          "address": "0x100e29e3",
+          "instruction": "xor edi,edi"
+        },
+        {
+          "address": "0x100e29e5",
+          "instruction": "jmp 0x100e29ed"
+        },
+        {
+          "address": "0x100e29e7",
+          "instruction": "lea edi,[eax+0x80]"
+        },
+        {
+          "address": "0x100e29ed",
+          "instruction": "push 0x0"
+        },
+        {
+          "address": "0x100e29ef",
+          "instruction": "call DWORD PTR ds:0x1022305c"
+        },
+        {
+          "address": "0x100e29f5",
+          "instruction": "add esp,0x4"
+        },
+        {
+          "address": "0x100e29f8",
+          "instruction": "test eax,eax"
+        },
+        {
+          "address": "0x100e29fa",
+          "instruction": "jne 0x100e2a00"
+        },
+        {
+          "address": "0x100e29fc",
+          "instruction": "xor ecx,ecx"
+        },
+        {
+          "address": "0x100e29fe",
+          "instruction": "jmp 0x100e2a06"
+        },
+        {
+          "address": "0x100e2a00",
+          "instruction": "lea ecx,[eax+0x80]"
+        },
+        {
+          "address": "0x100e2a06",
+          "instruction": "movss xmm0,DWORD PTR ds:0x10226830"
+        },
+        {
+          "address": "0x100e2a0e",
+          "instruction": "mov eax,DWORD PTR [esi]"
+        },
+        {
+          "address": "0x100e2a10",
+          "instruction": "push 0x0"
+        },
+        {
+          "address": "0x100e2a12",
+          "instruction": "push ecx"
+        },
+        {
+          "address": "0x100e2a13",
+          "instruction": "movss DWORD PTR [esp],xmm0"
+        },
+        {
+          "address": "0x100e2a18",
+          "instruction": "push edi"
+        },
+        {
+          "address": "0x100e2a19",
+          "instruction": "push ecx"
+        },
+        {
+          "address": "0x100e2a1a",
+          "instruction": "mov ecx,esi"
+        },
+        {
+          "address": "0x100e2a1c",
+          "instruction": "call DWORD PTR [eax+0x64]"
+        },
+        {
+          "address": "0x100e2a1f",
+          "instruction": "pop edi"
+        },
+        {
+          "address": "0x100e2a20",
+          "instruction": "pop esi"
+        },
+        {
+          "address": "0x100e2a21",
+          "instruction": "pop ebx"
+        },
+        {
+          "address": "0x100e2a22",
+          "instruction": "mov esp,ebp"
+        },
+        {
+          "address": "0x100e2a24",
+          "instruction": "pop ebp"
+        },
+        {
+          "address": "0x100e2a25",
+          "instruction": "ret"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Linear disassembly search, not exhaustive control-flow discovery.",
+    "Pattern excludes computed aliases, other operand forms, bulk initialization and save metadata.",
+    "Offsets alone do not prove receiver type; only two existing audited bodies are identified here.",
+    "Displayed byte prefixes may wrap; full body capture verifies every byte separately.",
+    "No new complete function review or runtime behavior is claimed."
+  ]
+}

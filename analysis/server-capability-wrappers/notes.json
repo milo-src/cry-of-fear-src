@@ -1,0 +1,92 @@
+{
+  "functions": [
+    {
+      "module": "server",
+      "address": "0x1001e610",
+      "proposed_name": "CBoat_ObjectCaps",
+      "subsystem": "entity-core",
+      "summary_ru": "Возвращает бит 1 дочернего результата с обязательным битом 3; без дочернего объекта возвращает 10.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 1001e610..1001e62c exclusive: 28 bytes/11 instructions. Thiscall-shaped ECX receiver, no explicit arguments, plain RET on every normal exit; no own object/global writes or nonvolatile register writes. Reads child DWORD[this+0x14] once. If nonNULL loads child vptr and calls vslot0x40 with ECX=child and no explicit arguments. Does not reread receiver/child after callback. NULL child skips call; NULL receiver and invalid child/vtable are not safely guarded. Callback side effects/faults/nonreturn must be preserved even if its EAX result is discarded.",
+        "NonNULL child call1001e619 then EAX=(return&2)|8, exactly8 or10; NULL branch1001e623 loads2 and ORs8, returns10. Child zero yields8, not null-case10. Returns1001e622/1001e62b. Byte-identical to1001e680, distinct address record retained.",
+        "Complete static native body and canonical saved C agree; SHA-pinned original hl.dll read-only capture. No DLL execution or instruction-fixture coverage claimed. Owning classes, original field/method names and symbolic capability bits require separate evidence; proposed names are behavioral. Child callee semantics and lifetime are external.",
+        "Отдельные native pins в links_capture.json связывают entry с RTTI CBoat и vtable+0x40; factory пишет ту же vtable. BASE save descriptor на10211780 именует поле+0x14 m_pMoveWith. ObjectCaps — аналитическое имя по установленной карте слотов, не извлечённый private symbol. Полные остальные методы класса, ownership/lifetime родителя не восстановлены этим разбором."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1001e610.c",
+        "analysis/server-capability-wrappers/native.json",
+        "analysis/server-capability-wrappers/body_contract.md",
+        "analysis/server-capability-wrappers/links.md",
+        "analysis/server-capability-wrappers/links_capture.json",
+        "analysis/server-capability-wrappers/review.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1001e640",
+      "proposed_name": "CCofTelephone_ObjectCaps",
+      "subsystem": "entity-core",
+      "summary_ru": "Вызывает виртуальный метод дочернего объекта при наличии, затем возвращает ноль.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 1001e640..1001e64f exclusive: 15 bytes/7 instructions. Thiscall-shaped ECX receiver, no explicit arguments, plain RET on every normal exit; no own object/global writes or nonvolatile register writes. Reads child DWORD[this+0x14] once. If nonNULL loads child vptr and calls vslot0x40 with ECX=child and no explicit arguments. Does not reread receiver/child after callback. NULL child skips call; NULL receiver and invalid child/vtable are not safely guarded. Callback side effects/faults/nonreturn must be preserved even if its EAX result is discarded.",
+        "NonNULL child call1001e649; NULL jumps1001e64c. Both execute XOR EAX,EAX then RET1001e64e. Child full result ignored but callback cannot be omitted; not a pure constant stub.",
+        "Complete static native body and canonical saved C agree; SHA-pinned original hl.dll read-only capture. No DLL execution or instruction-fixture coverage claimed. Owning classes, original field/method names and symbolic capability bits require separate evidence; proposed names are behavioral. Child callee semantics and lifetime are external.",
+        "Отдельные native pins в links_capture.json связывают entry с RTTI CCofTelephone и vtable+0x40; factory пишет ту же vtable. BASE save descriptor на10211780 именует поле+0x14 m_pMoveWith. ObjectCaps — аналитическое имя по установленной карте слотов, не извлечённый private symbol. Полные остальные методы класса, ownership/lifetime родителя не восстановлены этим разбором."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1001e640.c",
+        "analysis/server-capability-wrappers/native.json",
+        "analysis/server-capability-wrappers/body_contract.md",
+        "analysis/server-capability-wrappers/links.md",
+        "analysis/server-capability-wrappers/links_capture.json",
+        "analysis/server-capability-wrappers/review.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1001e660",
+      "proposed_name": "CPuzzleBarButton_ObjectCaps",
+      "subsystem": "entity-core",
+      "summary_ru": "Вызывает виртуальный метод дочернего объекта при наличии, затем возвращает 16.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 1001e660..1001e672 exclusive: 18 bytes/7 instructions. Thiscall-shaped ECX receiver, no explicit arguments, plain RET on every normal exit; no own object/global writes or nonvolatile register writes. Reads child DWORD[this+0x14] once. If nonNULL loads child vptr and calls vslot0x40 with ECX=child and no explicit arguments. Does not reread receiver/child after callback. NULL child skips call; NULL receiver and invalid child/vtable are not safely guarded. Callback side effects/faults/nonreturn must be preserved even if its EAX result is discarded.",
+        "NonNULL child call1001e669; NULL jumps1001e66c. Both execute MOV EAX,0x10 then RET1001e671. Child full result ignored but callback cannot be omitted; not a pure constant stub.",
+        "Complete static native body and canonical saved C agree; SHA-pinned original hl.dll read-only capture. No DLL execution or instruction-fixture coverage claimed. Owning classes, original field/method names and symbolic capability bits require separate evidence; proposed names are behavioral. Child callee semantics and lifetime are external.",
+        "Отдельные native pins в links_capture.json связывают entry с RTTI CPuzzleBarButton и vtable+0x40; factory пишет ту же vtable. BASE save descriptor на10211780 именует поле+0x14 m_pMoveWith. ObjectCaps — аналитическое имя по установленной карте слотов, не извлечённый private symbol. Полные остальные методы класса, ownership/lifetime родителя не восстановлены этим разбором."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1001e660.c",
+        "analysis/server-capability-wrappers/native.json",
+        "analysis/server-capability-wrappers/body_contract.md",
+        "analysis/server-capability-wrappers/links.md",
+        "analysis/server-capability-wrappers/links_capture.json",
+        "analysis/server-capability-wrappers/review.md"
+      ]
+    },
+    {
+      "module": "server",
+      "address": "0x1001e680",
+      "proposed_name": "CWheelchair_ObjectCaps",
+      "subsystem": "entity-core",
+      "summary_ru": "Возвращает бит 1 дочернего результата с обязательным битом 3; без дочернего объекта возвращает 10.",
+      "confidence": "high",
+      "details_ru": [
+        "Complete native body 1001e680..1001e69c exclusive: 28 bytes/11 instructions. Thiscall-shaped ECX receiver, no explicit arguments, plain RET on every normal exit; no own object/global writes or nonvolatile register writes. Reads child DWORD[this+0x14] once. If nonNULL loads child vptr and calls vslot0x40 with ECX=child and no explicit arguments. Does not reread receiver/child after callback. NULL child skips call; NULL receiver and invalid child/vtable are not safely guarded. Callback side effects/faults/nonreturn must be preserved even if its EAX result is discarded.",
+        "NonNULL child call1001e689 then EAX=(return&2)|8, exactly8 or10; NULL branch1001e693 loads2 and ORs8, returns10. Child zero yields8, not null-case10. Returns1001e692/1001e69b. Byte-identical to1001e610, distinct address record retained.",
+        "Complete static native body and canonical saved C agree; SHA-pinned original hl.dll read-only capture. No DLL execution or instruction-fixture coverage claimed. Owning classes, original field/method names and symbolic capability bits require separate evidence; proposed names are behavioral. Child callee semantics and lifetime are external.",
+        "Отдельные native pins в links_capture.json связывают entry с RTTI CWheelchair и vtable+0x40; factory пишет ту же vtable. BASE save descriptor на10211780 именует поле+0x14 m_pMoveWith. ObjectCaps — аналитическое имя по установленной карте слотов, не извлечённый private symbol. Полные остальные методы класса, ownership/lifetime родителя не восстановлены этим разбором."
+      ],
+      "evidence_paths": [
+        "decompiled/server/partial-pass/functions/0x1001e680.c",
+        "analysis/server-capability-wrappers/native.json",
+        "analysis/server-capability-wrappers/body_contract.md",
+        "analysis/server-capability-wrappers/links.md",
+        "analysis/server-capability-wrappers/links_capture.json",
+        "analysis/server-capability-wrappers/review.md"
+      ]
+    }
+  ]
+}

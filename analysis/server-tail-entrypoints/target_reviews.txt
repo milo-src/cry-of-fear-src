@@ -1,0 +1,641 @@
+[REVIEW server:0x100125e0]
+  Предлагаемое имя: GetClassPtr_CBasePlayer_ReuseOrAllocate281c
+  Подсистема: player-prethink-effects
+  Назначение: Уточнение прежней карточки EnsurePrivateObject_CBasePlayerVtable: cdecl(entvars*), EAX pointer, 281ch allocation, vptr101a4da8 с native RTTI CBasePlayer. Control flow соответствует rifle factory: существующий edict.private7c возвращается без записей, только новый успешный объект получает vptr и pev. Старый C-only текст не доказывал return ABI; теперь он подтверждён native.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: NULL entvars пытается CreateEntity и преобразует nonNULL edict в+80. NULL CreateEntity оставляет последующее чтение[0+20c]; NULL edict передаётся allocator. При allocatorNULL именно10012634 XOR EAX,EAX и10012636 MOV[EAX+4],ESI обращаются по адресу4. Таким образом Ghidra iRam00000004 ошибочно смешивает failure/reuse paths: запись на reuse отсутствует, но allocation failure instruction действительно существует. Никакого безопасного восстановления после этих отказов не заявляется. В успешной ветви no constructor chain/Spawn/Precache call; Respawn отдельно tail-dispatches Spawn. Исходное evidence C прежнего REVIEW сохранено.
+  Основание: decompiled/server/partial-pass/functions/0x100f67f0.c
+  Основание: decompiled/server/partial-pass/functions/0x1001f0a0.c
+  Основание: decompiled/server/partial-pass/functions/0x1011bb50.c
+  Основание: decompiled/server/partial-pass/functions/0x100f92a0.c
+  Основание: decompiled/server/partial-pass/functions/0x100e6b20.c
+  Основание: decompiled/server/partial-pass/functions/0x10065db0.c
+  Основание: decompiled/server/partial-pass/functions/0x100125e0.c
+  Основание: decompiled/server/partial-pass/functions/0x100f91b0.c
+  Основание: decompiled/server/partial-pass/functions/0x100fc9f0.c
+  Основание: analysis/server-player-prethink-effects/100f67f0-0.asm
+  Основание: analysis/server-player-prethink-effects/1001f0a0-0.asm
+  Основание: analysis/server-player-prethink-effects/1011bb50-0.asm
+  Основание: analysis/server-player-prethink-effects/100f92a0-0.asm
+  Основание: analysis/server-player-prethink-effects/100e6b20-0.asm
+  Основание: analysis/server-player-prethink-effects/10065db0-0.asm
+  Основание: analysis/server-player-prethink-effects/100125e0-0.asm
+  Основание: analysis/server-player-prethink-effects/100f91b0-0.asm
+  Основание: analysis/server-player-prethink-effects/100fc9f0-0.asm
+  Основание: analysis/server-player-prethink-effects/prethink-rifle-factory.asm
+  Основание: analysis/server-player-prethink-effects/prethink-reset-respawn.asm
+  Основание: analysis/server-player-prethink-effects/prethink-kick-vomit.asm
+  Основание: analysis/server-player-prethink-effects/prethink-lowhealth-vocal.asm
+  Основание: analysis/full-reverse-pass179-verification.json
+  Основание: analysis/network/usermessage-registry.md
+  Основание: analysis/server-inventory-drop/evidence.json
+  Основание: decompiled/server/partial-pass/functions/0x100ef2d0.c
+  Основание: external/hlsdk-portable/engine/eiface.h
+  Основание: external/hlsdk-portable/engine/progdefs.h
+  Основание: external/hlsdk-portable/common/const.h
+  Основание: analysis/server-weapon-melee/contract.md
+  Основание: analysis/server-weapon-melee/evidence.json
+  Основание: analysis/server-spread-callers/contract.md
+  Основание: analysis/server-spread-callers/evidence.json
+  Основание: analysis/movement/physics.md
+  Основание: analysis/server-player-prethink-effects/contract.md
+  Основание: analysis/server-player-prethink-effects/evidence.json
+[/REVIEW]
+
+[REVIEW server:0x100184a0]
+  Предлагаемое имя: CBoat_GetOrCreatePrivateData
+  Подсистема: boat-control
+  Назначение: Фабрика CBoat возвращает existing private либо выделяет11c bytes и устанавливает vtable/pev; используется пятью серверными командами управления лодкой.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Cdecl(entvars*), full EAX pointer on normal return, plain RET. If inputNULL call CreateEntity10222f9c; nonNULL edict maps to+80 entvars. Failed creation leaves NULL entvars and then native reads [NULL+20c], rather than safely returningNULL. For nonNULL V.edict20c and nonNULL edict.private7c, return existing private unchanged: no RTTI/classname test, no vptr overwrite, no pev reassignment or Spawn.
+  Разбор: Otherwise engine AllocEntPrivateData10223044(edict,11c). On success store vptr101a7eb8 (native COL/type identifies .?AVCBoat@@), then[result+4]=V. No own fields, timers, private110/114/118 or handles are initialized here. On allocation failure XOR EAX; MOV[EAX+4],ESI attempts a write at4. Ghidra void/iRam00000004 obscures the normal return ABI. Allocation/create failure, private-data type correctness and engine zeroing are not silently repaired or inferred as safe.
+  Разбор: Bounded ClientCommand1001bdd5..1001bfc3 compares command bytes with1000aba0 in this order: boatdisembark→10022b20; boatup→10022e60; boatdown→10022cd0; boatleft→10023340; boatright→10023490. Literal names are pinned from original PE. Comparator returns full EAX0/1 and uses exact, case-sensitive equality through paired byte comparisons. A mismatch advances to the next branch; after boatright mismatch control goes1001bfc4 outside this scope. These are command strings, not raw usercmd button flags.
+  Разбор: Each matched branch follows the same sequence:100125e0(EBX) resolves player P; NULL→common return1001cc40. Set ESI=P+380 (native descriptor m_pBoat, FIELD_EHANDLE4);10017780(ESI) must returnnonzero, else common return. Then100177a0(ESI) resolves private object again; read its pev, call this factory, ECX=returned EAX, invoke the selected boat method, restore registers/check cookie and return. After a successful command match it does not fall through to later boat commands. No Cmd_Argv(1), numeric parsing or additional argument use occurs inside these five branches.
+  Разбор: Handle details:10017ba0 returns stored edict only when nonNULL and edict.serial+4 equals handle.serial+4.10017780 normalizes this edict to full EAX0/1;100177a0 repeats resolution and returns edict.private7c without checking that private pointer. Therefore the first check establishes handle validity, not a nonNULL/type-checked private object; the subsequent [EAX+4] has no extra guard. Local branch does not verify B118==P, current health, FL_FROZEN, angle, distance, water, rate or permission; this describes only the inspected range, NOT the absence of upstream dispatcher/client gates.
+  Разбор: Captured entry10018d60..10018d8b shows ESI=first stack argument and EDI=Cmd_Argv(0);100190af binds EBX=ESI+80. These establish the usual edict/entvars and command-pointer setup, but intermediate modal/early-return paths are not re-audited here. Whole-dispatcher reachability is explicitly bounded. Existing ClientCommand REVIEW and historical notes are preserved. The new connection points to established boarding/motion contracts for method-local gates and effects, not a new whole-function completion claim.
+  Основание: decompiled/server/partial-pass/functions/0x100184a0.c
+  Основание: decompiled/server/partial-pass/functions/0x10023340.c
+  Основание: decompiled/server/partial-pass/functions/0x10023490.c
+  Основание: decompiled/server/partial-pass/functions/0x100125e0.c
+  Основание: decompiled/server/partial-pass/functions/0x10017780.c
+  Основание: decompiled/server/partial-pass/functions/0x100177a0.c
+  Основание: decompiled/server/partial-pass/functions/0x10017ba0.c
+  Основание: decompiled/server/partial-pass/functions/0x10119320.c
+  Основание: decompiled/server/partial-pass/functions/0x10023130.c
+  Основание: decompiled/server/partial-pass/functions/0x1000aba0.c
+  Основание: decompiled/server/partial-pass/functions/0x10018d60.c
+  Основание: analysis/server-boat-steering/100184a0-0.asm
+  Основание: analysis/server-boat-steering/10023340-0.asm
+  Основание: analysis/server-boat-steering/10023490-0.asm
+  Основание: analysis/server-boat-steering/100125e0-0.asm
+  Основание: analysis/server-boat-steering/10017780-0.asm
+  Основание: analysis/server-boat-steering/100177a0-0.asm
+  Основание: analysis/server-boat-steering/10017ba0-0.asm
+  Основание: analysis/server-boat-steering/10119320-0.asm
+  Основание: analysis/server-boat-steering/10023130-0.asm
+  Основание: analysis/server-boat-steering/1000aba0-0.asm
+  Основание: analysis/server-boat-steering/command-prologue.asm
+  Основание: analysis/server-boat-steering/command-entvars-binding.asm
+  Основание: analysis/server-boat-steering/boat-command-branches.asm
+  Основание: analysis/server-boat-steering/command-common-return.asm
+  Основание: analysis/full-reverse-pass202-verification.json
+  Основание: analysis/server-boat-boarding/contract.md
+  Основание: analysis/server-boat-motion/contract.md
+  Основание: analysis/server-boat-motion/evidence.json
+  Основание: analysis/server-handles/contract.md
+  Основание: analysis/server-player-animation-selector/evidence.json
+  Основание: external/hlsdk-portable/engine/eiface.h
+  Основание: analysis/abi/GiveFnptrsToDll.asm
+  Основание: analysis/server-boat-steering/contract.md
+  Основание: analysis/server-boat-steering/evidence.json
+[/REVIEW]
+
+[REVIEW server:0x1001f1a0]
+  Предлагаемое имя: CKeypadNew_GetOrCreatePrivateObject
+  Подсистема: entity-core
+  Назначение: Создаёт private object KeypadNew либо возвращает существующий.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Cdecl(entvars), размер0x208, vtable0x101a9748. Если entvars==0, пытается CreateEntity и берёт edict+80; далее entvars+20c→edict, существующий private+7c возвращается без переинициализации.
+  Разбор: При allocation ставит только vtable и object+4=entvars. Полное обнуление не доказано. CreateEntityNULL приводит к чтению через entvars0; allocatorNULL — XOR EAX,EAX и запись[EAX+4]. Export0x10020000 является JMP на это тело, отдельной новой карточки нет.
+  Основание: decompiled/server/partial-pass/functions/0x1001f1a0.c
+  Основание: analysis/server-entity-lifecycle/asm/1001f1a0.asm
+  Основание: analysis/server-entity-lifecycle/evidence.json
+  Основание: analysis/server-entity-lifecycle/contract.md
+[/REVIEW]
+
+[REVIEW server:0x10020600]
+  Предлагаемое имя: CAnimatedCamera_GetOrCreatePrivateObject
+  Подсистема: entity-core
+  Назначение: Создаёт private object AnimatedCamera либо возвращает существующий.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Cdecl(entvars), размер0x368, vtable0x101a9b9c. Если entvars==0, пытается CreateEntity и берёт edict+80; далее entvars+20c→edict, существующий private+7c возвращается без переинициализации.
+  Разбор: При allocation ставит только vtable и object+4=entvars. Полное обнуление не доказано. CreateEntityNULL приводит к чтению через entvars0; allocatorNULL — XOR EAX,EAX и запись[EAX+4]. Export0x10020fd0 является JMP на это тело, отдельной новой карточки нет.
+  Основание: decompiled/server/partial-pass/functions/0x10020600.c
+  Основание: analysis/server-entity-lifecycle/asm/10020600.asm
+  Основание: analysis/server-entity-lifecycle/evidence.json
+  Основание: analysis/server-entity-lifecycle/contract.md
+[/REVIEW]
+
+[REVIEW server:0x10020660]
+  Предлагаемое имя: CAnimatedCameraModel_GetOrCreatePrivateObject
+  Подсистема: entity-core
+  Назначение: Создаёт private object AnimatedCameraModel либо возвращает существующий.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Cdecl(entvars), размер0x3f4, vtable0x101a9e04. Если entvars==0, пытается CreateEntity и берёт edict+80; далее entvars+20c→edict, существующий private+7c возвращается без переинициализации.
+  Разбор: При allocation ставит только vtable и object+4=entvars. Полное обнуление не доказано. CreateEntityNULL приводит к чтению через entvars0; allocatorNULL — XOR EAX,EAX и запись[EAX+4]. Export0x10020fe0 является JMP на это тело, отдельной новой карточки нет.
+  Основание: decompiled/server/partial-pass/functions/0x10020660.c
+  Основание: analysis/server-entity-lifecycle/asm/10020660.asm
+  Основание: analysis/server-entity-lifecycle/evidence.json
+  Основание: analysis/server-entity-lifecycle/contract.md
+[/REVIEW]
+
+[REVIEW server:0x10038d60]
+  Предлагаемое имя: CDualWeaponRight_GetOrCreatePrivate
+  Подсистема: weapons
+  Назначение: Возвращает существующий private object либо выделяет 0x134 байта и устанавливает CDualWeaponRight vtable и entvars; собственная инициализация остальных полей отсутствует.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: ABI cdecl(entvars*), plain RET; EAX сохраняет найденный/выделенный pointer, хотя Ghidra вывел void. Если вход NULL, вызывает engine CreateEntity через10222f9c; успешный edict преобразует в entvars=edict+80. При неуспехе остаётся NULL и следующий MOV [ESI+20c] всё равно исполняется. Существующий RV.edict20c с private+7c!=NULL возвращается без проверки класса, без перезаписи vtable/pev и без Spawn.
+  Разбор: При отсутствии edict или его private вызывает PvAllocEntPrivateData10223044(edict,134). NonNULL EAX получает DWORD[0]=101a5f74 и DWORD[4]=entvars, затем return. Ни base constructor, ни zero-fill, ни private attachment вручную не выполняются; побочные эффекты и политика памяти engine allocator внешние. NULL allocation path действительно делает XOR EAX,EAX и MOV [EAX+4],ESI: это попытка записи по адресу4, а не корректный graceful NULL return. Ghidra iRam00000004 нельзя переносить как нормальную глобальную переменную. Прямых PE exports на эту функцию не найдено; фабрика не названа exported weapon entity без caller evidence.
+  Основание: decompiled/server/partial-pass/functions/0x10038d60.c
+  Основание: decompiled/server/partial-pass/functions/0x10038e60.c
+  Основание: decompiled/server/partial-pass/functions/0x10038e70.c
+  Основание: decompiled/server/partial-pass/functions/0x10038eb0.c
+  Основание: decompiled/server/partial-pass/functions/0x10038f90.c
+  Основание: decompiled/server/partial-pass/functions/0x10017f30.c
+  Основание: decompiled/server/partial-pass/functions/0x10018000.c
+  Основание: decompiled/server/partial-pass/functions/0x10017210.c
+  Основание: analysis/server-dual-right-lifecycle/10038d60-0.asm
+  Основание: analysis/server-dual-right-lifecycle/10038e60-0.asm
+  Основание: analysis/server-dual-right-lifecycle/10038e70-0.asm
+  Основание: analysis/server-dual-right-lifecycle/10038eb0-0.asm
+  Основание: analysis/server-dual-right-lifecycle/10038f90-0.asm
+  Основание: analysis/server-dual-right-lifecycle/10017f30-0.asm
+  Основание: analysis/server-dual-right-lifecycle/10018000-0.asm
+  Основание: analysis/server-dual-right-lifecycle/10017210-0.asm
+  Основание: analysis/full-reverse-pass131-verification.json
+  Основание: analysis/server-parent-tree/contract.md
+  Основание: analysis/server-serializer/contract.md
+  Основание: analysis/server-serializer/evidence.json
+  Основание: analysis/server-dual-frame/contract.md
+  Основание: analysis/server-dual-deploy/contract.md
+  Основание: external/hlsdk-portable/engine/eiface.h
+  Основание: analysis/server-dual-right-lifecycle/contract.md
+  Основание: analysis/server-dual-right-lifecycle/evidence.json
+[/REVIEW]
+
+[REVIEW server:0x10045580]
+  Предлагаемое имя: CGlock_PrivateDataFactory
+  Подсистема: weapons
+  Назначение: Создаёт private object CGlock или возвращает существующий; выделяет204h и напрямую устанавливает vptr/pev.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: ABI cdecl, один stack DWORD entvars; plain RET. ECX не является this. Если аргумент NULL, вызвать pfnCreateEntity (slot21) без аргументов; при ненулевом edict выбрать V=edict+80. Если engine вернул NULL, V остаётся NULL, затем читается V+20c без защитного возврата. Это не безопасная фабрика с обычным failure=NULL.
+  Разбор: Прочитать edict=[V+20c]. Если edict ненулевой и [edict+7c] ненулевой, вернуть этот существующий private pointer в полном EAX; vptr/pev не перезаписываются, класс не проверяется. Иначе pfnPvAllocEntPrivateData(edict,204h). Ненулевому результату записать vptr101b0524 и +4=V, затем вернуть его EAX. Отдельного конструктора и обнуления остальных полей в этом теле нет; zero initialization engine здесь не доказано.
+  Разбор: Если allocator возвращает NULL, native100455d4 обнуляет EAX и пишет V по [EAX+4], то есть адресу4, прежде RET. Нормальный null-return из этой ветви не гарантирован. edict==0 также передаётся allocator без исправления. Allocation size204 покрывает последний собственный DWORD+200. Связь именно CGlock доказана прямой записью vptr и RTTI; PE export с entry ровно10045580 не найден, поэтому export/classname binding не выдумывается.
+  Основание: decompiled/server/partial-pass/functions/0x10045580.c
+  Основание: decompiled/server/partial-pass/functions/0x1011dd70.c
+  Основание: decompiled/server/partial-pass/functions/0x1011f260.c
+  Основание: decompiled/server/partial-pass/functions/0x1011eaa0.c
+  Основание: decompiled/server/partial-pass/functions/0x1011fc80.c
+  Основание: decompiled/server/partial-pass/functions/0x1011d520.c
+  Основание: decompiled/server/partial-pass/functions/0x1011e510.c
+  Основание: decompiled/server/partial-pass/functions/0x1011c020.c
+  Основание: decompiled/server/partial-pass/functions/0x1011e4a0.c
+  Основание: decompiled/server/partial-pass/functions/0x1011e590.c
+  Основание: decompiled/server/partial-pass/functions/0x100b4aa0.c
+  Основание: decompiled/server/partial-pass/functions/0x1011ede0.c
+  Основание: decompiled/server/partial-pass/functions/0x1011e7a0.c
+  Основание: decompiled/server/partial-pass/functions/0x10117010.c
+  Основание: decompiled/server/partial-pass/functions/0x1011adc0.c
+  Основание: decompiled/server/partial-pass/functions/0x100e4ed0.c
+  Основание: decompiled/server/partial-pass/functions/0x100fc9f0.c
+  Основание: decompiled/server/partial-pass/functions/0x101202f0.c
+  Основание: decompiled/server/partial-pass/functions/0x1011c1a0.c
+  Основание: decompiled/server/partial-pass/functions/0x10047cf0.c
+  Основание: decompiled/server/partial-pass/functions/0x1016b55e.c
+  Основание: decompiled/server/partial-pass/functions/0x1013dbb3.c
+  Основание: decompiled/server/partial-pass/functions/0x1011ed80.c
+  Основание: decompiled/server/partial-pass/functions/0x1011e760.c
+  Основание: analysis/server-glock-persistence-sync/10045580-0.asm
+  Основание: analysis/server-glock-persistence-sync/1011dd70-0.asm
+  Основание: analysis/server-glock-persistence-sync/1011f260-0.asm
+  Основание: analysis/server-glock-persistence-sync/1011eaa0-0.asm
+  Основание: analysis/server-glock-persistence-sync/1011fc80-0.asm
+  Основание: analysis/server-glock-persistence-sync/1011d520-0.asm
+  Основание: analysis/server-glock-persistence-sync/1011e510-0.asm
+  Основание: analysis/server-glock-persistence-sync/1011c020-0.asm
+  Основание: analysis/server-glock-persistence-sync/1011e4a0-0.asm
+  Основание: analysis/server-glock-persistence-sync/1011e590-0.asm
+  Основание: analysis/server-glock-persistence-sync/100b4aa0-0.asm
+  Основание: analysis/server-glock-persistence-sync/1011ede0-0.asm
+  Основание: analysis/server-glock-persistence-sync/1011e7a0-0.asm
+  Основание: analysis/server-glock-persistence-sync/10117010-0.asm
+  Основание: analysis/server-glock-persistence-sync/1011adc0-0.asm
+  Основание: analysis/server-glock-persistence-sync/100e4ed0-0.asm
+  Основание: analysis/server-glock-persistence-sync/100fc9f0-0.asm
+  Основание: analysis/server-glock-persistence-sync/101202f0-0.asm
+  Основание: analysis/server-glock-persistence-sync/1011c1a0-0.asm
+  Основание: analysis/server-glock-persistence-sync/10047cf0-0.asm
+  Основание: analysis/server-glock-persistence-sync/1016b55e-0.asm
+  Основание: analysis/server-glock-persistence-sync/1013dbb3-0.asm
+  Основание: analysis/server-glock-persistence-sync/1011ed80-0.asm
+  Основание: analysis/server-glock-persistence-sync/1011e760-0.asm
+  Основание: analysis/server-glock-deploy/contract.md
+  Основание: analysis/server-glock-frame/contract.md
+  Основание: analysis/server-spread-callers/contract.md
+  Основание: analysis/server-serializer/contract.md
+  Основание: analysis/network/usermessage-registry.json
+  Основание: external/hlsdk-portable/engine/eiface.h
+  Основание: external/hlsdk-portable/engine/progdefs.h
+  Основание: external/hlsdk-portable/dlls/weapons.h
+  Основание: analysis/server-glock-persistence-sync/contract.md
+  Основание: analysis/server-glock-persistence-sync/evidence.json
+[/REVIEW]
+
+[REVIEW server:0x10047fd0]
+  Предлагаемое имя: CPointEntity_Factory
+  Подсистема: doors
+  Назначение: Фабрика CPointEntity: native allocation, повторное использование private data и точная vtable.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: ABI: один stack argument entvars*, обычный RET, полный EAX содержит существующий либо выделенный private object; очистка аргумента у caller. При NULL entvars вызывается engine CreateEntity через 10222f9c, ненулевой edict преобразуется в entvars адресом edict+80h. Далее читается entvars+20ch: при ненулевом edict и его private-data+7ch фабрика возвращает существующий указатель без проверки класса, без замены vtable и без повторной записи pev. Иначе вызывает PvAllocEntPrivateData через 10223044 с edict и указанным размером. На успехе пишет vtable и object+4=entvars; других полей не инициализирует и Spawn не вызывает.
+  Разбор: Размер allocation dch, записываемая vtable 101a249c; имя класса подтверждено PE RTTI COL/type descriptor. Export thunk 100493a0 передаёт управление сюда одним JMP. Несмотря на экспорт inter_door_exit, установлен именно RTTI CPointEntity, не отдельный класс двери. Vtable+2ch=10102c40 только записывает pev.solid=0; +e8h=1000e2e0 — общий callback dispatcher через object+80h, а не собственная операция перехода. Factory не устанавливает этот callback. Остальные настройки point entity нельзя приписывать этому телу.
+  Разбор: Нативные отказные ветви не являются безопасным NULL-return: если CreateEntity вернул NULL, следующий код читает [NULL+20ch]; если private allocation вернул NULL, XOR EAX,EAX непосредственно предшествует MOV [EAX+4],ESI. Это статически доказанные обращения, а не наблюдение падения игры. Начальное обнуление памяти, lifetime/serial и дальнейшая engine-dispatch последовательность здесь не устанавливаются.
+  Основание: decompiled/server/partial-pass/functions/0x10047fd0.c
+  Основание: analysis/server-interdoor-lifecycle/10047fd0-0.asm
+  Основание: analysis/server-interdoor-lifecycle/evidence.json
+  Основание: analysis/server-interdoor-lifecycle/contract.md
+[/REVIEW]
+
+[REVIEW server:0x1004db90]
+  Предлагаемое имя: CKeyitemModel_Factory
+  Подсистема: inventory
+  Назначение: Создаёт серверный объект item_key.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Выделяет private data размером 0x104 и устанавливает CKeyitemModel vtable; не является логикой подбора.
+  Основание: decompiled/server/partial-pass/functions/0x1004db90.c
+  Основание: analysis/inventory/behavior.md
+[/REVIEW]
+
+[REVIEW server:0x1008ce10]
+  Предлагаемое имя: CBaseDoor_InstanceOrAllocate
+  Подсистема: doors
+  Назначение: Возвращает существующий CBaseDoor либо выделяет его private data.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: ASM подтверждает EAX return, размер 0x1b8, vtable 101bf290, object+4=entvars. Существующий edict+7c возвращается без смены vtable; нулевой entvars вызывает engine slot 10222f9c.
+  Разбор: Экспортные JMP func_door 1008f580 и func_water 1008f5a0 ведут сюда. Ветка нулевого allocator действительно пишет [eax+4] после обнуления EAX; безопасная обработка отказа не доказана.
+  Основание: decompiled/server/partial-pass/functions/0x1008ce10.c
+  Основание: analysis/server-queue-b/asm/1008ce10.asm
+  Основание: analysis/server-queue-b/evidence.json
+  Основание: analysis/server-queue-b/contract.md
+[/REVIEW]
+
+[REVIEW server:0x1008ce70]
+  Предлагаемое имя: CMomentaryDoor_InstanceOrAllocate
+  Подсистема: doors
+  Назначение: Получает или создаёт private object пропорциональной двери.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Размер 0x18c, vtable 101bf6c0, object+4=entvars. Native EAX возвращает существующий edict+7c или результат allocator; void в C неполон.
+  Разбор: CMomentaryDoor имеет собственные +184 m_iState и +188 m_fLastPos; нельзя трактовать эти offsets как блок lock sounds CBaseDoor. Инициализация остальных полей находится вне фабрики.
+  Основание: decompiled/server/partial-pass/functions/0x1008ce70.c
+  Основание: analysis/server-queue-b/asm/1008ce70.asm
+  Основание: analysis/server-queue-b/evidence.json
+  Основание: analysis/server-queue-b/contract.md
+[/REVIEW]
+
+[REVIEW server:0x1008ced0]
+  Предлагаемое имя: CRotDoor_InstanceOrAllocate
+  Подсистема: doors
+  Назначение: Получает или создаёт private object вращающейся двери.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Размер 0x1b8, vtable 101bf59c, object+4=entvars; экспорт func_door_rotating 1008f590 является JMP сюда.
+  Разбор: Vtable разделяет Use/Blocked/Precache с CBaseDoor, но переопределяет Spawn, KeyValue, virtual+48 и SetToggleState. Существующий private object возвращается без повторной инициализации.
+  Основание: decompiled/server/partial-pass/functions/0x1008ced0.c
+  Основание: analysis/server-queue-b/asm/1008ced0.asm
+  Основание: analysis/server-queue-b/evidence.json
+  Основание: analysis/server-queue-b/contract.md
+[/REVIEW]
+
+[REVIEW server:0x100908e0]
+  Предлагаемое имя: CCofGameMenu_Factory
+  Подсистема: menu
+  Назначение: Создаёт объект маркера cof_gamemenu.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Выделяет 0xdc байт private data и ставит CCofGameMenu vtable; это factory, а не обработчик кнопок.
+  Основание: decompiled/server/captures/menu-switch-server/001-pseudocode.c
+  Основание: decompiled/server/partial-pass/functions/0x100908e0.c
+  Основание: analysis/menu/switching.md
+[/REVIEW]
+
+[REVIEW server:0x10091ba0]
+  Предлагаемое имя: CEnvShooter_Factory
+  Подсистема: entity-core
+  Назначение: Возвращает существующий private object edict либо выделяет CEnvShooter размером 0x138 и устанавливает его vtable и указатель entvars.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Полное тело 92 bytes, cdecl `(entvars*)`, EAX=object, RET без callee cleanup. При NULL entvars вызывает engine CreateEntity `[10222f9c]`; ненулевой edict превращает в V=edict+80. Далее edict=[V+20c]; если edict ненулевой и private=[edict+7c] ненулевой, возвращает private без проверки класса и без переинициализации. Иначе вызывает AllocEntPrivateData(edict,0x138) `[10223044]`, пишет vtable101c14d0 и object+4=V. Spawn/Precache не вызываются; собственных defaults для friction, size, mode, счётчика нет.
+  Разбор: Не добавлять удобные защитные возвраты: при CreateEntity==NULL исходное V остаётся NULL и следующий доступ идёт по V+20c. При allocator==NULL ветка XOR EAX,EAX затем пишет [EAX+4]=V. Это native failure paths, не корректный return NULL. При ненулевом V, но NULL V.edict allocator получает NULL; контракт engine allocation не исследован исполнением.
+  Основание: decompiled/server/partial-pass/functions/0x10091ba0.c
+  Основание: decompiled/server/partial-pass/functions/0x100921a0.c
+  Основание: decompiled/server/partial-pass/functions/0x1009ea10.c
+  Основание: decompiled/server/partial-pass/functions/0x100995f0.c
+  Основание: decompiled/server/partial-pass/functions/0x10097250.c
+  Основание: decompiled/server/partial-pass/functions/0x1009b2f0.c
+  Основание: decompiled/server/partial-pass/functions/0x1009a890.c
+  Основание: decompiled/server/partial-pass/functions/0x100a15d0.c
+  Основание: decompiled/server/partial-pass/functions/0x1009ea80.c
+  Основание: decompiled/server/partial-pass/functions/0x100975e0.c
+  Основание: decompiled/server/partial-pass/functions/0x1009b350.c
+  Основание: decompiled/server/partial-pass/functions/0x1009a8d0.c
+  Основание: decompiled/server/partial-pass/functions/0x100ad0b0.c
+  Основание: decompiled/server/partial-pass/functions/0x100ad010.c
+  Основание: decompiled/server/partial-pass/functions/0x1000aba0.c
+  Основание: decompiled/server/partial-pass/functions/0x1011a6c0.c
+  Основание: decompiled/server/partial-pass/functions/0x10101ff0.c
+  Основание: decompiled/server/partial-pass/functions/0x10093910.c
+  Основание: decompiled/server/partial-pass/functions/0x10116990.c
+  Основание: decompiled/server/partial-pass/functions/0x10116a30.c
+  Основание: decompiled/server/partial-pass/functions/0x1016b55e.c
+  Основание: analysis/server-env-shooter-shot/10091ba0-0.asm
+  Основание: analysis/server-env-shooter-shot/100921a0-0.asm
+  Основание: analysis/server-env-shooter-shot/1009ea10-0.asm
+  Основание: analysis/server-env-shooter-shot/100995f0-0.asm
+  Основание: analysis/server-env-shooter-shot/10097250-0.asm
+  Основание: analysis/server-env-shooter-shot/1009b2f0-0.asm
+  Основание: analysis/server-env-shooter-shot/1009a890-0.asm
+  Основание: analysis/server-env-shooter-shot/100a15d0-0.asm
+  Основание: analysis/server-env-shooter-shot/1009ea80-0.asm
+  Основание: analysis/server-env-shooter-shot/100975e0-0.asm
+  Основание: analysis/server-env-shooter-shot/1009b350-0.asm
+  Основание: analysis/server-env-shooter-shot/1009a8d0-0.asm
+  Основание: analysis/server-env-shooter-shot/100ad0b0-0.asm
+  Основание: analysis/server-env-shooter-shot/100ad010-0.asm
+  Основание: analysis/server-env-shooter-shot/1000aba0-0.asm
+  Основание: analysis/server-env-shooter-shot/1011a6c0-0.asm
+  Основание: analysis/server-env-shooter-shot/10101ff0-0.asm
+  Основание: analysis/server-env-shooter-shot/10093910-0.asm
+  Основание: analysis/server-env-shooter-shot/10116990-0.asm
+  Основание: analysis/server-env-shooter-shot/10116a30-0.asm
+  Основание: analysis/server-env-shooter-shot/1016b55e-0.asm
+  Основание: analysis/server-env-shooter-shot/1016f5ec-numeric-wrapper.asm
+  Основание: analysis/server-sprite/contract.md
+  Основание: analysis/server-sprite-consumers/contract.md
+  Основание: analysis/server-targets/contract.md
+  Основание: analysis/server-calculation-resolvers/contract.md
+  Основание: external/hlsdk-portable/engine/eiface.h
+  Основание: external/hlsdk-portable/engine/progdefs.h
+  Основание: external/hlsdk-portable/common/const.h
+  Основание: external/hlsdk-portable/dlls/cbase.h
+  Основание: analysis/server-serializer/contract.md
+  Основание: analysis/full-reverse-pass57-verification.json
+  Основание: analysis/server-env-shooter-shot/contract.md
+  Основание: analysis/server-env-shooter-shot/evidence.json
+[/REVIEW]
+
+[REVIEW server:0x10091d20]
+  Предлагаемое имя: CGibShooter_Factory
+  Подсистема: entity-core
+  Назначение: Возвращает существующий private object edict либо выделяет CGibShooter размером0x11c и записывает vtable101c11e4 и entvars pointer.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Полное тело92 bytes, cdecl `(entvars*)`, EAX=object. NULL input вызывает CreateEntity; при nonNULL result V=edict+80. Далее edict=[V+20c], nonNULL edict+7c возвращается без проверки класса и без reset. Иначе AllocEntPrivateData(edict,0x11c), затем [object]=vtable и [object+4]=V. Собственных count/variance/life/handle defaults нет, Spawn не вызывается.
+  Разбор: При CreateEntity==NULL следующий доступ идёт через NULL V+20c; allocator failure приводит к XOR EAX,EAX и записи [EAX+4]=V. Native не содержит аккуратного failure return. Эти пути нельзя исправлять в описании оригинала или приписывать factory zero-init всех собственных полей; политика engine allocator отдельна.
+  Основание: decompiled/server/partial-pass/functions/0x10091d20.c
+  Основание: decompiled/server/partial-pass/functions/0x1009ea80.c
+  Основание: decompiled/server/partial-pass/functions/0x10099670.c
+  Основание: decompiled/server/partial-pass/functions/0x100975e0.c
+  Основание: decompiled/server/partial-pass/functions/0x1009b350.c
+  Основание: decompiled/server/partial-pass/functions/0x1009a8d0.c
+  Основание: decompiled/server/partial-pass/functions/0x10093e40.c
+  Основание: decompiled/server/partial-pass/functions/0x100ad010.c
+  Основание: decompiled/server/partial-pass/functions/0x100ad0b0.c
+  Основание: decompiled/server/partial-pass/functions/0x1002a8e0.c
+  Основание: decompiled/server/partial-pass/functions/0x1008ac80.c
+  Основание: decompiled/server/partial-pass/functions/0x10116990.c
+  Основание: decompiled/server/partial-pass/functions/0x10116a30.c
+  Основание: decompiled/server/partial-pass/functions/0x10102ac0.c
+  Основание: decompiled/server/partial-pass/functions/0x10102850.c
+  Основание: decompiled/server/partial-pass/functions/0x10102b80.c
+  Основание: decompiled/server/partial-pass/functions/0x101021d0.c
+  Основание: decompiled/server/partial-pass/functions/0x101023c0.c
+  Основание: decompiled/server/partial-pass/functions/0x1000aba0.c
+  Основание: decompiled/server/partial-pass/functions/0x1016b55e.c
+  Основание: decompiled/server/partial-pass/functions/0x10119320.c
+  Основание: analysis/server-gib-shooter-lifecycle/10091d20-0.asm
+  Основание: analysis/server-gib-shooter-lifecycle/1009ea80-0.asm
+  Основание: analysis/server-gib-shooter-lifecycle/10099670-0.asm
+  Основание: analysis/server-gib-shooter-lifecycle/100975e0-0.asm
+  Основание: analysis/server-gib-shooter-lifecycle/1009b350-0.asm
+  Основание: analysis/server-gib-shooter-lifecycle/1009a8d0-0.asm
+  Основание: analysis/server-gib-shooter-lifecycle/10093e40-0.asm
+  Основание: analysis/server-gib-shooter-lifecycle/100ad010-0.asm
+  Основание: analysis/server-gib-shooter-lifecycle/100ad0b0-0.asm
+  Основание: analysis/server-gib-shooter-lifecycle/1002a8e0-0.asm
+  Основание: analysis/server-gib-shooter-lifecycle/1008ac80-0.asm
+  Основание: analysis/server-gib-shooter-lifecycle/10116990-0.asm
+  Основание: analysis/server-gib-shooter-lifecycle/10116a30-0.asm
+  Основание: analysis/server-gib-shooter-lifecycle/10102ac0-0.asm
+  Основание: analysis/server-gib-shooter-lifecycle/10102850-0.asm
+  Основание: analysis/server-gib-shooter-lifecycle/10102b80-0.asm
+  Основание: analysis/server-gib-shooter-lifecycle/101021d0-0.asm
+  Основание: analysis/server-gib-shooter-lifecycle/101023c0-0.asm
+  Основание: analysis/server-gib-shooter-lifecycle/1000aba0-0.asm
+  Основание: analysis/server-gib-shooter-lifecycle/1016b55e-0.asm
+  Основание: analysis/server-gib-shooter-lifecycle/10119320-0.asm
+  Основание: analysis/server-gib-shooter-lifecycle/1016f5ec-numeric-wrapper.asm
+  Основание: analysis/server-env-shooter-shot/contract.md
+  Основание: analysis/server-sprite-consumers/contract.md
+  Основание: analysis/server-calculation-resolvers/contract.md
+  Основание: analysis/server-targets/contract.md
+  Основание: external/hlsdk-portable/engine/eiface.h
+  Основание: external/hlsdk-portable/engine/progdefs.h
+  Основание: external/hlsdk-portable/common/const.h
+  Основание: analysis/full-reverse-pass59-verification.json
+  Основание: analysis/server-gib-shooter-dispatch/contract.md
+  Основание: analysis/server-serializer/contract.md
+  Основание: analysis/server-gib-shooter-lifecycle/contract.md
+  Основание: analysis/server-gib-shooter-lifecycle/evidence.json
+[/REVIEW]
+
+[REVIEW server:0x10092020]
+  Предлагаемое имя: CParticle_ResolveOrAllocatePrivateData
+  Подсистема: graphics
+  Назначение: Возвращает существующие private data либо выделяет CParticle размером DCh.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: cdecl(entvars*), EAX pointer несмотря на void Ghidra. При NULL entvars CreateEntity, при успехе edict+80h. Если entvars.containingedict+20ch ненулевой и edict+7ch private!=NULL, возвращает его без class/vtable проверки.
+  Разбор: Иначе PvAllocEntPrivateData(edict,DCh); при успехе пишет vtable101bff80 и object+4=entvars. RTTI COL подтверждает CParticle. Нет собственного zero-fill/полного constructor. CreateEntity failure оставляет dereference NULL+20ch; allocation failure явно XOR EAX,EAX; MOV[EAX+4],ESI, а не безопасный returnNULL.
+  Основание: decompiled/server/partial-pass/functions/0x10092020.c
+  Основание: analysis/server-event-effects/10092020-0.asm
+  Основание: analysis/server-event-effects/evidence.json
+  Основание: analysis/server-event-effects/contract.md
+[/REVIEW]
+
+[REVIEW server:0x100b0f50]
+  Предлагаемое имя: CGrenade_GetOrAllocatePrivateObject
+  Подсистема: weapons
+  Назначение: Возвращает существующий private object edict либо создаёт объект CGrenade размером 0x36c.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Cdecl(entvars*), RET, результат EAX pointer. При NULL entvars вызывает engine CreateEntity(slot21), при успехе берёт edict+80h. Затем читает entvars+20c (edict); существующий edict.private+7c!=NULL возвращает напрямую, без RTTI/type проверки и без замены vptr/pev. Ghidra ошибочно сводит эту ветку к записи iRam00000004.
+  Разбор: Если private отсутствует, вызывает PvAllocEntPrivateData(edict,36ch). Только при nonNULL записывает vptr101ce8e0 и this+4=entvars. Полный RTTI CGrenade и таблица сохранены. В этом теле нет C++ parent constructor, memset, Spawn, precache, callback initialization или timer setup; начальное содержимое прочих полей зависит от engine allocator.
+  Разбор: Нет безопасного failure return: CreateEntity NULL оставляет entvars NULL перед чтением+20c; allocator NULL ведёт к MOV [EAX+4],ESI при EAX0. Export grenade100b2390 — ровно JMP100b0f50; actual export binding сохранён отдельно. Ни thunk, ни похожее тело C не означают второй конструктор.
+  Основание: decompiled/server/partial-pass/functions/0x100b0f50.c
+  Основание: analysis/server-grenade-lifecycle/100b0f50-0.asm
+  Основание: analysis/server-grenade-lifecycle/evidence.json
+  Основание: analysis/server-grenade-lifecycle/contract.md
+[/REVIEW]
+
+[REVIEW server:0x100bafb0]
+  Предлагаемое имя: CRulePointEntity_Spawn
+  Подсистема: world
+  Назначение: Добавляет к rule Spawn сброс frame и model string.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Thiscall ECX=entity, RET без stack arguments. В CGamePlayerEquip vtable101d4528 slot+2c стоит этот общий point-rule Spawn, а не отдельный конструктор equipment.
+  Разбор: Сначала100baf80, затем pev.frame(+134)=0.0 и pev.model string_t(+b8)=0. Не пишет modelindex, bbox, origin, arrays names/counts, master или nextthink. Возвращаемое EAX после последней загрузки pev не является обещанным семантическим результатом.
+  Основание: decompiled/server/partial-pass/functions/0x100bafb0.c
+  Основание: analysis/server-player-equipment/100bafb0-0.asm
+  Основание: analysis/server-player-equipment/evidence.json
+  Основание: analysis/server-player-equipment/contract.md
+[/REVIEW]
+
+[REVIEW server:0x100fa1a0]
+  Предлагаемое имя: CCineMonster_ResolveOrAllocatePrivateData
+  Подсистема: monsters
+  Назначение: Получает существующие private data edict или выделяет CCineMonster размером3c0h.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: cdecl(entvars*), RET/EAX pointer. При NULL entvars вызывает CreateEntity slot21 и при успехе использует edict+80. Затем читает entvars+20c edict; если edict!=NULL и edict+7c private!=NULL, возвращает существующий pointer БЕЗ смены vtable, pev или проверки класса.
+  Разбор: Иначе PvAllocEntPrivateData(edict,3c0h), при nonNULL пишет vtable101ddb68 (RTTI CCineMonster) и object+4=entvars, возвращает pointer. Собственного zero-fill/полного constructor нет. CreateEntity failure ведёт к dereference NULL+20c; private allocation failure делает XOR EAX,EAX; MOV [EAX+4],ESI. Это не безопасная ветвь returnNULL; Ghidra iRam00000004 скрывает её форму.
+  Основание: decompiled/server/partial-pass/functions/0x100fa1a0.c
+  Основание: analysis/server-monster-events/100fa1a0-0.asm
+  Основание: analysis/server-monster-events/evidence.json
+  Основание: analysis/server-monster-events/contract.md
+[/REVIEW]
+
+[REVIEW server:0x10101a90]
+  Предлагаемое имя: InfoMoveWith_FactoryBody
+  Подсистема: entity-core
+  Назначение: Создаёт private object info_movewith размером dch и устанавливает vtable.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Настоящее тело10101a90; экспорт10102f90 состоит из JMP сюда и не добавлен как новая самостоятельная карточка. Нулевой pev может быть получен через engine CreateEntity10222f9c и edict+80.
+  Разбор: При существующем edict.private+7c возвращается без повторной инициализации. Иначе engine allocator10223044(edict,0xdc); успех устанавливает vtable101df4f0 и object+4=pev. Полного конструктора/обнуления полей здесь нет.
+  Разбор: ASM при allocation failure устанавливает EAX=0 и затем всё равно пишет [EAX+4]=pev. Нельзя описывать этот путь как безопасный возврат nullptr.
+  Основание: decompiled/server/partial-pass/functions/0x10101a90.c
+  Основание: analysis/server-parent-tree/asm/10101a90.asm
+  Основание: analysis/server-parent-tree/evidence.json
+  Основание: analysis/server-parent-tree/contract.md
+[/REVIEW]
+
+[REVIEW server:0x101028e0]
+  Предлагаемое имя: CBaseEntity_SUB_Remove
+  Подсистема: entity-core
+  Назначение: Разрывает служебные связи через UpdateOnRemove и передаёт удаление edict движку.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: Thiscall: вызывает10102c50(this), затем при pev.health+164>0 обнуляет health и пишет diagnostic; engine RemoveEntity10222fa0 получает pev.containingedict+20c.
+  Разбор: Не проверяет результат cleanup: даже его ранний возврат при пустом assist sentinel не отменяет engine removal. Здесь нет собственного освобождения private allocation. DeadRemoveThink10017aa0 — JMP thunk на это тело, не отдельная новая функция.
+  Основание: decompiled/server/partial-pass/functions/0x101028e0.c
+  Основание: analysis/server-parent-tree/asm/101028e0.asm
+  Основание: analysis/server-parent-tree/evidence.json
+  Основание: analysis/server-parent-tree/contract.md
+[/REVIEW]
+
+[REVIEW server:0x10107770]
+  Предлагаемое имя: CChangeLevel_Factory_ReuseOrAllocate1C8
+  Подсистема: world
+  Назначение: cdecl(entvars*) возвращает existing private pointer либо создаёт объект размера1c8 с vptr101e2664 и pev+4. RTTI подтверждает CChangeLevel; argc убирает caller, plain RET.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: NULL V вызывает pfnCreateEntity slot21; ненулевой edict преобразуется в V=edict+80. D=[V+20c]; если D и D.private+7c ненулевые, возвращает existing EAX без проверки класса. Иначе pfnPvAllocEntPrivateData slot63(D,1c8), при успехе только vptr/pev stores. Нет Spawn, classname setter или очистки map/landmark buffers.
+  Разбор: Отказ CreateEntity не защищает последующее чтение NULL+20c. Отказ private allocation ведёт к XOR EAX,EAX и записи V в EAX+4. Декомпиляция void/iRam00000004 — артефакт этого native failure path, не контракт безопасного NULL-return. Этот resolver в BuildChangeList способен выделять private data, его нельзя заменить чистым cast при реконструкции.
+  Основание: decompiled/server/partial-pass/functions/0x10107770.c
+  Основание: decompiled/server/partial-pass/functions/0x10108e10.c
+  Основание: decompiled/server/partial-pass/functions/0x10109a10.c
+  Основание: decompiled/server/partial-pass/functions/0x10109f30.c
+  Основание: decompiled/server/partial-pass/functions/0x1010ada0.c
+  Основание: decompiled/server/partial-pass/functions/0x1010b9c0.c
+  Основание: decompiled/server/partial-pass/functions/0x10116450.c
+  Основание: decompiled/server/partial-pass/functions/0x10118460.c
+  Основание: decompiled/server/partial-pass/functions/0x10118590.c
+  Основание: decompiled/server/partial-pass/functions/0x10017d80.c
+  Основание: decompiled/server/partial-pass/functions/0x10017e10.c
+  Основание: decompiled/server/partial-pass/functions/0x10116550.c
+  Основание: decompiled/server/partial-pass/functions/0x10116020.c
+  Основание: decompiled/server/partial-pass/functions/0x10116080.c
+  Основание: decompiled/server/partial-pass/functions/0x1013dbb3.c
+  Основание: decompiled/server/partial-pass/functions/0x1013dbd0.c
+  Основание: decompiled/server/partial-pass/functions/0x1010f9d0.c
+  Основание: decompiled/server/partial-pass/functions/0x1010f3b0.c
+  Основание: analysis/server-transition-selection/10107770-0.asm
+  Основание: analysis/server-transition-selection/10108e10-0.asm
+  Основание: analysis/server-transition-selection/10109a10-0.asm
+  Основание: analysis/server-transition-selection/10109f30-0.asm
+  Основание: analysis/server-transition-selection/1010ada0-0.asm
+  Основание: analysis/server-transition-selection/1010b9c0-0.asm
+  Основание: analysis/server-transition-selection/10116450-0.asm
+  Основание: analysis/server-transition-selection/10118460-0.asm
+  Основание: analysis/server-transition-selection/10118590-0.asm
+  Основание: analysis/server-transition-selection/10017d80-0.asm
+  Основание: analysis/server-transition-selection/10017e10-0.asm
+  Основание: analysis/server-transition-selection/10116550-0.asm
+  Основание: analysis/server-transition-selection/10116020-0.asm
+  Основание: analysis/server-transition-selection/10116080-0.asm
+  Основание: analysis/server-transition-selection/1013dbb3-0.asm
+  Основание: analysis/server-transition-selection/1013dbd0-0.asm
+  Основание: analysis/server-transition-selection/1010f9d0-0.asm
+  Основание: analysis/server-transition-selection/1010f3b0-0.asm
+  Основание: analysis/server-entity-use-bounds/contract.md
+  Основание: analysis/server-serializer/contract.md
+  Основание: analysis/server-parent-tree/contract.md
+  Основание: analysis/full-reverse-pass89-verification.json
+  Основание: external/hlsdk-portable/engine/eiface.h
+  Основание: external/hlsdk-portable/engine/progdefs.h
+  Основание: external/hlsdk-portable/engine/edict.h
+  Основание: external/hlsdk-portable/dlls/cbase.h
+  Основание: external/hlsdk-portable/common/const.h
+  Основание: analysis/server-transition-selection/contract.md
+  Основание: analysis/server-transition-selection/evidence.json
+[/REVIEW]
+
+[REVIEW server:0x10107890]
+  Предлагаемое имя: CFireAndDie_GetClassPtr_factory
+  Подсистема: world
+  Назначение: Factory CFireAndDie: принимает entvars* либо NULL, использует private data существующего edict или выделяет 0xec байт и ставит vptr101e2538 и object+4=entvars. Возвращает указатель в EAX; Ghidra void и артефакт iRam00000004 не являются корректным интерфейсом.
+  Уверенность: высокая для описанного статического поведения
+  Разбор: При NULL argument вызывается engine slot21 CreateEntity; успешный edict преобразуется в entvars по +80. Затем читается entvars.edict+20c и private+7c. Готовый ненулевой private возвращается без RTTI/type check и без перестройки vptr. Если private отсутствует, slot63 PvAllocEntPrivateData(edict,0xec). В успешной ветке только vptr и +4 записываются локально; zero initialization, m_flDelay, killtarget, activator и прочие поля зависят от allocator/lifecycle, а не от явных stores factory.
+  Разбор: Ошибки не выправлять в описании оригинала: CreateEntity==NULL оставляет entvars=NULL, затем следует чтение +20c; allocator==NULL переходит к EAX=0 и записи [EAX+4]=entvars. NULL-return convention для этого пути не доказан, он аварийный. Factory сама не вызывает Spawn, Precache или scheduler. RTTI на vptr подтверждает CFireAndDie и наследование без корректировки this; extent vtable здесь только до нужного слота e8, не объявление общего количества методов.
+  Основание: decompiled/server/partial-pass/functions/0x10109d40.c
+  Основание: decompiled/server/partial-pass/functions/0x10107890.c
+  Основание: decompiled/server/partial-pass/functions/0x101106f0.c
+  Основание: decompiled/server/partial-pass/functions/0x1010eeb0.c
+  Основание: decompiled/server/partial-pass/functions/0x1010e960.c
+  Основание: decompiled/server/partial-pass/functions/0x10111c00.c
+  Основание: decompiled/server/partial-pass/functions/0x100fc420.c
+  Основание: decompiled/server/partial-pass/functions/0x100c90a0.c
+  Основание: decompiled/server/partial-pass/functions/0x1010b9c0.c
+  Основание: decompiled/server/partial-pass/functions/0x1010ada0.c
+  Основание: decompiled/server/partial-pass/functions/0x10017740.c
+  Основание: decompiled/server/partial-pass/functions/0x10102930.c
+  Основание: decompiled/server/partial-pass/functions/0x100167d0.c
+  Основание: decompiled/server/partial-pass/functions/0x10119900.c
+  Основание: decompiled/server/partial-pass/functions/0x1000e1f0.c
+  Основание: decompiled/server/partial-pass/functions/0x10017110.c
+  Основание: decompiled/server/partial-pass/functions/0x10102ac0.c
+  Основание: decompiled/server/partial-pass/functions/0x10102850.c
+  Основание: decompiled/server/partial-pass/functions/0x10016c80.c
+  Основание: decompiled/server/partial-pass/functions/0x10016a30.c
+  Основание: decompiled/server/partial-pass/functions/0x10101a30.c
+  Основание: decompiled/server/partial-pass/functions/0x10101ee0.c
+  Основание: decompiled/server/partial-pass/functions/0x10017790.c
+  Основание: decompiled/server/partial-pass/functions/0x10017ba0.c
+  Основание: analysis/server-changelevel-activation/10109d40-0.asm
+  Основание: analysis/server-changelevel-activation/10107890-0.asm
+  Основание: analysis/server-changelevel-activation/101106f0-0.asm
+  Основание: analysis/server-changelevel-activation/1010eeb0-0.asm
+  Основание: analysis/server-changelevel-activation/1010e960-0.asm
+  Основание: analysis/server-changelevel-activation/10111c00-0.asm
+  Основание: analysis/server-changelevel-activation/100fc420-0.asm
+  Основание: analysis/server-changelevel-activation/100c90a0-0.asm
+  Основание: analysis/server-changelevel-activation/1010b9c0-0.asm
+  Основание: analysis/server-changelevel-activation/1010ada0-0.asm
+  Основание: analysis/server-changelevel-activation/10017740-0.asm
+  Основание: analysis/server-changelevel-activation/10102930-0.asm
+  Основание: analysis/server-changelevel-activation/100167d0-0.asm
+  Основание: analysis/server-changelevel-activation/10119900-0.asm
+  Основание: analysis/server-changelevel-activation/1000e1f0-0.asm
+  Основание: analysis/server-changelevel-activation/10017110-0.asm
+  Основание: analysis/server-changelevel-activation/10102ac0-0.asm
+  Основание: analysis/server-changelevel-activation/10102850-0.asm
+  Основание: analysis/server-changelevel-activation/10016c80-0.asm
+  Основание: analysis/server-changelevel-activation/10016a30-0.asm
+  Основание: analysis/server-changelevel-activation/10101a30-0.asm
+  Основание: analysis/server-changelevel-activation/10101ee0-0.asm
+  Основание: analysis/server-changelevel-activation/10017790-0.asm
+  Основание: analysis/server-changelevel-activation/10017ba0-0.asm
+  Основание: analysis/server-transition-selection/contract.md
+  Основание: analysis/server-changelevel-lifecycle/contract.md
+  Основание: analysis/server-queue-b/contract-extra.md
+  Основание: analysis/server-queue-a/contract-global.md
+  Основание: analysis/server-button-dispatch/contract.md
+  Основание: analysis/server-parent-tree/contract.md
+  Основание: analysis/server-inventory-release/contract.md
+  Основание: analysis/full-reverse-pass91-verification.json
+  Основание: external/hlsdk-portable/engine/eiface.h
+  Основание: external/hlsdk-portable/engine/progdefs.h
+  Основание: external/hlsdk-portable/dlls/gamerules.h
+  Основание: external/hlsdk-portable/common/const.h
+  Основание: analysis/server-changelevel-activation/contract.md
+  Основание: analysis/server-changelevel-activation/evidence.json
+[/REVIEW]
